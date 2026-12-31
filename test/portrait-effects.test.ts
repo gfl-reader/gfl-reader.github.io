@@ -22,8 +22,6 @@ import { parsePortraitGradient } from '../src/story/portraitGradient';
 import {
   applyPortraitShakeDelays,
   applyPortraitShakeDelaysCn,
-  applySpriteScaleOverrides,
-  applySpriteScaleOverridesCn,
   parseSpriteEffects,
 } from '../src/story/spriteTransforms';
 
@@ -365,22 +363,15 @@ describe('recovered Shake delays in the compiled EN corpus', () => {
     assert.deepEqual(Object.keys(data.mappingNotes).sort(), ['-52-e-3.txt', '-62-1.txt', '-62-3.txt']);
   });
 
-  test('source enrichment injects every recovered delay exactly once and idempotently', () => {
+  test('baked EN script carries every recovered delay exactly once', () => {
     let injected = 0;
     let untouchedBareTokens = 0;
     Object.entries(data.stories).forEach(([story, cues]) => {
-      const source = readStory(story);
-      const once = applySpriteScaleOverrides(source, story);
-      const twice = applySpriteScaleOverrides(once, story);
-      assert.equal(twice, once, `${story} idempotent`);
-      const sourceLines = source.split('\n');
-      const lines = once.split('\n');
-      assert.equal(lines.length, sourceLines.length, `${story} line count`);
+      const lines = readStory(story).split('\n');
       lines.forEach((line, index) => {
-        const before = shakeTokensInLine(sourceLines[index]);
-        const after = shakeTokensInLine(lines[index]);
-        assert.equal(after.length, before.length, `${story}:${index + 1} token count`);
+        const after = shakeTokensInLine(line);
         const cue = cues.find((item) => item.line === index + 1);
+        if (cue) assert.equal(after.length, cue.delays.length, `${story}:${index + 1} token count`);
         after.forEach((token, tokenIndex) => {
           const { names } = parseSpriteEffects(effectNames(token).join(','));
           assert.ok(names.some((name) => name.split('=')[0] === 'shake'));
@@ -405,20 +396,17 @@ describe('recovered Shake delays in the compiled EN corpus', () => {
 
   test('raw delays attach to the right physical compiled lines', () => {
     // Raw -40-1-2end.txt:4 <Shake>0.1</Shake> on MDR; compiled physical line 24.
-    const delayed = applySpriteScaleOverrides(readStory('-40-1-2end.txt'), '-40-1-2end.txt')
-      .split('\n')[23];
+    const delayed = readStory('-40-1-2end.txt').split('\n')[23];
     assert.ok(delayed.includes('MDR/0/shake=0.1,position'));
     assert.ok(parseSpriteEffects('shake=0.1,position').names.includes('shake-delay-0.1'));
 
     // Raw -36-2-10.txt:16 <Shake>1</Shake> on Executioner; compiled physical line 66.
-    const oneSecond = applySpriteScaleOverrides(readStory('-36-2-10.txt'), '-36-2-10.txt')
-      .split('\n')[65];
+    const oneSecond = readStory('-36-2-10.txt').split('\n')[65];
     assert.ok(oneSecond.includes('BOSS-2/0/shake=1'));
     assert.equal(parsePortraitShake(parseSpriteEffects('shake=1').names)?.delaySeconds, 1);
 
     // Bare <Shake> (M4 SOPMOD II, raw -24-13-1.txt:2): compiled line 28 stays immediate.
-    const bare = applySpriteScaleOverrides(readStory('-24-13-1.txt'), '-24-13-1.txt')
-      .split('\n')[27];
+    const bare = readStory('-24-13-1.txt').split('\n')[27];
     assert.ok(bare.includes('SOPIIDamage/2/shake'));
     assert.ok(!bare.includes('shake='));
     assert.equal(parsePortraitShake(parseSpriteEffects('shake').names)?.delaySeconds, 0);
@@ -426,7 +414,7 @@ describe('recovered Shake delays in the compiled EN corpus', () => {
     // Mirrored translation differs from the generated literal text; the cue
     // still lands on the ordered shake-bearing lines (raw -62-1.txt:33,43,63,84).
     const translated = readStory('-62-1.txt');
-    const mismatched = applySpriteScaleOverrides(translated, '-62-1.txt').split('\n');
+    const mismatched = translated.split('\n');
     [150, 152, 194, 196, 254, 316].forEach((line) => {
       assert.ok(mismatched[line - 1].includes('shake=0.1'), `-62-1.txt:${line}`);
     });
@@ -525,7 +513,10 @@ describe('relocated portrait shake delays in the compiled CN corpus', () => {
         if (cue.enLine !== cue.line) drifted += 1;
         const found = shakeTokensInLine(storyLines[cue.line - 1]);
         assert.equal(found.length, 1, `${story}:${cue.line} CN shake token count`);
-        assert.equal(effectNames(found[0]).some((name) => name.includes('=')), false);
+        assert.ok(
+          effectNames(found[0]).includes(`shake=${cue.delays[0]}`),
+          `${story}:${cue.line} CN shake delay`,
+        );
       });
     });
     assert.equal(cues, cnData.counts.mappedLines);
@@ -533,22 +524,15 @@ describe('relocated portrait shake delays in the compiled CN corpus', () => {
     assert.equal(drifted, 106);
   });
 
-  test('CN enrichment relocates every mapped delay exactly once and is idempotent', () => {
+  test('baked CN script carries every relocated delay exactly once', () => {
     let injected = 0;
     let untouchedBareTokens = 0;
     Object.entries(cnData.stories).forEach(([story, cues]) => {
-      const source = readCnStory(story);
-      const once = applySpriteScaleOverridesCn(source, story);
-      const twice = applySpriteScaleOverridesCn(once, story);
-      assert.equal(twice, once, `${story} CN idempotent`);
-      const sourceLines = source.split('\n');
-      const lines = once.split('\n');
-      assert.equal(lines.length, sourceLines.length, `${story} CN line count`);
+      const lines = readCnStory(story).split('\n');
       lines.forEach((line, index) => {
-        const before = shakeTokensInLine(sourceLines[index]);
         const after = shakeTokensInLine(line);
-        assert.equal(after.length, before.length, `${story}:${index + 1} CN token count`);
         const cue = cues.find((item) => item.line === index + 1);
+        if (cue) assert.equal(after.length, cue.delays.length, `${story}:${index + 1} CN token count`);
         after.forEach((token, tokenIndex) => {
           const { names } = parseSpriteEffects(effectNames(token).join(','));
           assert.ok(names.some((name) => name.split('=')[0] === 'shake'));
@@ -572,16 +556,14 @@ describe('relocated portrait shake delays in the compiled CN corpus', () => {
 
   test('CN delays follow drifted physical lines and divergent counterparts', () => {
     // EN -40-1-2end.txt cue line130 moved to CN physical line128 (R93/2).
-    const shifted = applySpriteScaleOverridesCn(readCnStory('-40-1-2end.txt'), '-40-1-2end.txt')
-      .split('\n');
+    const shifted = readCnStory('-40-1-2end.txt').split('\n');
     assert.ok(shifted[127].includes('R93/2/shake=0.1'));
     assert.ok(!shifted[129].includes('shake='));
     assert.equal(parseSpriteEffects('shake=0.1').names.includes('shake-delay-0.1'), true);
 
     // Mirrored translation differs from generated literals; CN cues are at
     // 148/150/192/194/252/314 (EN 150/152/194/196/254/316).
-    const translated = applySpriteScaleOverridesCn(readCnStory('-62-1.txt'), '-62-1.txt')
-      .split('\n');
+    const translated = readCnStory('-62-1.txt').split('\n');
     [148, 150, 192, 194, 252, 314].forEach((line) => {
       assert.ok(translated[line - 1].includes('shake=0.1'), `-62-1.txt CN:${line}`);
     });
@@ -590,19 +572,17 @@ describe('relocated portrait shake delays in the compiled CN corpus', () => {
     });
 
     // CN drift in both directions: EN32->CN32 stays, EN112->CN114, EN114->CN116.
-    const bidirectional = applySpriteScaleOverridesCn(readCnStory('-40-2-2end.txt'), '-40-2-2end.txt')
-      .split('\n');
+    const bidirectional = readCnStory('-40-2-2end.txt').split('\n');
     assert.ok(bidirectional[31].includes('shake=0.1'));
     assert.ok(bidirectional[113].includes('P38/2/shake=0.1,position'));
     assert.ok(bidirectional[115].includes('R93/2/shake=0.1'));
     // One-second native delay relocates too.
-    const oneSecond = applySpriteScaleOverridesCn(readCnStory('-36-2-10.txt'), '-36-2-10.txt')
-      .split('\n')[65];
+    const oneSecond = readCnStory('-36-2-10.txt').split('\n')[65];
     assert.ok(oneSecond.includes('BOSS-2/0/shake=1'));
 
     // -52-5-1.txt now relocates its two aligned CN shake delays (CN lines
     // 42/264 from EN lines 38/250).
-    const relocated = applySpriteScaleOverridesCn(readCnStory('-52-5-1.txt'), '-52-5-1.txt');
+    const relocated = readCnStory('-52-5-1.txt');
     assert.ok(relocated.split('\n')[41].includes('UKM2000/2/shake=0.1'));
     assert.ok(relocated.split('\n')[263].includes('UKM2000/2/shake=0.1'));
     assert.equal(

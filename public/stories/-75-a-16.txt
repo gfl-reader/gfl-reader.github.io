@@ -3,13 +3,13 @@ extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": 
 extern.preloadResources("[\"/audio/se/AVG_footsteps_cave.m4a\", \"/audio/se/AVG_XXS_kick.m4a\", \"/audio/se/Heartbeat.m4a\", \"/audio/bgm/GF_Emotional_Normal_loop.m4a\", \"/audio/se/AVG_Cloak_Whoosh.m4a\", \"/images/background/202505_wreckage.png\", \"/images/background/202505_kalina_b.png\", \"/audio/se/Stop_AVG_loop.m4a\", \"/images/background/black.png\", \"/images/background/2022winter_redarea.png\", \"/audio/se/ClothingUp.m4a\", \"/audio/bgm/BGM_Empty.m4a\", \"/audio/se/Rope.m4a\", \"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/se/AVG_Spanner.m4a\", \"/audio/se/AVG_tele_connect.m4a\", \"/audio/bgm/BGM_ev2412_tranquility.m4a\"]")
 ```
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask1,10,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2022winter_redarea.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2022winter_redarea.png
 
 :audio[] /audio/bgm/BGM_ev2412_tranquility.m4a
 
@@ -25,9 +25,9 @@ extern.preloadResources("[\"/audio/se/AVG_footsteps_cave.m4a\", \"/audio/se/AVG_
 
 :sprites[NPC_TT33/1/] :remote[] :narrator[Tokarev] :color[#fff] <p>That's rather strange... By all rights, an incident of this magnitude should have professional investigators swarming the scene.</p>
 
-:sprites[NPC_Kalina_OL/0/position] :remote[] :narrator[Kalina] :color[#fff] <p>Maybe... they've already finished investigating? </p>
+:sprites[NPC_Kalina_OL/0/position=0:-90] :remote[] :narrator[Kalina] :color[#fff] <p>Maybe... they've already finished investigating? </p>
 
-:sprites[NPC_Kalina_OL/0/position] :remote[] :narrator[Kalina] :color[#fff] <p>Or perhaps... they never intended to investigate at all?</p>
+:sprites[NPC_Kalina_OL/0/position=0:-90] :remote[] :narrator[Kalina] :color[#fff] <p>Or perhaps... they never intended to investigate at all?</p>
 
 :se[] /audio/se/AVG_keyboardtype_sci.m4a
 
@@ -45,9 +45,9 @@ extern.preloadResources("[\"/audio/se/AVG_footsteps_cave.m4a\", \"/audio/se/AVG_
 
 :sprites[NPC_TT33/2/] :remote[] :narrator[Tokarev] :color[#fff] <p>Miss Kalina, your condition...</p>
 
-:sprites[NPC_Kalina_OL/0/position] :remote[] :narrator[Kalina] :color[#fff] <p>I'm fine. </p>
+:sprites[NPC_Kalina_OL/0/position=0:-90] :remote[] :narrator[Kalina] :color[#fff] <p>I'm fine. </p>
 
-:sprites[NPC_Kalina_OL/0/position] :remote[] :narrator[Kalina] :color[#fff] <p>We don't have much time.</p>
+:sprites[NPC_Kalina_OL/0/position=0:-90] :remote[] :narrator[Kalina] :color[#fff] <p>We don't have much time.</p>
 
 :sprites[NPC_TT33/1/] :remote[] :narrator[Tokarev] :color[#fff] <p>This is a battlefield, Miss Kalina. </p>
 
@@ -55,15 +55,15 @@ extern.preloadResources("[\"/audio/se/AVG_footsteps_cave.m4a\", \"/audio/se/AVG_
 
 :sprites[NPC_TT33/1/] :remote[] :narrator[Tokarev] :color[#fff] <p>If there's danger, get down immediately.</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
-:classes[!blank fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.3] :classes[!blank fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:classes[!fade-in blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[!fade-in blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/202505_wreckage.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/202505_wreckage.png
 
 :classes[!blank fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>After successfully slipping past the guards, Tokarev and Kalina finally reach the heart of the explosion site. </p>
 
@@ -75,9 +75,9 @@ extern.preloadResources("[\"/audio/se/AVG_footsteps_cave.m4a\", \"/audio/se/AVG_
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>At the center of the blast zone lies the grotesquely twisted wreckage of a military tank. The turret has been blown clear off, and the armor plating ripped apart. Black scorch marks spread outward from within.</p>
 
-:sprites[NPC_Kalina_OL/2/position] :remote[] :narrator[Kalina] :color[#fff] <p>This... this couldn't have been caused by an ordinary explosion... </p>
+:sprites[NPC_Kalina_OL/2/position=0:-90] :remote[] :narrator[Kalina] :color[#fff] <p>This... this couldn't have been caused by an ordinary explosion... </p>
 
-:sprites[NPC_Kalina_OL/2/position] :remote[] :narrator[Kalina] :color[#fff] <p>The scale is far too large...</p>
+:sprites[NPC_Kalina_OL/2/position=0:-90] :remote[] :narrator[Kalina] :color[#fff] <p>The scale is far too large...</p>
 
 :sprites[NPC_TT33/1/] :remote[] :narrator[Tokarev] :color[#fff] <p>It could have been an ammunition detonation. </p>
 
@@ -87,11 +87,11 @@ extern.preloadResources("[\"/audio/se/AVG_footsteps_cave.m4a\", \"/audio/se/AVG_
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Tokarev notices her unsteady steps as she clenches her teeth and forces herself toward the wrecked tank.</p>
 
-:sprites[NPC_Kalina_OL/0/position] :remote[] :narrator[Kalina] :color[#fff] <p>Let's split up. </p>
+:sprites[NPC_Kalina_OL/0/position=0:-90] :remote[] :narrator[Kalina] :color[#fff] <p>Let's split up. </p>
 
-:sprites[NPC_Kalina_OL/0/position] :remote[] :narrator[Kalina] :color[#fff] <p>I'll check the surrounding area. You examine the inside of the tank. </p>
+:sprites[NPC_Kalina_OL/0/position=0:-90] :remote[] :narrator[Kalina] :color[#fff] <p>I'll check the surrounding area. You examine the inside of the tank. </p>
 
-:sprites[NPC_Kalina_OL/0/position] :remote[] :narrator[Kalina] :color[#fff] <p>Contact me immediately if you find anything.</p>
+:sprites[NPC_Kalina_OL/0/position=0:-90] :remote[] :narrator[Kalina] :color[#fff] <p>Contact me immediately if you find anything.</p>
 
 :sprites[NPC_TT33/2/] :remote[] :narrator[Tokarev] :color[#fff] <p>Miss Kalina, the site could still be dangerous...</p>
 
@@ -99,9 +99,9 @@ extern.preloadResources("[\"/audio/se/AVG_footsteps_cave.m4a\", \"/audio/se/AVG_
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Kalina shakes her head, her gaze firm.</p>
 
-:sprites[NPC_Kalina_OL/0/position] :remote[] :narrator[Kalina] :color[#fff] <p>There's no time. </p>
+:sprites[NPC_Kalina_OL/0/position=0:-90] :remote[] :narrator[Kalina] :color[#fff] <p>There's no time. </p>
 
-:sprites[NPC_Kalina_OL/0/position] :remote[] :narrator[Kalina] :color[#fff] <p>Don't worry about me. I know how to protect myself.</p>
+:sprites[NPC_Kalina_OL/0/position=0:-90] :remote[] :narrator[Kalina] :color[#fff] <p>Don't worry about me. I know how to protect myself.</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Tokarev hesitates, then finally nods.</p>
 
@@ -121,9 +121,9 @@ extern.preloadResources("[\"/audio/se/AVG_footsteps_cave.m4a\", \"/audio/se/AVG_
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Some fractures show clear signs of being cut by high-energy weapons, as if two different forms of destruction are layered together.</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :se[] /audio/se/ClothingUp.m4a
 
@@ -145,7 +145,7 @@ extern.preloadResources("[\"/audio/se/AVG_footsteps_cave.m4a\", \"/audio/se/AVG_
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...It's almost as if they were deliberately left here to be found.</p>
 
-:se[] /audio/se/AVG_Spanner.m4a
+:cg_effect[sfx_drop:AVG_Creep] :se[] /audio/se/AVG_Spanner.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>She continues searching and soon discovers large amounts of dried blood on the tank's inner walls and seats. </p>
 
@@ -165,11 +165,11 @@ extern.preloadResources("[\"/audio/se/AVG_footsteps_cave.m4a\", \"/audio/se/AVG_
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>When her communicator crackles with Kalina's faint voice.</p>
 
-:sprites[NPC_Kalina_OL/2/position,通讯框] :remote[NPC_Kalina_OL/2] :narrator[Kalina] :color[#fff] <p>Tokarev... come here... quickly...</p>
+:sprites[NPC_Kalina_OL/2/position=0:-90,通讯框] :remote[NPC_Kalina_OL/2] :narrator[Kalina] :color[#fff] <p>Tokarev... come here... quickly...</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/202505_wreckage.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/202505_wreckage.png
 
 :se[] /audio/se/ClothingUp.m4a
 
@@ -187,7 +187,7 @@ extern.preloadResources("[\"/audio/se/AVG_footsteps_cave.m4a\", \"/audio/se/AVG_
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Tokarev looks in the direction—hanging from the blackened wall is a torn jacket. </p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>A Griffin uniform jacket. Its cuffs and collar are shredded, the fabric soaked with blood and dust. Even in this condition, Tokarev recognizes it immediately.</p>
+:cg_delay[0.4] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>A Griffin uniform jacket. Its cuffs and collar are shredded, the fabric soaked with blood and dust. Even in this condition, Tokarev recognizes it immediately.</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Commander's jacket.</p>
 
@@ -199,7 +199,7 @@ extern.preloadResources("[\"/audio/se/AVG_footsteps_cave.m4a\", \"/audio/se/AVG_
 
 :se[] /audio/se/ClothingUp.m4a
 
-:sprites[NPC_Kalina_OL/2/position] :remote[] :narrator[Kalina] :color[#fff] <p>...</p>
+:sprites[NPC_Kalina_OL/2/position=0:-90] :remote[] :narrator[Kalina] :color[#fff] <p>...</p>
 
 :se[] /audio/se/ClothingUp.m4a
 
@@ -207,17 +207,17 @@ extern.preloadResources("[\"/audio/se/AVG_footsteps_cave.m4a\", \"/audio/se/AVG_
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The sleeves are scorched, and one side has been ripped open by something sharp.</p>
 
-:sprites[NPC_Kalina_OL/1/position,shake] :remote[] :narrator[Kalina] :color[#fff] <p>This... this is the Commander's...</p>
+:sprites[NPC_Kalina_OL/1/position=0:-90,shake] :remote[] :narrator[Kalina] :color[#fff] <p>This... this is the Commander's...</p>
 
 :sprites[NPC_TT33/2/] :remote[] :narrator[Tokarev] :color[#fff] <p>Miss Kalina, this alone doesn't—</p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask1,1,0] :background[] :classes[!night] /images/background/black.png
 
 :se[] /audio/se/AVG_XXS_kick.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[1] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/202505_kalina_b.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/202505_kalina_b.png
 
 :audio[] /audio/bgm/GF_Emotional_Normal_loop.m4a
 
@@ -237,13 +237,13 @@ extern.preloadResources("[\"/audio/se/AVG_footsteps_cave.m4a\", \"/audio/se/AVG_
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>All she can do is stay close, watching as the strong, cheerful girl finally breaks under the weight of despair.</p>
 
-:sprites[/0/] :remote[] :narrator[Kalina] :color[#fff] <p>We went through so much together... so much... Why... why did it have to be this time...</p>
+:cg_delay[0.3] :sprites[/0/] :remote[] :narrator[Kalina] :color[#fff] <p>We went through so much together... so much... Why... why did it have to be this time...</p>
 
-:sprites[/0/] :remote[] :narrator[Kalina] :color[#fff] <p>You promised... you'd never play such stupid pranks on me again...</p>
+:cg_delay[0.3] :sprites[/0/] :remote[] :narrator[Kalina] :color[#fff] <p>You promised... you'd never play such stupid pranks on me again...</p>
 
 :sprites[/0/] :remote[] :narrator[Kalina] :color[#fff] <p>Why... why leave this behind... </p>
 
-:sprites[/0/] :remote[] :narrator[Kalina] :color[#fff] <p>Are they trying to tell me that the Commander really...</p>
+:cg_delay[0.4] :sprites[/0/] :remote[] :narrator[Kalina] :color[#fff] <p>Are they trying to tell me that the Commander really...</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Her voice fades, and her eyes lose focus.</p>
 
@@ -251,9 +251,9 @@ extern.preloadResources("[\"/audio/se/AVG_footsteps_cave.m4a\", \"/audio/se/AVG_
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Tokarev immediately senses something wrong and catches Kalina as her body slumps forward.</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/202505_wreckage.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/202505_wreckage.png
 
 :classes[!blank fade-in] :sprites[NPC_TT33/2/] :remote[] :narrator[Tokarev] :color[#fff] <p>Miss Kalina!</p>
 
@@ -281,6 +281,6 @@ extern.preloadResources("[\"/audio/se/AVG_footsteps_cave.m4a\", \"/audio/se/AVG_
 
 :se[] /audio/se/AVG_Cloak_Whoosh.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Carrying her unconscious companion, Tokarev slips silently into the shadows of the ruins, disappearing from sight.</p>
+:cg_delay[0.7] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Carrying her unconscious companion, Tokarev slips silently into the shadows of the ruins, disappearing from sight.</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

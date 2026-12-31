@@ -228,6 +228,12 @@ const REMOVED_FILES = new Set([
   '-44-l-c-1-1.txt',
   '-32-ext-2-1-point94524.txt', '-32-ext-4-1.txt', '-32-ext-6-1.txt',
   'battleavg/-52-dxg.txt',
+  // Whole-file 1:1 dialogue duplicates of earlier files in the same node
+  // (retained on disk as source material; see RETAINED_UNREFERENCED_FILES).
+  '-2-1-4-point2207.txt',
+  '-7-1-3round1.txt', '-7-2-3round1.txt',
+  '-7-3-3round1.txt', '-7-4-3round1.txt',
+  'battleavg/-56-15-begin.txt', 'battleavg/-56-15-finish.txt',
 ]);
 
 // Original source files deliberately excluded from every story node. Maze Guess
@@ -242,6 +248,13 @@ const RETAINED_UNREFERENCED_FILES = new Set([
   // 11-4-4e-point9292.txt, EN slightly reworded); retained as source
   // material but not reread inside Great Escape or promoted to a new node.
   '11-10-4-point9292.txt',
+  // Duplicate scripts pruned from their story nodes wholesale; kept on
+  // disk as mirrored source material (dialogue preserved in the retained
+  // node files).
+  '-2-1-4-point2207.txt',
+  '-7-1-3round1.txt', '-7-2-3round1.txt',
+  '-7-3-3round1.txt', '-7-4-3round1.txt',
+  'battleavg/-56-15-begin.txt', 'battleavg/-56-15-finish.txt',
 ]);
 
 // Curated display titles for chapters/extras whose raw names are not usable.
@@ -536,7 +549,7 @@ const EARLY_MAIN_STAGE_TITLES: Record<string, { groupName: string; titles: strin
 // Elmo's Arctic Warfare TOC puts the Stage 1-4 point interludes before the
 // Stage 1-2 continuation. The old bundled story had them in a different order.
 const ARCTIC_FILE_ORDER = [
-  '-2-1-1.txt', '-2-1-4-point2207.txt', '-2-1-4-point2007.txt',
+  '-2-1-1.txt', '-2-1-4-point2007.txt',
   '-2-1-4-point2179.txt', '-2-1-2first.txt',
   '-2-2-1.txt', '-2-2-4-point2204.txt', '-2-2-2first.txt',
   '-2-3-1.txt', '-2-3-4-point2215.txt', '-2-3-4-point2058.txt', '-2-3-2first.txt',

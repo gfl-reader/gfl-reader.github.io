@@ -3,19 +3,19 @@ extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": 
 extern.preloadResources("[\"/images/background/bg-corridor.png\", \"/audio/bgm/BGM_Brain.m4a\", \"/audio/bgm/GF_EV9_Story.m4a\", \"/images/background/bg-bar.png\", \"/audio/se/AVG_Door_Hit.m4a\", \"/images/background/bg-beachnight.png\", \"/audio/se/AVG_Thunder_Dry.m4a\", \"/audio/se/AVG_Card_Reader.m4a\", \"/images/background/作战室avg.png\", \"/audio/se/ClothingUp.m4a\", \"/audio/se/AVG_21Winter_Error.m4a\", \"/audio/se/AVG_21Winter_Click_Keyboard.m4a\", \"/audio/se/AVG_Knock.m4a\", \"/audio/bgm/m_avg_casual.m4a\", \"/audio/se/AVG_NightVision_Start.m4a\", \"/audio/bgm/m_wv_title.m4a\", \"/audio/se/AVG_20Winter_Book.m4a\", \"/audio/se/RunStep.m4a\", \"/audio/se/AVG_Team_Running.m4a\", \"/images/background/black.png\", \"/audio/se/AVG_20Winter_Gate_Close.m4a\", \"/images/background/bg-dorm.png\", \"/audio/se/AVG_AMB_waves_and_seagulls_oneshot.m4a\", \"/audio/se/AVG_BaseDoor_Open.m4a\", \"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/bgm/BGM_Empty.m4a\", \"/audio/bgm/BGM_Sneak.m4a\", \"/audio/bgm/BGM_War.m4a\", \"/audio/bgm/BGM_Room.m4a\"]")
 ```
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask1,10,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/bg-corridor.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/bg-corridor.png
 
 :audio[] /audio/bgm/GF_EV9_Story.m4a
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>酒店前台。</p>
 
-:se[] /audio/se/AVG_Door_Hit.m4a
+:new_shake[Shake] :se[] /audio/se/AVG_Door_Hit.m4a
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>啪嗒一声，OBR将四枚戒指和宣传单用力地拍在台上。</p>
 
@@ -65,7 +65,7 @@ extern.preloadResources("[\"/images/background/bg-corridor.png\", \"/audio/bgm/B
 
 :audio[] /audio/bgm/BGM_Brain.m4a
 
-:sprites[ADS/0/position] :remote[] :narrator[ADS] :color[#fff] <p>你……你们要干什么？！</p>
+:sprites[ADS/0/position=0:200] :remote[] :narrator[ADS] :color[#fff] <p>你……你们要干什么？！</p>
 
 :sprites[GeneralLiu/2/] :remote[] :narrator[刘氏] :color[#fff] <p>呜呜呜……别过来啊！</p>
 
@@ -81,17 +81,17 @@ extern.preloadResources("[\"/images/background/bg-corridor.png\", \"/audio/bgm/B
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>OBR犹豫着探入外套口袋，指尖摸索许久，终于触到一张坚硬的信用卡。</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/bg-dorm.png
+:avg_anim[BlackMask2,1,0] :cg_effect[frame-start] :background[] :classes[!night] /images/background/bg-dorm.png
 
 :classes[fade-in memories !blank] :sprites[NPC-Kalin/1/] :remote[] :narrator[格琳娜] :color[#fff] <p>你们在海岛上好好玩，钱的事交给指挥官就好啦！</p>
 
 :classes[!fade-in] :sprites[NPC-Kalin/0/] :remote[] :narrator[格琳娜] :color[#fff] <p>嘻嘻，别担心！这张信用卡怎么刷都可以……指挥官肯定不会怪你们的！</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/bg-bar.png
+:avg_anim[BlackMask2,1,0] :cg_effect[frame-stop] :background[] :classes[!night] /images/background/bg-bar.png
 
 :classes[fade-in !blank !memories] :sprites[OBRMOD/2/] :remote[] :narrator[OBR] :color[#fff] <p><span style="color: #A9A9A9">……这样做真的没问题吗？指挥官如果看到，一定对我很失望吧……</span></p>
 
@@ -125,13 +125,13 @@ extern.preloadResources("[\"/images/background/bg-corridor.png\", \"/audio/bgm/B
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>OBR颓废地耷拉着脑袋，收回卡片。</p>
 
-:sprites[PPD40/0/position] :remote[] :narrator[PPD-40] :color[#fff] <p>既然钱都付了，这笔烂账就算清了！</p>
+:sprites[PPD40/0/position=0:90] :remote[] :narrator[PPD-40] :color[#fff] <p>既然钱都付了，这笔烂账就算清了！</p>
 
-:sprites[PPD40/0/position] :remote[] :narrator[PPD-40] :color[#fff] <p>我问你，你们酒店最近一班接驳车什么时候到？我们要去机场！</p>
+:sprites[PPD40/0/position=0:90] :remote[] :narrator[PPD-40] :color[#fff] <p>我问你，你们酒店最近一班接驳车什么时候到？我们要去机场！</p>
 
 :sprites[/0/] :remote[] :narrator[服务员] :color[#fff] <p>抱歉，非本店超级VIP无权搭乘酒店接驳车。</p>
 
-:sprites[ADS/0/position] :remote[] :narrator[ADS] :color[#fff] <p>诶？那我们来的时候怎么能乘车呢？！</p>
+:sprites[ADS/0/position=0:200] :remote[] :narrator[ADS] :color[#fff] <p>诶？那我们来的时候怎么能乘车呢？！</p>
 
 :sprites[/0/] :remote[] :narrator[服务员] :color[#fff] <p>那是本酒店免费赠送的一次接送体验服务。</p>
 
@@ -139,17 +139,17 @@ extern.preloadResources("[\"/images/background/bg-corridor.png\", \"/audio/bgm/B
 
 :sprites[/0/] :remote[] :narrator[服务员] :color[#fff] <p>鉴于您已经消费了66.6万，是不是还要继续……</p>
 
-:sprites[OBRMOD/2/] :remote[] :narrator[OBR] :color[#fff] <p><span style="font-size: 1.0em">不！谁都别想从我这里多拿一分钱！</span></p>
+:new_shake[Shake] :sprites[OBRMOD/2/] :remote[] :narrator[OBR] :color[#fff] <p><span style="font-size: 1.0em">不！谁都别想从我这里多拿一分钱！</span></p>
 
 :sprites[/0/] :remote[] :narrator[众人] :color[#fff] <p>……</p>
 
 :sprites[GeneralLiu/3/] :remote[] :narrator[刘氏] :color[#fff] <p>可、可是我们的行李那么多……</p>
 
-:sprites[ADS/0/position] :remote[] :narrator[ADS] :color[#fff] <p>不如向指挥官求助吧？</p>
+:sprites[ADS/0/position=0:200] :remote[] :narrator[ADS] :color[#fff] <p>不如向指挥官求助吧？</p>
 
-:sprites[PPD40/0/position] :remote[] :narrator[PPD-40] :color[#fff] <p>别指望了，我刚才一直在联系岛外，结果发现这鬼地方把我们的信号全屏蔽了！</p>
+:sprites[PPD40/0/position=0:90] :remote[] :narrator[PPD-40] :color[#fff] <p>别指望了，我刚才一直在联系岛外，结果发现这鬼地方把我们的信号全屏蔽了！</p>
 
-:sprites[ADS/0/position] :remote[] :narrator[ADS] :color[#fff] <p>要不要叫个车？说不定有司机愿意接我们去机场呢……</p>
+:sprites[ADS/0/position=0:200] :remote[] :narrator[ADS] :color[#fff] <p>要不要叫个车？说不定有司机愿意接我们去机场呢……</p>
 
 :se[] /audio/se/AVG_keyboardtype_sci.m4a
 
@@ -157,7 +157,7 @@ extern.preloadResources("[\"/images/background/bg-corridor.png\", \"/audio/bgm/B
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>众人围住OBR手里的终端，屏幕上闪烁着充满希望的绿色信号点。</p>
 
-:sprites[PPD40/0/position] :remote[] :narrator[PPD-40] :color[#fff] <p>咦？这个提示信息……</p>
+:sprites[PPD40/0/position=0:90] :remote[] :narrator[PPD-40] :color[#fff] <p>咦？这个提示信息……</p>
 
 :sprites[OBRMOD/0/] :remote[] :narrator[OBR] :color[#fff] <p>“……本车作为豪华海景别墅酒店集团旗下出租车，仅为尊贵的酒店超级VIP提供服务。非超级VIP禁止乘坐。</p>
 
@@ -167,7 +167,7 @@ extern.preloadResources("[\"/images/background/bg-corridor.png\", \"/audio/bgm/B
 
 :sprites[GeneralLiu/3/] :remote[] :narrator[刘氏] :color[#fff] <p>这、这不就是说……</p>
 
-:sprites[ADS/0/position] :remote[] :narrator[ADS] :color[#fff] <p>我们得先花999万变成这个破酒店的VIP，然后才能叫车。</p>
+:sprites[ADS/0/position=0:200] :remote[] :narrator[ADS] :color[#fff] <p>我们得先花999万变成这个破酒店的VIP，然后才能叫车。</p>
 
 :sprites[OBRMOD/2/] :remote[] :narrator[OBR] :color[#fff] <p>怎么会这样？！</p>
 
@@ -193,9 +193,9 @@ extern.preloadResources("[\"/images/background/bg-corridor.png\", \"/audio/bgm/B
 
 :sprites[/0/] :remote[] :narrator[众人] :color[#fff] <p>……？！</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
@@ -203,9 +203,9 @@ extern.preloadResources("[\"/images/background/bg-corridor.png\", \"/audio/bgm/B
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>酒店大门终于在她们身后缓缓合上。</p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/bg-beachnight.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/bg-beachnight.png
 
 :audio[] /audio/bgm/m_avg_casual.m4a
 
@@ -213,11 +213,11 @@ extern.preloadResources("[\"/images/background/bg-corridor.png\", \"/audio/bgm/B
 
 :classes[!fade-in] :sprites[GeneralLiu/2/] :remote[] :narrator[刘氏] :color[#fff] <p>呼……呼……那么多行李全搬出来，实在太费劲了！</p>
 
-:sprites[ADS/4/position] :remote[] :narrator[ADS] :color[#fff] <p>好在终于和黑店划清界限了！OBR，接下来怎么办？</p>
+:sprites[ADS/4/position=0:200] :remote[] :narrator[ADS] :color[#fff] <p>好在终于和黑店划清界限了！OBR，接下来怎么办？</p>
 
 :sprites[OBRMOD/2/] :remote[] :narrator[OBR] :color[#fff] <p>唔……先想办法去机场吧。</p>
 
-:sprites[PPD40/0/position] :remote[] :narrator[PPD-40] :color[#fff] <p>没有接驳车也没有出租车……怎么去机场？</p>
+:sprites[PPD40/0/position=0:90] :remote[] :narrator[PPD-40] :color[#fff] <p>没有接驳车也没有出租车……怎么去机场？</p>
 
 :sprites[OBRMOD/0/] :remote[] :narrator[OBR] :color[#fff] <p>走着去。</p>
 
@@ -229,9 +229,9 @@ extern.preloadResources("[\"/images/background/bg-corridor.png\", \"/audio/bgm/B
 
 :sprites[GeneralLiu/2/] :remote[] :narrator[刘氏] :color[#fff] <p>唔……可是行李……</p>
 
-:sprites[ADS/4/position] :remote[] :narrator[ADS] :color[#fff] <p>呼……虽然有点麻烦，但至少比继续待在这儿好。我再也不想看到这家垃圾酒店了！</p>
+:sprites[ADS/4/position=0:200] :remote[] :narrator[ADS] :color[#fff] <p>呼……虽然有点麻烦，但至少比继续待在这儿好。我再也不想看到这家垃圾酒店了！</p>
 
-:sprites[PPD40/0/position] :remote[] :narrator[PPD-40] :color[#fff] <p>没有异议。</p>
+:sprites[PPD40/0/position=0:90] :remote[] :narrator[PPD-40] :color[#fff] <p>没有异议。</p>
 
 :sprites[OBRMOD/0/] :remote[] :narrator[OBR] :color[#fff] <p>我帮你一起提行李吧，刘氏！</p>
 
@@ -245,7 +245,7 @@ extern.preloadResources("[\"/images/background/bg-corridor.png\", \"/audio/bgm/B
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>大海的波涛声传来，起起伏伏，宛若澎湃的呼吸。远处灯塔涌动着温暖的光，冲淡了她们心中的不安与慌乱。</p>
 
-:sprites[ADS/4/position] :remote[] :narrator[ADS] :color[#fff] <p>大海的感觉真好……只可惜这次度假搞砸了。</p>
+:sprites[ADS/4/position=0:200] :remote[] :narrator[ADS] :color[#fff] <p>大海的感觉真好……只可惜这次度假搞砸了。</p>
 
 :sprites[GeneralLiu/0/] :remote[] :narrator[刘氏] :color[#fff] <p>没事啦，沿着海边走走也不错呢。</p>
 
@@ -259,7 +259,7 @@ extern.preloadResources("[\"/images/background/bg-corridor.png\", \"/audio/bgm/B
 
 :se[] /audio/se/AVG_NightVision_Start.m4a
 
-:sprites[PPD40/0/position] :remote[] :narrator[PPD-40] :color[#fff] <p>哼，这么重要的装备当然是要提前准备啦。下次我可不会慢吞吞地等你们。</p>
+:sprites[PPD40/0/position=0:90] :remote[] :narrator[PPD-40] :color[#fff] <p>哼，这么重要的装备当然是要提前准备啦。下次我可不会慢吞吞地等你们。</p>
 
 :se[] /audio/se/ClothingUp.m4a
 
@@ -271,9 +271,9 @@ extern.preloadResources("[\"/images/background/bg-corridor.png\", \"/audio/bgm/B
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:sprites[PPD40/0/position] :remote[] :narrator[PPD-40] :color[#fff] <p>那是……？</p>
+:sprites[PPD40/0/position=0:90] :remote[] :narrator[PPD-40] :color[#fff] <p>那是……？</p>
 
-:sprites[PPD40/0/position] :remote[] :narrator[PPD-40] :color[#fff] <p>大家快看！</p>
+:sprites[PPD40/0/position=0:90] :remote[] :narrator[PPD-40] :color[#fff] <p>大家快看！</p>
 
 :audio[] /audio/bgm/BGM_Sneak.m4a
 
@@ -289,9 +289,9 @@ extern.preloadResources("[\"/images/background/bg-corridor.png\", \"/audio/bgm/B
 
 :sprites[GeneralLiu/3/] :remote[] :narrator[刘氏] :color[#fff] <p>咦？！明明来的时候不是这样的呀。</p>
 
-:sprites[PPD40/0/position] :remote[] :narrator[PPD-40] :color[#fff] <p>肯定是海水涨潮，把这些低地都浸没了。</p>
+:sprites[PPD40/0/position=0:90] :remote[] :narrator[PPD-40] :color[#fff] <p>肯定是海水涨潮，把这些低地都浸没了。</p>
 
-:sprites[ADS/0/position] :remote[] :narrator[ADS] :color[#fff] <p>我的机体倒是可以入海，可你们三个……</p>
+:sprites[ADS/0/position=0:200] :remote[] :narrator[ADS] :color[#fff] <p>我的机体倒是可以入海，可你们三个……</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>ADS忧虑地望着身边的同伴。</p>
 
@@ -299,21 +299,21 @@ extern.preloadResources("[\"/images/background/bg-corridor.png\", \"/audio/bgm/B
 
 :sprites[GeneralLiu/3/] :remote[] :narrator[刘氏] :color[#fff] <p>如果我们蹚水去机场，这副素体就要报废了……</p>
 
-:sprites[PPD40/0/position] :remote[] :narrator[PPD-40] :color[#fff] <p>……难不成要回那个黑店吗？</p>
+:sprites[PPD40/0/position=0:90] :remote[] :narrator[PPD-40] :color[#fff] <p>……难不成要回那个黑店吗？</p>
 
-:sprites[ADS/0/position] :remote[] :narrator[ADS] :color[#fff] <p>不要吧？！</p>
+:sprites[ADS/0/position=0:200] :remote[] :narrator[ADS] :color[#fff] <p>不要吧？！</p>
 
 :sprites[OBRMOD/2/] :remote[] :narrator[OBR] :color[#fff] <p>……</p>
 
 :sprites[GeneralLiu/2/] :remote[] :narrator[刘氏] :color[#fff] <p>大不了多付点钱，在大厅里坐一晚，明天出发……总比拖着行李困在海里好啊！</p>
 
-:sprites[PPD40/0/position] :remote[] :narrator[PPD-40] :color[#fff] <p>OBR，你说呢？</p>
+:sprites[PPD40/0/position=0:90] :remote[] :narrator[PPD-40] :color[#fff] <p>OBR，你说呢？</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>OBR握紧拳头，暗暗抿了抿嘴唇……</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/作战室avg.png
+:avg_anim[BlackMask2,1,0] :cg_effect[frame-start] :background[] :classes[!night] /images/background/作战室avg.png
 
 :classes[fade-in memories !blank] :sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>……我相信只要有心，你一定可以靠自己的努力过上永不欠债的光明生活！</p>
 
@@ -321,9 +321,9 @@ extern.preloadResources("[\"/images/background/bg-corridor.png\", \"/audio/bgm/B
 
 :sprites[OBRMOD/2/同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>当然！</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :cg_effect[frame-stop] :background[] :classes[!night] /images/background/black.png
 
 :classes[fade-in !blank !memories] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>指挥官温柔的笑意清晰地浮现在OBR的心智中。</p>
 
@@ -335,9 +335,9 @@ extern.preloadResources("[\"/images/background/bg-corridor.png\", \"/audio/bgm/B
 
 :classes[fade-in !blank !memories] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>一定、一定会有办法的！</p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/bg-beachnight.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/bg-beachnight.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
@@ -353,23 +353,23 @@ extern.preloadResources("[\"/images/background/bg-corridor.png\", \"/audio/bgm/B
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>OBR望着远处婆娑摇摆的影子，心生一计。</p>
 
-:sprites[PPD40/0/position] :remote[] :narrator[PPD-40] :color[#fff] <p>喂，你不会真的要游到机场吧？</p>
+:sprites[PPD40/0/position=0:90] :remote[] :narrator[PPD-40] :color[#fff] <p>喂，你不会真的要游到机场吧？</p>
 
 :sprites[OBRMOD/0/] :remote[] :narrator[OBR] :color[#fff] <p>不，我们的出路就在那边，看——</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>OBR踌躇满志，指向不远处的那排椰子树。</p>
 
-:audio[] /audio/bgm/BGM_War.m4a
+:new_shake[Shake] :audio[] /audio/bgm/BGM_War.m4a
 
 :sprites[OBRMOD/0/] :remote[] :narrator[OBR] :color[#fff] <p>我们可以砍下这些椰子树，做成木筏，然后顺着海水漂流到机场！</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>众人形一脸震惊地盯着OBR。</p>
 
-:sprites[ADS/0/position] :remote[] :narrator[ADS] :color[#fff] <p>OBR，你的心智是不是过载了呀？</p>
+:sprites[ADS/0/position=0:200] :remote[] :narrator[ADS] :color[#fff] <p>OBR，你的心智是不是过载了呀？</p>
 
 :sprites[GeneralLiu/3/] :remote[] :narrator[刘氏] :color[#fff] <p>虽然我很想支持你啦，可是……</p>
 
-:sprites[PPD40/0/position] :remote[] :narrator[PPD-40] :color[#fff] <p>这决策真是难以置信。</p>
+:sprites[PPD40/0/position=0:90] :remote[] :narrator[PPD-40] :color[#fff] <p>这决策真是难以置信。</p>
 
 :se[] /audio/se/ClothingUp.m4a
 
@@ -389,9 +389,9 @@ extern.preloadResources("[\"/images/background/bg-corridor.png\", \"/audio/bgm/B
 
 :sprites[OBRMOD/0/] :remote[] :narrator[OBR] :color[#fff] <p>好啦，大家快帮忙砍椰子树吧！我们很快就能启程了！</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
@@ -399,9 +399,9 @@ extern.preloadResources("[\"/images/background/bg-corridor.png\", \"/audio/bgm/B
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>三天后，格里芬基地。</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/作战室avg.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/作战室avg.png
 
 :se[] /audio/se/AVG_BaseDoor_Open.m4a
 
@@ -459,4 +459,4 @@ extern.preloadResources("[\"/images/background/bg-corridor.png\", \"/audio/bgm/B
 
 :sprites[NPC-Kalin/1/] :remote[] :narrator[格琳娜] :color[#fff] <p>怎么会呢，我亲爱的指挥官！</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

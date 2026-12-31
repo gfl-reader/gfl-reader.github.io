@@ -3,13 +3,13 @@ extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": 
 extern.preloadResources("[\"/audio/se/ClothingUp.m4a\", \"/audio/bgm/BGM_Empty.m4a\", \"/audio/se/AVG_door_elecport.m4a\", \"/images/background/black.png\", \"/audio/se/RunStep.m4a\", \"/images/background/bg-corridor.png\", \"/audio/se/AVG_20Winter_Door_Car_Close.m4a\", \"/audio/se/AVG_tele_disconnect.m4a\", \"/audio/bgm/m_avg_casual.m4a\", \"/images/background/bg-warehouseon.png\", \"/audio/se/AVG_Door_Open_Close.m4a\", \"/audio/se/AVG_Door_Hit.m4a\", \"/images/background/bg-dorm.png\", \"/audio/se/AVG_engine_speedup.m4a\", \"/audio/se/AVG_lifttable.m4a\", \"/images/background/bg_base.png\", \"/audio/bgm/GF_Daily_01_loop.m4a\", \"/audio/se/AVG_tele_connect.m4a\"]")
 ```
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask1,10,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/bg-warehouseon.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/bg-warehouseon.png
 
 :audio[] /audio/bgm/m_avg_casual.m4a
 
@@ -35,11 +35,11 @@ extern.preloadResources("[\"/audio/se/ClothingUp.m4a\", \"/audio/bgm/BGM_Empty.m
 
 :sprites[NPC-Kalin/3/] :remote[] :narrator[Kalina] :color[#fff] <p>(Sighs) Let's hurry and finish up before more deliveries arrive.</p>
 
-:background[] :classes[!night] /images/background/bg-warehouseon.png
+:avg_anim[BlackPoint1,1,0] :background[] :classes[!night] /images/background/bg-warehouseon.png
 
-:classes[blank] :sprites[NPC-Kalin/3/] :remote[] :narrator[Kalina] :color[#fff] <p>I hope I can claim extra overtime from the Commander.</p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[NPC-Kalin/3/] :remote[] :narrator[Kalina] :color[#fff] <p>I hope I can claim extra overtime from the Commander.</p>
 
-:background[] :classes[!night] /images/background/bg_base.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/bg_base.png
 
 :se[] /audio/se/AVG_door_elecport.m4a
 
@@ -47,7 +47,7 @@ extern.preloadResources("[\"/audio/se/ClothingUp.m4a\", \"/audio/bgm/BGM_Empty.m
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>However, the warm sunlight is not the only thing that greets her—there is also a fancy black truck...</p>
 
-:se[] /audio/se/AVG_lifttable.m4a
+:avg_anim[Shake,1,0] :se[] /audio/se/AVG_lifttable.m4a
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...As well as a dull thud that echoes for a good long while.</p>
 
@@ -73,9 +73,9 @@ extern.preloadResources("[\"/audio/se/ClothingUp.m4a\", \"/audio/bgm/BGM_Empty.m
 
 :sprites[NPC-Kalin/4/] :remote[] :narrator[Kalina] :color[#fff] <p>All Griffin Dolls! Report to the warehouse to collect your mail immediately! Who the hell ordered over 100 packages under the name of Belenko?!</p>
 
-:classes[blank] :sprites[NPC-Kalin/4/shake] :remote[] :narrator[Kalina] :color[#fff] <p>If nobody signs for them, I'll throw them all out to make space!</p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[NPC-Kalin/4/shake=0.5] :remote[] :narrator[Kalina] :color[#fff] <p>If nobody signs for them, I'll throw them all out to make space!</p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :se[] /audio/se/AVG_tele_disconnect.m4a
 
@@ -83,9 +83,9 @@ extern.preloadResources("[\"/audio/se/ClothingUp.m4a\", \"/audio/bgm/BGM_Empty.m
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Just as she's about to follow through on her promise, a silvery figure squeezes her way over.</p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/bg_base.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/bg_base.png
 
 :classes[fade-in !blank] :sprites[XM8/0/] :remote[] :narrator[XM8] :color[#fff] <p>The name Belenko sounds familiar.</p>
 
@@ -109,11 +109,11 @@ extern.preloadResources("[\"/audio/se/ClothingUp.m4a\", \"/audio/bgm/BGM_Empty.m
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>XM8 quickly loads up the packages, then vanishes from the warehouse, nearly bumping into TS12 at the doorway.</p>
 
-:sprites[TavorTS12/0/shake] :remote[] :narrator[TS12] :color[#fff] <p>Honestly, why is she so careless...</p>
+:sprites[TavorTS12/0/shake=0.5] :remote[] :narrator[TS12] :color[#fff] <p>Honestly, why is she so careless...</p>
 
-:sprites[TavorTS12/0/shake] :remote[] :narrator[TS12] :color[#fff] <p>Hm? Miss Kalina, did you see the test chamber that I'd put here before I went to move stuff?</p>
+:sprites[TavorTS12/0/shake=0.5] :remote[] :narrator[TS12] :color[#fff] <p>Hm? Miss Kalina, did you see the test chamber that I'd put here before I went to move stuff?</p>
 
-:sprites[TavorTS12/0/shake] :remote[] :narrator[TS12] :color[#fff] <p>It's a limited-edition model, and I had to save up half a year's wages to buy it!</p>
+:sprites[TavorTS12/0/shake=0.5] :remote[] :narrator[TS12] :color[#fff] <p>It's a limited-edition model, and I had to save up half a year's wages to buy it!</p>
 
 :sprites[TavorTS12/0/|NPC-Kalin/5/] :remote[] :narrator[Kalina] :color[#fff] <p>So that orange box was yours? </p>
 
@@ -121,35 +121,35 @@ extern.preloadResources("[\"/audio/se/ClothingUp.m4a\", \"/audio/bgm/BGM_Empty.m
 
 :sprites[NPC-Kalin/1/] :remote[] :narrator[Kalina] :color[#fff] <p>Sorry about that... Maybe try getting it back from her at the dorm?</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>TS12's face blanches immediately and before Kalina can finish, she's already run out of the warehouse with a wave...</p>
+:avg_anim[BlackMask1,1,0] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>TS12's face blanches immediately and before Kalina can finish, she's already run out of the warehouse with a wave...</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>This is probably the worst news she's heard all day.</p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>This is probably the worst news she's heard all day.</p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...Outside XM8's dorm.</p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/bg-corridor.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/bg-corridor.png
 
 :classes[fade-in !blank] :sprites[TavorTS12/0/] :remote[] :narrator[TS12] :color[#fff] <p>XM8!</p>
 
 :classes[fade-in !blank] :sprites[TavorTS12/0/] :remote[] :narrator[TS12] :color[#fff] <p>Where are you, XM8?!</p>
 
-:classes[!fade-in] :sprites[TavorTS12/0/] :remote[] :narrator[TS12] :color[#fff] <p><span style="font-size: 1.0em">XM8!!!!</span></p>
+:avg_anim[Shake,1,0] :classes[!fade-in] :sprites[TavorTS12/0/] :remote[] :narrator[TS12] :color[#fff] <p><span style="font-size: 1.0em">XM8!!!!</span></p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Frantic shouting fills the air, followed by a bout of knocking that's vigorous enough to break down the door.</p>
 
-:se[] /audio/se/AVG_Door_Hit.m4a
+:avg_anim[Shake,1,0] :se[] /audio/se/AVG_Door_Hit.m4a
 
 :sprites[TavorTS12/0/] :remote[] :narrator[TS12] :color[#fff] <p>Open up! I know you're in there. Don't play dumb with me!</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[XM8] :color[#fff] <p>Arghhh, be quiet. You're so noisy! The door's not locked.</p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[XM8] :color[#fff] <p>Arghhh, be quiet. You're so noisy! The door's not locked.</p>
 
-:background[] :classes[!night] /images/background/bg-dorm.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/bg-dorm.png
 
 :se[] /audio/se/AVG_Door_Open_Close.m4a
 
@@ -195,7 +195,7 @@ extern.preloadResources("[\"/audio/se/ClothingUp.m4a\", \"/audio/bgm/BGM_Empty.m
 
 :sprites[TavorTS12/0/|XM8/0/] :remote[] :narrator[XM8] :color[#fff] <p>I mean, do you see how this chess set has two incredibly obvious letters on it?</p>
 
-:sprites[TavorTS12/0/shake] :remote[] :narrator[TS12] :color[#fff] <p>I see!</p>
+:sprites[TavorTS12/0/shake=0.5] :remote[] :narrator[TS12] :color[#fff] <p>I see!</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>TS12 exclaims in enlightenment.</p>
 
@@ -235,4 +235,4 @@ extern.preloadResources("[\"/audio/se/ClothingUp.m4a\", \"/audio/bgm/BGM_Empty.m
 
 :sprites[XM8/0/] :remote[] :narrator[XM8] :color[#fff] <p>Alright, but we need to be fast, we don't have too many days off left...</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

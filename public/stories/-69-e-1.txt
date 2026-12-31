@@ -3,13 +3,13 @@ extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": 
 extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/se/AVG_Punch_Hit.m4a\", \"/audio/se/AVG_door_storehouse.m4a\", \"/audio/bgm/GF_EV9_Story.m4a\", \"/images/background/202406_grch38.png\", \"/audio/se/AVG_whitenoise.m4a\", \"/audio/bgm/BGM_23S_Crossroads_Warrior.m4a\", \"/audio/bgm/GF_21summer_avg_Reunion.m4a\", \"/audio/se/AVG_Door_Hit.m4a\", \"/audio/se/AVG_engine_speedup.m4a\", \"/images/background/2023slow_towerfall_a.png\", \"/audio/se/AVG_footsteps_woodfloor.m4a\", \"/audio/se/AVG_20Winter_Door_Open.m4a\", \"/audio/se/AVG_Cloak_Whoosh.m4a\", \"/audio/se/AVG_20Winter_Burnfire_Loop.m4a\", \"/images/background/2021summer_militaryairport.png\", \"/images/background/black.png\", \"/images/background/2021summer_m16_attack_1.png\", \"/audio/se/Rope.m4a\", \"/audio/se/AVG_Thunder_Dry.m4a\", \"/audio/se/AVG_tele_connect.m4a\", \"/images/background/2021summer_m16_comeback.png\", \"/audio/bgm/BGM_Empty.m4a\", \"/images/background/2021white_berlin.png\", \"/audio/se/AVG_tele_disconnect.m4a\", \"/audio/bgm/BGM_23S_Expedition_Story.m4a\", \"/images/background/2022winter_chesskingteam.png\", \"/images/background/2022winter_onway.png\", \"/audio/se/Stop_AVG_loop.m4a\", \"/audio/se/AVG_footsteps_cave.m4a\", \"/audio/se/AVG_20Winter_Cheers_People.m4a\", \"/audio/se/ClothingUp.m4a\", \"/audio/se/AVG_2023Slow_Heart_Monitor1.m4a\", \"/images/background/2022winter_16vs16_b.png\", \"/images/background/2021white_safehouse.png\", \"/images/background/2021summer_m16_attack_2.png\", \"/audio/se/Explode.m4a\", \"/audio/bgm/GF_EV9_Intermission.m4a\", \"/images/background/2022saros_petridish.png\"]")
 ```
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask1,10,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2022winter_chesskingteam.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2022winter_chesskingteam.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The air gradually grows thin. </p>
 
@@ -21,7 +21,7 @@ extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/se/AV
 
 :classes[!fade-in] :sprites[M16A1BOSS/2/] :remote[] :narrator[M16A1] :color[#fff] <p>...?!</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.7] :avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :background[] :classes[!night] /images/background/202406_grch38.png
 
@@ -29,7 +29,7 @@ extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/se/AV
 
 :se[] /audio/se/ClothingUp.m4a
 
-:classes[!blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>M16's eyes snap open in shock. She slowly gets to her feet.</p>
+:cg_effect[eye-open] :classes[!blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>M16's eyes snap open in shock. She slowly gets to her feet.</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The waves above her head cast a pulsing light on her. </p>
 
@@ -57,23 +57,23 @@ extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/se/AV
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>All of a sudden, a thought occurs to M16, and her face freezes...</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.7] :avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :cg_effect[frame-start] :background[] :classes[!night] /images/background/black.png
 
-:classes[fade-in memories !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.5] :classes[fade-in memories !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:classes[!fade-in] :sprites[RO635Tarot/0/position] :remote[] :narrator[RO635] :color[#fff] <p>Leinad Kcaj sent us a letter. </p>
+:classes[!fade-in] :sprites[RO635Tarot/0/position=0:250] :remote[] :narrator[RO635] :color[#fff] <p>Leinad Kcaj sent us a letter. </p>
 
-:classes[!fade-in] :sprites[RO635Tarot/0/position] :remote[] :narrator[RO635] :color[#fff] <p>The letter mentioned a way of saving everyone...</p>
+:classes[!fade-in] :sprites[RO635Tarot/0/position=0:250] :remote[] :narrator[RO635] :color[#fff] <p>The letter mentioned a way of saving everyone...</p>
 
-:sprites[AR15Tarot/0/position] :remote[] :narrator[ST AR-15] :color[#fff] <p>This is what the guy was talking about—the liquor that clears away all confusion?</p>
+:sprites[AR15Tarot/0/position=0:250] :remote[] :narrator[ST AR-15] :color[#fff] <p>This is what the guy was talking about—the liquor that clears away all confusion?</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.7] :avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/202406_grch38.png
+:avg_anim[BlackMask2,1,0] :cg_effect[frame-stop] :background[] :classes[!night] /images/background/202406_grch38.png
 
-:classes[fade-in !memories !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.5] :classes[fade-in !memories !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :classes[!fade-in] :sprites[M16A1BOSS/4/] :remote[] :narrator[M16A1] :color[#fff] <p>"Leinad Kcaj"...</p>
 
@@ -105,15 +105,15 @@ extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/se/AV
 
 :sprites[M16A1BOSS/5/] :remote[] :narrator[M16A1] :color[#fff] <p>Hopefully for the last time.</p>
 
-:se[] /audio/se/AVG_Cloak_Whoosh.m4a
+:new_shake[Shake] :se[] /audio/se/AVG_Cloak_Whoosh.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>With a chuckle, M16 steps into the hole without any hesitation...</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.7] :avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :cg_effect[common_fx:CJ_suduxian:1] :background[] :classes[!night] /images/background/black.png
 
-:se[] /audio/se/Stop_AVG_loop.m4a
+:cg_effect[sfx_drop:AVG_flag] :se[] /audio/se/Stop_AVG_loop.m4a
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>She closes her eyes as she falls for what feels like an eternity...</p>
 
@@ -123,13 +123,13 @@ extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/se/AV
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Just as she has done through countless years across countless reincarnations that M4 has forgotten...</p>
 
-:audio[] /audio/bgm/BGM_Empty.m4a
+:avg_anim[BlackMask1,1,0] :cg_effect[common_fx:CJ_suduxian_destroy:2] :audio[] /audio/bgm/BGM_Empty.m4a
 
 :se[] /audio/se/Stop_AVG_loop.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.7] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :se[] /audio/se/AVG_2023Slow_Heart_Monitor1.m4a
 
@@ -137,11 +137,11 @@ extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/se/AV
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The rhythmic sound of the equipment rouses her from unconsciousness.</p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.7] :avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :background[] :classes[!night] /images/background/2022saros_petridish.png
 
-:classes[!blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.8] :cg_effect[eye-open] :classes[!blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>M16 slowly opens her eyes. She studies the ceiling of the laboratory, which looks both strange and familiar.</p>
 
@@ -267,13 +267,13 @@ extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/se/AV
 
 :sprites[/0/] :remote[] :narrator[M16A1] :color[#fff] <p><span style="color: #00CCFF">...What do you need me to do?</span></p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.7] :avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2021summer_militaryairport.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2021summer_militaryairport.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.7] :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :classes[!fade-in] :sprites[M16A1BOSS/2/] :remote[] :narrator[???] :color[#fff] <p>...Roger.</p>
 
@@ -297,21 +297,21 @@ extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/se/AV
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...The time is upon us.</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.7] :avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
-:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.7] :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :se[] /audio/se/AVG_Door_Hit.m4a
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Thunk!</p>
 
-:sprites[NPC-Morridow/9/position] :remote[] :narrator[Morridow] :color[#fff] <p>Huh?!</p>
+:sprites[NPC-Morridow/9/position=0:90] :remote[] :narrator[Morridow] :color[#fff] <p>Huh?!</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>With a loud noise, the helicopter suddenly starts rocking violently.</p>
 
-:sprites[NPC-Morridow/9/position] :remote[] :narrator[Morridow] :color[#fff] <p>What... what's happening?!</p>
+:sprites[NPC-Morridow/9/position=0:90] :remote[] :narrator[Morridow] :color[#fff] <p>What... what's happening?!</p>
 
 :se[] /audio/se/AVG_Door_Hit.m4a
 
@@ -321,11 +321,11 @@ extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/se/AV
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>This time, Morridow finally identifies the source of the noise. Something is ramming into the helicopter—</p>
 
-:sprites[NPC-Morridow/9/position] :remote[] :narrator[Morridow] :color[#fff] <p>You... What?!</p>
+:sprites[NPC-Morridow/9/position=0:90] :remote[] :narrator[Morridow] :color[#fff] <p>You... What?!</p>
 
 :sprites[/0/] :remote[] :narrator[???] :color[#fff] <p>...</p>
 
-:sprites[NPC-Morridow/9/position] :remote[] :narrator[Morridow] :color[#fff] <p>!</p>
+:sprites[NPC-Morridow/9/position=0:90] :remote[] :narrator[Morridow] :color[#fff] <p>!</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>She can hardly believe what she's seeing. </p>
 
@@ -333,11 +333,11 @@ extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/se/AV
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>However...</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2021summer_m16_attack_1.png
+:new_shake[Shake] :avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/2021summer_m16_attack_1.png
 
-:se[] /audio/se/AVG_Thunder_Dry.m4a
+:cg_effect[sfx_drop:AVG_Helicopter_BG] :se[] /audio/se/AVG_Thunder_Dry.m4a
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[Morridow] :color[#fff] <p>What... what the hell?!!!</p>
 
@@ -371,7 +371,7 @@ extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/se/AV
 
 :sprites[/0/] :remote[] :narrator[Morridow] :color[#fff] <p>No, wait...!</p>
 
-:se[] /audio/se/Explode.m4a
+:new_shake[Shake] :se[] /audio/se/Explode.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Boom! </p>
 
@@ -399,7 +399,7 @@ extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/se/AV
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>In fact...</p>
 
-:background[] :classes[!night] /images/background/2021summer_m16_attack_2.png
+:new_shake[Shake] :background[] :classes[!night] /images/background/2021summer_m16_attack_2.png
 
 :se[] /audio/se/AVG_Door_Hit.m4a
 
@@ -413,7 +413,7 @@ extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/se/AV
 
 :sprites[/0/] :remote[] :narrator[Morridow] :color[#fff] <p>I won't let you—!!</p>
 
-:se[] /audio/se/AVG_Door_Hit.m4a
+:new_shake[Shake] :cg_effect[sfx_drop:AVG_bigglassbreak] :se[] /audio/se/AVG_Door_Hit.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Thud!</p>
 
@@ -443,9 +443,9 @@ extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/se/AV
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>In the roaring flames around them, M16's footsteps toll in Morridow's ears like death knells.</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2021summer_m16_comeback.png
+:avg_anim[BlackMask2,1,0] :cg_effect[common_fx:CJ_rain:3] :background[] :classes[!night] /images/background/2021summer_m16_comeback.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...</p>
 
@@ -457,7 +457,7 @@ extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/se/AV
 
 :sprites[/0/] :remote[] :narrator[M16A1] :color[#fff] <p>...</p>
 
-:background[] :classes[!night] /images/background/2021summer_militaryairport.png
+:new_shake[Shake] :background[] :classes[!night] /images/background/2021summer_militaryairport.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
@@ -471,13 +471,13 @@ extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/se/AV
 
 :sprites[M16A1BOSS/2/] :remote[] :narrator[M16A1] :color[#fff] <p>...I suppose it's time.</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.7] :avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2021white_safehouse.png
+:avg_anim[BlackMask2,1,0] :cg_effect[common_fx:CJ_rain_destroy:4] :background[] :classes[!night] /images/background/2021white_safehouse.png
 
 :audio[] /audio/bgm/GF_EV9_Story.m4a
 
-:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.7] :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :classes[!fade-in] :sprites[M16A1BOSS/2/] :remote[] :narrator[M16A1] :color[#fff] <p>Why are you all so tense, anyway?</p>
 
@@ -509,11 +509,11 @@ extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/se/AV
 
 :sprites[M16A1BOSS/2/] :remote[] :narrator[M16A1] :color[#fff] <p>Exactly what I said.</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.7] :avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2021white_berlin.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2021white_berlin.png
 
-:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.7] :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :classes[!fade-in] :sprites[M16A1BOSS/2/] :remote[] :narrator[M16A1] :color[#fff] <p>You're always so hung up on trivial stuff that people don't care about, Commander.</p>
 
@@ -591,19 +591,19 @@ extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/se/AV
 
 :sprites[M16A1BOSS/0/] :remote[] :narrator[M16A1] :color[#fff] <p>She isn't M4 anymore, but we're both still holding up our own end of the bargain...</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.7] :avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :se[] /audio/se/AVG_Door_Hit.m4a
 
-:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.7] :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.7] :avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2022winter_16vs16_b.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2022winter_16vs16_b.png
 
-:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.7] :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[M16A1] :color[#fff] <p>...So it's you.</p>
 
@@ -611,9 +611,9 @@ extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/se/AV
 
 :sprites[/0/] :remote[] :narrator[RPK-16] :color[#fff] <p>The answer you seek isn't here.</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[M16A1] :color[#fff] <p>...</p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[M16A1] :color[#fff] <p>...</p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :se[] /audio/se/ClothingUp.m4a
 
@@ -633,9 +633,9 @@ extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/se/AV
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>RPK-16 licks the blood off her lips as she gazes at M16's receding back. She leans back into the wall behind her and slowly closes her eyes.</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.7] :avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2022winter_onway.png
+:ctrl_shake[2,99999,0,2] :avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2022winter_onway.png
 
 :se[] /audio/se/AVG_engine_speedup.m4a
 
@@ -679,13 +679,13 @@ extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/se/AV
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>For the last time, M16A1 takes a deep breath. She closes her eyes and delves into the familiar space.</p>
 
-:se[] /audio/se/AVG_tele_connect.m4a
+:ctrl_shake[2,1,0,1] :avg_anim[BlackMask1,1,0] :se[] /audio/se/AVG_tele_connect.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.7] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
-:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.5] :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :classes[!fade-in] :sprites[M16A1BOSS/2/] :remote[] :narrator[M16A1] :color[#fff] <p><span style="color: #00CCFF">Yes, there's no mistake. Ange is definitely in the Eastern Tower.</span></p>
 
@@ -701,30 +701,30 @@ extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/se/AV
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p><span style="color: #00CCFF">You are logged out.</span></p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.7] :avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2023slow_towerfall_a.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2023slow_towerfall_a.png
 
 :se[] /audio/se/AVG_20Winter_Burnfire_Loop.m4a
 
-:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[1] :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Rumble... </p>
+:avg_anim[BlackMask1,1,0] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Rumble... </p>
 
 :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The dull explosions rumble on continuously. Avernus in the distance is doomed to fall into ruin. </p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>M16 looks through the window and watches it burn. Meanwhile, ST AR-15 has finally been reunited with RO and SOP-II.</p>
+:cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>M16 looks through the window and watches it burn. Meanwhile, ST AR-15 has finally been reunited with RO and SOP-II.</p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :classes[fade-in !blank] :sprites[M16A1BOSS/2/] :remote[] :narrator[M16A1] :color[#fff] <p>I'll see you in Frankfurt.</p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.7] :avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
-:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The story in Berlin has come to an end, while the story in Frankfurt is only just beginning. </p>
+:cg_effect[narrator-mode] :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The story in Berlin has come to an end, while the story in Frankfurt is only just beginning. </p>
 
-:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>This is going to be a sleepless night.</p>
+:cg_effect[narrator-mode] :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>This is going to be a sleepless night.</p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

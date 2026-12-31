@@ -3,41 +3,41 @@ extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": 
 extern.preloadResources("[\"/images/background/2023saga_failure.png\", \"/audio/se/AVG_Crowd.m4a\", \"/images/background/2023saga_success_s.png\", \"/audio/se/AVG_Cloak_Whoosh.m4a\", \"/audio/se/AVG_The_Division_Flash_Bomb_Explosion.m4a\", \"/images/background/black.png\", \"/audio/se/AVG_Door_Open_Close.m4a\", \"/audio/se/AVG_applause_indoor.m4a\", \"/audio/se/Rope.m4a\", \"/audio/se/AVG_20Winter_Bar_Cheering_V2.m4a\", \"/audio/se/AVG_Door_Open.m4a\", \"/images/background/2023saga_success_a.png\", \"/audio/se/AVG_20Winter_Book.m4a\", \"/audio/se/AVG_BaseDoor_Close.m4a\", \"/audio/se/AVG_AMB_waves_and_seagulls_oneshot.m4a\", \"/audio/bgm/BGM_Saga_AVG_Live_Bad.m4a\", \"/audio/bgm/BGM_Empty.m4a\", \"/audio/bgm/BGM_Saga_AVG_Live_Good.m4a\", \"/images/background/2023saga_revengelive_a.png\", \"/audio/se/AVG_Rromantic.m4a\", \"/audio/se/Stop_AVG_loop.m4a\", \"/images/background/2023saga_hotspring.png\", \"/audio/se/AVG_splash_water.m4a\", \"/audio/se/ClothingUp.m4a\", \"/audio/bgm/BGM_Saga_Song_2.m4a\", \"/audio/se/AVG_Pause.m4a\", \"/audio/se/AVG_21Winter_Open_Light.m4a\", \"/audio/se/AVG_Bathhouse.m4a\"]")
 ```
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask1,10,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :cg_effect[frame-start] :background[] :classes[!night] /images/background/black.png
 
-:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>It is like a miracle. </p>
+:cg_effect[narrator-mode] :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>It is like a miracle. </p>
 
-:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>A miracle that is destined to go down Saga's history...</p>
+:cg_effect[narrator-mode] :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>A miracle that is destined to go down Saga's history...</p>
 
-:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p><span style="font-size: 1.1em">Franchouchou's concert.</span></p>
+:cg_effect[narrator-mode] :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p><span style="font-size: 1.1em">Franchouchou's concert.</span></p>
 
 :se[] /audio/se/AVG_20Winter_Bar_Cheering_V2.m4a
 
 :sprites[/0/] :remote[] :narrator[Audience] :color[#fff] <p><span style="font-size: 1.0em">AAAAAAAAHHHH!!!</span></p>
 
-:background[] :classes[!night] /images/background/2023saga_success_a.png
+:cg_effect[common_fx:CJ_piaodai:1] :background[] :classes[!night] /images/background/2023saga_success_a.png
 
 :audio[] /audio/bgm/BGM_Saga_AVG_Live_Good.m4a
 
 :se[] /audio/se/AVG_The_Division_Flash_Bomb_Explosion.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Shimmery ribbons and confetti erupt mid-air and flutter down amid the audience's delight gasps. </p>
+:cg_effect[visual:white-out:0:1:1] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Shimmery ribbons and confetti erupt mid-air and flutter down amid the audience's delight gasps. </p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Franchouchou girls hold their heads up high as they strike their final pose, the dazzling ribbons and confetti reflected in their eyes.</p>
 
 :sprites[/0/] :remote[] :narrator[Sakura Minamoto] :color[#fff] <p>Thank you, we are—</p>
 
-:se[] /audio/se/ClothingUp.m4a
+:new_shake[Shake] :se[] /audio/se/ClothingUp.m4a
 
 :sprites[/0/] :remote[] :narrator[Saki Nikaido] :color[#fff] <p><span style="font-size: 1.0em">FRAN! CHOU! CHOU!!!</span></p>
 
-:se[] /audio/se/AVG_Crowd.m4a
+:ctrl_shake[2,4,0.1,8] :cg_effect[sfx_drop:AVG_applause_indoor] :se[] /audio/se/AVG_Crowd.m4a
 
 :sprites[/0/] :remote[] :narrator[Audience] :color[#fff] <p><span style="font-size: 1.0em">FRANCHOUCHOUUUUU!!!</span></p>
 
@@ -57,7 +57,7 @@ extern.preloadResources("[\"/images/background/2023saga_failure.png\", \"/audio/
 
 :sprites[/0/] :remote[] :narrator[Sakura Minamoto] :color[#fff] <p>For the last song of the night, let us all...</p>
 
-:se[] /audio/se/AVG_Cloak_Whoosh.m4a
+:new_shake[Shake] :se[] /audio/se/AVG_Cloak_Whoosh.m4a
 
 :sprites[/0/] :remote[] :narrator[Saki Nikaido] :color[#fff] <p><span style="font-size: 1.0em">Take to the skies!!!</span></p>
 
@@ -85,15 +85,15 @@ extern.preloadResources("[\"/images/background/2023saga_failure.png\", \"/audio/
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>And on the big screen is—</p>
 
-:audio[] /audio/bgm/BGM_Saga_Song_2.m4a
+:cg_effect[visual:white-in:0:1:1] :audio[] /audio/bgm/BGM_Saga_Song_2.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2023saga_success_s.png
+:cg_effect[common_fx:CJ_piaodai:2] :background[] :classes[!night] /images/background/2023saga_success_s.png
 
 :se[] /audio/se/AVG_Rromantic.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Franchouchou riding in an airborne hot-air balloon!</p>
+:cg_effect[visual:white-out:0:1:1] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Franchouchou riding in an airborne hot-air balloon!</p>
 
 :sprites[/0/] :remote[] :narrator[Audience] :color[#fff] <p>Whoaaa! They're in the balloon!</p>
 
@@ -113,17 +113,17 @@ extern.preloadResources("[\"/images/background/2023saga_failure.png\", \"/audio/
 
 :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Yes, they're in the air...</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :se[] /audio/se/ClothingUp.m4a
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>You also look up at those faraway girls like you would at stars in the night sky.</p>
 
-:classes[!fade-in] :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Heheh...</p>
+:cg_effect[frame-stop] :classes[!fade-in] :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Heheh...</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :background[] :classes[!night] /images/background/2023saga_hotspring.png
 
@@ -131,17 +131,17 @@ extern.preloadResources("[\"/images/background/2023saga_failure.png\", \"/audio/
 
 :se[] /audio/se/AVG_Bathhouse.m4a
 
-:classes[!blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>You can't help but laugh out loud. Only then do you realize you are not actually looking at Franchouchou up in the night sky, but the familiar steamy ceiling of the bathhouse.</p>
+:cg_effect[eye-open] :classes[!blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>You can't help but laugh out loud. Only then do you realize you are not actually looking at Franchouchou up in the night sky, but the familiar steamy ceiling of the bathhouse.</p>
 
 :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>...Franchouchou?</p>
 
 :se[] /audio/se/AVG_Door_Open_Close.m4a
 
-:sprites[NPC-Ninja/3/position,scale] :remote[] :narrator[Bathhouse Attendant] :color[#fff] <p>You're finally awake.</p>
+:sprites[NPC-Ninja/3/position=0:-420,scale=1.6] :remote[] :narrator[Bathhouse Attendant] :color[#fff] <p>You're finally awake.</p>
 
-:sprites[NPC-Ninja/3/position,scale,同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>Huh?</p>
+:sprites[NPC-Ninja/3/position=0:-420,scale=1.6,同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>Huh?</p>
 
-:sprites[NPC-Ninja/3/position,scale] :remote[] :narrator[Bathhouse Attendant] :color[#fff] <p>You should set off soon. Franchouchou is already waiting for you at the performance venue.</p>
+:sprites[NPC-Ninja/3/position=0:-420,scale=1.6] :remote[] :narrator[Bathhouse Attendant] :color[#fff] <p>You should set off soon. Franchouchou is already waiting for you at the performance venue.</p>
 
 :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Oh... so the show hasn't actually begun...</p>
 
@@ -161,13 +161,13 @@ extern.preloadResources("[\"/images/background/2023saga_failure.png\", \"/audio/
 
 :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>And take their career to new heights!</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
-:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>You believe that with great certainty.</p>
+:cg_delay[0.5] :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>You believe that with great certainty.</p>
 
-:background[] :classes[!night] /images/background/2023saga_failure.png
+:new_shake[Shake] :background[] :classes[!night] /images/background/2023saga_failure.png
 
 :audio[] /audio/bgm/BGM_Saga_AVG_Live_Bad.m4a
 
@@ -203,9 +203,9 @@ extern.preloadResources("[\"/images/background/2023saga_failure.png\", \"/audio/
 
 :sprites[/0/] :remote[] :narrator[Yugiri] :color[#fff] <p>Let's stop the show for now...</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2023saga_revengelive_a.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/2023saga_revengelive_a.png
 
 :se[] /audio/se/AVG_BaseDoor_Close.m4a
 
@@ -225,13 +225,13 @@ extern.preloadResources("[\"/images/background/2023saga_failure.png\", \"/audio/
 
 :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Franchouchou...</p>
 
-:se[] /audio/se/AVG_Crowd.m4a
+:ctrl_shake[2,3,0.1,8] :se[] /audio/se/AVG_Crowd.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Amid the angry uproar, you mumble nonsensically as everything goes dark around you...</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
@@ -259,4 +259,4 @@ extern.preloadResources("[\"/images/background/2023saga_failure.png\", \"/audio/
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Somehow you have a feeling... you are about to be given a second chance.</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

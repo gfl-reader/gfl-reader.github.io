@@ -3,13 +3,13 @@ extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": 
 extern.preloadResources("[\"/audio/se/Stop_AVG_loop.m4a\", \"/audio/bgm/GF_EV9_Story.m4a\", \"/audio/se/AVG_Button_Click.m4a\", \"/audio/se/AVG_pistol_finalshot_n.m4a\", \"/audio/se/ClothingUp.m4a\", \"/audio/se/AVG_tele_disconnect.m4a\", \"/audio/se/AVG_weapon_reload.m4a\", \"/audio/se/AVG_rifle_finalshot_3h.m4a\", \"/audio/se/AVG_tele_connect.m4a\", \"/audio/se/AVG_Bullet_Hit_Wall.m4a\", \"/audio/se/RunStep.m4a\", \"/audio/se/AVG_Team_Running.m4a\", \"/audio/se/AVG_Bullet_Hit_Body.m4a\", \"/audio/se/AVG_XXS_kick.m4a\", \"/images/background/black.png\", \"/images/background/bg_street.png\", \"/audio/se/AVG_rifle_finalshot_h.m4a\", \"/images/background/2021summer_militaryairport.png\", \"/audio/bgm/GF_21winter_avg_nightbar.m4a\", \"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/se/Select.m4a\", \"/audio/bgm/BGM_Empty.m4a\", \"/audio/bgm/GF_EV4_Map1.m4a\", \"/audio/se/Heartbeat.m4a\"]")
 ```
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask1,10,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/GF_EV4_Map1.m4a
 
@@ -29,15 +29,15 @@ extern.preloadResources("[\"/audio/se/Stop_AVG_loop.m4a\", \"/audio/bgm/GF_EV9_S
 
 :sprites[NPC-Romy/7/] :remote[] :narrator[罗密] :color[#fff] <p>呼……</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/bg_street.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/bg_street.png
 
 :se[] /audio/se/RunStep.m4a
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>跌跌撞撞中，她从小巷中脱离出来，走到了一片空旷的建筑用地上。</p>
 
-:se[] /audio/se/AVG_rifle_finalshot_h.m4a
+:new_shake[Shake] :se[] /audio/se/AVG_rifle_finalshot_h.m4a
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>呯！</p>
 
@@ -45,9 +45,9 @@ extern.preloadResources("[\"/audio/se/Stop_AVG_loop.m4a\", \"/audio/bgm/GF_EV9_S
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>毫无掩体的空旷处，一发子弹打在了她的脚边上。</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:se[] /audio/se/AVG_Team_Running.m4a
+:avg_anim[BlackPoint2,1,0] :se[] /audio/se/AVG_Team_Running.m4a
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[杀手] :color[#fff] <p>……</p>
 
@@ -57,13 +57,13 @@ extern.preloadResources("[\"/audio/se/Stop_AVG_loop.m4a\", \"/audio/bgm/GF_EV9_S
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>但是现在，他们手里仍然有子弹，罗密却没有。</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:se[] /audio/se/AVG_tele_connect.m4a
+:avg_anim[BlackPoint2,1,0] :se[] /audio/se/AVG_tele_connect.m4a
 
 :classes[fade-in !blank] :sprites[NPC-Romy/6/] :remote[] :narrator[罗密] :color[#fff] <p><span style="font-size: 1.0em">我那传说中的支援呢？</span></p>
 
-:classes[!fade-in] :sprites[Sterling/0/position,通讯框] :remote[Sterling/0] :narrator[斯特林] :color[#fff] <p><span style="color: #00CCFF">……</span></p>
+:classes[!fade-in] :sprites[Sterling/0/position=0:150,通讯框] :remote[Sterling/0] :narrator[斯特林] :color[#fff] <p><span style="color: #00CCFF">……</span></p>
 
 :sprites[PPQ/0/通讯框] :remote[PPQ/0] :narrator[布里吉特] :color[#fff] <p><span style="color: #00CCFF">朝前走，别回头。</span></p>
 
@@ -87,9 +87,9 @@ extern.preloadResources("[\"/audio/se/Stop_AVG_loop.m4a\", \"/audio/bgm/GF_EV9_S
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>但她立刻便意识到这是没有意义的——对方的目的又不是活抓她。</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :se[] /audio/se/Heartbeat.m4a
 
@@ -111,13 +111,13 @@ extern.preloadResources("[\"/audio/se/Stop_AVG_loop.m4a\", \"/audio/bgm/GF_EV9_S
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>巨大的冲击力下，男人握着枪的手从中间断开，溅射出的鲜血连着手枪一起飞了出去。</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/bg_street.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/bg_street.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[杀手] :color[#fff] <p>啊……？</p>
 
-:classes[!fade-in] :sprites[/0/] :remote[] :narrator[杀手] :color[#fff] <p><span style="font-size: 1.0em">啊……啊？啊啊啊啊啊啊啊！！！！</span></p>
+:new_shake[Shake] :classes[!fade-in] :sprites[/0/] :remote[] :narrator[杀手] :color[#fff] <p><span style="font-size: 1.0em">啊……啊？啊啊啊啊啊啊啊！！！！</span></p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>第一时间，男人甚至没有意识到发生了什么。</p>
 
@@ -127,7 +127,7 @@ extern.preloadResources("[\"/audio/se/Stop_AVG_loop.m4a\", \"/audio/bgm/GF_EV9_S
 
 :sprites[/0/] :remote[] :narrator[杀手] :color[#fff] <p><span style="font-size: 1.0em">是、是埋伏！我们中埋……！？</span></p>
 
-:se[] /audio/se/AVG_rifle_finalshot_3h.m4a
+:new_shake[Shake] :se[] /audio/se/AVG_rifle_finalshot_3h.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p><span style="font-size: 1.0em">呯！呯！呯——！！！</span></p>
 
@@ -135,7 +135,7 @@ extern.preloadResources("[\"/audio/se/Stop_AVG_loop.m4a\", \"/audio/bgm/GF_EV9_S
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>罗密没有再留给他们任何机会，转身捡起地下的枪迅速扣下扳机。</p>
 
-:se[] /audio/se/AVG_XXS_kick.m4a
+:ctrl_shake[2,1,0.1,8] :se[] /audio/se/AVG_XXS_kick.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>在同伴的吼叫声中，他们甚至没能做出半点反抗，便在连续的枪声中倒在地上，变成一具具失去声息的死尸。</p>
 
@@ -147,11 +147,11 @@ extern.preloadResources("[\"/audio/se/Stop_AVG_loop.m4a\", \"/audio/bgm/GF_EV9_S
 
 :sprites[NPC-Romy/10/] :remote[] :narrator[罗密] :color[#fff] <p>……动作再麻利点好吗？</p>
 
-:se[] /audio/se/Select.m4a
+:cg_effect[sfx_drop:AVG_footsteps_cave] :se[] /audio/se/Select.m4a
 
-:sprites[Sterling/0/position] :remote[] :narrator[斯特林] :color[#fff] <p>目标已沉默。</p>
+:sprites[Sterling/0/position=0:150] :remote[] :narrator[斯特林] :color[#fff] <p>目标已沉默。</p>
 
-:sprites[Sterling/0/position] :remote[] :narrator[斯特林] :color[#fff] <p>任务完成。</p>
+:sprites[Sterling/0/position=0:150] :remote[] :narrator[斯特林] :color[#fff] <p>任务完成。</p>
 
 :audio[] /audio/bgm/GF_21winter_avg_nightbar.m4a
 
@@ -171,43 +171,43 @@ extern.preloadResources("[\"/audio/se/Stop_AVG_loop.m4a\", \"/audio/bgm/GF_EV9_S
 
 :sprites[NPC-Romy/7/] :remote[] :narrator[罗密] :color[#fff] <p>我没有去珍惜，现在却追悔莫及。</p>
 
-:sprites[LS26/0/position,通讯框] :remote[LS26/0] :narrator[伊迪斯] :color[#fff] <p><span style="color: #00CCFF">我们在远处，马上赶过来跟你们汇合。</span></p>
+:sprites[LS26/0/position=0:-60,通讯框] :remote[LS26/0] :narrator[伊迪斯] :color[#fff] <p><span style="color: #00CCFF">我们在远处，马上赶过来跟你们汇合。</span></p>
 
-:sprites[LS26/0/position,通讯框] :remote[LS26/0] :narrator[伊迪斯] :color[#fff] <p><span style="color: #00CCFF">别那么啰嗦啦，莫娜小姐也是很忙的！</span></p>
+:sprites[LS26/0/position=0:-60,通讯框] :remote[LS26/0] :narrator[伊迪斯] :color[#fff] <p><span style="color: #00CCFF">别那么啰嗦啦，莫娜小姐也是很忙的！</span></p>
 
-:sprites[TFQ/0/position,通讯框] :remote[TFQ/0] :narrator[达格玛] :color[#fff] <p><span style="color: #00CCFF">现在国安局的人手很紧张，希望您理解。</span></p>
+:sprites[TFQ/0/position=0:100,通讯框] :remote[TFQ/0] :narrator[达格玛] :color[#fff] <p><span style="color: #00CCFF">现在国安局的人手很紧张，希望您理解。</span></p>
 
-:sprites[LS26/0/position,通讯框] :remote[LS26/0] :narrator[伊迪斯] :color[#fff] <p><span style="color: #00CCFF">他就是嫌弃我们而已啦。</span></p>
+:sprites[LS26/0/position=0:-60,通讯框] :remote[LS26/0] :narrator[伊迪斯] :color[#fff] <p><span style="color: #00CCFF">他就是嫌弃我们而已啦。</span></p>
 
-:sprites[LS26/0/position,通讯框] :remote[LS26/0] :narrator[伊迪斯] :color[#fff] <p><span style="color: #00CCFF">明明自己就是那副挫样……</span></p>
+:sprites[LS26/0/position=0:-60,通讯框] :remote[LS26/0] :narrator[伊迪斯] :color[#fff] <p><span style="color: #00CCFF">明明自己就是那副挫样……</span></p>
 
-:sprites[NPC-Romy/6/shake] :remote[] :narrator[罗密] :color[#fff] <p><span style="font-size: 1.0em">这就是你们对待同事的态度吗？！</span></p>
+:sprites[NPC-Romy/6/shake=0.1] :remote[] :narrator[罗密] :color[#fff] <p><span style="font-size: 1.0em">这就是你们对待同事的态度吗？！</span></p>
 
-:sprites[LS26/0/position,通讯框] :remote[LS26/0] :narrator[伊迪斯] :color[#fff] <p><span style="color: #00CCFF">干嘛啦？我们听命于罗密女士，又不听命于你。</span></p>
+:sprites[LS26/0/position=0:-60,通讯框] :remote[LS26/0] :narrator[伊迪斯] :color[#fff] <p><span style="color: #00CCFF">干嘛啦？我们听命于罗密女士，又不听命于你。</span></p>
 
-:sprites[LS26/0/position,通讯框] :remote[LS26/0] :narrator[伊迪斯] :color[#fff] <p><span style="color: #00CCFF">喂，你不会假扮她上瘾了吧？</span></p>
+:sprites[LS26/0/position=0:-60,通讯框] :remote[LS26/0] :narrator[伊迪斯] :color[#fff] <p><span style="color: #00CCFF">喂，你不会假扮她上瘾了吧？</span></p>
 
-:sprites[LS26/0/position,通讯框] :remote[LS26/0] :narrator[伊迪斯] :color[#fff] <p><span style="color: #00CCFF">J特工。</span></p>
+:sprites[LS26/0/position=0:-60,通讯框] :remote[LS26/0] :narrator[伊迪斯] :color[#fff] <p><span style="color: #00CCFF">J特工。</span></p>
 
 :sprites[NPC-Romy/7/] :remote[] :narrator[J] :color[#fff] <p>……演戏请演全套。</p>
 
-:sprites[Sterling/0/position] :remote[] :narrator[斯特林] :color[#fff] <p>……别吵了，任务还没有完成呢。</p>
+:sprites[Sterling/0/position=0:150] :remote[] :narrator[斯特林] :color[#fff] <p>……别吵了，任务还没有完成呢。</p>
 
-:sprites[Sterling/0/position] :remote[] :narrator[斯特林] :color[#fff] <p>不出意外的话，接下来最起码还有五六次刺杀。</p>
+:sprites[Sterling/0/position=0:150] :remote[] :narrator[斯特林] :color[#fff] <p>不出意外的话，接下来最起码还有五六次刺杀。</p>
 
 :sprites[NPC-Romy/6/] :remote[] :narrator[J] :color[#fff] <p>……这绝对是我执行过的最讨厌的任务。</p>
 
 :sprites[NPC-Romy/6/] :remote[] :narrator[J] :color[#fff] <p><span style="font-size: 1.0em">没有之一！</span></p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……</p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :background[] :classes[!night] /images/background/2021summer_militaryairport.png
 
@@ -297,4 +297,4 @@ extern.preloadResources("[\"/audio/se/Stop_AVG_loop.m4a\", \"/audio/bgm/GF_EV9_S
 
 :sprites[AR15Mod/0/] :remote[] :narrator[AR15] :color[#fff] <p>是！</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

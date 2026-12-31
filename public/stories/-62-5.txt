@@ -3,13 +3,13 @@ extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": 
 extern.preloadResources("[\"/images/background/雪地.png\", \"/audio/bgm/BGM_Empty.m4a\", \"/audio/se/RunStep.m4a\", \"/images/background/rednet.png\", \"/images/background/black.png\", \"/audio/bgm/GF_EV3_Map1_tri.m4a\", \"/audio/se/AVG_whitenoise.m4a\", \"/audio/se/AVG_Button_Click.m4a\", \"/audio/se/Explode.m4a\", \"/audio/se/AVG_Bell_CountDown.m4a\", \"/audio/se/AVG_Explo_Close.m4a\", \"/audio/bgm/GF_EV6_90w_pt1.m4a\", \"/images/background/2022saros_spotlight.png\"]")
 ```
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask1,10,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/rednet.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/rednet.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
@@ -81,11 +81,11 @@ extern.preloadResources("[\"/images/background/雪地.png\", \"/audio/bgm/BGM_Em
 
 :sprites[80typeMod/0/] :remote[] :narrator[Type 80] :color[#fff] <p>Calm down. There seems to be something over there...</p>
 
-:se[] /audio/se/AVG_whitenoise.m4a
+:avg_anim[BlackMask1,1,0] :se[] /audio/se/AVG_whitenoise.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Following the direction Type 80 points, a blurry silhouette floats faintly against the black backdrop.</p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Following the direction Type 80 points, a blurry silhouette floats faintly against the black backdrop.</p>
 
-:background[] :classes[!night] /images/background/2022saros_spotlight.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2022saros_spotlight.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
@@ -145,13 +145,13 @@ extern.preloadResources("[\"/images/background/雪地.png\", \"/audio/bgm/BGM_Em
 
 :sprites[/0/] :remote[] :narrator[System] :color[#fff] <p><span style="color: #FFFF00">Progress cleared. Loading stage for you...</span></p>
 
-:se[] /audio/se/AVG_whitenoise.m4a
+:avg_anim[BlackMask1,1,0] :se[] /audio/se/AVG_whitenoise.m4a
 
 :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Kzzzt—kzzzt—</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Countless pixels surge out of the void, coalescing into a pure white expanse of land that stretches into the distance.</p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Countless pixels surge out of the void, coalescing into a pure white expanse of land that stretches into the distance.</p>
 
-:background[] :classes[!night] /images/background/雪地.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/雪地.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
@@ -223,7 +223,7 @@ extern.preloadResources("[\"/images/background/雪地.png\", \"/audio/bgm/BGM_Em
 
 :sprites[M1928A1/0/] :remote[] :narrator[Thompson] :color[#fff] <p>You all wait here.</p>
 
-:sprites[CMR30/1/shake] :remote[] :narrator[CMR-30] :color[#fff] <p>Senior, I'll go with you—</p>
+:sprites[CMR30/1/shake=0.1] :remote[] :narrator[CMR-30] :color[#fff] <p>Senior, I'll go with you—</p>
 
 :se[] /audio/se/RunStep.m4a
 
@@ -233,9 +233,9 @@ extern.preloadResources("[\"/images/background/雪地.png\", \"/audio/bgm/BGM_Em
 
 :sprites[80typeMod/0/] :remote[] :narrator[Type 80] :color[#fff] <p>？！</p>
 
-:se[] /audio/se/AVG_Explo_Close.m4a
+:ctrl_shake[2,1,0.1,8] :se[] /audio/se/AVG_Explo_Close.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Boom—boom—</p>
+:cg_effect[visual:white-out:0:1:1] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Boom—boom—</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The intense tremor comes again. Flying snow dust rises like towering waves and bears down on everyone with unstoppable force.</p>
 
@@ -245,10 +245,10 @@ extern.preloadResources("[\"/images/background/雪地.png\", \"/audio/bgm/BGM_Em
 
 :sprites[80typeMod/0/] :remote[] :narrator[Type 80] :color[#fff] <p>Rookie, Ceno! Find cover and hide, quick!</p>
 
-:se[] /audio/se/RunStep.m4a
+:ctrl_shake[2,1,0.1,8] :se[] /audio/se/RunStep.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>CMR-30 has no time to react before Type 80 grabs her and runs backward.</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Looking back, Thompson's figure has long since vanished into the swirling snow...</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

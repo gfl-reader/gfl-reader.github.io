@@ -3,13 +3,13 @@ extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": 
 extern.preloadResources("[\"/audio/se/VO_Jashinchan_SKILL1_JP.m4a\", \"/audio/se/AVG_keyboardtype_sci.m4a\", \"/images/background/作战室avg.png\", \"/audio/se/AVG_Door_Hit.m4a\", \"/images/background/21jashin_testroom.png\", \"/images/background/black.png\", \"/images/background/21jashin_dropkick1.png\", \"/images/background/21jashin_sinbaotyo.png\", \"/audio/bgm/GF_Jyashinchan_Battle_1.m4a\", \"/audio/bgm/GF_Daily_01_loop.m4a\", \"/audio/se/AVG_XXS_kick.m4a\", \"/audio/bgm/BGM_War.m4a\", \"/images/background/单挑.png\", \"/audio/se/AVG_tele_connect.m4a\", \"/audio/bgm/BGM_Empty.m4a\", \"/audio/se/AVG_door_elecport.m4a\", \"/audio/se/AVG_tele_disconnect.m4a\", \"/audio/bgm/BGM_Truth.m4a\", \"/audio/se/AVG_Combat_Hits.m4a\", \"/audio/se/Stop_AVG_loop.m4a\", \"/audio/se/ClothingUp.m4a\", \"/audio/se/RunStep.m4a\", \"/audio/se/AVG_20Winter_Knife_Whoosh.m4a\"]")
 ```
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask1,10,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/21jashin_sinbaotyo.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/21jashin_sinbaotyo.png
 
 :audio[] /audio/bgm/GF_Jyashinchan_Battle_1.m4a
 
@@ -33,7 +33,7 @@ extern.preloadResources("[\"/audio/se/VO_Jashinchan_SKILL1_JP.m4a\", \"/audio/se
 
 :se[] /audio/se/ClothingUp.m4a
 
-:sprites[Weaver/3/shake] :remote[] :narrator[Ouroboros] :color[#fff] <p>Who the hell needs your protection?! Get lost!</p>
+:sprites[Weaver/3/shake=0.1] :remote[] :narrator[Ouroboros] :color[#fff] <p>Who the hell needs your protection?! Get lost!</p>
 
 :se[] /audio/se/RunStep.m4a
 
@@ -53,7 +53,7 @@ extern.preloadResources("[\"/audio/se/VO_Jashinchan_SKILL1_JP.m4a\", \"/audio/se
 
 :sprites[Yurine/0/] :remote[] :narrator[Yurine] :color[#fff] <p>...</p>
 
-:se[] /audio/se/AVG_Combat_Hits.m4a
+:new_shake[Shake] :se[] /audio/se/AVG_Combat_Hits.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Ouroboros' attack grows more ferocious. Yurine doesn't dodge her anymore. </p>
 
@@ -71,11 +71,11 @@ extern.preloadResources("[\"/audio/se/VO_Jashinchan_SKILL1_JP.m4a\", \"/audio/se
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>A suspicious figure appears behind Yurine...</p>
 
-:audio[] /audio/bgm/BGM_War.m4a
+:avg_anim[BlackPoint1,1,0] :audio[] /audio/bgm/BGM_War.m4a
 
-:classes[blank] :sprites[Weaver/7/] :remote[] :narrator[Ouroboros] :color[#fff] <p>Now, you stupid snake!</p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[Weaver/7/] :remote[] :narrator[Ouroboros] :color[#fff] <p>Now, you stupid snake!</p>
 
-:background[] :classes[!night] /images/background/21jashin_dropkick1.png
+:new_shake[Shake] :avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/21jashin_dropkick1.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[Jashin-chan] :color[#fff] <p>YAAAAAAAAAA—</p>
 
@@ -93,7 +93,7 @@ extern.preloadResources("[\"/audio/se/VO_Jashinchan_SKILL1_JP.m4a\", \"/audio/se
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[Jashin-chan] :color[#fff] <p>Farewell, Yurine!!!</p>
 
-:se[] /audio/se/VO_Jashinchan_SKILL1_JP.m4a
+:new_shake[Shake] :se[] /audio/se/VO_Jashinchan_SKILL1_JP.m4a
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[Jashin-chan] :color[#fff] <p>JASHIN-CHAN DROPKICK—!!!</p>
 
@@ -101,19 +101,19 @@ extern.preloadResources("[\"/audio/se/VO_Jashinchan_SKILL1_JP.m4a\", \"/audio/se
 
 :sprites[/0/] :remote[] :narrator[P90] :color[#fff] <p>That's a really long cast time...</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/21jashin_sinbaotyo.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/21jashin_sinbaotyo.png
 
 :classes[fade-in !blank] :sprites[Yurine/3/] :remote[] :narrator[Yurine] :color[#fff] <p>I knew it. You're behind this, Jashin-chan.</p>
 
-:audio[] /audio/bgm/BGM_Empty.m4a
+:new_shake[Shake] :audio[] /audio/bgm/BGM_Empty.m4a
 
 :se[] /audio/se/AVG_XXS_kick.m4a
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Yurine catches Jashin-chan's tail with a look on her face that says she's been expecting this.</p>
 
-:sprites[Jashinchan/5/position] :remote[] :narrator[Jashin-chan] :color[#fff] <p>Er... Uh... Great weather we're having today!</p>
+:sprites[Jashinchan/5/position=0:100] :remote[] :narrator[Jashin-chan] :color[#fff] <p>Er... Uh... Great weather we're having today!</p>
 
 :audio[] /audio/bgm/GF_Jyashinchan_Battle_1.m4a
 
@@ -123,7 +123,7 @@ extern.preloadResources("[\"/audio/se/VO_Jashinchan_SKILL1_JP.m4a\", \"/audio/se
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Still holding Jashin-chan by the tail, Yurine lightly spins her around a few times to build momentum and throws Jashin-chan into the air—</p>
 
-:sprites[/0/] :remote[] :narrator[Jashin-chan] :color[#fff] <p>Ahhhhhh — I'll be baaaaack!!!</p>
+:new_shake[Shake] :sprites[/0/] :remote[] :narrator[Jashin-chan] :color[#fff] <p>Ahhhhhh — I'll be baaaaack!!!</p>
 
 :sprites[Yurine/0/] :remote[] :narrator[Yurine] :color[#fff] <p>Oh dear... It seems I used too much force.</p>
 
@@ -147,9 +147,9 @@ extern.preloadResources("[\"/audio/se/VO_Jashinchan_SKILL1_JP.m4a\", \"/audio/se
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Yurine walks up to them, her figure silhouetted by the light. There is a hint of savagery in her shadowed smile...</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/21jashin_testroom.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/21jashin_testroom.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
@@ -175,11 +175,11 @@ extern.preloadResources("[\"/audio/se/VO_Jashinchan_SKILL1_JP.m4a\", \"/audio/se
 
 :sprites[K5/0/] :remote[] :narrator[K5] :color[#fff] <p>P90!!!</p>
 
-:se[] /audio/se/AVG_Door_Hit.m4a
+:new_shake[Shake] :avg_anim[BlackPoint1,1,0] :se[] /audio/se/AVG_Door_Hit.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>K5 rushes out the door...</p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>K5 rushes out the door...</p>
 
-:background[] :classes[night] /images/background/单挑.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[night] /images/background/单挑.png
 
 :classes[fade-in night !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...In the corridor leading to the isolated exam room.</p>
 
@@ -201,9 +201,9 @@ extern.preloadResources("[\"/audio/se/VO_Jashinchan_SKILL1_JP.m4a\", \"/audio/se
 
 :sprites[K5/0/] :remote[] :narrator[K5] :color[#fff] <p>Wait, did you say the isolated exam room?!</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>K5 informs Agent of her hypothesis.</p>
+:avg_anim[BlackPoint2,1,0] :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>K5 informs Agent of her hypothesis.</p>
 
 :classes[!fade-in] :sprites[BOSS-8/0/] :remote[] :narrator[Agent] :color[#fff] <p>... </p>
 
@@ -215,9 +215,9 @@ extern.preloadResources("[\"/audio/se/VO_Jashinchan_SKILL1_JP.m4a\", \"/audio/se
 
 :sprites[BOSS-8/0/] :remote[] :narrator[Agent] :color[#fff] <p>Let's report this to the Commander first.</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/作战室avg.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/作战室avg.png
 
 :audio[] /audio/bgm/GF_Daily_01_loop.m4a
 
@@ -241,11 +241,11 @@ extern.preloadResources("[\"/audio/se/VO_Jashinchan_SKILL1_JP.m4a\", \"/audio/se
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Commander clicks the thumbnail and opens the latest episode of Jashin-Chan's Frontline.</p>
 
-:audio[] /audio/bgm/BGM_Empty.m4a
+:avg_anim[BlackPoint1,1,0] :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/21jashin_sinbaotyo.png
+:avg_anim[BlackPoint2,1,0] :cg_effect[frame-start] :background[] :classes[!night] /images/background/21jashin_sinbaotyo.png
 
 :audio[] /audio/bgm/BGM_War.m4a
 
@@ -261,11 +261,11 @@ extern.preloadResources("[\"/audio/se/VO_Jashinchan_SKILL1_JP.m4a\", \"/audio/se
 
 :sprites[P90/1/] :remote[] :narrator[P90] :color[#fff] <p>Honey... It seems our next meeting will be at the repair bay...</p>
 
-:audio[] /audio/bgm/BGM_Empty.m4a
+:avg_anim[BlackPoint1,1,0] :cg_effect[frame-stop] :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/作战室avg.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/作战室avg.png
 
 :audio[] /audio/bgm/GF_Daily_01_loop.m4a
 
@@ -289,4 +289,4 @@ extern.preloadResources("[\"/audio/se/VO_Jashinchan_SKILL1_JP.m4a\", \"/audio/se
 
 :sprites[K5/0/] :remote[] :narrator[Commander] :color[#fff] <p>What's wrong?</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>As they see the contents of the Commander's screen, the two Dolls' faces go pale in unison...</p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>As they see the contents of the Commander's screen, the two Dolls' faces go pale in unison...</p>

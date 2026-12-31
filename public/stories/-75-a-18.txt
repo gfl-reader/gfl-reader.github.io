@@ -3,17 +3,17 @@ extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": 
 extern.preloadResources("[\"/images/background/主界面背景.png\", \"/images/background/树林.png\", \"/images/background/bg-wildbattle.png\", \"/audio/se/Stop_AVG_loop.m4a\", \"/audio/se/AVG_HeavyVehicle_Stop.m4a\", \"/audio/se/AVG_Motorcycle.m4a\", \"/audio/se/AVG_Thunder_Dry.m4a\", \"/audio/se/AVG_wind_grass.m4a\", \"/images/background/black.png\", \"/audio/se/AVG_whitenoise.m4a\", \"/audio/bgm/BGM_23S_Crossroads_Warrior.m4a\", \"/audio/bgm/GF_EV4_Map1.m4a\", \"/audio/se/AVG_tele_connect.m4a\", \"/audio/se/AVG_21Winter_Fire_Alarm.m4a\", \"/audio/se/AVG_fall_into_water.m4a\", \"/audio/se/AVG_20Winter_Book.m4a\", \"/audio/se/AVG_Team_Running.m4a\", \"/images/background/17xh-shootingrange.png\", \"/audio/se/AVG_amb_thunderrain.m4a\", \"/audio/se/ClothingUp.m4a\", \"/audio/bgm/BGM_Empty.m4a\", \"/audio/se/.m4a\"]")
 ```
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask1,10,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/17xh-shootingrange.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/17xh-shootingrange.png
 
 :se[] /audio/se/AVG_21Winter_Fire_Alarm.m4a
 
-:classes[!blank fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.5] :classes[!blank fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :audio[] /audio/bgm/GF_EV4_Map1.m4a
 
@@ -33,7 +33,7 @@ extern.preloadResources("[\"/images/background/主界面背景.png\", \"/images/
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>In every engagement, the Commander has demonstrated exceptional tactical ability, consistently completing missions with minimal losses.</p>
 
-:se[] /audio/se/ClothingUp.m4a
+:cg_effect[sfx_drop:AVG_weapon_reload] :se[] /audio/se/ClothingUp.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Tokarev quickly checks her weapons systems while listening to the low murmurs around her.</p>
 
@@ -45,11 +45,11 @@ extern.preloadResources("[\"/images/background/主界面背景.png\", \"/images/
 
 :sprites[M1895/0/] :remote[] :narrator[M1895] :color[#fff] <p>Oh! Could it be Skorpion? I heard she was attacked by a Sangvis ringleader!</p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Tokarev glances toward the Commander speaking with Kalina nearby, sensing a tension unlike anything before.</p>
+:cg_delay[0.5] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Tokarev glances toward the Commander speaking with Kalina nearby, sensing a tension unlike anything before.</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/主界面背景.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/主界面背景.png
 
 :se[] /audio/se/AVG_HeavyVehicle_Stop.m4a
 
@@ -103,15 +103,15 @@ extern.preloadResources("[\"/images/background/主界面背景.png\", \"/images/
 
 :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Move out!</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :classes[!blank fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:classes[!fade-in blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[!fade-in blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/bg-wildbattle.png
+:avg_anim[BlackPoint2,1,0] :cg_effect[common_fx:CJ_rain:1] :background[] :classes[!night] /images/background/bg-wildbattle.png
 
 :se[] /audio/se/AVG_amb_thunderrain.m4a
 
@@ -119,7 +119,7 @@ extern.preloadResources("[\"/images/background/主界面背景.png\", \"/images/
 
 :se[] /audio/se/AVG_Thunder_Dry.m4a
 
-:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Torrential rain pours down, turning the roads into thick mud and making movement extremely difficult.</p>
+:cg_effect[visual:white-out:0:1:1] :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Torrential rain pours down, turning the roads into thick mud and making movement extremely difficult.</p>
 
 :se[] /audio/se/AVG_Motorcycle.m4a
 
@@ -157,21 +157,21 @@ extern.preloadResources("[\"/images/background/主界面背景.png\", \"/images/
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>It just... hits different.</p>
 
-:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p><span style="color: #00CCFF">Go!</span></p>
+:cg_delay[0.7] :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p><span style="color: #00CCFF">Go!</span></p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
 :se[] /audio/se/Stop_AVG_loop.m4a
 
-:classes[!blank fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.5] :classes[!blank fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:classes[!fade-in blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[!fade-in blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[night] /images/background/树林.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[night] /images/background/树林.png
 
 :se[] /audio/se/AVG_wind_grass.m4a
 
@@ -231,7 +231,7 @@ extern.preloadResources("[\"/images/background/主界面背景.png\", \"/images/
 
 :se[] /audio/se/AVG_whitenoise.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>As Tokarev watches M4A1 standing beside the Commander, a sharp pain suddenly pierces her neural cloud.</p>
+:cg_delay[0.7] :cg_effect[visual:white-out:0:1:1] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>As Tokarev watches M4A1 standing beside the Commander, a sharp pain suddenly pierces her neural cloud.</p>
 
 :sprites[/0/] :remote[] :narrator[???] :color[#fff] <p>Move, Tokarev.</p>
 
@@ -239,12 +239,12 @@ extern.preloadResources("[\"/images/background/主界面背景.png\", \"/images/
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The electric sting surges again. Her vision flickers and breaks apart.</p>
 
-:se[] /audio/se/AVG_fall_into_water.m4a
+:avg_anim[BlackPoint1,1,0] :se[] /audio/se/AVG_fall_into_water.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/black.png
 
-:classes[!night !blank fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>She struggles to grasp the illogical fragments of memory, but darkness floods in like a rising tide, swallowing everything whole.</p>
+:cg_delay[0.7] :classes[!night !blank fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>She struggles to grasp the illogical fragments of memory, but darkness floods in like a rising tide, swallowing everything whole.</p>
 
-:classes[!fade-in blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[!fade-in blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

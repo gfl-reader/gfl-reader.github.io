@@ -3,13 +3,13 @@ extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": 
 extern.preloadResources("[\"/audio/se/AVG_Cloak_Whoosh.m4a\", \"/audio/bgm/GF_21winter_battle_3.m4a\", \"/audio/se/AVG_Water_Drip.m4a\", \"/audio/bgm/BGM_ev2408_DanceWithDeath.m4a\", \"/audio/se/RunStep.m4a\", \"/audio/se/Gunfight.m4a\", \"/images/background/black.png\", \"/images/background/202407_passageway_c.png\", \"/audio/se/AVG_tele_connect.m4a\", \"/audio/se/AVG_tinnitus_0.m4a\", \"/audio/se/AVG_21Winter_Open_Light.m4a\", \"/audio/se/Explode.m4a\", \"/images/background/bg-sewer.png\", \"/audio/se/Alarm.m4a\", \"/audio/bgm/BGM_ev2412_PrinceIgor.m4a\", \"/audio/se/AVG_pistol_finalshot_n.m4a\", \"/audio/se/ClothingUp.m4a\", \"/audio/bgm/BGM_Empty.m4a\", \"/audio/se/AVG_BaseDoor_Close.m4a\"]")
 ```
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask1,10,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/bg-sewer.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/bg-sewer.png
 
 :audio[] /audio/bgm/GF_21winter_battle_3.m4a
 
@@ -31,15 +31,15 @@ extern.preloadResources("[\"/audio/se/AVG_Cloak_Whoosh.m4a\", \"/audio/bgm/GF_21
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Tokarev calls out softly, pointing at the ground.</p>
 
-:sprites[NPC_Kalina_OL/4/position] :remote[] :narrator[Kalina] :color[#fff] <p>What is it?</p>
+:sprites[NPC_Kalina_OL/4/position=0:-90] :remote[] :narrator[Kalina] :color[#fff] <p>What is it?</p>
 
-:sprites[NPC_TT33/1/|NPC_Kalina_OL/4/position] :remote[] :narrator[Tokarev] :color[#fff] <p>Miss Kalina, look. This muddy water must have been accumulating for a very long time. But the deeper we go, the thinner the layer of mud becomes. That doesn't make sense. </p>
+:sprites[NPC_TT33/1/|NPC_Kalina_OL/4/position=0:-90] :remote[] :narrator[Tokarev] :color[#fff] <p>Miss Kalina, look. This muddy water must have been accumulating for a very long time. But the deeper we go, the thinner the layer of mud becomes. That doesn't make sense. </p>
 
-:sprites[NPC_TT33/1/|NPC_Kalina_OL/4/position] :remote[] :narrator[Tokarev] :color[#fff] <p>The environment in here is relatively stable, and the overall terrain is flat, with no noticeable slope. </p>
+:sprites[NPC_TT33/1/|NPC_Kalina_OL/4/position=0:-90] :remote[] :narrator[Tokarev] :color[#fff] <p>The environment in here is relatively stable, and the overall terrain is flat, with no noticeable slope. </p>
 
-:sprites[NPC_TT33/1/|NPC_Kalina_OL/4/position] :remote[] :narrator[Tokarev] :color[#fff] <p>So logically, this entire route should be uniformly muddy. Yet the farther in we go, the cleaner it gets.</p>
+:sprites[NPC_TT33/1/|NPC_Kalina_OL/4/position=0:-90] :remote[] :narrator[Tokarev] :color[#fff] <p>So logically, this entire route should be uniformly muddy. Yet the farther in we go, the cleaner it gets.</p>
 
-:sprites[NPC_Kalina_OL/2/position] :remote[] :narrator[Kalina] :color[#fff] <p>You mean... someone cleaned up? Covered up footprints and other traces?</p>
+:sprites[NPC_Kalina_OL/2/position=0:-90] :remote[] :narrator[Kalina] :color[#fff] <p>You mean... someone cleaned up? Covered up footprints and other traces?</p>
 
 :se[] /audio/se/ClothingUp.m4a
 
@@ -57,17 +57,17 @@ extern.preloadResources("[\"/audio/se/AVG_Cloak_Whoosh.m4a\", \"/audio/bgm/GF_21
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Six12 seems to have discovered something. Kalina and Tokarev exchange a glance, nod to each other, and move over with the other two Dolls.</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
-
-:classes[!blank fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
-
-:classes[!fade-in blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
-
-:background[] :classes[!night] /images/background/bg-sewer.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :classes[!blank fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[!fade-in blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/bg-sewer.png
+
+:cg_delay[0.5] :classes[!blank fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Kalina's group gathers where Six12 is standing. In the direction she is pointing, there is a signboard stained with muddy water.</p>
 
@@ -75,29 +75,29 @@ extern.preloadResources("[\"/audio/se/AVG_Cloak_Whoosh.m4a\", \"/audio/bgm/GF_21
 
 :sprites[C14/0/] :remote[] :narrator[C14] :color[#fff] <p>But if this were just an abandoned subway station, would there really be a need for military-grade fortifications?</p>
 
-:sprites[C14/0/|NPC_Kalina_OL/0/position] :remote[] :narrator[Kalina] :color[#fff] <p>Mm. The situation is becoming fairly clear. </p>
+:sprites[C14/0/|NPC_Kalina_OL/0/position=0:-90] :remote[] :narrator[Kalina] :color[#fff] <p>Mm. The situation is becoming fairly clear. </p>
 
-:sprites[C14/0/|NPC_Kalina_OL/0/position] :remote[] :narrator[Kalina] :color[#fff] <p>Combined with what Tokarev has observed earlier, this should be part of Frankfurt's Cold War–era civil defense network. It looks like it was abandoned even before the war. </p>
+:sprites[C14/0/|NPC_Kalina_OL/0/position=0:-90] :remote[] :narrator[Kalina] :color[#fff] <p>Combined with what Tokarev has observed earlier, this should be part of Frankfurt's Cold War–era civil defense network. It looks like it was abandoned even before the war. </p>
 
-:sprites[C14/0/|NPC_Kalina_OL/0/position] :remote[] :narrator[Kalina] :color[#fff] <p>Underground facilities like this usually aren't marked with precise locations on modern maps, which makes them difficult to track down.</p>
+:sprites[C14/0/|NPC_Kalina_OL/0/position=0:-90] :remote[] :narrator[Kalina] :color[#fff] <p>Underground facilities like this usually aren't marked with precise locations on modern maps, which makes them difficult to track down.</p>
 
-:sprites[NPC_TT33/0/|NPC_Kalina_OL/0/position] :remote[] :narrator[Tokarev] :color[#fff] <p>The underground network branches in all directions. Finding the Commander won't be easy...</p>
+:sprites[NPC_TT33/0/|NPC_Kalina_OL/0/position=0:-90] :remote[] :narrator[Tokarev] :color[#fff] <p>The underground network branches in all directions. Finding the Commander won't be easy...</p>
 
-:sprites[NPC_Kalina_OL/0/position] :remote[] :narrator[Kalina] :color[#fff] <p>Let's follow the route ahead and check it first. Maybe the Commander left some kind of marker.</p>
+:sprites[NPC_Kalina_OL/0/position=0:-90] :remote[] :narrator[Kalina] :color[#fff] <p>Let's follow the route ahead and check it first. Maybe the Commander left some kind of marker.</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Tokarev exchanges looks with the other Dolls; they all nod, then form a protective formation around Kalina as they proceed to move deeper into the subway station.</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :classes[!blank fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:classes[!fade-in blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[!fade-in blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[night] /images/background/202407_passageway_c.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[night] /images/background/202407_passageway_c.png
 
-:classes[night !blank fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.5] :classes[night !blank fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Every Doll keeps their eyes peeled, but none of the expected markers appear along the way.</p>
 
@@ -127,7 +127,7 @@ extern.preloadResources("[\"/audio/se/AVG_Cloak_Whoosh.m4a\", \"/audio/bgm/GF_21
 
 :se[] /audio/se/AVG_21Winter_Open_Light.m4a
 
-:classes[!night] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>In an instant, every emergency light in the underground passage snaps on. The pitch-black space is flooded with blood-red warning lights. </p>
+:cg_effect[visual:white-out:0:1:1] :classes[!night] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>In an instant, every emergency light in the underground passage snaps on. The pitch-black space is flooded with blood-red warning lights. </p>
 
 :classes[!night] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>That long, droning alarm sounds like a death knell tolling.</p>
 
@@ -135,7 +135,7 @@ extern.preloadResources("[\"/audio/se/AVG_Cloak_Whoosh.m4a\", \"/audio/bgm/GF_21
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Along with the alarm, Tokarev hears mechanical movement from above.</p>
 
-:se[] /audio/se/AVG_BaseDoor_Close.m4a
+:new_shake[Shake] :se[] /audio/se/AVG_BaseDoor_Close.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>She looks up, and several steel gates suddenly slam down from the ceiling... </p>
 
@@ -143,7 +143,7 @@ extern.preloadResources("[\"/audio/se/AVG_Cloak_Whoosh.m4a\", \"/audio/bgm/GF_21
 
 :sprites[NPC_TT33/2/] :remote[] :narrator[Tokarev] :color[#fff] <p><span style="font-size: 1.0em">Miss Kalina!</span></p>
 
-:se[] /audio/se/AVG_Cloak_Whoosh.m4a
+:new_shake[Shake] :se[] /audio/se/AVG_Cloak_Whoosh.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Tokarev reacts in a flash, diving to her left towards Kalina, hauling her several meters away.</p>
 
@@ -151,33 +151,33 @@ extern.preloadResources("[\"/audio/se/AVG_Cloak_Whoosh.m4a\", \"/audio/bgm/GF_21
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Before CZ-805 can even process the situation, she sees red warning lights flashing—and muzzle flashes erupting from several gun barrels.</p>
 
-:se[] /audio/se/Gunfight.m4a
+:new_shake[Shake] :se[] /audio/se/Gunfight.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Modified autonomous Dolls pour out of hidden wall panels and open fire on Kalina's group without hesitation.</p>
 
-:sprites[NPC_Kalina_OL/0/position] :remote[] :narrator[Kalina] :color[#fff] <p>Enemy contact! Find cover nearby! Prepare to engage!</p>
+:sprites[NPC_Kalina_OL/0/position=0:-90] :remote[] :narrator[Kalina] :color[#fff] <p>Enemy contact! Find cover nearby! Prepare to engage!</p>
+
+:new_shake[Shake] :se[] /audio/se/AVG_pistol_finalshot_n.m4a
+
+:cg_delay[0.1] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :se[] /audio/se/AVG_pistol_finalshot_n.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
-
-:se[] /audio/se/AVG_pistol_finalshot_n.m4a
-
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.3] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :se[] /audio/se/AVG_pistol_finalshot_n.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Kalina and Tokarev take cover behind a section of wall. Tokarev draws her weapon and returns fire.</p>
 
-:se[] /audio/se/Gunfight.m4a
+:new_shake[Shake] :se[] /audio/se/Gunfight.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The other Dolls each find their own cover, relying on solid combat training to stabilize the situation. </p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Yet these autonomous Dolls are like endless sandbags—knock one down, and another rises to take its place.</p>
 
-:sprites[NPC_Kalina_OL/2/position] :remote[] :narrator[Kalina] :color[#fff] <p>The Commander...? Why would the Commander attack us? </p>
+:sprites[NPC_Kalina_OL/2/position=0:-90] :remote[] :narrator[Kalina] :color[#fff] <p>The Commander...? Why would the Commander attack us? </p>
 
-:sprites[NPC_Kalina_OL/2/position] :remote[] :narrator[Kalina] :color[#fff] <p>I don't remember anyone doing anything out of line just now... why?</p>
+:sprites[NPC_Kalina_OL/2/position=0:-90] :remote[] :narrator[Kalina] :color[#fff] <p>I don't remember anyone doing anything out of line just now... why?</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The sudden turn of events puts Kalina on edge and deepens her confusion. </p>
 
@@ -191,19 +191,19 @@ extern.preloadResources("[\"/audio/se/AVG_Cloak_Whoosh.m4a\", \"/audio/bgm/GF_21
 
 :sprites[NPC_TT33/1/] :remote[] :narrator[Tokarev] :color[#fff] <p>Stay close to me! I'll escort you to the security door!</p>
 
-:sprites[NPC_TT33/1/|NPC_Kalina_OL/2/position] :remote[] :narrator[Kalina] :color[#fff] <p>Huh? What did you say?</p>
+:sprites[NPC_TT33/1/|NPC_Kalina_OL/2/position=0:-90] :remote[] :narrator[Kalina] :color[#fff] <p>Huh? What did you say?</p>
 
-:sprites[NPC_TT33/1/|NPC_Kalina_OL/2/position] :remote[] :narrator[Tokarev] :color[#fff] <p>These autonomous Dolls and the sudden steel gates... are both only meant to delay intruders, not eliminate them. </p>
+:sprites[NPC_TT33/1/|NPC_Kalina_OL/2/position=0:-90] :remote[] :narrator[Tokarev] :color[#fff] <p>These autonomous Dolls and the sudden steel gates... are both only meant to delay intruders, not eliminate them. </p>
 
-:sprites[NPC_TT33/1/|NPC_Kalina_OL/2/position] :remote[] :narrator[Tokarev] :color[#fff] <p>Now that the alarm is sounding, the Commander must be aware of what's happening. Relying on these measures to stall for time means that...</p>
+:sprites[NPC_TT33/1/|NPC_Kalina_OL/2/position=0:-90] :remote[] :narrator[Tokarev] :color[#fff] <p>Now that the alarm is sounding, the Commander must be aware of what's happening. Relying on these measures to stall for time means that...</p>
 
-:sprites[NPC_TT33/1/|NPC_Kalina_OL/0/position] :remote[] :narrator[Kalina] :color[#fff] <p>That... the Commander probably prepared another exit! Not knowing the intruders are us, the Commander will withdraw according to the original plan. </p>
+:sprites[NPC_TT33/1/|NPC_Kalina_OL/0/position=0:-90] :remote[] :narrator[Kalina] :color[#fff] <p>That... the Commander probably prepared another exit! Not knowing the intruders are us, the Commander will withdraw according to the original plan. </p>
 
-:sprites[NPC_TT33/1/|NPC_Kalina_OL/0/position] :remote[] :narrator[Kalina] :color[#fff] <p>And then we'll completely lose our chance to find them!</p>
+:sprites[NPC_TT33/1/|NPC_Kalina_OL/0/position=0:-90] :remote[] :narrator[Kalina] :color[#fff] <p>And then we'll completely lose our chance to find them!</p>
 
-:sprites[NPC_TT33/1/|NPC_Kalina_OL/0/position] :remote[] :narrator[Tokarev] :color[#fff] <p>So we'll clear the way for you. You go on and find the Commander!</p>
+:sprites[NPC_TT33/1/|NPC_Kalina_OL/0/position=0:-90] :remote[] :narrator[Tokarev] :color[#fff] <p>So we'll clear the way for you. You go on and find the Commander!</p>
 
-:sprites[NPC_TT33/1/|NPC_Kalina_OL/2/position] :remote[] :narrator[Kalina] :color[#fff] <p>But the enemies' firepower is too strong! You—</p>
+:sprites[NPC_TT33/1/|NPC_Kalina_OL/2/position=0:-90] :remote[] :narrator[Kalina] :color[#fff] <p>But the enemies' firepower is too strong! You—</p>
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
@@ -219,11 +219,11 @@ extern.preloadResources("[\"/audio/se/AVG_Cloak_Whoosh.m4a\", \"/audio/bgm/GF_21
 
 :sprites[C14/0/] :remote[] :narrator[C14] :color[#fff] <p>Understood!</p>
 
-:se[] /audio/se/RunStep.m4a
+:cg_effect[sfx_drop:AVG_Cloak_Whoosh] :se[] /audio/se/RunStep.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Before Kalina can fully grasp what's happening, Tokarev grabs her arm and, seizing the moment when the autonomous Dolls run out of ammo, drags her toward the security door.</p>
 
-:se[] /audio/se/Gunfight.m4a
+:new_shake[Shake] :se[] /audio/se/Gunfight.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The other three Dolls cluster around them, shielding Kalina with their own bodies and protecting her from stray rounds.</p>
 
@@ -277,7 +277,7 @@ extern.preloadResources("[\"/audio/se/AVG_Cloak_Whoosh.m4a\", \"/audio/bgm/GF_21
 
 :sprites[CZ805/0/] :remote[] :narrator[CZ-805] :color[#fff] <p>What Tokarev wants to say is exactly what we want to tell the Commander too!</p>
 
-:audio[] /audio/bgm/BGM_Empty.m4a
+:ctrl_shake[2,3,0,5] :audio[] /audio/bgm/BGM_Empty.m4a
 
 :se[] /audio/se/Explode.m4a
 
@@ -295,9 +295,9 @@ extern.preloadResources("[\"/audio/se/AVG_Cloak_Whoosh.m4a\", \"/audio/bgm/GF_21
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Even so, they continue to shield Kalina tightly behind them.</p>
 
-:sprites[NPC_Kalina_OL/2/position] :remote[] :narrator[Kalina] :color[#fff] <p><span style="font-size: 1.0em">Six12!</span> </p>
+:sprites[NPC_Kalina_OL/2/position=0:-90] :remote[] :narrator[Kalina] :color[#fff] <p><span style="font-size: 1.0em">Six12!</span> </p>
 
-:sprites[NPC_Kalina_OL/2/position] :remote[] :narrator[Kalina] :color[#fff] <p><span style="font-size: 1.0em">CZ-805!!</span></p>
+:sprites[NPC_Kalina_OL/2/position=0:-90] :remote[] :narrator[Kalina] :color[#fff] <p><span style="font-size: 1.0em">CZ-805!!</span></p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Everything around her is bathed in red. Kalina can't hear anything. And they can no longer answer her. </p>
 
@@ -309,9 +309,9 @@ extern.preloadResources("[\"/audio/se/AVG_Cloak_Whoosh.m4a\", \"/audio/bgm/GF_21
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Kalina can't hear the gunshot, but she sees the instant C14 pulls the trigger, the sniper rifle explodes because the muzzle is completely blocked...</p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>After the blast, both of them collapse.</p>
+:ctrl_shake[2,2,0,3] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>After the blast, both of them collapse.</p>
 
-:sprites[NPC_Kalina_OL/1/position] :remote[] :narrator[Kalina] :color[#fff] <p>%￥...!</p>
+:sprites[NPC_Kalina_OL/1/position=0:-90] :remote[] :narrator[Kalina] :color[#fff] <p>%￥...!</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>She wants to say something, but she can't even hear her own voice.</p>
 
@@ -323,12 +323,12 @@ extern.preloadResources("[\"/audio/se/AVG_Cloak_Whoosh.m4a\", \"/audio/bgm/GF_21
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Tokarev's lips seem to whisper something. Kalina can't hear it, but she tries desperately to read her lips.</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :classes[!blank fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>After that, Kalina is gently pushed through the door. The heavy door closes behind her.</p>
 
-:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>In an instant, the world plunges into darkness—cut off completely from everything outside.</p>
+:cg_delay[0.7] :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>In an instant, the world plunges into darkness—cut off completely from everything outside.</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

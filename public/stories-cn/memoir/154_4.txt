@@ -3,13 +3,13 @@ extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": 
 extern.preloadResources("[\"/audio/bgm/GF_Daily_01_loop.m4a\", \"/images/background/bg-wildbattle.png\", \"/audio/bgm/BGM_Battle.m4a\", \"/audio/se/AVG_wind_grass.m4a\", \"/images/background/雪地.png\", \"/images/background/black.png\", \"/audio/se/AVG_rifle_finalshot_h.m4a\", \"/audio/bgm/BGM_Empty.m4a\", \"/images/background/bg-dorm.png\", \"/audio/se/AVG_weapon_reload.m4a\", \"/audio/bgm/BGM_Room.m4a\"]")
 ```
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask1,10,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/雪地.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/雪地.png
 
 :audio[] /audio/bgm/BGM_Room.m4a
 
@@ -45,15 +45,15 @@ extern.preloadResources("[\"/audio/bgm/GF_Daily_01_loop.m4a\", \"/images/backgro
 
 :sprites[m500/0/] :remote[] :narrator[M500] :color[#fff] <p>但是这边才有大猎物啊——</p>
 
-:audio[] /audio/bgm/BGM_Empty.m4a
+:avg_anim[BlackMask1,1,0] :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[PDW/0/] :remote[] :narrator[蜜獾] :color[#fff] <p>喂——</p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[PDW/0/] :remote[] :narrator[蜜獾] :color[#fff] <p>喂——</p>
 
 :background[] :classes[!night] /images/background/bg-wildbattle.png
 
 :se[] /audio/se/AVG_wind_grass.m4a
 
-:classes[!blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……</p>
+:cg_effect[eye-open] :classes[!blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……</p>
 
 :audio[] /audio/bgm/BGM_Battle.m4a
 
@@ -163,21 +163,21 @@ extern.preloadResources("[\"/audio/bgm/GF_Daily_01_loop.m4a\", \"/images/backgro
 
 :sprites[m500/1/] :remote[] :narrator[M500] :color[#fff] <p>我们一定会赢的，指挥官，木销，590！</p>
 
-:audio[] /audio/bgm/BGM_Empty.m4a
+:avg_anim[BlackMask1,1,0] :audio[] /audio/bgm/BGM_Empty.m4a
 
 :se[] /audio/se/AVG_rifle_finalshot_h.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>呯——！</p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>呯——！</p>
 
-:background[] :classes[!night] /images/background/black.png
-
-:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……</p>
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……</p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[木销] :color[#fff] <p>汪！</p>
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……</p>
 
-:background[] :classes[!night] /images/background/bg-dorm.png
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[木销] :color[#fff] <p>汪！</p>
+
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/bg-dorm.png
 
 :audio[] /audio/bgm/GF_Daily_01_loop.m4a
 
@@ -189,31 +189,31 @@ extern.preloadResources("[\"/audio/bgm/GF_Daily_01_loop.m4a\", \"/images/backgro
 
 :sprites[/0/] :remote[] :narrator[M500] :color[#fff] <p>不要舔我的脸啦——真的好痒的！哈哈哈哈——！</p>
 
-:classes[blank] :sprites[M590/0/] :remote[] :narrator[M590] :color[#fff] <p>……啊，在那边吗？</p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[M590/0/] :remote[] :narrator[M590] :color[#fff] <p>……啊，在那边吗？</p>
 
-:classes[fade-in !blank] :sprites[M590/0/] :remote[] :narrator[M590] :color[#fff] <p>果然在这里啊。</p>
+:avg_anim[BlackPoint2,1,0] :classes[fade-in !blank] :sprites[M590/0/] :remote[] :narrator[M590] :color[#fff] <p>果然在这里啊。</p>
 
 :classes[fade-in !blank] :sprites[M590/0/] :remote[] :narrator[M590] :color[#fff] <p>在训练场里找不到你们，我还在想怎么了呢。</p>
 
-:classes[!fade-in] :sprites[m500Mod/1/position] :remote[] :narrator[M500] :color[#fff] <p>稍微玩得有点过火而已，抱歉啦，590。</p>
+:classes[!fade-in] :sprites[m500Mod/1/position=0:250] :remote[] :narrator[M500] :color[#fff] <p>稍微玩得有点过火而已，抱歉啦，590。</p>
 
-:classes[!fade-in] :sprites[m500Mod/1/position] :remote[] :narrator[M500] :color[#fff] <p>已经很久没这么痛快过了呢。</p>
+:classes[!fade-in] :sprites[m500Mod/1/position=0:250] :remote[] :narrator[M500] :color[#fff] <p>已经很久没这么痛快过了呢。</p>
 
-:sprites[m500Mod/1/position] :remote[] :narrator[木销] :color[#fff] <p>汪！嗷呜呜！</p>
+:sprites[m500Mod/1/position=0:250] :remote[] :narrator[木销] :color[#fff] <p>汪！嗷呜呜！</p>
 
-:sprites[m500Mod/1/position] :remote[] :narrator[M500] :color[#fff] <p>乖，乖，乖孩子。</p>
+:sprites[m500Mod/1/position=0:250] :remote[] :narrator[M500] :color[#fff] <p>乖，乖，乖孩子。</p>
 
-:sprites[m500Mod/1/position] :remote[] :narrator[M500] :color[#fff] <p>已经长成大孩子了呢。</p>
+:sprites[m500Mod/1/position=0:250] :remote[] :narrator[M500] :color[#fff] <p>已经长成大孩子了呢。</p>
 
 :sprites[M590/0/] :remote[] :narrator[M590] :color[#fff] <p>已经变得很亲你了呢。</p>
 
-:sprites[m500Mod/1/position] :remote[] :narrator[M500] :color[#fff] <p>那是当然的了。</p>
+:sprites[m500Mod/1/position=0:250] :remote[] :narrator[M500] :color[#fff] <p>那是当然的了。</p>
 
-:sprites[m500Mod/1/position] :remote[] :narrator[M500] :color[#fff] <p>因为我们是搭档嘛。</p>
+:sprites[m500Mod/1/position=0:250] :remote[] :narrator[M500] :color[#fff] <p>因为我们是搭档嘛。</p>
 
-:sprites[m500Mod/1/position] :remote[] :narrator[M500] :color[#fff] <p>对不对，木销！</p>
+:sprites[m500Mod/1/position=0:250] :remote[] :narrator[M500] :color[#fff] <p>对不对，木销！</p>
 
-:sprites[m500Mod/1/position] :remote[] :narrator[木销] :color[#fff] <p>嗷呜呜！</p>
+:sprites[m500Mod/1/position=0:250] :remote[] :narrator[木销] :color[#fff] <p>嗷呜呜！</p>
 
 :sprites[M590/0/] :remote[] :narrator[M590] :color[#fff] <p>变成大孩子了吗……</p>
 
@@ -221,17 +221,17 @@ extern.preloadResources("[\"/audio/bgm/GF_Daily_01_loop.m4a\", \"/images/backgro
 
 :sprites[M590/0/] :remote[] :narrator[M590] :color[#fff] <p>不光是木销，你也成长了很多了喔，500。</p>
 
-:sprites[m500Mod/1/position] :remote[] :narrator[M500] :color[#fff] <p>当然的啦！</p>
+:sprites[m500Mod/1/position=0:250] :remote[] :narrator[M500] :color[#fff] <p>当然的啦！</p>
 
-:sprites[m500Mod/1/position] :remote[] :narrator[M500] :color[#fff] <p>只要我们两个在一起，就没有抓不到的猎物——</p>
+:sprites[m500Mod/1/position=0:250] :remote[] :narrator[M500] :color[#fff] <p>只要我们两个在一起，就没有抓不到的猎物——</p>
 
-:sprites[m500Mod/1/position] :remote[] :narrator[M500] :color[#fff] <p>我们可是最棒的组合了！</p>
+:sprites[m500Mod/1/position=0:250] :remote[] :narrator[M500] :color[#fff] <p>我们可是最棒的组合了！</p>
 
-:sprites[m500Mod/1/position] :remote[] :narrator[木销] :color[#fff] <p>嗷！</p>
+:sprites[m500Mod/1/position=0:250] :remote[] :narrator[木销] :color[#fff] <p>嗷！</p>
 
-:sprites[m500Mod/1/position] :remote[] :narrator[M500] :color[#fff] <p>好！我们走！木销！再去练一轮！</p>
+:sprites[m500Mod/1/position=0:250] :remote[] :narrator[M500] :color[#fff] <p>好！我们走！木销！再去练一轮！</p>
 
-:sprites[m500Mod/1/position] :remote[] :narrator[M500] :color[#fff] <p>这次我们一定会赢的！</p>
+:sprites[m500Mod/1/position=0:250] :remote[] :narrator[M500] :color[#fff] <p>这次我们一定会赢的！</p>
 
 :sprites[M590/0/] :remote[] :narrator[M590] :color[#fff] <p>等，等一下……</p>
 
@@ -249,4 +249,4 @@ extern.preloadResources("[\"/audio/bgm/GF_Daily_01_loop.m4a\", \"/images/backgro
 
 :sprites[M590/0/] :remote[] :narrator[M590] :color[#fff] <p>是吧，木销？</p>
 
-:classes[blank] :sprites[m500Mod/3/] :remote[] :narrator[木销] :color[#fff] <p>汪呜——</p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[m500Mod/3/] :remote[] :narrator[木销] :color[#fff] <p>汪呜——</p>

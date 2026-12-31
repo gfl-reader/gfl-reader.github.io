@@ -3,13 +3,13 @@ extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": 
 extern.preloadResources("[\"/images/background/black.png\", \"/audio/bgm/BGM_Empty.m4a\", \"/audio/bgm/GF_MAP13_1_BGM.m4a\", \"/audio/se/AVG_Strike_Loop.m4a\", \"/audio/se/AVG_20Winter_People_Panic.m4a\", \"/audio/se/Stop_AVG_loop.m4a\", \"/audio/se/Rope.m4a\", \"/audio/se/AVG_Strike_Single.m4a\", \"/audio/se/AVG_Explo_Distance.m4a\", \"/audio/se/AVG_tinnitus_0.m4a\", \"/images/background/2024ab_ware.png\", \"/audio/se/ClothingUp.m4a\", \"/audio/se/AVG_Car_Crash_1.m4a\", \"/audio/se/AVG_brake.m4a\", \"/audio/se/AVG_Car_Crash.m4a\", \"/audio/bgm/m_19summer_zombie_n.m4a\", \"/audio/se/AVG_Creep.m4a\", \"/audio/se/AVG_Broken_Glass.m4a\", \"/images/background/bg-ruinedcity.png\", \"/images/background/202412_hand_b.png\", \"/audio/se/Heartbeat.m4a\", \"/audio/bgm/BGM_ev2412_tranquility.m4a\", \"/audio/se/AirRaidWarning.m4a\", \"/audio/se/RunStep.m4a\", \"/images/background/202412_metro.png\", \"/audio/se/AVG_tele_connect.m4a\", \"/audio/se/AVG_Strike_Single_Loop.m4a\", \"/audio/se/AVG_lifttable.m4a\", \"/audio/se/AVG_2023Slow_Keyboard_Input.m4a\", \"/audio/se/AVG_tele_disconnect.m4a\"]")
 ```
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask1,10,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/GF_MAP13_1_BGM.m4a
 
@@ -71,13 +71,13 @@ extern.preloadResources("[\"/images/background/black.png\", \"/audio/bgm/BGM_Emp
 
 :se[] /audio/se/AVG_tinnitus_0.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Rumble...</p>
+:cg_delay[1] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Rumble...</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>It feels like a century has passed before the crashing dies down, and Nele's heartbeat begins to steady.</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2024ab_ware.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2024ab_ware.png
 
 :se[] /audio/se/ClothingUp.m4a
 
@@ -137,7 +137,7 @@ extern.preloadResources("[\"/images/background/black.png\", \"/audio/bgm/BGM_Emp
 
 :sprites[NPC-SCAR-H/0/] :remote[] :narrator[Amaris] :color[#fff] <p>If we run, we'll be exposed for no more than five minutes.</p>
 
-:audio[] /audio/bgm/BGM_Empty.m4a
+:new_shake[Shake] :audio[] /audio/bgm/BGM_Empty.m4a
 
 :se[] /audio/se/AVG_Strike_Single.m4a
 
@@ -149,11 +149,11 @@ extern.preloadResources("[\"/images/background/black.png\", \"/audio/bgm/BGM_Emp
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Bam-bam-bam!</p>
 
-:se[] /audio/se/AVG_brake.m4a
+:ctrl_shake[2,5,0,3] :se[] /audio/se/AVG_brake.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>A car, flaming and out of control, barrels straight toward the bakery—</p>
 
-:se[] /audio/se/AVG_Car_Crash.m4a
+:new_shake[Shake] :se[] /audio/se/AVG_Car_Crash.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Crash! </p>
 
@@ -205,7 +205,7 @@ extern.preloadResources("[\"/images/background/black.png\", \"/audio/bgm/BGM_Emp
 
 :sprites[NPC-SCAR-H/0/] :remote[] :narrator[Amaris] :color[#fff] <p>Got it.</p>
 
-:se[] /audio/se/AVG_Broken_Glass.m4a
+:new_shake[Shake] :se[] /audio/se/AVG_Broken_Glass.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Amaris climbs over to the passenger seat, carefully breaks the window, and steps out onto the street.</p>
 
@@ -213,15 +213,15 @@ extern.preloadResources("[\"/images/background/black.png\", \"/audio/bgm/BGM_Emp
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Nele follows, and together they lift the driver from the car with painstaking care.</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :classes[!blank fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/bg-ruinedcity.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/bg-ruinedcity.png
 
 :classes[!blank fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...</p>
 
@@ -273,13 +273,13 @@ extern.preloadResources("[\"/images/background/black.png\", \"/audio/bgm/BGM_Emp
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Nele stares at her blood-soaked hands in a daze.</p>
 
-:audio[] /audio/bgm/BGM_Empty.m4a
+:cg_effect[visual:white-in:0:1:1] :audio[] /audio/bgm/BGM_Empty.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:ctrl_shake[2,500000,0,2] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/202412_hand_b.png
+:cg_effect[visual:white-out:0:1:1] :background[] :classes[!night] /images/background/202412_hand_b.png
 
 :se[] /audio/se/Heartbeat.m4a
 
@@ -287,21 +287,21 @@ extern.preloadResources("[\"/images/background/black.png\", \"/audio/bgm/BGM_Emp
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The crimson on her skin seems alive. It quivers in her eyes.</p>
 
-:sprites[/0/] :remote[] :narrator[Laplace] :color[#fff] <p>What's the difference between a med student and a serial killer? </p>
+:cg_effect[narrator-mode] :sprites[/0/] :remote[] :narrator[Laplace] :color[#fff] <p>What's the difference between a med student and a serial killer? </p>
 
-:sprites[/0/] :remote[] :narrator[Laplace] :color[#fff] <p>Little girl, the answer is—there's no difference. </p>
+:cg_effect[narrator-mode] :sprites[/0/] :remote[] :narrator[Laplace] :color[#fff] <p>Little girl, the answer is—there's no difference. </p>
 
-:sprites[/0/] :remote[] :narrator[Laplace] :color[#fff] <p>The adrenaline and endorphins bring them the same joy.</p>
+:cg_effect[narrator-mode] :sprites[/0/] :remote[] :narrator[Laplace] :color[#fff] <p>The adrenaline and endorphins bring them the same joy.</p>
 
-:sprites[/0/] :remote[] :narrator[Laplace] :color[#fff] <p>...Knowledge is a curse. </p>
+:cg_effect[narrator-mode;visual:white-in:0:1:1] :sprites[/0/] :remote[] :narrator[Laplace] :color[#fff] <p>...Knowledge is a curse. </p>
 
-:sprites[/0/] :remote[] :narrator[Laplace] :color[#fff] <p>...Talent is a curse. </p>
+:cg_effect[narrator-mode] :sprites[/0/] :remote[] :narrator[Laplace] :color[#fff] <p>...Talent is a curse. </p>
 
-:sprites[/0/] :remote[] :narrator[Laplace] :color[#fff] <p>One day, you'll admit... what you inherited from me is what you've been pursuing your whole life...</p>
+:cg_effect[narrator-mode;box-gone-last] :sprites[/0/] :remote[] :narrator[Laplace] :color[#fff] <p>One day, you'll admit... what you inherited from me is what you've been pursuing your whole life...</p>
 
-:background[] :classes[!night] /images/background/bg-ruinedcity.png
+:ctrl_shake[2,1,0,2] :background[] :classes[!night] /images/background/bg-ruinedcity.png
 
-:sprites[/0/] :remote[] :narrator[Amaris] :color[#fff] <p>We can't deal with the body right now. Let's find his ID and try to find his family through the database.</p>
+:cg_effect[visual:white-out:0:1:1] :sprites[/0/] :remote[] :narrator[Amaris] :color[#fff] <p>We can't deal with the body right now. Let's find his ID and try to find his family through the database.</p>
 
 :sprites[/0/] :remote[] :narrator[Amaris] :color[#fff] <p>We probably can't reach them since comms are down, but we can send an email.</p>
 
@@ -333,17 +333,17 @@ extern.preloadResources("[\"/images/background/black.png\", \"/audio/bgm/BGM_Emp
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>She grips the dazed Nele by her arm and pulls her along toward the nearest metro station.</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/202412_metro.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/202412_metro.png
 
-:classes[!blank fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.5] :classes[!blank fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>As they hurry down the chaotic staircase, the clamor inside the station rushes at them like a swarm of vengeful spirits loosed from a seal. </p>
+:avg_anim[BlackMask1,1,0] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>As they hurry down the chaotic staircase, the clamor inside the station rushes at them like a swarm of vengeful spirits loosed from a seal. </p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>And yet, Nele is practically deaf to the hubbub.</p>
+:cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>And yet, Nele is practically deaf to the hubbub.</p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :classes[!blank memories fade-in] :sprites[/0/] :remote[] :narrator[Male Stranger] :color[#fff] <p><span style="color: #00CCFF">You Drecksau! Why don't you just die?!</span></p>
 
@@ -351,11 +351,11 @@ extern.preloadResources("[\"/images/background/black.png\", \"/audio/bgm/BGM_Emp
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[Female Stranger] :color[#fff] <p><span style="color: #00CCFF">Go to hell, you Miststück! It's because of you the refugees don't trust the government!</span></p>
 
-:se[] /audio/se/AVG_tele_connect.m4a
+:avg_anim[BlackMask1,1,0] :se[] /audio/se/AVG_tele_connect.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[Male Stranger] :color[#fff] <p><span style="color: #00CCFF">Are you a spy? Crawl back to your own country, Schlampe!</span></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[Male Stranger] :color[#fff] <p><span style="color: #00CCFF">Are you a spy? Crawl back to your own country, Schlampe!</span></p>
 
-:background[] :classes[!night] /images/background/202412_metro.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/202412_metro.png
 
 :classes[!blank !memories fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Dark emotions creep over her, clinging like ivy. </p>
 
@@ -371,9 +371,9 @@ extern.preloadResources("[\"/images/background/black.png\", \"/audio/bgm/BGM_Emp
 
 :sprites[NPC-SCAR-H/0/] :remote[] :narrator[Amaris] :color[#fff] <p>Nele! This way!</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:classes[!blank fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask2,1,0] :classes[!blank fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :se[] /audio/se/AVG_Creep.m4a
 
@@ -387,7 +387,7 @@ extern.preloadResources("[\"/images/background/black.png\", \"/audio/bgm/BGM_Emp
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Even in the jostling crowd, the blood on her hands and lab coat stand out.</p>
 
-:se[] /audio/se/AVG_Explo_Distance.m4a
+:ctrl_shake[2,3,0,3] :se[] /audio/se/AVG_Explo_Distance.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Boom! </p>
 
@@ -397,15 +397,15 @@ extern.preloadResources("[\"/images/background/black.png\", \"/audio/bgm/BGM_Emp
 
 :sprites[/0/] :remote[] :narrator[Childish Sobs] :color[#fff] <p>Uuuh... waaah...</p>
 
-:se[] /audio/se/AVG_Strike_Single_Loop.m4a
+:ctrl_shake[2,5,0,3] :se[] /audio/se/AVG_Strike_Single_Loop.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Boom! Boom!</p>
 
-:se[] /audio/se/Stop_AVG_loop.m4a
+:avg_anim[BlackMask2,1,0] :se[] /audio/se/Stop_AVG_loop.m4a
 
 :classes[fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The lights flicker with the tremor of the earth. Faces in panic flash bright, then dark...</p>
 
-:se[] /audio/se/AVG_lifttable.m4a
+:new_shake[Shake] :se[] /audio/se/AVG_lifttable.m4a
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Crack! Bam!</p>
 
@@ -515,11 +515,11 @@ extern.preloadResources("[\"/images/background/black.png\", \"/audio/bgm/BGM_Emp
 
 :sprites[NPC-Nele/5/] :remote[] :narrator[Nele] :color[#fff] <p>Got it...</p>
 
-:se[] /audio/se/RunStep.m4a
+:avg_anim[BlackPoint1,1,0] :se[] /audio/se/RunStep.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:classes[!blank fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.5] :avg_anim[BlackPoint2,1,0] :classes[!blank fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Amaris hurries off to find emergency rations. </p>
 
@@ -535,9 +535,9 @@ extern.preloadResources("[\"/images/background/black.png\", \"/audio/bgm/BGM_Emp
 
 :sprites[NPC-Nele/5/] :remote[] :narrator[Nele] :color[#fff] <p>This is the mark of sin...</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :classes[!blank fade-in] :sprites[/0/] :remote[] :narrator[Laplace] :color[#fff] <p>...Knowledge is a curse. </p>
 
@@ -557,11 +557,11 @@ extern.preloadResources("[\"/images/background/black.png\", \"/audio/bgm/BGM_Emp
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The urgent call tears her from her thoughts.</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/202412_metro.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/202412_metro.png
 
-:classes[!blank fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.3] :classes[!blank fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :classes[!fade-in] :sprites[NPC-Keven/12/通讯框] :remote[NPC-Keven/12] :narrator[J] :color[#fff] <p><span style="color: #00CCFF">Nele!</span> </p>
 
@@ -621,7 +621,7 @@ extern.preloadResources("[\"/images/background/black.png\", \"/audio/bgm/BGM_Emp
 
 :sprites[NPC-Nele/5/] :remote[] :narrator[Nele] :color[#fff] <p><span style="color: #A9A9A9">Will gloves... really solve the issue?</span></p>
 
-:sprites[NPC-People_Female/0/gradientshow] :remote[] :narrator[???] :color[#fff] <p>E-excuse me...</p>
+:sprites[NPC-People_Female/0/gradientshow=2] :remote[] :narrator[???] :color[#fff] <p>E-excuse me...</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>A timid voice interrupts Nele's musings again. </p>
 
@@ -655,6 +655,6 @@ extern.preloadResources("[\"/images/background/black.png\", \"/audio/bgm/BGM_Emp
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>But she lifts her head and gives her answer—</p>
 
-:sprites[NPC-Nele/7/] :remote[] :narrator[Nele] :color[#fff] <p>Yes. My hands are a bit dirty. Could you take a pair of medical gloves from my pocket for me?</p>
+:cg_delay[0.5] :sprites[NPC-Nele/7/] :remote[] :narrator[Nele] :color[#fff] <p>Yes. My hands are a bit dirty. Could you take a pair of medical gloves from my pocket for me?</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

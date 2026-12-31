@@ -3,17 +3,17 @@ extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": 
 extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/audio/se/Stop_AVG_loop.m4a\", \"/audio/bgm/GF_MAP11_BGM.m4a\", \"/audio/se/AVG_20Winter_People_Panic.m4a\", \"/images/background/2020white-1.png\", \"/audio/se/AVG_engine_speedup.m4a\", \"/images/background/2020white-2.png\", \"/audio/se/AVG_20Winter_Door_Car_Close.m4a\", \"/audio/se/AVG_brake.m4a\", \"/audio/se/AVG_AMB_Wind.m4a\", \"/audio/bgm/GF_21winter_avg_mahaline.m4a\", \"/audio/se/AVG_20Winter_Burnfire_Loop.m4a\", \"/images/background/2021summer_militaryairport.png\", \"/images/background/black.png\", \"/audio/se/AVG_Sword_Scope.m4a\", \"/audio/se/AVG_BaseDoor_Open.m4a\", \"/audio/bgm/m_avg_labyrinth.m4a\", \"/audio/se/Select.m4a\", \"/audio/se/AVG_21Winter_Open_Light.m4a\", \"/audio/bgm/BGM_Empty.m4a\", \"/audio/se/Gunfight.m4a\"]")
 ```
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask1,10,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:audio[] /audio/bgm/m_avg_labyrinth.m4a
+:avg_anim[BlackMask2,1,0] :audio[] /audio/bgm/m_avg_labyrinth.m4a
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>炼金术士选择了与同伴们都不相同的路线，乘上了一个独立的升降机。</p>
 
-:se[] /audio/se/AVG_BaseDoor_Open.m4a
+:cg_effect[sfx_drop:AVG_footsteps_cave] :se[] /audio/se/AVG_BaseDoor_Open.m4a
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>从升降机中走出，炼金术士来到了更高一层的地方，眼前却是彻底的一片漆黑。</p>
 
@@ -43,13 +43,13 @@ extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/audio/se/Stop_AVG_loop.m
 
 `branch = 0`
 
-:se[] /audio/se/AVG_AMB_Wind.m4a
+:avg_anim[BlackPoint1,1,0] :se[] /audio/se/AVG_AMB_Wind.m4a
 
 `branch == 0 or branch == 1` :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>在黑暗中摸索着，视野被完全剥夺的情况下，炼金术士选择了相信听觉。</p>
 
-`branch == 0 or branch == 1` :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>顺着有呼啸风声的方向，炼金术士缓慢地移动着——忽然，眼前的黑暗中骤然亮起一团强光。</p>
+:cg_effect[box-gone-last] `branch == 0 or branch == 1` :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>顺着有呼啸风声的方向，炼金术士缓慢地移动着——忽然，眼前的黑暗中骤然亮起一团强光。</p>
 
-:background[] :classes[!night] /images/background/2021summer_militaryairport.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/2021summer_militaryairport.png
 
 :audio[] /audio/bgm/GF_MAP11_BGM.m4a
 
@@ -93,9 +93,9 @@ extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/audio/se/Stop_AVG_loop.m
 
 `branch == 0 or branch == 1` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>而就在他准备离开的时候……</p>
 
-`branch == 0 or branch == 1` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[visual:white-out:0:1:1] `branch == 0 or branch == 1` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:se[] /audio/se/Explode.m4a
+:cg_effect[common_fx:CJ_fire:1] :se[] /audio/se/Explode.m4a
 
 `branch == 0 or branch == 1` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>轰——！！！</p>
 
@@ -109,7 +109,7 @@ extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/audio/se/Stop_AVG_loop.m
 
 `branch == 0 or branch == 1` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>唰……</p>
 
-`branch == 0 or branch == 1` :sprites[BOSS-5/0/shake] :remote[] :narrator[炼金术士] :color[#fff] <p>……！！</p>
+`branch == 0 or branch == 1` :sprites[BOSS-5/0/shake=0.1] :remote[] :narrator[炼金术士] :color[#fff] <p>……！！</p>
 
 :se[] /audio/se/AVG_20Winter_People_Panic.m4a
 
@@ -145,9 +145,9 @@ extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/audio/se/Stop_AVG_loop.m
 
 `branch == 0 or branch == 2` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>顺着有甜蜜花香的方向，炼金术士缓慢地移动着——忽然，眼前的黑暗中骤然亮起一团强光。</p>
 
-`branch == 0 or branch == 2` :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] `branch == 0 or branch == 2` :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2020white-1.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2020white-1.png
 
 :audio[] /audio/bgm/GF_21winter_avg_mahaline.m4a
 
@@ -181,7 +181,7 @@ extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/audio/se/Stop_AVG_loop.m
 
 `branch == 0 or branch == 2` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>男人挥了挥手，保镖便将少女塞进了车内。</p>
 
-`branch == 0 or branch == 2` :sprites[/0/] :remote[] :narrator[？？] :color[#fff] <p>父亲……鲁道夫！你不能！</p>
+:new_shake[Shake] `branch == 0 or branch == 2` :sprites[/0/] :remote[] :narrator[？？] :color[#fff] <p>父亲……鲁道夫！你不能！</p>
 
 :se[] /audio/se/AVG_engine_speedup.m4a
 
@@ -205,9 +205,9 @@ extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/audio/se/Stop_AVG_loop.m
 
 `branch == 0 or branch == 3` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>顺着有滚滚热浪的方向，炼金术士缓慢地移动着——忽然，眼前的黑暗中骤然亮起一团强光。</p>
 
-`branch == 0 or branch == 3` :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] `branch == 0 or branch == 3` :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2020white-2.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/2020white-2.png
 
 :audio[] /audio/bgm/m_avg_labyrinth.m4a
 
@@ -223,27 +223,27 @@ extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/audio/se/Stop_AVG_loop.m
 
 `branch == 0 or branch == 3` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>炼金术士走近桌子，试图拿起硕果仅存的几封，手却直接传了过去，只好就这样浏览起没有被遮挡的内容。</p>
 
-`branch == 0 or branch == 3` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……</p>
+:cg_effect[narrator-mode] `branch == 0 or branch == 3` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……</p>
 
 `branch == 0 or branch == 3` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>“圣杯”计划旨在探寻遗迹文明对人类本身造成的影响，尤其是****。</p>
 
-`branch == 0 or branch == 3` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>其主导人与主要研究人员，巴尔的摩的约翰霍普金斯大学教授**，经调查，因学术不端行为遭到美国遗迹署驱逐。</p>
+:cg_effect[narrator-mode] `branch == 0 or branch == 3` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>其主导人与主要研究人员，巴尔的摩的约翰霍普金斯大学教授**，经调查，因学术不端行为遭到美国遗迹署驱逐。</p>
 
-`branch == 0 or branch == 3` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>我认为她会成为我们的帮手。</p>
-
-`branch == 0 or branch == 3` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……</p>
-
-`branch == 0 or branch == 3` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>*****是遗迹科学研究的顶尖专家，她毫无疑问对我们的计划推动有着非凡的作用，应当不惜一切原则将其拉拢。</p>
-
-`branch == 0 or branch == 3` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>她现在还在新苏联，但不日便会抵达德国，那时便是我们的机会。</p>
+:cg_effect[narrator-mode] `branch == 0 or branch == 3` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>我认为她会成为我们的帮手。</p>
 
 `branch == 0 or branch == 3` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……</p>
 
-`branch == 0 or branch == 3` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>“‘海拉’的研究进程十分不顺利，截至目前没有成功案例，也许我对她的评价有些过高了。”</p>
+:cg_effect[narrator-mode] `branch == 0 or branch == 3` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>*****是遗迹科学研究的顶尖专家，她毫无疑问对我们的计划推动有着非凡的作用，应当不惜一切原则将其拉拢。</p>
+
+:cg_effect[narrator-mode] `branch == 0 or branch == 3` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>她现在还在新苏联，但不日便会抵达德国，那时便是我们的机会。</p>
 
 `branch == 0 or branch == 3` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……</p>
 
-`branch == 0 or branch == 3` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>“她是个疯子。”</p>
+:cg_effect[narrator-mode] `branch == 0 or branch == 3` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>“‘海拉’的研究进程十分不顺利，截至目前没有成功案例，也许我对她的评价有些过高了。”</p>
+
+`branch == 0 or branch == 3` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……</p>
+
+:cg_effect[narrator-mode] `branch == 0 or branch == 3` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>“她是个疯子。”</p>
 
 `branch == 0 or branch == 3` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……</p>
 
@@ -279,4 +279,4 @@ extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/audio/se/Stop_AVG_loop.m
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

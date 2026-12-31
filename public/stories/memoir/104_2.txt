@@ -3,13 +3,13 @@ extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": 
 extern.preloadResources("[\"/images/background/bg-dinnernoman.png\", \"/audio/bgm/BGM_Empty.m4a\", \"/images/background/bg-corridor.png\", \"/images/background/black.png\", \"/images/background/17xh-shootingrange.png\", \"/images/background/工厂背景avg.png\", \"/audio/bgm/BGM_Brain.m4a\", \"/audio/bgm/dorm.m4a\", \"/images/background/bg-dorm.png\", \"/audio/bgm/BGM_Truth.m4a\", \"/audio/bgm/GF_Emotional_Without_Chorus_loop.m4a\", \"/audio/se/AVG_20Winter_Door_Open.m4a\"]")
 ```
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask1,10,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/bg-corridor.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/bg-corridor.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Outside the lobby of the Griffin dormitory. </p>
 
@@ -31,9 +31,9 @@ extern.preloadResources("[\"/images/background/bg-dinnernoman.png\", \"/audio/bg
 
 :sprites[59type/0/] :remote[] :narrator[Type 59] :color[#fff] <p>I have a feeling she's caught wind about the cake.</p>
 
-:classes[blank] :sprites[PSG1/0/] :remote[] :narrator[Gr PSG-1] :color[#fff] <p>This is strange... Let's go inside.</p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[PSG1/0/] :remote[] :narrator[Gr PSG-1] :color[#fff] <p>This is strange... Let's go inside.</p>
 
-:background[] :classes[!night] /images/background/bg-dinnernoman.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/bg-dinnernoman.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
@@ -59,9 +59,9 @@ extern.preloadResources("[\"/images/background/bg-dinnernoman.png\", \"/audio/bg
 
 :sprites[G36Mod/0/|PSG1/0/] :remote[] :narrator[Gr G36] :color[#fff] <p>Also, there's something else that I wish to explain...</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/bg-dorm.png
+:avg_anim[BlackMask2,1,0] :cg_effect[frame-start] :background[] :classes[!night] /images/background/bg-dorm.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>In the Griffin dorms.</p>
 
@@ -109,11 +109,11 @@ extern.preloadResources("[\"/images/background/bg-dinnernoman.png\", \"/audio/bg
 
 :sprites[G36Mod/0/] :remote[] :narrator[Gr G36] :color[#fff] <p>What made you like this? I think we need to go to Kalina right now to get you checked up.</p>
 
-:audio[] /audio/bgm/BGM_Empty.m4a
+:avg_anim[BlackMask1,1,0] :cg_effect[frame-stop] :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/17xh-shootingrange.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/17xh-shootingrange.png
 
 :audio[] /audio/bgm/BGM_Truth.m4a
 
@@ -129,13 +129,13 @@ extern.preloadResources("[\"/images/background/bg-dinnernoman.png\", \"/audio/bg
 
 :classes[!fade-in] :sprites[NPC-Kalin/4/] :remote[] :narrator[Kalina] :color[#fff] <p>Huh? Your legs are...shaking?</p>
 
-:sprites[G36C/1/position] :remote[] :narrator[] :color[#fff] <p>Panting heavily, Gr G36c collapses on the training ground. This is a 100% to-scale simulation of the site where their mission will take place. The last 30 meters seems to be an insurmountable obstacle.</p>
+:sprites[G36C/1/position=0:100] :remote[] :narrator[] :color[#fff] <p>Panting heavily, Gr G36c collapses on the training ground. This is a 100% to-scale simulation of the site where their mission will take place. The last 30 meters seems to be an insurmountable obstacle.</p>
 
 :sprites[NPC-Kalin/4/] :remote[] :narrator[Kalina] :color[#fff] <p>Analyzing the second wave of the data stream... There are more of these infrared automated turrets than we thought... </p>
 
 :sprites[NPC-Kalin/4/] :remote[] :narrator[Kalina] :color[#fff] <p>I just cross-checked the simulation with the diagrams sent by the engineer again...</p>
 
-:sprites[G36C/1/position] :remote[] :narrator[Gr G36c] :color[#fff] <p>Is it...(pants)...the same conclusion?</p>
+:sprites[G36C/1/position=0:100] :remote[] :narrator[Gr G36c] :color[#fff] <p>Is it...(pants)...the same conclusion?</p>
 
 :sprites[NPC-Kalin/7/] :remote[] :narrator[Kalina] :color[#fff] <p>I'm afraid we really do have to run this gauntlet. But in your current condition...</p>
 
@@ -153,7 +153,7 @@ extern.preloadResources("[\"/images/background/bg-dinnernoman.png\", \"/audio/bg
 
 :sprites[MG3/1/|NPC-Kalin/4/] :remote[] :narrator[MG3] :color[#fff] <p>She can't go on anymore.</p>
 
-:sprites[MG3/1/|G36C/1/position] :remote[] :narrator[] :color[#fff] <p>No... I'll...keep trying. Let me try again!</p>
+:sprites[MG3/1/|G36C/1/position=0:100] :remote[] :narrator[] :color[#fff] <p>No... I'll...keep trying. Let me try again!</p>
 
 :sprites[MG3/1/|NPC-Kalin/3/] :remote[] :narrator[Kalina] :color[#fff] <p>If this is too strenuous... </p>
 
@@ -169,35 +169,35 @@ extern.preloadResources("[\"/images/background/bg-dinnernoman.png\", \"/audio/bg
 
 :sprites[MG3/1/|NPC-Kalin/2/] :remote[] :narrator[MG3] :color[#fff] <p>But if we can draw some of the fire from Miss G36c, even for just a short while, the operation will stand a much better chance of succeeding.</p>
 
-:sprites[MG3/1/|G36C/1/position] :remote[] :narrator[Gr G36c] :color[#fff] <p>I disagree... </p>
+:sprites[MG3/1/|G36C/1/position=0:100] :remote[] :narrator[Gr G36c] :color[#fff] <p>I disagree... </p>
 
-:sprites[MG3/1/|G36C/1/position] :remote[] :narrator[Gr G36c] :color[#fff] <p>I'm meant to be the one who gives everyone cover, how can we swap things around? </p>
+:sprites[MG3/1/|G36C/1/position=0:100] :remote[] :narrator[Gr G36c] :color[#fff] <p>I'm meant to be the one who gives everyone cover, how can we swap things around? </p>
 
-:sprites[MG3/1/|G36C/1/position] :remote[] :narrator[Gr G36c] :color[#fff] <p>If we did that, you would...</p>
+:sprites[MG3/1/|G36C/1/position=0:100] :remote[] :narrator[Gr G36c] :color[#fff] <p>If we did that, you would...</p>
 
-:sprites[MG3/1/|G36C/1/position] :remote[] :narrator[MG3] :color[#fff] <p>I know, but I'm afraid this is the best solution under the circumstances because you are our best chance of rescuing the hostage. </p>
+:sprites[MG3/1/|G36C/1/position=0:100] :remote[] :narrator[MG3] :color[#fff] <p>I know, but I'm afraid this is the best solution under the circumstances because you are our best chance of rescuing the hostage. </p>
 
-:sprites[MG3/1/|G36C/1/position] :remote[] :narrator[MG3] :color[#fff] <p>If we give you some cover, at least we can make sure you'll get through route C in one piece. </p>
+:sprites[MG3/1/|G36C/1/position=0:100] :remote[] :narrator[MG3] :color[#fff] <p>If we give you some cover, at least we can make sure you'll get through route C in one piece. </p>
 
-:sprites[MG3/1/|G36C/1/position] :remote[] :narrator[MG3] :color[#fff] <p>It's very risky, but that's my style, hahaha!</p>
+:sprites[MG3/1/|G36C/1/position=0:100] :remote[] :narrator[MG3] :color[#fff] <p>It's very risky, but that's my style, hahaha!</p>
 
-:sprites[MG3/1/|G36C/1/position] :remote[] :narrator[Gr G36c] :color[#fff] <p>MG3... PSG...</p>
+:sprites[MG3/1/|G36C/1/position=0:100] :remote[] :narrator[Gr G36c] :color[#fff] <p>MG3... PSG...</p>
 
-:sprites[PSG1/0/|G36C/1/position] :remote[] :narrator[Gr PSG-1] :color[#fff] <p>Forgive me for being blunt, this IS the most fail-safe way. </p>
+:sprites[PSG1/0/|G36C/1/position=0:100] :remote[] :narrator[Gr PSG-1] :color[#fff] <p>Forgive me for being blunt, this IS the most fail-safe way. </p>
 
-:sprites[PSG1/0/|G36C/1/position] :remote[] :narrator[Gr PSG-1] :color[#fff] <p>As Kalina also said, we would most probably have to play it by ear on this mission. What do you say, 59?</p>
+:sprites[PSG1/0/|G36C/1/position=0:100] :remote[] :narrator[Gr PSG-1] :color[#fff] <p>As Kalina also said, we would most probably have to play it by ear on this mission. What do you say, 59?</p>
 
 :sprites[PSG1/0/|59type/0/] :remote[] :narrator[Type 59] :color[#fff] <p>Kicking the hornet's nest? Sometimes it's just unavoidable~</p>
 
-:sprites[PSG1/0/|G36C/1/position] :remote[] :narrator[Gr G36c] :color[#fff] <p>...</p>
+:sprites[PSG1/0/|G36C/1/position=0:100] :remote[] :narrator[Gr G36c] :color[#fff] <p>...</p>
 
 :sprites[PSG1/0/|NPC-Kalin/3/] :remote[] :narrator[Kalina] :color[#fff] <p>G36c is very lucky to have teammates like you... </p>
 
 :sprites[PSG1/0/|NPC-Kalin/3/] :remote[] :narrator[Kalina] :color[#fff] <p>So how about it, G36c?</p>
 
-:sprites[G36C/1/position|NPC-Kalin/3/] :remote[] :narrator[Gr G36c] :color[#fff] <p>You've already made enough sacrifices for me, and I'll have to ask even more of you this time... </p>
+:sprites[G36C/1/position=0:100|NPC-Kalin/3/] :remote[] :narrator[Gr G36c] :color[#fff] <p>You've already made enough sacrifices for me, and I'll have to ask even more of you this time... </p>
 
-:sprites[G36C/1/position|NPC-Kalin/3/] :remote[] :narrator[Gr G36c] :color[#fff] <p>I'm...still not strong enough.</p>
+:sprites[G36C/1/position=0:100|NPC-Kalin/3/] :remote[] :narrator[Gr G36c] :color[#fff] <p>I'm...still not strong enough.</p>
 
 :sprites[PSG1/0/|NPC-Kalin/3/] :remote[] :narrator[Gr PSG-1] :color[#fff] <p>This is the best option we came up with for this operation, G36c. </p>
 
@@ -205,25 +205,25 @@ extern.preloadResources("[\"/images/background/bg-dinnernoman.png\", \"/audio/bg
 
 :sprites[PSG1/0/|NPC-Kalin/3/] :remote[] :narrator[Gr PSG-1] :color[#fff] <p>You stand a much better chance than we do, after all.</p>
 
-:sprites[G36C/1/position|MG3/1/] :remote[] :narrator[Gr G36c] :color[#fff] <p>Right... Uh... </p>
+:sprites[G36C/1/position=0:100|MG3/1/] :remote[] :narrator[Gr G36c] :color[#fff] <p>Right... Uh... </p>
 
-:sprites[G36C/1/position|MG3/1/] :remote[] :narrator[Gr G36c] :color[#fff] <p>I'll do my best...</p>
+:sprites[G36C/1/position=0:100|MG3/1/] :remote[] :narrator[Gr G36c] :color[#fff] <p>I'll do my best...</p>
 
-:sprites[G36C/1/position|NPC-Kalin/0/] :remote[] :narrator[Kalina] :color[#fff] <p>Since we've now reached a consensus... This is the action plan we'll adopt. </p>
+:sprites[G36C/1/position=0:100|NPC-Kalin/0/] :remote[] :narrator[Kalina] :color[#fff] <p>Since we've now reached a consensus... This is the action plan we'll adopt. </p>
 
-:sprites[G36C/1/position|NPC-Kalin/0/] :remote[] :narrator[Kalina] :color[#fff] <p>Bring all the protective gear you need... </p>
+:sprites[G36C/1/position=0:100|NPC-Kalin/0/] :remote[] :narrator[Kalina] :color[#fff] <p>Bring all the protective gear you need... </p>
 
-:sprites[G36C/1/position|NPC-Kalin/0/] :remote[] :narrator[Kalina] :color[#fff] <p>Turn in early today. I know it's been really tough.</p>
+:sprites[G36C/1/position=0:100|NPC-Kalin/0/] :remote[] :narrator[Kalina] :color[#fff] <p>Turn in early today. I know it's been really tough.</p>
 
-:sprites[G36C/1/position|MG3/1/] :remote[] :narrator[MG3] :color[#fff] <p>Good luck, Miss G36c!</p>
+:sprites[G36C/1/position=0:100|MG3/1/] :remote[] :narrator[MG3] :color[#fff] <p>Good luck, Miss G36c!</p>
 
 :sprites[PSG1/0/|MG3/1/] :remote[] :narrator[Gr PSG-1] :color[#fff] <p>We'll be waiting for your safe return.</p>
 
 :sprites[PSG1/0/|59type/0/] :remote[] :narrator[Type 59] :color[#fff] <p>We're counting on you, Miss G36c!</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/bg-corridor.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/bg-corridor.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
@@ -249,9 +249,9 @@ extern.preloadResources("[\"/images/background/bg-dinnernoman.png\", \"/audio/bg
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Gr G36 looks into her sister's eyes and can seemingly detect the conflict riling in her neural cloud. She waves a hand in front of those empty eyes, but Gr G36c does not react in the slightest...</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/工厂背景avg.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/工厂背景avg.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>In the Factory.</p>
 
@@ -281,4 +281,4 @@ extern.preloadResources("[\"/images/background/bg-dinnernoman.png\", \"/audio/bg
 
 :sprites[NPC-Kalin/4/|NPC-Soldier/0/通讯框] :remote[NPC-Soldier/0] :narrator[Kalina] :color[#fff] <p>I'll have to scan the storage disc to retrieve the data. Thank you.</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

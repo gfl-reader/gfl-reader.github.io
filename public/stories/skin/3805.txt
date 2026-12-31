@@ -3,13 +3,13 @@ extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": 
 extern.preloadResources("[\"/audio/bgm/m_avg_labyrinth.m4a\", \"/audio/bgm/BGM_Empty.m4a\", \"/images/background/black.png\", \"/audio/bgm/BGM_Room.m4a\", \"/audio/se/Runstep.m4a\", \"/audio/se/AVG_whitenoise.m4a\", \"/images/background/bg-dorm.png\", \"/audio/bgm/GF_Daily_01_loop.m4a\", \"/audio/bgm/BGM_Danger.m4a\", \"/images/background/单挑.png\"]")
 ```
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask1,10,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0;BlackMask1,1,0] :background[] :classes[!night] /images/background/black.png
 
 :classes[blank fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Darkness. Crushing darkness.</p>
 
@@ -23,29 +23,29 @@ extern.preloadResources("[\"/audio/bgm/m_avg_labyrinth.m4a\", \"/audio/bgm/BGM_E
 
 :classes[blank fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...</p>
 
-:classes[blank fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>"Good morning, O Chosen One."</p>
+:cg_effect[box-gone-last] :classes[blank fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>"Good morning, O Chosen One."</p>
 
 :background[] :classes[!night] /images/background/bg-dorm.png
 
 :audio[] /audio/bgm/GF_Daily_01_loop.m4a
 
-:classes[!fade-in] :sprites[KSVK/0/] :remote[] :narrator[KSVK] :color[#fff] <p>It seems my slumber has persisted too long. How far has the world turned?</p>
+:cg_effect[eye-open] :classes[!fade-in] :sprites[KSVK/0/] :remote[] :narrator[KSVK] :color[#fff] <p>It seems my slumber has persisted too long. How far has the world turned?</p>
 
 :classes[!fade-in] :sprites[KSVK/0/] :remote[] :narrator[KSVK] :color[#fff] <p>I thought I had engraved the phantasms I just saw into my mind, but they faded and scattered with the opening of my eyes. Is this the nature of dreams, or are memories as ephemeral as smoke... </p>
 
 :classes[!fade-in] :sprites[KSVK/0/] :remote[] :narrator[KSVK] :color[#fff] <p>In that case, tell me, oh Chronicler. What time is it now?</p>
 
-:sprites[FairyTaunt/0/position|KSVK/0/] :remote[] :narrator[Alarm Clock] :color[#fff] <p>Ding dong— I have been summoned by the great Lady KSVK! The time now is 19:03 pm!</p>
+:sprites[FairyTaunt/0/position=0:200|KSVK/0/] :remote[] :narrator[Alarm Clock] :color[#fff] <p>Ding dong— I have been summoned by the great Lady KSVK! The time now is 19:03 pm!</p>
 
-:sprites[FairyTaunt/0/position|KSVK/0/] :remote[] :narrator[KSVK] :color[#fff] <p>...I have tarried far longer than I expected. I must move now for the sake of the destined gathering. </p>
+:sprites[FairyTaunt/0/position=0:200|KSVK/0/] :remote[] :narrator[KSVK] :color[#fff] <p>...I have tarried far longer than I expected. I must move now for the sake of the destined gathering. </p>
 
-:sprites[FairyTaunt/0/position|KSVK/0/] :remote[] :narrator[KSVK] :color[#fff] <p>I will face the oncoming storm in perfect form.</p>
+:sprites[FairyTaunt/0/position=0:200|KSVK/0/] :remote[] :narrator[KSVK] :color[#fff] <p>I will face the oncoming storm in perfect form.</p>
 
-:sprites[FairyTaunt/0/position|KSVK/0/] :remote[] :narrator[Alarm Clock] :color[#fff] <p>Go go, Lady KSVK, go!</p>
+:sprites[FairyTaunt/0/position=0:200|KSVK/0/] :remote[] :narrator[Alarm Clock] :color[#fff] <p>Go go, Lady KSVK, go!</p>
 
-:sprites[FairyTaunt/0/position|KSVK/0/] :remote[] :narrator[QBU-88] :color[#fff] <p>Are you awake yet, KSVK?!</p>
+:avg_anim[Shake,1,0] :sprites[FairyTaunt/0/position=0:200|KSVK/0/] :remote[] :narrator[QBU-88] :color[#fff] <p>Are you awake yet, KSVK?!</p>
 
-:sprites[FairyTaunt/0/position|KSVK/0/] :remote[] :narrator[QBU-88] :color[#fff] <p>Hurry and open up if you are, I've been waiting a long time for you!</p>
+:sprites[FairyTaunt/0/position=0:200|KSVK/0/] :remote[] :narrator[QBU-88] :color[#fff] <p>Hurry and open up if you are, I've been waiting a long time for you!</p>
 
 :sprites[KSVK/0/] :remote[] :narrator[KSVK] :color[#fff] <p>The aperture never bars those who wish to enter. If you draw near with the purpose to visit, then...</p>
 
@@ -87,7 +87,7 @@ extern.preloadResources("[\"/audio/bgm/m_avg_labyrinth.m4a\", \"/audio/bgm/BGM_E
 
 :sprites[QBU88/0/|KSVK/5/] :remote[] :narrator[KSVK] :color[#fff] <p>And my internal clock states that today is Halloween.</p>
 
-:sprites[FairyTaunt/0/position|KSVK/5/] :remote[] :narrator[Alarm Clock] :color[#fff] <p>Lady KSVK! Lady KSVK! Halloween was yesterday!</p>
+:sprites[FairyTaunt/0/position=0:200|KSVK/5/] :remote[] :narrator[Alarm Clock] :color[#fff] <p>Lady KSVK! Lady KSVK! Halloween was yesterday!</p>
 
 :sprites[QBU88/0/|KSVK/5/] :remote[] :narrator[QBU-88] :color[#fff] <p>See, even your...what is that, anyway? An abandoned Fairy?</p>
 
@@ -103,9 +103,9 @@ extern.preloadResources("[\"/audio/bgm/m_avg_labyrinth.m4a\", \"/audio/bgm/BGM_E
 
 :sprites[QBU88/0/|KSVK/5/] :remote[] :narrator[KSVK] :color[#fff] <p>From unclear transmission do errors spring, QBU-88.</p>
 
-:classes[blank] :sprites[QBU88/0/|KSVK/5/] :remote[] :narrator[QBU-88] :color[#fff] <p>...Fine, I'll explain everything to you, but you'd better listen! And let me get this out of the way first, I'm not sure about the rest.</p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[QBU88/0/|KSVK/5/] :remote[] :narrator[QBU-88] :color[#fff] <p>...Fine, I'll explain everything to you, but you'd better listen! And let me get this out of the way first, I'm not sure about the rest.</p>
 
-:background[] :classes[!night] /images/background/bg-dorm.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/bg-dorm.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>KSVK listens to QBU-88's narration as she gets dressed.</p>
 
@@ -135,9 +135,9 @@ extern.preloadResources("[\"/audio/bgm/m_avg_labyrinth.m4a\", \"/audio/bgm/BGM_E
 
 :sprites[QBU88/0/shake|KSVK/0/] :remote[] :narrator[QBU-88] :color[#fff] <p>P-perhaps? This is starting to sound like a ghost story, but Halloween's over, isn't it?</p>
 
-:classes[blank] :sprites[QBU88/0/|KSVK/0/] :remote[] :narrator[KSVK] :color[#fff] <p>Though we stand in light, the truth is hidden in the mists, is it... Let me check her records.</p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[QBU88/0/|KSVK/0/] :remote[] :narrator[KSVK] :color[#fff] <p>Though we stand in light, the truth is hidden in the mists, is it... Let me check her records.</p>
 
-:classes[fade-in memories !blank] :sprites[NPC-Kalin/0/] :remote[] :narrator[Kalina] :color[#fff] <p>This is it! Thank you, Welrod. We couldn't have brought KSVK here without you. Thanks!</p>
+:avg_anim[BlackMask2,1,0] :classes[fade-in memories !blank] :sprites[NPC-Kalin/0/] :remote[] :narrator[Kalina] :color[#fff] <p>This is it! Thank you, Welrod. We couldn't have brought KSVK here without you. Thanks!</p>
 
 :classes[!fade-in] :sprites[Welrod/4/speaker|NPC-Kalin/0/] :remote[] :narrator[] :color[#fff] <p>It is simply what I should have done.</p>
 
@@ -155,37 +155,37 @@ extern.preloadResources("[\"/audio/bgm/m_avg_labyrinth.m4a\", \"/audio/bgm/BGM_E
 
 :sprites[KSVK/4/] :remote[] :narrator[KSVK?] :color[#fff] <p>In any case, let's give the control systems a try.</p>
 
-:sprites[KSVK/4/|FairyTaunt/0/position] :remote[] :narrator[Alarm Clock] :color[#fff] <p>Good morning, my lady! Happy Halloween!</p>
+:sprites[KSVK/4/|FairyTaunt/0/position=0:200] :remote[] :narrator[Alarm Clock] :color[#fff] <p>Good morning, my lady! Happy Halloween!</p>
 
-:sprites[KSVK/4/|FairyTaunt/0/position] :remote[] :narrator[KSVK] :color[#fff] <p>What is this...a drone? It's even less sophisticated than a Dinergate... Oh, Halloween, is it? </p>
+:sprites[KSVK/4/|FairyTaunt/0/position=0:200] :remote[] :narrator[KSVK] :color[#fff] <p>What is this...a drone? It's even less sophisticated than a Dinergate... Oh, Halloween, is it? </p>
 
-:sprites[KSVK/4/|FairyTaunt/0/position] :remote[] :narrator[KSVK] :color[#fff] <p>So Griffin celebrates such an event...</p>
+:sprites[KSVK/4/|FairyTaunt/0/position=0:200] :remote[] :narrator[KSVK] :color[#fff] <p>So Griffin celebrates such an event...</p>
 
-:sprites[KSVK/4/|FairyTaunt/0/position] :remote[] :narrator[Alarm Clock] :color[#fff] <p>I was recovered and rebuilt into an alarm clock! Celebrate! Celebrate! Your clothes are ready, you must celebrate!</p>
+:sprites[KSVK/4/|FairyTaunt/0/position=0:200] :remote[] :narrator[Alarm Clock] :color[#fff] <p>I was recovered and rebuilt into an alarm clock! Celebrate! Celebrate! Your clothes are ready, you must celebrate!</p>
 
-:sprites[KSVK/4/|FairyTaunt/0/position] :remote[] :narrator[KSVK?] :color[#fff] <p>And there are even specially prepared clothes... </p>
+:sprites[KSVK/4/|FairyTaunt/0/position=0:200] :remote[] :narrator[KSVK?] :color[#fff] <p>And there are even specially prepared clothes... </p>
 
-:sprites[KSVK/4/|FairyTaunt/0/position] :remote[] :narrator[KSVK?] :color[#fff] <p>Hey, what's going on tonight?</p>
+:sprites[KSVK/4/|FairyTaunt/0/position=0:200] :remote[] :narrator[KSVK?] :color[#fff] <p>Hey, what's going on tonight?</p>
 
-:sprites[KSVK/4/|FairyTaunt/0/position] :remote[] :narrator[Alarm Clock] :color[#fff] <p>The Test of Courage! You're the host; you're going to heat things up!</p>
+:sprites[KSVK/4/|FairyTaunt/0/position=0:200] :remote[] :narrator[Alarm Clock] :color[#fff] <p>The Test of Courage! You're the host; you're going to heat things up!</p>
 
-:sprites[KSVK/4/|FairyTaunt/0/position] :remote[] :narrator[KSVK?] :color[#fff] <p>Heat things up...an excellent idea. </p>
+:sprites[KSVK/4/|FairyTaunt/0/position=0:200] :remote[] :narrator[KSVK?] :color[#fff] <p>Heat things up...an excellent idea. </p>
 
-:sprites[KSVK/4/|FairyTaunt/0/position] :remote[] :narrator[KSVK?] :color[#fff] <p>I'll set the place on fire with this body, then. It'll be a grand fireworks display.</p>
+:sprites[KSVK/4/|FairyTaunt/0/position=0:200] :remote[] :narrator[KSVK?] :color[#fff] <p>I'll set the place on fire with this body, then. It'll be a grand fireworks display.</p>
 
-:sprites[KSVK/4/|FairyTaunt/0/position] :remote[] :narrator[KSVK?] :color[#fff] <p>...Hm?</p>
+:sprites[KSVK/4/|FairyTaunt/0/position=0:200] :remote[] :narrator[KSVK?] :color[#fff] <p>...Hm?</p>
 
-:sprites[KSVK/4/|FairyTaunt/0/position] :remote[] :narrator[KSVK?] :color[#fff] <p>So this body has a shred of self-awareness despite being a Dummy? It has a will that's resisting me. How interesting.</p>
+:sprites[KSVK/4/|FairyTaunt/0/position=0:200] :remote[] :narrator[KSVK?] :color[#fff] <p>So this body has a shred of self-awareness despite being a Dummy? It has a will that's resisting me. How interesting.</p>
 
-:sprites[KSVK/4/|FairyTaunt/0/position] :remote[] :narrator[Alarm Clock] :color[#fff] <p>Danger, fire! Danger, fire!</p>
+:sprites[KSVK/4/|FairyTaunt/0/position=0:200] :remote[] :narrator[Alarm Clock] :color[#fff] <p>Danger, fire! Danger, fire!</p>
 
-:classes[blank] :sprites[KSVK/4/|FairyTaunt/0/position] :remote[] :narrator[KSVK?] :color[#fff] <p>Now then, let's try something else.</p>
+:avg_anim[BlackMask1,1,0] :classes[blank] :sprites[KSVK/4/|FairyTaunt/0/position=0:200] :remote[] :narrator[KSVK?] :color[#fff] <p>Now then, let's try something else.</p>
 
-:classes[blank] :sprites[KSVK/4/|FairyTaunt/0/position] :remote[] :narrator[KSVK?] :color[#fff] <p>You gave me a hard time, so don't expect to get off easily.</p>
+:classes[blank] :sprites[KSVK/4/|FairyTaunt/0/position=0:200] :remote[] :narrator[KSVK?] :color[#fff] <p>You gave me a hard time, so don't expect to get off easily.</p>
 
-:classes[blank] :sprites[KSVK/4/|FairyTaunt/0/position] :remote[] :narrator[KSVK?] :color[#fff] <p>Let's have a look at the data in your main unit...</p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[KSVK/4/|FairyTaunt/0/position=0:200] :remote[] :narrator[KSVK?] :color[#fff] <p>Let's have a look at the data in your main unit...</p>
 
-:background[] :classes[!night] /images/background/单挑.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/单挑.png
 
 :classes[fade-in memories !blank] :sprites[KSVK/4/] :remote[] :narrator[] :color[#fff] <p>The transmission goes through.</p>
 
@@ -197,17 +197,17 @@ extern.preloadResources("[\"/audio/bgm/m_avg_labyrinth.m4a\", \"/audio/bgm/BGM_E
 
 :sprites[KSVK/4/|QBU88/0/] :remote[QBU88/0] :narrator[KSVK?] :color[#fff] <p>A 20%-off discount coupon.</p>
 
-:sprites[KSVK/4/|QBU88/0/] :remote[QBU88/0] :narrator[QBU-88] :color[#fff] <p><span style="color: #00CCFF">Say whaaaaaaat?!</span></p>
+:avg_anim[Shake,1,0] :sprites[KSVK/4/|QBU88/0/] :remote[QBU88/0] :narrator[QBU-88] :color[#fff] <p><span style="color: #00CCFF">Say whaaaaaaat?!</span></p>
 
 :sprites[KSVK/4/|QBU88/0/] :remote[QBU88/0] :narrator[KSVK?] :color[#fff] <p>Those who never give anything will never receive anything. There is no escaping this principle during tonight's activities.</p>
 
 :sprites[KSVK/4/|QBU88/0/] :remote[QBU88/0] :narrator[KSVK?] :color[#fff] <p>Among the prizes which this year's organizers have furnished is a 20%-off discount coupon, valid at all supermarkets.</p>
 
-:classes[blank] :sprites[KSVK/4/] :remote[] :narrator[] :color[#fff] <p>The camera moves again, and the point of view leaves the dorm area. </p>
+:avg_anim[BlackMask1,1,0] :classes[blank] :sprites[KSVK/4/] :remote[] :narrator[] :color[#fff] <p>The camera moves again, and the point of view leaves the dorm area. </p>
 
-:classes[blank] :sprites[KSVK/4/] :remote[] :narrator[] :color[#fff] <p> ...</p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[KSVK/4/] :remote[] :narrator[] :color[#fff] <p> ...</p>
 
-:background[] :classes[!night] /images/background/bg-dorm.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/bg-dorm.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
@@ -289,15 +289,15 @@ extern.preloadResources("[\"/audio/bgm/m_avg_labyrinth.m4a\", \"/audio/bgm/BGM_E
 
 :sprites[KSVK/0/] :remote[] :narrator[] :color[#fff] <p>The Dummy that the two Dolls were messing with suddenly raises its head and flashes a twisted smile at them.</p>
 
-:classes[blank] :sprites[KSVK/4/] :remote[] :narrator[KSVK?] :color[#fff] <p><span style="color: #FF0000">That was me just now.</span></p>
+:avg_anim[BlackMask1,1,0] :classes[blank] :sprites[KSVK/4/] :remote[] :narrator[KSVK?] :color[#fff] <p><span style="color: #FF0000">That was me just now.</span></p>
 
 :classes[blank] :sprites[KSVK/4/] :remote[] :narrator[KSVK?] :color[#fff] <p><span style="color: #FF0000">Thanks to your loss of consciousness, I was finally able to free myself.</span></p>
 
 :classes[blank] :sprites[KSVK/4/] :remote[] :narrator[KSVK?] :color[#fff] <p><span style="color: #FF0000">And now, it is time! </span></p>
 
-:classes[blank] :sprites[KSVK/4/] :remote[] :narrator[KSVK?] :color[#fff] <p><span style="color: #FF0000">Come! Give me back everything you took from me!</span></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[KSVK/4/] :remote[] :narrator[KSVK?] :color[#fff] <p><span style="color: #FF0000">Come! Give me back everything you took from me!</span></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
@@ -311,6 +311,6 @@ extern.preloadResources("[\"/audio/bgm/m_avg_labyrinth.m4a\", \"/audio/bgm/BGM_E
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...</p>
 
-:classes[blank fade-in !blank] :sprites[/0/] :remote[] :narrator[Alchemist's Voice] :color[#fff] <p><span style="color: #FF0000">How was that? Did you like my gift?</span></p>
+:avg_anim[BlackMask2,1,0;BlackMask1,1,0] :classes[blank fade-in !blank] :sprites[/0/] :remote[] :narrator[Alchemist's Voice] :color[#fff] <p><span style="color: #FF0000">How was that? Did you like my gift?</span></p>
 
-:classes[blank fade-in !blank] :sprites[/0/] :remote[] :narrator[Alchemist's Voice] :color[#fff] <p><span style="color: #FF0000">Happy Halloween, you worthless Griffin Dolls.</span></p>
+:cg_effect[box-gone-last] :classes[blank fade-in !blank] :sprites[/0/] :remote[] :narrator[Alchemist's Voice] :color[#fff] <p><span style="color: #FF0000">Happy Halloween, you worthless Griffin Dolls.</span></p>

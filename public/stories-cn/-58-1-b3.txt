@@ -3,17 +3,17 @@ extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": 
 extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/images/background/2023slow_destroyportrait_c.png\", \"/audio/se/AVG_Cloak_Whoosh.m4a\", \"/images/background/2023slow_destroyportrait_a.png\", \"/images/background/2022winter_redareab.png\", \"/audio/se/Rope.m4a\", \"/audio/bgm/GF_21winter_avg_betray.m4a\", \"/audio/bgm/BGM_23S_Crossroads_Warrior.m4a\", \"/audio/bgm/BGM_23S_War_Sacrifice.m4a\", \"/audio/se/ClothingUp.m4a\", \"/images/background/bg-burncity.png\", \"/audio/se/AVG_21Winter_Error.m4a\", \"/audio/se/AVG_weapon_reload.m4a\", \"/audio/se/AVG_tele_connect.m4a\", \"/audio/se/AVG_Punch_Hit.m4a\", \"/audio/se/AVG_Creep.m4a\", \"/audio/se/AVG_Explosion.m4a\", \"/audio/bgm/BGM_23SF_zonghe_1.m4a\", \"/audio/se/Battlefield.m4a\", \"/audio/se/RunStep.m4a\", \"/audio/se/AVG_Team_Running.m4a\", \"/audio/se/AVG_20Winter_Burnfire_Loop.m4a\", \"/audio/se/AVG_XXS_kick.m4a\", \"/images/background/black.png\", \"/images/background/2023slow_destroyportrait_b.png\", \"/audio/bgm/GF_2022_Summer_Battle_3.m4a\", \"/audio/se/AVG_Camera_Focus.m4a\", \"/audio/se/AVG_Combat_Hits.m4a\", \"/images/background/17xh-networld.png\", \"/audio/se/AVG_Power_Down.m4a\", \"/images/background/cg4n.png\", \"/audio/se/AVG_Pause.m4a\", \"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/se/AVG_wind_grass.m4a\", \"/audio/se/AVG_Punch.m4a\", \"/audio/se/AVG_Jet_Passby.m4a\", \"/audio/bgm/BGM_Empty.m4a\", \"/images/background/fullwhite.png\", \"/audio/bgm/2023_springact_tower_battle.m4a\", \"/audio/se/AVG_whitenoise.m4a\", \"/audio/se/Heartbeat.m4a\"]")
 ```
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask1,10,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/bg-burncity.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/bg-burncity.png
 
 :audio[] /audio/bgm/2023_springact_tower_battle.m4a
 
-:se[] /audio/se/Battlefield.m4a
+:cg_effect[sfx_drop:Gunfight] :se[] /audio/se/Battlefield.m4a
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>红区外围，三排临时指挥点。</p>
 
@@ -21,21 +21,21 @@ extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/images/background/2023sl
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>坑地里留下了三辆被击毁的运输车，冒着滚滚黑烟。</p>
 
-:classes[!fade-in] :sprites[NPC-Pan/0/position] :remote[] :narrator[二班长 潘] :color[#fff] <p>我们居然真的拦住了美军？以这样的战绩？</p>
+:classes[!fade-in] :sprites[NPC-Pan/0/position=0:60] :remote[] :narrator[二班长 潘] :color[#fff] <p>我们居然真的拦住了美军？以这样的战绩？</p>
 
-:classes[!fade-in] :sprites[NPC-Pan/0/position] :remote[] :narrator[二班长 潘] :color[#fff] <p>我得作一首长诗，好好记录下来！</p>
+:classes[!fade-in] :sprites[NPC-Pan/0/position=0:60] :remote[] :narrator[二班长 潘] :color[#fff] <p>我得作一首长诗，好好记录下来！</p>
 
 :sprites[NPC-Ange/28/] :remote[] :narrator[安娜] :color[#fff] <p>作战不难，以后我会一点点教给你们。</p>
 
-:sprites[NPC-Pan/0/position] :remote[] :narrator[二班长 潘] :color[#fff] <p>排长，你真厉害！从今天起我全听你的！</p>
+:sprites[NPC-Pan/0/position=0:60] :remote[] :narrator[二班长 潘] :color[#fff] <p>排长，你真厉害！从今天起我全听你的！</p>
 
 :sprites[NPC-Ange/28/] :remote[] :narrator[安娜] :color[#fff] <p>各班组原地休整五分钟，等待上级的指令。</p>
 
-:sprites[NPC-Pan/0/position] :remote[] :narrator[二班长 潘] :color[#fff] <p>是！</p>
+:sprites[NPC-Pan/0/position=0:60] :remote[] :narrator[二班长 潘] :color[#fff] <p>是！</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>咻咻咻——有什么东西接连破空飞来，射向三排的阵地。</p>
 
-:se[] /audio/se/AVG_Explosion.m4a
+:new_shake[Shake] :se[] /audio/se/AVG_Explosion.m4a
 
 :sprites[NPC-Ange/29/] :remote[] :narrator[安娜] :color[#fff] <p><span style="font-size: 1.0em">趴下！！！</span></p>
 
@@ -45,9 +45,9 @@ extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/images/background/2023sl
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>安娜拽着最近的亚历山大就地扑倒，几乎同时，一股强力的冲击波让她接连翻滚。</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
@@ -55,9 +55,9 @@ extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/images/background/2023sl
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>仿佛有人在喊着什么，安娜看到一个熟悉的身影，然后，沉入黑暗……</p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2023slow_destroyportrait_c.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2023slow_destroyportrait_c.png
 
 :classes[fade-in memories !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>指挥学院。</p>
 
@@ -79,7 +79,7 @@ extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/images/background/2023sl
 
 :sprites[NPC-Ange/24/] :remote[] :narrator[安娜] :color[#fff] <p><span style="font-size: 1.0em">你们干什么？！</span></p>
 
-:se[] /audio/se/AVG_XXS_kick.m4a
+:new_shake[Shake] :se[] /audio/se/AVG_XXS_kick.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>安娜一个箭步冲上来，恶狠狠推开二人！</p>
 
@@ -87,13 +87,13 @@ extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/images/background/2023sl
 
 :sprites[NPC-Ange/24/] :remote[] :narrator[安娜] :color[#fff] <p><span style="font-size: 1.0em">混蛋！！！</span></p>
 
-:se[] /audio/se/AVG_Punch_Hit.m4a
+:new_shake[Shake] :se[] /audio/se/AVG_Punch_Hit.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>安娜一拳捣在对方脸上！</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>男学员懵了一下，随即还手，三人厮打在一起。</p>
 
-:se[] /audio/se/AVG_Combat_Hits.m4a
+:ctrl_shake[2,3,0.1,5] :se[] /audio/se/AVG_Combat_Hits.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>安娜拼着挨了几下，将两名男学员打得抱头闪躲，她双目喷火瞪着对方。</p>
 
@@ -117,9 +117,9 @@ extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/images/background/2023sl
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>走廊尽头的教官拉姆赞静静站在原地，目沉如水。</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2023slow_destroyportrait_a.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/2023slow_destroyportrait_a.png
 
 :se[] /audio/se/ClothingUp.m4a
 
@@ -135,11 +135,11 @@ extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/images/background/2023sl
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>安娜抬腿就走。</p>
 
-:se[] /audio/se/ClothingUp.m4a
+:avg_anim[BlackPoint1,1,0] :se[] /audio/se/ClothingUp.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2023slow_destroyportrait_b.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/2023slow_destroyportrait_b.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[拉姆赞] :color[#fff] <p>站住。</p>
 
@@ -201,9 +201,9 @@ extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/images/background/2023sl
 
 :sprites[/0/] :remote[] :narrator[安娜] :color[#fff] <p>……！！</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :se[] /audio/se/Heartbeat.m4a
 
@@ -211,19 +211,19 @@ extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/images/background/2023sl
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :background[] :classes[!night] /images/background/bg-burncity.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:se[] /audio/se/AVG_Creep.m4a
+:cg_effect[sfx_drop:AVG_Tinnitus] :se[] /audio/se/AVG_Creep.m4a
 
-:classes[!blank !memories] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>安娜感觉到自己被拖着行进，头晕得像灌了整瓶伏特加。</p>
+:cg_effect[eye-open] :classes[!blank !memories] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>安娜感觉到自己被拖着行进，头晕得像灌了整瓶伏特加。</p>
 
 :audio[] /audio/bgm/BGM_23S_War_Sacrifice.m4a
 
-:sprites[NPC-Alexander/0/position] :remote[] :narrator[亚历山大] :color[#fff] <p><span style="font-size: 1.0em">排长？排长！</span></p>
+:sprites[NPC-Alexander/0/position=0:60] :remote[] :narrator[亚历山大] :color[#fff] <p><span style="font-size: 1.0em">排长？排长！</span></p>
 
 :sprites[NPC-Ange/29/] :remote[] :narrator[安娜] :color[#fff] <p>你……想晃死我……升职？</p>
 
@@ -233,7 +233,7 @@ extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/images/background/2023sl
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>亚历山大没好气地松开安娜，递上一个标有“葡萄糖”的透明软包。</p>
 
-:sprites[NPC-Alexander/0/position] :remote[] :narrator[亚历山大] :color[#fff] <p>喝吧。</p>
+:sprites[NPC-Alexander/0/position=0:60] :remote[] :narrator[亚历山大] :color[#fff] <p>喝吧。</p>
 
 :se[] /audio/se/Rope.m4a
 
@@ -245,21 +245,21 @@ extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/images/background/2023sl
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>维克多和一名战士背靠背坐着，摆弄着手上的通讯仪器。</p>
 
-:sprites[NPC-Alexander/0/position] :remote[] :narrator[亚历山大] :color[#fff] <p>拉姆赞上尉到了，他带着人形部队组织救援。</p>
+:sprites[NPC-Alexander/0/position=0:60] :remote[] :narrator[亚历山大] :color[#fff] <p>拉姆赞上尉到了，他带着人形部队组织救援。</p>
 
-:sprites[NPC-Alexander/0/position] :remote[] :narrator[亚历山大] :color[#fff] <p>你看那个医护人形，真漂亮，要是潘看见了，肯定会上去套近乎……</p>
+:sprites[NPC-Alexander/0/position=0:60] :remote[] :narrator[亚历山大] :color[#fff] <p>你看那个医护人形，真漂亮，要是潘看见了，肯定会上去套近乎……</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>粗厚的汉子忽然哽咽。</p>
 
 :sprites[NPC-Ange/30/] :remote[] :narrator[安娜] :color[#fff] <p>潘……呢？</p>
 
-:sprites[NPC-Alexander/0/position] :remote[] :narrator[亚历山大] :color[#fff] <p>那群美国佬，撤退的时候打了四发迫击炮。</p>
+:sprites[NPC-Alexander/0/position=0:60] :remote[] :narrator[亚历山大] :color[#fff] <p>那群美国佬，撤退的时候打了四发迫击炮。</p>
 
-:sprites[NPC-Alexander/0/position] :remote[] :narrator[亚历山大] :color[#fff] <p>一发打中了二班的阵地，潘……正好在落点。</p>
+:sprites[NPC-Alexander/0/position=0:60] :remote[] :narrator[亚历山大] :color[#fff] <p>一发打中了二班的阵地，潘……正好在落点。</p>
 
 :sprites[NPC-Ange/29/] :remote[] :narrator[安娜] :color[#fff] <p>……死了几个？</p>
 
-:sprites[NPC-Alexander/0/position] :remote[] :narrator[亚历山大] :color[#fff] <p>……四个，伤了四个。</p>
+:sprites[NPC-Alexander/0/position=0:60] :remote[] :narrator[亚历山大] :color[#fff] <p>……四个，伤了四个。</p>
 
 :sprites[NPC-Ange/31/] :remote[] :narrator[安娜] :color[#fff] <p>……</p>
 
@@ -267,9 +267,9 @@ extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/images/background/2023sl
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>亚历山大头脑嗡嗡响，却又似一片空白。</p>
 
-:sprites[NPC-Alexander/0/position] :remote[] :narrator[亚历山大] :color[#fff] <p>潘总是吹嘘自己多讨女人喜欢，吹嘘自己的诗，总说自己是21世纪的普希金……</p>
+:sprites[NPC-Alexander/0/position=0:60] :remote[] :narrator[亚历山大] :color[#fff] <p>潘总是吹嘘自己多讨女人喜欢，吹嘘自己的诗，总说自己是21世纪的普希金……</p>
 
-:sprites[NPC-Alexander/0/position] :remote[] :narrator[亚历山大] :color[#fff] <p>我知道这是上级命令，我们必须作战，我只是……只是……</p>
+:sprites[NPC-Alexander/0/position=0:60] :remote[] :narrator[亚历山大] :color[#fff] <p>我知道这是上级命令，我们必须作战，我只是……只是……</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>亚历山大深吸一口气，声音打着颤，他别过脸。</p>
 
@@ -279,19 +279,19 @@ extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/images/background/2023sl
 
 :sprites[NPC-Ange/29/] :remote[] :narrator[安娜] :color[#fff] <p>亚历山大，你是三排唯一一个主动参军的老兵，你为什么要参军？</p>
 
-:sprites[NPC-Alexander/0/position] :remote[] :narrator[亚历山大] :color[#fff] <p>……我已经什么都没有了。</p>
+:sprites[NPC-Alexander/0/position=0:60] :remote[] :narrator[亚历山大] :color[#fff] <p>……我已经什么都没有了。</p>
 
-:sprites[NPC-Alexander/0/position] :remote[] :narrator[亚历山大] :color[#fff] <p>亲人、朋友、爱人……</p>
+:sprites[NPC-Alexander/0/position=0:60] :remote[] :narrator[亚历山大] :color[#fff] <p>亲人、朋友、爱人……</p>
 
-:sprites[NPC-Alexander/0/position] :remote[] :narrator[亚历山大] :color[#fff] <p>总不能，连国家都扔了吧……</p>
+:sprites[NPC-Alexander/0/position=0:60] :remote[] :narrator[亚历山大] :color[#fff] <p>总不能，连国家都扔了吧……</p>
 
-:sprites[NPC-Alexander/0/position] :remote[] :narrator[亚历山大] :color[#fff] <p>其实也没那么高尚，就是无处可去，只能继续待在军队。</p>
+:sprites[NPC-Alexander/0/position=0:60] :remote[] :narrator[亚历山大] :color[#fff] <p>其实也没那么高尚，就是无处可去，只能继续待在军队。</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>他竭力让语调保持平淡，就像谈论天气或者午饭。</p>
 
-:sprites[NPC-Alexander/0/position] :remote[] :narrator[亚历山大] :color[#fff] <p>别说我了，你呢？</p>
+:sprites[NPC-Alexander/0/position=0:60] :remote[] :narrator[亚历山大] :color[#fff] <p>别说我了，你呢？</p>
 
-:sprites[NPC-Alexander/0/position] :remote[] :narrator[亚历山大] :color[#fff] <p>你想当元帅，我知道那不是真的。</p>
+:sprites[NPC-Alexander/0/position=0:60] :remote[] :narrator[亚历山大] :color[#fff] <p>你想当元帅，我知道那不是真的。</p>
 
 :sprites[NPC-Ange/29/] :remote[] :narrator[安娜] :color[#fff] <p>想听真话？</p>
 
@@ -301,35 +301,35 @@ extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/images/background/2023sl
 
 :sprites[NPC-Ange/29/] :remote[] :narrator[安娜] :color[#fff] <p>……我想结束战争。</p>
 
-:sprites[NPC-Alexander/0/position|NPC-Ange/29/] :remote[] :narrator[亚历山大] :color[#fff] <p>……我听过很多人说过这句话。</p>
+:sprites[NPC-Alexander/0/position=0:60|NPC-Ange/29/] :remote[] :narrator[亚历山大] :color[#fff] <p>……我听过很多人说过这句话。</p>
 
-:sprites[NPC-Alexander/0/position|NPC-Ange/29/] :remote[] :narrator[安娜] :color[#fff] <p>后来呢？</p>
+:sprites[NPC-Alexander/0/position=0:60|NPC-Ange/29/] :remote[] :narrator[安娜] :color[#fff] <p>后来呢？</p>
 
-:sprites[NPC-Alexander/0/position|NPC-Ange/29/] :remote[] :narrator[亚历山大] :color[#fff] <p>后来他们都死了。</p>
+:sprites[NPC-Alexander/0/position=0:60|NPC-Ange/29/] :remote[] :narrator[亚历山大] :color[#fff] <p>后来他们都死了。</p>
 
-:sprites[NPC-Alexander/0/position|NPC-Ange/29/] :remote[] :narrator[亚历山大] :color[#fff] <p>但战争还在继续。</p>
+:sprites[NPC-Alexander/0/position=0:60|NPC-Ange/29/] :remote[] :narrator[亚历山大] :color[#fff] <p>但战争还在继续。</p>
 
-:sprites[NPC-Alexander/0/position|NPC-Ange/29/] :remote[] :narrator[安娜] :color[#fff] <p>……</p>
+:sprites[NPC-Alexander/0/position=0:60|NPC-Ange/29/] :remote[] :narrator[安娜] :color[#fff] <p>……</p>
 
-:sprites[NPC-Alexander/0/position|NPC-Ange/29/] :remote[] :narrator[安娜] :color[#fff] <p>我有一个问题。</p>
+:sprites[NPC-Alexander/0/position=0:60|NPC-Ange/29/] :remote[] :narrator[安娜] :color[#fff] <p>我有一个问题。</p>
 
-:sprites[NPC-Alexander/0/position|NPC-Ange/29/] :remote[] :narrator[亚历山大] :color[#fff] <p>你问。</p>
+:sprites[NPC-Alexander/0/position=0:60|NPC-Ange/29/] :remote[] :narrator[亚历山大] :color[#fff] <p>你问。</p>
 
-:sprites[NPC-Alexander/0/position|NPC-Ange/29/] :remote[] :narrator[安娜] :color[#fff] <p>如果人生注定是一场徒劳，那么挣扎的意义究竟是什么？</p>
+:sprites[NPC-Alexander/0/position=0:60|NPC-Ange/29/] :remote[] :narrator[安娜] :color[#fff] <p>如果人生注定是一场徒劳，那么挣扎的意义究竟是什么？</p>
 
-:sprites[NPC-Alexander/0/position] :remote[] :narrator[亚历山大] :color[#fff] <p>我觉得……</p>
+:sprites[NPC-Alexander/0/position=0:60] :remote[] :narrator[亚历山大] :color[#fff] <p>我觉得……</p>
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
 :se[] /audio/se/ClothingUp.m4a
 
-:sprites[NPC-Wiktor/0/position] :remote[] :narrator[一班长维克多] :color[#fff] <p><span style="font-size: 1.0em">副排长，排长，我又发现那个无线电信号了！</span></p>
+:sprites[NPC-Wiktor/0/position=0:60] :remote[] :narrator[一班长维克多] :color[#fff] <p><span style="font-size: 1.0em">副排长，排长，我又发现那个无线电信号了！</span></p>
 
 :audio[] /audio/bgm/BGM_23SF_zonghe_1.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>亚历山大的话被突然打断。</p>
 
-:sprites[NPC-Wiktor/0/position] :remote[] :narrator[一班长维克多] :color[#fff] <p>这群人肯定就在周围，会不会是进入红区的游骑兵？</p>
+:sprites[NPC-Wiktor/0/position=0:60] :remote[] :narrator[一班长维克多] :color[#fff] <p>这群人肯定就在周围，会不会是进入红区的游骑兵？</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>维克多抱着仅剩的一台小型无线电收发器，眼巴巴看向安娜。</p>
 
@@ -337,19 +337,19 @@ extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/images/background/2023sl
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>安娜看向亚历山大。</p>
 
-:sprites[NPC-Alexander/0/position] :remote[] :narrator[亚历山大] :color[#fff] <p>你不是说，破译不了？</p>
+:sprites[NPC-Alexander/0/position=0:60] :remote[] :narrator[亚历山大] :color[#fff] <p>你不是说，破译不了？</p>
 
-:sprites[NPC-Wiktor/0/position] :remote[] :narrator[一班长维克多] :color[#fff] <p>咱们设备不行，那些人形可以啊！</p>
+:sprites[NPC-Wiktor/0/position=0:60] :remote[] :narrator[一班长维克多] :color[#fff] <p>咱们设备不行，那些人形可以啊！</p>
 
-:sprites[NPC-Wiktor/0/position] :remote[] :narrator[一班长维克多] :color[#fff] <p>我听说战术人形身上集成了好多功能，作战猛，还能当计算机用，要是咱们能借个一两台……</p>
+:sprites[NPC-Wiktor/0/position=0:60] :remote[] :narrator[一班长维克多] :color[#fff] <p>我听说战术人形身上集成了好多功能，作战猛，还能当计算机用，要是咱们能借个一两台……</p>
 
 :sprites[NPC-Ange/29/] :remote[] :narrator[安娜] :color[#fff] <p>人家是精锐部队，三排高攀不起。</p>
 
-:sprites[NPC-Wiktor/0/position] :remote[] :narrator[一班长维克多] :color[#fff] <p>那位上尉不是你的——</p>
+:sprites[NPC-Wiktor/0/position=0:60] :remote[] :narrator[一班长维克多] :color[#fff] <p>那位上尉不是你的——</p>
 
 :se[] /audio/se/AVG_Punch.m4a
 
-:sprites[NPC-Wiktor/0/position,shake] :remote[] :narrator[一班长维克多] :color[#fff] <p><span style="font-size: 1.0em">嗷！</span></p>
+:sprites[NPC-Wiktor/0/position=0:60,shake=0.1] :remote[] :narrator[一班长维克多] :color[#fff] <p><span style="font-size: 1.0em">嗷！</span></p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>亚历山大一脚踢过去，维克多一手抱收发器，一手抱小腿嗷嗷直跳。</p>
 
@@ -361,9 +361,9 @@ extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/images/background/2023sl
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>亚历山大摊摊手，维克多愁眉苦脸，一瘸一拐地走了。</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:se[] /audio/se/AVG_wind_grass.m4a
+:avg_anim[BlackPoint2,1,0] :se[] /audio/se/AVG_wind_grass.m4a
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>风很粘腻地吹在防护服上，就像雨水泼在雨衣上，雨衣又贴住了皮肉般潮热。</p>
 
@@ -371,13 +371,13 @@ extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/images/background/2023sl
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>亚历山大也沉默了一会儿，终于还是开口。</p>
 
-:classes[!fade-in] :sprites[NPC-Alexander/0/position] :remote[] :narrator[亚历山大] :color[#fff] <p>……你们，吵架了？</p>
+:classes[!fade-in] :sprites[NPC-Alexander/0/position=0:60] :remote[] :narrator[亚历山大] :color[#fff] <p>……你们，吵架了？</p>
 
 :sprites[NPC-Ange/31/] :remote[] :narrator[安娜] :color[#fff] <p>不该问的别问。</p>
 
-:sprites[NPC-Alexander/0/position] :remote[] :narrator[亚历山大] :color[#fff] <p>能吵架是好事。</p>
+:sprites[NPC-Alexander/0/position=0:60] :remote[] :narrator[亚历山大] :color[#fff] <p>能吵架是好事。</p>
 
-:sprites[NPC-Alexander/0/position] :remote[] :narrator[亚历山大] :color[#fff] <p>要是玛缇娜还活着，她天天跟我吵架，我也高兴。</p>
+:sprites[NPC-Alexander/0/position=0:60] :remote[] :narrator[亚历山大] :color[#fff] <p>要是玛缇娜还活着，她天天跟我吵架，我也高兴。</p>
 
 :sprites[NPC-Ange/28/] :remote[] :narrator[安娜] :color[#fff] <p>要是——</p>
 
@@ -385,19 +385,19 @@ extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/images/background/2023sl
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>亚历山大看到维克多又愁眉苦脸的走回来，安娜睁开眼睛。</p>
 
-:sprites[NPC-Wiktor/0/position] :remote[] :narrator[一班长维克多] :color[#fff] <p>排长，上尉不搭理我，指名要你亲自去。</p>
+:sprites[NPC-Wiktor/0/position=0:60] :remote[] :narrator[一班长维克多] :color[#fff] <p>排长，上尉不搭理我，指名要你亲自去。</p>
 
 :sprites[NPC-Ange/29/] :remote[] :narrator[安娜] :color[#fff] <p>**！</p>
 
-:sprites[NPC-Alexander/0/position] :remote[] :narrator[亚历山大] :color[#fff] <p>要不我去？</p>
+:sprites[NPC-Alexander/0/position=0:60] :remote[] :narrator[亚历山大] :color[#fff] <p>要不我去？</p>
 
 :sprites[NPC-Ange/29/] :remote[] :narrator[安娜] :color[#fff] <p>你去找骂？</p>
 
-:sprites[NPC-Alexander/0/position] :remote[] :narrator[亚历山大] :color[#fff] <p>只要他愿意借人形，随便他怎么骂我。</p>
+:sprites[NPC-Alexander/0/position=0:60] :remote[] :narrator[亚历山大] :color[#fff] <p>只要他愿意借人形，随便他怎么骂我。</p>
 
-:sprites[NPC-Alexander/0/position] :remote[] :narrator[亚历山大] :color[#fff] <p>“功劳可不会在路边等着你捡”，不是么？</p>
+:sprites[NPC-Alexander/0/position=0:60] :remote[] :narrator[亚历山大] :color[#fff] <p>“功劳可不会在路边等着你捡”，不是么？</p>
 
-:sprites[NPC-Wiktor/0/position] :remote[] :narrator[一班长维克多] :color[#fff] <p>排长，咋办啊？</p>
+:sprites[NPC-Wiktor/0/position=0:60] :remote[] :narrator[一班长维克多] :color[#fff] <p>排长，咋办啊？</p>
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
@@ -407,9 +407,9 @@ extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/images/background/2023sl
 
 :sprites[NPC-Ange/29/] :remote[] :narrator[安娜] :color[#fff] <p>我去借，你们不许跟过来。</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2022winter_redareab.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/2022winter_redareab.png
 
 :audio[] /audio/bgm/GF_2022_Summer_Battle_3.m4a
 
@@ -507,9 +507,9 @@ extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/images/background/2023sl
 
 :sprites[NPC-Ange/29/] :remote[] :narrator[安娜] :color[#fff] <p>从那一天起，我已经无路可退了。</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/17xh-networld.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/17xh-networld.png
 
 :audio[] /audio/bgm/2023_springact_tower_battle.m4a
 
@@ -531,9 +531,9 @@ extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/images/background/2023sl
 
 :sprites[/0/] :remote[] :narrator[？？？] :color[#fff] <p><span style="color: #00CCFF">明白。</span></p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2022winter_redareab.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2022winter_redareab.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>临时指挥点。</p>
 
@@ -543,9 +543,9 @@ extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/images/background/2023sl
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>安娜和拉姆赞各自沉思。</p>
 
-:sprites[NPC-Wiktor/0/position] :remote[] :narrator[一班长维克多] :color[#fff] <p>他们说啥？</p>
+:sprites[NPC-Wiktor/0/position=0:60] :remote[] :narrator[一班长维克多] :color[#fff] <p>他们说啥？</p>
 
-:sprites[NPC-Alexander/0/position] :remote[] :narrator[亚历山大] :color[#fff] <p>英语？我只能听懂几个单词。</p>
+:sprites[NPC-Alexander/0/position=0:60] :remote[] :narrator[亚历山大] :color[#fff] <p>英语？我只能听懂几个单词。</p>
 
 :sprites[NPC-Ange/29/] :remote[] :narrator[安娜] :color[#fff] <p>闭嘴。</p>
 
@@ -621,7 +621,7 @@ extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/images/background/2023sl
 
 :sprites[NPC-Pamzan/6/] :remote[] :narrator[拉姆赞] :color[#fff] <p>情况有变，立刻撤退。</p>
 
-:sprites[NPC-Ange/29/] :remote[] :narrator[安娜] :color[#fff] <p><span style="font-size: 1.0em">冲我们来了？就地隐蔽！！！</span></p>
+:new_shake[Shake] :sprites[NPC-Ange/29/] :remote[] :narrator[安娜] :color[#fff] <p><span style="font-size: 1.0em">冲我们来了？就地隐蔽！！！</span></p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>飞行器低空掠过，弹药拉出一道雨线，坠落。</p>
 
@@ -633,11 +633,11 @@ extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/images/background/2023sl
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>爆炸声中，火舌与黑烟冲天而起！</p>
 
-:sprites[NPC-Ange/29/shake] :remote[] :narrator[安娜] :color[#fff] <p>拉姆赞！</p>
+:sprites[NPC-Ange/29/shake=0.1] :remote[] :narrator[安娜] :color[#fff] <p>拉姆赞！</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/cg4n.png
+:avg_anim[BlackPoint2,1,0] :cg_effect[spark-start,0] :background[] :classes[!night] /images/background/cg4n.png
 
 :se[] /audio/se/AVG_20Winter_Burnfire_Loop.m4a
 
@@ -653,11 +653,11 @@ extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/images/background/2023sl
 
 :se[] /audio/se/ClothingUp.m4a
 
-:sprites[NPC-Ange/30/shake] :remote[] :narrator[安娜] :color[#fff] <p>……！！</p>
+:sprites[NPC-Ange/30/shake=0.1] :remote[] :narrator[安娜] :color[#fff] <p>……！！</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>有人抓住了安娜的手臂，安娜一个哆嗦！</p>
 
-:sprites[NPC-Alexander/0/position] :remote[] :narrator[亚历山大] :color[#fff] <p><span style="font-size: 1.0em">排长！</span></p>
+:sprites[NPC-Alexander/0/position=0:60] :remote[] :narrator[亚历山大] :color[#fff] <p><span style="font-size: 1.0em">排长！</span></p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>亚历山大被燎伤了半张脸，模样很是狼狈。</p>
 
@@ -685,4 +685,4 @@ extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/images/background/2023sl
 
 :sprites[NPC-Ange/29/] :remote[] :narrator[安娜] :color[#fff] <p><span style="font-size: 1.0em">三排所有战士，还能动的，跟我突围！</span></p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

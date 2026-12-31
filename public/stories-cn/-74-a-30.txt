@@ -3,13 +3,13 @@ extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": 
 extern.preloadResources("[\"/audio/se/AVG_Cloak_Whoosh.m4a\", \"/audio/se/AVG_21Winter_Phone_Crash.m4a\", \"/audio/se/AVG_Cut_Watermelon.m4a\", \"/images/background/202410_industrialpark.png\", \"/audio/se/AVG_20Winter_Knife_Whoosh.m4a\", \"/audio/bgm/GF_EV4_Map3.m4a\", \"/images/background/2022winter_bridge.png\", \"/audio/se/ClothingUp.m4a\", \"/images/background/202407_passageway_a.png\", \"/audio/se/AVG_BaseDoor_Close.m4a\", \"/audio/se/AVG_tele_connect.m4a\", \"/audio/se/AVG_rifle_finalshot_3h.m4a\", \"/images/background/2022saros_mansionlobby.png\", \"/audio/se/AVG_NightVision_Start.m4a\", \"/audio/se/AVG_Team_Running.m4a\", \"/audio/se/AVG_XXS_kick.m4a\", \"/images/background/black.png\", \"/images/background/202407_elevator_b.png\", \"/audio/se/AVG_rifle_finalshot_h.m4a\", \"/audio/se/AVG_door_elecport.m4a\", \"/audio/se/AVG_Pause.m4a\", \"/audio/se/AVG_BaseDoor_Open.m4a\", \"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/bgm/BGM_ev2412_GoTime.m4a\", \"/audio/se/Select.m4a\", \"/audio/se/AVG_21Winter_Open_Light.m4a\", \"/audio/bgm/BGM_Empty.m4a\", \"/images/background/202407_whitearea.png\", \"/audio/se/AVG_whitenoise.m4a\"]")
 ```
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask1,10,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2022saros_mansionlobby.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2022saros_mansionlobby.png
 
 :audio[] /audio/bgm/GF_EV4_Map3.m4a
 
@@ -29,9 +29,9 @@ extern.preloadResources("[\"/audio/se/AVG_Cloak_Whoosh.m4a\", \"/audio/se/AVG_21
 
 :sprites[UMP45Mod/0/同时置暗,通讯框] :remote[UMP45Mod/0] :narrator[指挥官] :color[#fff] <p>地下……</p>
 
-:sprites[AR18/2/position] :remote[] :narrator[AR-18] :color[#fff] <p>指挥官，地下是白区的范围。</p>
+:sprites[AR18/2/position=0:100] :remote[] :narrator[AR-18] :color[#fff] <p>指挥官，地下是白区的范围。</p>
 
-:sprites[AR18/2/position] :remote[] :narrator[AR-18] :color[#fff] <p>斯塔西的情报服务器就在白区的地下……AK-12进去过。</p>
+:sprites[AR18/2/position=0:100] :remote[] :narrator[AR-18] :color[#fff] <p>斯塔西的情报服务器就在白区的地下……AK-12进去过。</p>
 
 :sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>……</p>
 
@@ -39,15 +39,15 @@ extern.preloadResources("[\"/audio/se/AVG_Cloak_Whoosh.m4a\", \"/audio/se/AVG_21
 
 :sprites[UMP45Mod/0/通讯框] :remote[UMP45Mod/0] :narrator[UMP45] :color[#fff] <p><span style="color: #00CCFF">当然，不然你以为我们当初是怎么进去救你的？</span></p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/202407_elevator_b.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/202407_elevator_b.png
 
 :se[] /audio/se/AVG_door_elecport.m4a
 
@@ -59,45 +59,45 @@ extern.preloadResources("[\"/audio/se/AVG_Cloak_Whoosh.m4a\", \"/audio/se/AVG_21
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>指挥官将人形们分成数个小队，权限即将中止的人形小队被留在了外面驻守，剩余的跟随指挥官进入白区。</p>
 
-:sprites[AR18/2/position] :remote[] :narrator[AR-18] :color[#fff] <p>指挥官，截止现在，我们已经损失了20%左右的战斗力。</p>
+:sprites[AR18/2/position=0:100] :remote[] :narrator[AR-18] :color[#fff] <p>指挥官，截止现在，我们已经损失了20%左右的战斗力。</p>
 
-:sprites[AR18/2/position,同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>……</p>
+:sprites[AR18/2/position=0:100,同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>……</p>
 
-:sprites[AR18/2/position,同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>都安置好了吗？</p>
+:sprites[AR18/2/position=0:100,同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>都安置好了吗？</p>
 
-:sprites[AR18/2/position] :remote[] :narrator[AR-18] :color[#fff] <p>嗯，尽可能放在安全的地方了。</p>
+:sprites[AR18/2/position=0:100] :remote[] :narrator[AR-18] :color[#fff] <p>嗯，尽可能放在安全的地方了。</p>
 
-:sprites[AR18/2/position] :remote[] :narrator[AR-18] :color[#fff] <p>也通知了IOP来回收的地点。</p>
+:sprites[AR18/2/position=0:100] :remote[] :narrator[AR-18] :color[#fff] <p>也通知了IOP来回收的地点。</p>
 
 :se[] /audio/se/ClothingUp.m4a
 
-:sprites[AR18/2/position,同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>好，继续前进。</p>
+:sprites[AR18/2/position=0:100,同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>好，继续前进。</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :se[] /audio/se/AVG_BaseDoor_Open.m4a
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/202407_passageway_a.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/202407_passageway_a.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……白区。</p>
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>距离尼德霍格协议的最后生效期限还剩9小时45分钟。</p>
 
-:classes[!fade-in] :sprites[AR18/2/position] :remote[] :narrator[AR-18] :color[#fff] <p>指挥官，白区有很多人类士兵把守，我们要尽可能潜伏。</p>
+:classes[!fade-in] :sprites[AR18/2/position=0:100] :remote[] :narrator[AR-18] :color[#fff] <p>指挥官，白区有很多人类士兵把守，我们要尽可能潜伏。</p>
 
-:sprites[AR18/2/position,同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>明白，我们的目标是帕拉蒂斯，她们应该也不会与人类士兵碰面。</p>
+:sprites[AR18/2/position=0:100,同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>明白，我们的目标是帕拉蒂斯，她们应该也不会与人类士兵碰面。</p>
 
-:sprites[AR18/2/position,同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>准确说来，她们应该比我们更怕暴露。</p>
+:sprites[AR18/2/position=0:100,同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>准确说来，她们应该比我们更怕暴露。</p>
 
-:sprites[AR18/2/position] :remote[] :narrator[AR-18] :color[#fff] <p>好的，这边的建筑材料隔音效果很好，我们尽量不惊动人。</p>
+:sprites[AR18/2/position=0:100] :remote[] :narrator[AR-18] :color[#fff] <p>好的，这边的建筑材料隔音效果很好，我们尽量不惊动人。</p>
 
-:sprites[AR18/2/position,同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>好。</p>
+:sprites[AR18/2/position=0:100,同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>好。</p>
 
 :se[] /audio/se/AVG_tele_connect.m4a
 
@@ -111,19 +111,19 @@ extern.preloadResources("[\"/audio/se/AVG_Cloak_Whoosh.m4a\", \"/audio/se/AVG_21
 
 :se[] /audio/se/ClothingUp.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>指挥官做出继续前进的手势。</p>
+:cg_delay[0.5] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>指挥官做出继续前进的手势。</p>
 
-:se[] /audio/se/AVG_Team_Running.m4a
+:avg_anim[BlackPoint1,1,0] :se[] /audio/se/AVG_Team_Running.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/202407_whitearea.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/202407_whitearea.png
 
 :se[] /audio/se/AVG_BaseDoor_Open.m4a
 
@@ -161,13 +161,13 @@ extern.preloadResources("[\"/audio/se/AVG_Cloak_Whoosh.m4a\", \"/audio/se/AVG_21
 
 :se[] /audio/se/AVG_Pause.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>瞬间，之前的种种信息快速涌向指挥官的大脑，像一场海啸，又像一场龙卷风。</p>
+:cg_delay[0.5] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>瞬间，之前的种种信息快速涌向指挥官的大脑，像一场海啸，又像一场龙卷风。</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/202407_whitearea.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/202407_whitearea.png
 
-:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.5] :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>原来是这样……</p>
 
@@ -187,7 +187,7 @@ extern.preloadResources("[\"/audio/se/AVG_Cloak_Whoosh.m4a\", \"/audio/se/AVG_21
 
 :sprites[UMP45Mod/0/同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>……</p>
 
-:sprites[AR18/4/position] :remote[] :narrator[AR-18] :color[#fff] <p>指挥官，我们已经丧失了38%左右的战斗力，时间不多了……</p>
+:sprites[AR18/4/position=0:100] :remote[] :narrator[AR-18] :color[#fff] <p>指挥官，我们已经丧失了38%左右的战斗力，时间不多了……</p>
 
 :sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>斯提克斯不在这里，说明她去的地方，比这里更重要。</p>
 
@@ -201,49 +201,49 @@ extern.preloadResources("[\"/audio/se/AVG_Cloak_Whoosh.m4a\", \"/audio/se/AVG_21
 
 :se[] /audio/se/AVG_Team_Running.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>咬咬牙，指挥官聚拢剩余的人形小队，朝着白区的深处前进……</p>
+:cg_delay[0.5] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>咬咬牙，指挥官聚拢剩余的人形小队，朝着白区的深处前进……</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :se[] /audio/se/AVG_BaseDoor_Open.m4a
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/202407_elevator_b.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/202407_elevator_b.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……</p>
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>距离尼德霍格协议的最后生效期限还剩8小时5分钟。</p>
 
-:classes[!fade-in] :sprites[AR18/4/position] :remote[] :narrator[AR-18] :color[#fff] <p>指挥官，我们还剩下55%的战斗力。</p>
+:classes[!fade-in] :sprites[AR18/4/position=0:100] :remote[] :narrator[AR-18] :color[#fff] <p>指挥官，我们还剩下55%的战斗力。</p>
 
-:classes[!fade-in] :sprites[AR18/4/position] :remote[] :narrator[AR-18] :color[#fff] <p>到目前为止，我们的计划都很顺利。</p>
+:classes[!fade-in] :sprites[AR18/4/position=0:100] :remote[] :narrator[AR-18] :color[#fff] <p>到目前为止，我们的计划都很顺利。</p>
 
-:sprites[AR18/2/position] :remote[] :narrator[AR-18] :color[#fff] <p>刚刚和45她们同步了情报，斯提克斯没有再继续移动了。</p>
+:sprites[AR18/2/position=0:100] :remote[] :narrator[AR-18] :color[#fff] <p>刚刚和45她们同步了情报，斯提克斯没有再继续移动了。</p>
 
-:sprites[AR18/2/position] :remote[] :narrator[AR-18] :color[#fff] <p>这意味着，她发现了追踪器的存在，或者，她现在有了不必继续逃跑的底气。</p>
+:sprites[AR18/2/position=0:100] :remote[] :narrator[AR-18] :color[#fff] <p>这意味着，她发现了追踪器的存在，或者，她现在有了不必继续逃跑的底气。</p>
 
-:sprites[AR18/2/position,同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>……</p>
+:sprites[AR18/2/position=0:100,同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>……</p>
 
-:sprites[AR18/2/position] :remote[] :narrator[AR-18] :color[#fff] <p>不管是哪种可能，接下来都不会太简单。</p>
+:sprites[AR18/2/position=0:100] :remote[] :narrator[AR-18] :color[#fff] <p>不管是哪种可能，接下来都不会太简单。</p>
 
-:sprites[AR18/2/position,同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>嗯，我会做好部署。</p>
+:sprites[AR18/2/position=0:100,同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>嗯，我会做好部署。</p>
 
-:sprites[AR18/2/position] :remote[] :narrator[AR-18] :color[#fff] <p>指挥官，请优先保全你自己。</p>
+:cg_delay[0.5] :sprites[AR18/2/position=0:100] :remote[] :narrator[AR-18] :color[#fff] <p>指挥官，请优先保全你自己。</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2022winter_bridge.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/2022winter_bridge.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
@@ -259,7 +259,7 @@ extern.preloadResources("[\"/audio/se/AVG_Cloak_Whoosh.m4a\", \"/audio/se/AVG_21
 
 :se[] /audio/se/Select.m4a
 
-:sprites[MSBS/0/position] :remote[] :narrator[MSBS] :color[#fff] <p>指挥官，确定安全。</p>
+:sprites[MSBS/0/position=0:150] :remote[] :narrator[MSBS] :color[#fff] <p>指挥官，确定安全。</p>
 
 :sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>嗯。</p>
 
@@ -273,21 +273,21 @@ extern.preloadResources("[\"/audio/se/AVG_Cloak_Whoosh.m4a\", \"/audio/se/AVG_21
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>寂静的走廊里，只有人形们细碎的脚步声。</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2022winter_bridge.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/2022winter_bridge.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>很快，先遣小队的人形接触到了走廊尽头的大门……</p>
 
-:classes[!fade-in] :sprites[AR18/4/position] :remote[] :narrator[AR-18] :color[#fff] <p>等等！</p>
+:classes[!fade-in] :sprites[AR18/4/position=0:100] :remote[] :narrator[AR-18] :color[#fff] <p>等等！</p>
 
 :se[] /audio/se/AVG_Cut_Watermelon.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>唰——</p>
+:cg_effect[visual:white-out:0:1:1] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>唰——</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>数支尖锐的金属尖刺从门内穿出，向人形们的方向延伸——</p>
 
-:se[] /audio/se/AVG_XXS_kick.m4a
+:new_shake[Shake] :se[] /audio/se/AVG_XXS_kick.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>来不及做出任何反应，先遣小队的几名人形在瞬息间倒在了地上。</p>
 
@@ -303,23 +303,23 @@ extern.preloadResources("[\"/audio/se/AVG_Cloak_Whoosh.m4a\", \"/audio/se/AVG_21
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>留下数枚圆形孔洞的大门缓缓上升，展露出了背后的身影。</p>
 
-:sprites[NPC-Styx/6/position,gradientshow] :remote[] :narrator[斯提克斯] :color[#fff] <p>终于来了，我还担心你们赶不过来，特意帮你们搞定了一些沿路的守卫呢。</p>
+:sprites[NPC-Styx/6/position=0:-50,gradientshow=2] :remote[] :narrator[斯提克斯] :color[#fff] <p>终于来了，我还担心你们赶不过来，特意帮你们搞定了一些沿路的守卫呢。</p>
 
-:sprites[NPC-Styx/6/position,gradientshow] :remote[] :narrator[斯提克斯] :color[#fff] <p>没想到你们提前抵达了~</p>
+:sprites[NPC-Styx/6/position=0:-50,gradientshow=2] :remote[] :narrator[斯提克斯] :color[#fff] <p>没想到你们提前抵达了~</p>
 
 :sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>……</p>
 
 :sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>别着急，好戏还在后面。</p>
 
-:se[] /audio/se/AVG_Team_Running.m4a
+:cg_effect[sfx_drop:Gunfight] :new_shake[Shake] :se[] /audio/se/AVG_Team_Running.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>人形小队们立刻展开阵型，迎击斯提克斯。</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>斯提克斯却丝毫没有走出大门的意思，她把玩着手中散发着异样光彩的长鞭。</p>
 
-:sprites[NPC-Styx/7/position] :remote[] :narrator[斯提克斯] :color[#fff] <p>你们怎么不过来？快来啊~</p>
+:sprites[NPC-Styx/7/position=0:-50] :remote[] :narrator[斯提克斯] :color[#fff] <p>你们怎么不过来？快来啊~</p>
 
-:sprites[NPC_Stevens520/1/position] :remote[] :narrator[史蒂文斯520] :color[#fff] <p>真卑鄙啊，守着这样的地形，我们很难攻下。</p>
+:sprites[NPC_Stevens520/1/position=0:60] :remote[] :narrator[史蒂文斯520] :color[#fff] <p>真卑鄙啊，守着这样的地形，我们很难攻下。</p>
 
 :se[] /audio/se/ClothingUp.m4a
 
@@ -335,13 +335,13 @@ extern.preloadResources("[\"/audio/se/AVG_Cloak_Whoosh.m4a\", \"/audio/se/AVG_21
 
 :sprites[M6ASW/0/] :remote[] :narrator[M6 ASW] :color[#fff] <p>注意队形，出发。</p>
 
-:se[] /audio/se/AVG_Team_Running.m4a
+:cg_effect[sfx_drop:Gunfight] :se[] /audio/se/AVG_Team_Running.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>M6聚拢了霰弹人形，大家举起盾牌，在身后人形的火力支援下冲向了走廊……</p>
 
-:sprites[NPC-Styx/6/position] :remote[] :narrator[斯提克斯] :color[#fff] <p>很聪明嘛，立刻就想到拿这种战术……不过没用的哦~</p>
+:sprites[NPC-Styx/6/position=0:-50] :remote[] :narrator[斯提克斯] :color[#fff] <p>很聪明嘛，立刻就想到拿这种战术……不过没用的哦~</p>
 
-:se[] /audio/se/AVG_Cloak_Whoosh.m4a
+:new_shake[Shake] :se[] /audio/se/AVG_Cloak_Whoosh.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>在娇俏的笑声中，斯提克斯的身影从大门边消失。</p>
 
@@ -351,13 +351,13 @@ extern.preloadResources("[\"/audio/se/AVG_Cloak_Whoosh.m4a\", \"/audio/se/AVG_21
 
 :se[] /audio/se/AVG_21Winter_Open_Light.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.5] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>黑暗突如其来地降临。</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[night] /images/background/2022winter_bridge.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[night] /images/background/2022winter_bridge.png
 
 :se[] /audio/se/AVG_NightVision_Start.m4a
 
@@ -367,9 +367,9 @@ extern.preloadResources("[\"/audio/se/AVG_Cloak_Whoosh.m4a\", \"/audio/se/AVG_21
 
 :se[] /audio/se/AVG_whitenoise.m4a
 
-:sprites[TPS/0/shake] :remote[] :narrator[TPS] :color[#fff] <p>……！</p>
+:cg_effect[visual:white-out:0:1:1] :sprites[TPS/0/shake] :remote[] :narrator[TPS] :color[#fff] <p>……！</p>
 
-:se[] /audio/se/AVG_21Winter_Phone_Crash.m4a
+:new_shake[Shake] :se[] /audio/se/AVG_21Winter_Phone_Crash.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>咚。</p>
 
@@ -379,7 +379,7 @@ extern.preloadResources("[\"/audio/se/AVG_Cloak_Whoosh.m4a\", \"/audio/se/AVG_21
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>像是从阴影中脱胎而生，布拉梅德依附在TPS身边，满意地欣赏着自己的作品。</p>
 
-:se[] /audio/se/AVG_Team_Running.m4a
+:cg_effect[sfx_drop:AVG_weapon_reload] :se[] /audio/se/AVG_Team_Running.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>霰弹小队立刻撤出距离，对准布拉梅德。</p>
 
@@ -387,9 +387,9 @@ extern.preloadResources("[\"/audio/se/AVG_Cloak_Whoosh.m4a\", \"/audio/se/AVG_21
 
 :sprites[SPAS15/0/] :remote[] :narrator[SPAS-15] :color[#fff] <p>她的心智被控制了！</p>
 
-:sprites[M6ASW/0/] :remote[] :narrator[M6 ASW] :color[#fff] <p>……</p>
+:cg_delay[0.5] :sprites[M6ASW/0/] :remote[] :narrator[M6 ASW] :color[#fff] <p>……</p>
 
-:se[] /audio/se/AVG_rifle_finalshot_h.m4a
+:new_shake[Shake] :se[] /audio/se/AVG_rifle_finalshot_h.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>砰——</p>
 
@@ -399,7 +399,7 @@ extern.preloadResources("[\"/audio/se/AVG_Cloak_Whoosh.m4a\", \"/audio/se/AVG_21
 
 :sprites[M6ASW/0/] :remote[] :narrator[M6 ASW] :color[#fff] <p><span style="font-size: 1.0em">集火！</span></p>
 
-:se[] /audio/se/AVG_rifle_finalshot_3h.m4a
+:ctrl_shake[2,4,0,3] :cg_effect[sfx_drop:Gunfight] :se[] /audio/se/AVG_rifle_finalshot_3h.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>呯呯呯——</p>
 
@@ -413,31 +413,31 @@ extern.preloadResources("[\"/audio/se/AVG_Cloak_Whoosh.m4a\", \"/audio/se/AVG_21
 
 :se[] /audio/se/AVG_Team_Running.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>趁着布拉梅德的后退，霰弹小队发起冲锋，突破了走廊的封锁……</p>
+:cg_delay[0.5] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>趁着布拉梅德的后退，霰弹小队发起冲锋，突破了走廊的封锁……</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :se[] /audio/se/AVG_BaseDoor_Open.m4a
 
 :classes[fade-in !blank !night] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/202410_industrialpark.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/202410_industrialpark.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……</p>
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>距离尼德霍格协议的最后生效期限还剩6小时15分钟。</p>
 
-:classes[!fade-in] :sprites[AR18/2/position] :remote[] :narrator[AR-18] :color[#fff] <p>指挥官，根据情报，瓦尔基丽计划的最后一台手术就在这里进行……</p>
+:classes[!fade-in] :sprites[AR18/2/position=0:100] :remote[] :narrator[AR-18] :color[#fff] <p>指挥官，根据情报，瓦尔基丽计划的最后一台手术就在这里进行……</p>
 
-:sprites[AR18/2/position,同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>……</p>
+:sprites[AR18/2/position=0:100,同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>……</p>
 
-:sprites[AR18/2/position,同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>难怪这里的守卫程度和之前的帕拉蒂斯基地根本不是一个量级。</p>
+:sprites[AR18/2/position=0:100,同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>难怪这里的守卫程度和之前的帕拉蒂斯基地根本不是一个量级。</p>
 
-:sprites[AR18/2/position] :remote[] :narrator[AR-18] :color[#fff] <p>这里并不只有斯提克斯和布拉梅德……</p>
+:sprites[AR18/2/position=0:100] :remote[] :narrator[AR-18] :color[#fff] <p>这里并不只有斯提克斯和布拉梅德……</p>
 
 :se[] /audio/se/AVG_BaseDoor_Close.m4a
 
@@ -445,7 +445,7 @@ extern.preloadResources("[\"/audio/se/AVG_Cloak_Whoosh.m4a\", \"/audio/se/AVG_21
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>熟悉的身影从空中缓缓落下。</p>
 
-:sprites[NPC-MorridowNew/1/gradientshow] :remote[] :narrator[默莉朵] :color[#fff] <p>又见面了，指挥官。</p>
+:sprites[NPC-MorridowNew/1/gradientshow=2] :remote[] :narrator[默莉朵] :color[#fff] <p>又见面了，指挥官。</p>
 
 :sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>……</p>
 
@@ -455,7 +455,7 @@ extern.preloadResources("[\"/audio/se/AVG_Cloak_Whoosh.m4a\", \"/audio/se/AVG_21
 
 :sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>不过是为你们的死亡再多拖延一点时间罢了。</p>
 
-:se[] /audio/se/AVG_Cloak_Whoosh.m4a
+:cg_effect[sfx_drop:AVG_Cut_Watermelon;visual:white-out:0:1:1] :se[] /audio/se/AVG_Cloak_Whoosh.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>唰——</p>
 
@@ -465,7 +465,7 @@ extern.preloadResources("[\"/audio/se/AVG_Cloak_Whoosh.m4a\", \"/audio/se/AVG_21
 
 :sprites[NPC-Hebe/5/] :remote[] :narrator[赫柏] :color[#fff] <p>……</p>
 
-:se[] /audio/se/AVG_20Winter_Knife_Whoosh.m4a
+:cg_effect[sfx_drop:Gunfight] :new_shake[Shake] :se[] /audio/se/AVG_20Winter_Knife_Whoosh.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>立于人形小队中央的赫柏挑了挑眉，无声地继续着杀戮的演出。</p>
 
@@ -479,7 +479,7 @@ extern.preloadResources("[\"/audio/se/AVG_Cloak_Whoosh.m4a\", \"/audio/se/AVG_21
 
 :sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>收到。</p>
 
-:se[] /audio/se/AVG_20Winter_Knife_Whoosh.m4a
+:new_shake[Shake] :se[] /audio/se/AVG_20Winter_Knife_Whoosh.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>唰——</p>
 
@@ -497,7 +497,7 @@ extern.preloadResources("[\"/audio/se/AVG_Cloak_Whoosh.m4a\", \"/audio/se/AVG_21
 
 :sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>AR-18，你带着史蒂文斯520和电子战特化人形小队对付布拉梅德。</p>
 
-:sprites[AR18/4/position] :remote[] :narrator[AR-18] :color[#fff] <p>明白。</p>
+:sprites[AR18/4/position=0:100] :remote[] :narrator[AR-18] :color[#fff] <p>明白。</p>
 
 :se[] /audio/se/ClothingUp.m4a
 
@@ -517,6 +517,6 @@ extern.preloadResources("[\"/audio/se/AVG_Cloak_Whoosh.m4a\", \"/audio/se/AVG_21
 
 :se[] /audio/se/Select.m4a
 
-:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>现在……是时候捣毁这一切了。</p>
+:cg_delay[0.5] :sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>现在……是时候捣毁这一切了。</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

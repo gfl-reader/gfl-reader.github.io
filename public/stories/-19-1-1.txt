@@ -3,7 +3,7 @@ extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": 
 extern.preloadResources("[\"/images/background/white.png\", \"/audio/bgm/BGM_Empty.m4a\", \"/audio/se/RunStep.m4a\", \"/images/background/black.png\", \"/images/background/bg-corridor.png\", \"/images/background/bg7-3.png\", \"/audio/bgm/BGM_Room.m4a\", \"/audio/bgm/BGM_Pause.m4a\", \"/images/background/bg_inner.png\", \"/audio/bgm/DJMAX_PlasticMethod.m4a\", \"/audio/se/Select.m4a\", \"/images/background/bg-dorm.png\", \"/audio/bgm/GF_Daily_01_loop.m4a\", \"/audio/se/Explode.m4a\", \"/audio/bgm/BGM_Battle.m4a\", \"/audio/se/Alarm.m4a\", \"/audio/bgm/BGM_UnPause.m4a\"]")
 ```
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
@@ -19,19 +19,19 @@ extern.preloadResources("[\"/images/background/white.png\", \"/audio/bgm/BGM_Emp
 
 :classes[fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>M950A is exactly that kind of person.</p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...Knock, knock!</p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...Knock, knock!</p>
 
-:background[] :classes[!night] /images/background/bg-dorm.png
+:avg_anim[BlackMask2,1,0;BlackMask1,1,0] :background[] :classes[!night] /images/background/bg-dorm.png
 
 :classes[blank fade-in !blank] :sprites[/0/] :remote[] :narrator[M950A] :color[#fff] <p>Open up! </p>
 
-:classes[blank fade-in !blank] :sprites[/0/] :remote[] :narrator[M950A] :color[#fff] <p>Hey, hurry up and open the door!</p>
+:cg_effect[box-gone-last] :classes[blank fade-in !blank] :sprites[/0/] :remote[] :narrator[M950A] :color[#fff] <p>Hey, hurry up and open the door!</p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask1,1,0] :background[] :classes[!night] /images/background/black.png
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>I despise people like that.</p>
+:cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>I despise people like that.</p>
 
-:background[] :classes[!night] /images/background/bg-dorm.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/bg-dorm.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[M950A] :color[#fff] <p>Open the door! Dorm inspection! Hurry!</p>
 
@@ -61,27 +61,27 @@ extern.preloadResources("[\"/images/background/white.png\", \"/audio/bgm/BGM_Emp
 
 :sprites[M950A/0/|Thunder50/0/] :remote[] :narrator[M950A] :color[#fff] <p>...Oh, you moved.</p>
 
-:se[] /audio/se/Select.m4a
+:avg_anim[BlackMask1,1,3] :se[] /audio/se/Select.m4a
 
-:classes[blank] :sprites[M950A/0/|Thunder50/0/] :remote[] :narrator[] :color[#fff] <p>...Thunder suddenly raises her weapon.</p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[M950A/0/|Thunder50/0/] :remote[] :narrator[] :color[#fff] <p>...Thunder suddenly raises her weapon.</p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,3,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Pause.m4a
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[M950A] :color[#fff] <p>Hey, w-what are you trying to—</p>
 
-:se[] /audio/se/Explode.m4a
+:avg_anim[BlackMask1,1,3] :se[] /audio/se/Explode.m4a
 
 :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...BANG!! </p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...Thunder fires in M950A's direction. The bullet grazes past her hair, the thundering muzzle blast echoed in the hallway outside.</p>
+:cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...Thunder fires in M950A's direction. The bullet grazes past her hair, the thundering muzzle blast echoed in the hallway outside.</p>
 
-:background[] :classes[!night] /images/background/bg-dorm.png
+:avg_anim[BlackMask2,3,0] :background[] :classes[!night] /images/background/bg-dorm.png
 
 :classes[fade-in !blank] :sprites[M950A/0/] :remote[] :narrator[M950A] :color[#fff] <p>...</p>
 
-:audio[] /audio/bgm/BGM_UnPause.m4a
+:avg_anim[Shake,1,0] :audio[] /audio/bgm/BGM_UnPause.m4a
 
 :classes[!fade-in] :sprites[M950A/0/] :remote[] :narrator[M950A] :color[#fff] <p>W-w-w-why the heck did you do that?!</p>
 
@@ -149,9 +149,9 @@ extern.preloadResources("[\"/images/background/white.png\", \"/audio/bgm/BGM_Emp
 
 :sprites[M950A/0/|Thunder50/0/] :remote[] :narrator[Thunder] :color[#fff] <p>So what do you want me to do?</p>
 
-:classes[blank] :sprites[M950A/0/|Thunder50/0/] :remote[] :narrator[M950A] :color[#fff] <p>Just do what I've always been doing.</p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[M950A/0/|Thunder50/0/] :remote[] :narrator[M950A] :color[#fff] <p>Just do what I've always been doing.</p>
 
-:background[] :classes[!night] /images/background/bg-corridor.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/bg-corridor.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...M950A and Thunder make their way down the hallway together.</p>
 
@@ -197,11 +197,11 @@ extern.preloadResources("[\"/images/background/white.png\", \"/audio/bgm/BGM_Emp
 
 :sprites[M950A/0/|Thunder50/0/] :remote[] :narrator[Thunder] :color[#fff] <p>Partners?</p>
 
-:classes[blank] :sprites[M950A/0/|Thunder50/0/] :remote[] :narrator[M950A] :color[#fff] <p>That's right, we're both Griffin prefects working hand-in-hand to enforce order and discipline! </p>
+:avg_anim[BlackPoint1,1,0] :classes[blank] :sprites[M950A/0/|Thunder50/0/] :remote[] :narrator[M950A] :color[#fff] <p>That's right, we're both Griffin prefects working hand-in-hand to enforce order and discipline! </p>
 
-:classes[blank] :sprites[M950A/0/|Thunder50/0/] :remote[] :narrator[M950A] :color[#fff] <p>Right, we're here.</p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[M950A/0/|Thunder50/0/] :remote[] :narrator[M950A] :color[#fff] <p>Right, we're here.</p>
 
-:background[] :classes[!night] /images/background/bg7-3.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/bg7-3.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
@@ -239,7 +239,7 @@ extern.preloadResources("[\"/images/background/white.png\", \"/audio/bgm/BGM_Emp
 
 :sprites[/0/] :remote[] :narrator[??] :color[#fff] <p>Drag me out for what?</p>
 
-:sprites[M950A/0/] :remote[] :narrator[M950A] :color[#fff] <p>Whoa...!</p>
+:avg_anim[Shake,1,0] :sprites[M950A/0/] :remote[] :narrator[M950A] :color[#fff] <p>Whoa...!</p>
 
 :sprites[M950A/0/|AEK999/0/] :remote[] :narrator[AEK-999] :color[#fff] <p>Oh, did I scare you? </p>
 
@@ -309,15 +309,15 @@ extern.preloadResources("[\"/images/background/white.png\", \"/audio/bgm/BGM_Emp
 
 :sprites[TMP/0/] :remote[] :narrator[TMP] :color[#fff] <p>Squad leader is calling for everyone to assemble. R-right now she's getting in touch with the Commander and asking for instructions!</p>
 
-:classes[blank] :sprites[M950A/0/] :remote[] :narrator[M950A] :color[#fff] <p>Then let's go! Everyone, follow me!</p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[M950A/0/] :remote[] :narrator[M950A] :color[#fff] <p>Then let's go! Everyone, follow me!</p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackPoint2,1,0;BlackPoint1,1,0] :background[] :classes[!night] /images/background/black.png
 
 :classes[blank fade-in !blank] :sprites[/0/] :remote[] :narrator[M950A] :color[#fff] <p>It's finally time... This isn't a drill, but an actual fight! </p>
 
-:classes[blank fade-in !blank] :sprites[/0/] :remote[] :narrator[M950A] :color[#fff] <p>I've got to show the Commander and everyone what I'm capable of!</p>
+:cg_effect[box-gone-last] :classes[blank fade-in !blank] :sprites[/0/] :remote[] :narrator[M950A] :color[#fff] <p>I've got to show the Commander and everyone what I'm capable of!</p>
 
-:background[] :classes[!night] /images/background/bg_inner.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/bg_inner.png
 
 :classes[fade-in] :sprites[K2/0/] :remote[] :narrator[K2] :color[#fff] <p>Oh, is everyone here already? That was quick.</p>
 
@@ -375,11 +375,11 @@ extern.preloadResources("[\"/images/background/white.png\", \"/audio/bgm/BGM_Emp
 
 :sprites[AEK999/0/] :remote[] :narrator[AEK-999] :color[#fff] <p>Tsk... Fine. I do enjoy a good fight.</p>
 
-:classes[blank] :sprites[K2/0/] :remote[] :narrator[K2] :color[#fff] <p>Right. Three to two. Let's move. </p>
+:avg_anim[BlackMask1,1,0.5] :classes[blank] :sprites[K2/0/] :remote[] :narrator[K2] :color[#fff] <p>Right. Three to two. Let's move. </p>
 
-:classes[blank] :sprites[K2/0/] :remote[] :narrator[K2] :color[#fff] <p>Get yourselves ready. We're finally getting a proper workout.</p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[K2/0/] :remote[] :narrator[K2] :color[#fff] <p>Get yourselves ready. We're finally getting a proper workout.</p>
 
-:background[] :classes[!night] /images/background/white.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/white.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
@@ -429,8 +429,8 @@ extern.preloadResources("[\"/images/background/white.png\", \"/audio/bgm/BGM_Emp
 
 :sprites[/0/] :remote[] :narrator[M950A] :color[#fff] <p>Keep up, you two! We're leaving!</p>
 
-:classes[blank] :sprites[AEK999/0/] :remote[] :narrator[AEK-999] :color[#fff] <p>Alright! </p>
+:avg_anim[BlackPoint1,1,0] :classes[blank] :sprites[AEK999/0/] :remote[] :narrator[AEK-999] :color[#fff] <p>Alright! </p>
 
 :classes[blank] :sprites[AEK999/0/] :remote[] :narrator[AEK-999] :color[#fff] <p>C'mon, TMP. </p>
 
-:classes[blank] :sprites[AEK999/0/] :remote[] :narrator[AEK-999] :color[#fff] <p>Let's turn this world upside down!</p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[AEK999/0/] :remote[] :narrator[AEK-999] :color[#fff] <p>Let's turn this world upside down!</p>

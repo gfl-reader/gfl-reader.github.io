@@ -3,13 +3,13 @@ extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": 
 extern.preloadResources("[\"/audio/se/AVG_Punch_Hit.m4a\", \"/audio/se/AVG_whitenoise.m4a\", \"/audio/se/AVG_20Winter_Chains_Break.m4a\", \"/audio/se/AVG_Cloak_Whoosh.m4a\", \"/images/background/black.png\", \"/audio/bgm/BGM_Room.m4a\", \"/audio/se/Select.m4a\", \"/audio/se/AVG_lifttable.m4a\", \"/audio/se/AVG_tele_connect.m4a\", \"/images/background/2022winter_base_2.png\", \"/audio/bgm/BGM_Empty.m4a\", \"/images/background/2022winter_base.png\", \"/images/background/2022winter_blackarea_2.png\", \"/audio/se/Stop_AVG_loop.m4a\", \"/images/background/2022winter_base_3.png\", \"/audio/bgm/GF_21summer_avg_SecretAgent.m4a\", \"/audio/se/ClothingUp.m4a\", \"/audio/se/AVG_rifle_finalshot_3h.m4a\", \"/audio/se/RunStep.m4a\", \"/images/background/2022winter_base_1.png\", \"/audio/se/AVG_20Winter_Gate_Close.m4a\", \"/images/background/bg-wildbattle.png\"]")
 ```
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask1,10,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
@@ -19,11 +19,11 @@ extern.preloadResources("[\"/audio/se/AVG_Punch_Hit.m4a\", \"/audio/se/AVG_white
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The camera shakes violently.</p>
 
-:se[] /audio/se/AVG_whitenoise.m4a
+:avg_anim[BlackMask1,1,0] :cg_effect[sfx_drop:AVG_amb_thunderrain] :se[] /audio/se/AVG_whitenoise.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>There is a faint electrical hum as the screen slowly brightens, and the rumbling in the background grows louder.</p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>There is a faint electrical hum as the screen slowly brightens, and the rumbling in the background grows louder.</p>
 
-:background[] :classes[!night] /images/background/2022winter_base.png
+:avg_anim[BlackMask2,1,0] :cg_effect[common_fx:CJ_rain:1] :background[] :classes[!night] /images/background/2022winter_base.png
 
 :audio[] /audio/bgm/BGM_Room.m4a
 
@@ -33,7 +33,7 @@ extern.preloadResources("[\"/audio/se/AVG_Punch_Hit.m4a\", \"/audio/se/AVG_white
 
 :classes[fade-in !blank] :sprites[BOSS-11/0/] :remote[] :narrator[Dreamer] :color[#fff] <p>Do you read me? One-two-three-four-five-six-seven, pathetic maggots of Griffin?</p>
 
-:se[] /audio/se/AVG_Punch_Hit.m4a
+:new_shake[Shake] :se[] /audio/se/AVG_Punch_Hit.m4a
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Smack! Smack! </p>
 
@@ -73,11 +73,11 @@ extern.preloadResources("[\"/audio/se/AVG_Punch_Hit.m4a\", \"/audio/se/AVG_white
 
 `branch = 0`
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Click the magnifying glass to perform Sensitive Site Exploitation.</p>
+:cg_effect[hide-dialogue;tips:Click%20the%20magnifying%20glass%20to%20perform%20Sensitive%20Intel%20Extraction] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Click the magnifying glass to perform Sensitive Site Exploitation.</p>
 
-`branch == 0 or branch == 1` :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] `branch == 0 or branch == 1` :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/bg-wildbattle.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/bg-wildbattle.png
 
 `branch == 0 or branch == 1` :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>... </p>
 
@@ -103,9 +103,9 @@ extern.preloadResources("[\"/audio/se/AVG_Punch_Hit.m4a\", \"/audio/se/AVG_white
 
 `branch == 0 or branch == 1` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Even the mechanical bodies of Dolls and S.F. units won't survive prolonged exposure to such conditions.</p>
 
-`branch == 0 or branch == 1` :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The camera wobbles and focuses on a point in the distance.</p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] `branch == 0 or branch == 1` :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The camera wobbles and focuses on a point in the distance.</p>
 
-:background[] :classes[!night] /images/background/2022winter_blackarea_2.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2022winter_blackarea_2.png
 
 :se[] /audio/se/Stop_AVG_loop.m4a
 
@@ -121,15 +121,15 @@ extern.preloadResources("[\"/audio/se/AVG_Punch_Hit.m4a\", \"/audio/se/AVG_white
 
 `branch == 0 or branch == 1` :sprites[/0/] :remote[] :narrator[Alchemist's Voice] :color[#fff] <p>Let's move on to the next location.</p>
 
-`branch == 0 or branch == 1` :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] `branch == 0 or branch == 1` :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2022winter_base.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2022winter_base.png
 
 `branch == 0 or branch == 1` :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-`branch == 0 or branch == 2` :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] `branch == 0 or branch == 2` :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2022winter_base_2.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2022winter_base_2.png
 
 `branch == 0 or branch == 2` :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>On the edge of the Avernus platform.</p>
 
@@ -155,15 +155,15 @@ extern.preloadResources("[\"/audio/se/AVG_Punch_Hit.m4a\", \"/audio/se/AVG_white
 
 :audio[] /audio/bgm/GF_21summer_avg_SecretAgent.m4a
 
-`branch == 0 or branch == 2` :sprites[BossJustice/0/shake] :remote[] :narrator[Judge] :color[#fff] <p>Nytos! Take cover!</p>
+`branch == 0 or branch == 2` :sprites[BossJustice/0/shake=0.1] :remote[] :narrator[Judge] :color[#fff] <p>Nytos! Take cover!</p>
 
-:se[] /audio/se/RunStep.m4a
+:ctrl_shake[2,1,0.1,8] :se[] /audio/se/RunStep.m4a
 
 `branch == 0 or branch == 2` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...The camera shakes violently.</p>
 
 `branch == 0 or branch == 2` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>However, the expected sound of gunfire does not come.</p>
 
-:se[] /audio/se/AVG_lifttable.m4a
+:new_shake[Shake] :se[] /audio/se/AVG_lifttable.m4a
 
 `branch == 0 or branch == 2` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The fragile aircraft tilts forward like a broken seesaw.</p>
 
@@ -179,9 +179,9 @@ extern.preloadResources("[\"/audio/se/AVG_Punch_Hit.m4a\", \"/audio/se/AVG_white
 
 `branch == 0 or branch == 2` :sprites[BOSS-11/0/] :remote[] :narrator[Dreamer] :color[#fff] <p>...Oh dear, ammo problem, cutie?</p>
 
-`branch == 0 or branch == 2` :sprites[Nyto/1/shake] :remote[] :narrator[Damaged Nyto] :color[#fff] <p>Maggots... must be... cleansed... </p>
+`branch == 0 or branch == 2` :sprites[Nyto/1/shake=0.1] :remote[] :narrator[Damaged Nyto] :color[#fff] <p>Maggots... must be... cleansed... </p>
 
-`branch == 0 or branch == 2` :sprites[Nyto/1/shake] :remote[] :narrator[Damaged Nyto] :color[#fff] <p>This is... Big Sister's order!</p>
+`branch == 0 or branch == 2` :sprites[Nyto/1/shake=0.1] :remote[] :narrator[Damaged Nyto] :color[#fff] <p>This is... Big Sister's order!</p>
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
@@ -197,17 +197,17 @@ extern.preloadResources("[\"/audio/se/AVG_Punch_Hit.m4a\", \"/audio/se/AVG_white
 
 `branch == 0 or branch == 2` :sprites[BOSS-5/0/] :remote[] :narrator[Alchemist] :color[#fff] <p>Let's sweep the platform again just in case more rats come out.</p>
 
-`branch == 0 or branch == 2` :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] `branch == 0 or branch == 2` :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2022winter_base.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2022winter_base.png
 
 :audio[] /audio/bgm/BGM_Room.m4a
 
 `branch == 0 or branch == 2` :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-`branch == 0 or branch == 3` :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] `branch == 0 or branch == 3` :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2022winter_base_1.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2022winter_base_1.png
 
 `branch == 0 or branch == 3` :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Stacks of supply crates line the side of the platform. It seems they weren't moved away in time. </p>
 
@@ -225,15 +225,15 @@ extern.preloadResources("[\"/audio/se/AVG_Punch_Hit.m4a\", \"/audio/se/AVG_white
 
 `branch == 0 or branch == 3` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...</p>
 
-`branch == 0 or branch == 3` :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] `branch == 0 or branch == 3` :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2022winter_base.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2022winter_base.png
 
 `branch == 0 or branch == 3` :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-`branch == 0 or branch == 4` :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] `branch == 0 or branch == 4` :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2022winter_base_3.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2022winter_base_3.png
 
 `branch == 0 or branch == 4` :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>There is an ordinary-looking truck covered in bullet holes. It was clearly used as cover during a previous firefight.</p>
 
@@ -247,7 +247,7 @@ extern.preloadResources("[\"/audio/se/AVG_Punch_Hit.m4a\", \"/audio/se/AVG_white
 
 `branch == 0 or branch == 4` :sprites[BOSS-5/0/] :remote[] :narrator[Alchemist] :color[#fff] <p>The radiation levels here are very high, and they're even higher in the vehicle.</p>
 
-:se[] /audio/se/AVG_20Winter_Chains_Break.m4a
+:cg_effect[sfx_drop:AVG_lifttable] :se[] /audio/se/AVG_20Winter_Chains_Break.m4a
 
 `branch == 0 or branch == 4` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Alchemist slices open a row of boxes with a swipe of her hand, and a huge pile of spherical objects spills out.</p>
 
@@ -265,12 +265,12 @@ extern.preloadResources("[\"/audio/se/AVG_Punch_Hit.m4a\", \"/audio/se/AVG_white
 
 `branch == 0 or branch == 4` :sprites[/0/] :remote[] :narrator[Destroyer's Voice] :color[#fff] <p>Who cares about looking at a bunch of junk? Let's move on to the next location.</p>
 
-`branch == 0 or branch == 4` :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] `branch == 0 or branch == 4` :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2022winter_base.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2022winter_base.png
 
 `branch == 0 or branch == 4` :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

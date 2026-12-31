@@ -3,13 +3,13 @@ extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": 
 extern.preloadResources("[\"/audio/bgm/BGM_Empty.m4a\", \"/images/background/black.png\", \"/audio/se/Gunfight.m4a\", \"/images/background/bg-dorm.png\", \"/audio/bgm/GF_Daily_01_loop.m4a\"]")
 ```
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask1,10,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/GF_Daily_01_loop.m4a
 
@@ -31,17 +31,17 @@ extern.preloadResources("[\"/audio/bgm/BGM_Empty.m4a\", \"/images/background/bla
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>... </p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...Clatter.</p>
+:cg_delay[0.3] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...Clatter.</p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...</p>
+:cg_delay[0.2] :cg_effect[box-gone-last;visual:white-in:0:3:0.3333333333333333] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...</p>
 
 :background[] :classes[!night] /images/background/bg-dorm.png
 
-:sprites[M99/4/] :remote[] :narrator[M99] :color[#fff] <p>Found you!</p>
+:cg_effect[visual:white-out:0:2:0.5] :sprites[M99/4/] :remote[] :narrator[M99] :color[#fff] <p>Found you!</p>
 
-:sprites[Type88/2/position|M99/4/position] :remote[] :narrator[QJY-88] :color[#fff] <p>Ugh... </p>
+:sprites[Type88/2/position=0:8000|M99/4/position=-450:0] :remote[] :narrator[QJY-88] :color[#fff] <p>Ugh... </p>
 
-:sprites[Type88/2/position|M99/4/position] :remote[] :narrator[QJY-88] :color[#fff] <p>How did you find me so quickly...? I hid all the way inside...</p>
+:sprites[Type88/2/position=0:8000|M99/4/position=-450:0] :remote[] :narrator[QJY-88] :color[#fff] <p>How did you find me so quickly...? I hid all the way inside...</p>
 
 :sprites[Type88/2/|M99/4/] :remote[] :narrator[M99] :color[#fff] <p>Well...I didn't know you were in there, but the guardian lion is sitting right in front of the closet. </p>
 
@@ -103,9 +103,9 @@ extern.preloadResources("[\"/audio/bgm/BGM_Empty.m4a\", \"/images/background/bla
 
 :sprites[Type88/2/|M99/4/] :remote[] :narrator[M99] :color[#fff] <p>So the outfit you're wearing right now...is your own design?</p>
 
-:sprites[Type88/2/position|M99/4/position] :remote[] :narrator[QJY-88] :color[#fff] <p>Uh... </p>
+:sprites[Type88/2/position=0:8000|M99/4/position=-450:0] :remote[] :narrator[QJY-88] :color[#fff] <p>Uh... </p>
 
-:sprites[Type88/2/position|M99/4/position] :remote[] :narrator[QJY-88] :color[#fff] <p>Yeah...I just wanted to test out some new plug-in accessories and hidden mechanisms...</p>
+:sprites[Type88/2/position=0:8000|M99/4/position=-450:0] :remote[] :narrator[QJY-88] :color[#fff] <p>Yeah...I just wanted to test out some new plug-in accessories and hidden mechanisms...</p>
 
 :sprites[Type88/2/|M99/4/] :remote[] :narrator[M99] :color[#fff] <p>But isn't that great?! </p>
 
@@ -173,7 +173,7 @@ extern.preloadResources("[\"/audio/bgm/BGM_Empty.m4a\", \"/images/background/bla
 
 :sprites[M99/4/] :remote[] :narrator[M99] :color[#fff] <p>Hah!</p>
 
-:sprites[/0/] :remote[] :narrator[QJY-88] :color[#fff] <p>Whoaaaaaa!</p>
+:avg_anim[Shake,1,0] :sprites[/0/] :remote[] :narrator[QJY-88] :color[#fff] <p>Whoaaaaaa!</p>
 
 :sprites[/0/] :remote[] :narrator[Guardian Lion] :color[#fff] <p>Roar...</p>
 
@@ -181,7 +181,7 @@ extern.preloadResources("[\"/audio/bgm/BGM_Empty.m4a\", \"/images/background/bla
 
 :sprites[M99/4/] :remote[] :narrator[M99] :color[#fff] <p>Right! </p>
 
-:sprites[M99/4/] :remote[] :narrator[M99] :color[#fff] <p>Stand up straight and let me take a look!</p>
+:cg_delay[0.4] :sprites[M99/4/] :remote[] :narrator[M99] :color[#fff] <p>Stand up straight and let me take a look!</p>
 
 :audio[] /audio/bgm/GF_Daily_01_loop.m4a
 
@@ -273,15 +273,15 @@ extern.preloadResources("[\"/audio/bgm/BGM_Empty.m4a\", \"/images/background/bla
 
 :sprites[Type88/2/] :remote[] :narrator[QJY-88] :color[#fff] <p>Okay, I—</p>
 
-:audio[] /audio/bgm/BGM_Empty.m4a
+:avg_anim[Shake,1,0;BlackMask1,4,0] :audio[] /audio/bgm/BGM_Empty.m4a
 
 :se[] /audio/se/Gunfight.m4a
 
 :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...Bang bang bang bang. </p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...A loud and continuous noise of exploding firecrackers suddenly comes from outside.</p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...A loud and continuous noise of exploding firecrackers suddenly comes from outside.</p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,4,0] :background[] :classes[!night] /images/background/black.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[QJY88 & M99] :color[#fff] <p>WHOAAAAAA!</p>
 
@@ -293,6 +293,6 @@ extern.preloadResources("[\"/audio/bgm/BGM_Empty.m4a\", \"/images/background/bla
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[M99] :color[#fff] <p>Hmm? QJY-88, where have you gone?</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[QJY-88] :color[#fff] <p>I-it's too scary out there... </p>
+:avg_anim[BlackMask1,1,0] :classes[blank] :sprites[/0/] :remote[] :narrator[QJY-88] :color[#fff] <p>I-it's too scary out there... </p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[QJY-88] :color[#fff] <p>Captain, p-p-please...just let me stay inside the closet...</p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[QJY-88] :color[#fff] <p>Captain, p-p-please...just let me stay inside the closet...</p>

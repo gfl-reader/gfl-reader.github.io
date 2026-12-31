@@ -3,13 +3,13 @@ extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": 
 extern.preloadResources("[\"/audio/bgm/BGM_Saga_Song_2.m4a\", \"/audio/se/Stop_AVG_loop.m4a\", \"/audio/se/AVG_Rromantic.m4a\", \"/audio/se/AVG_20Winter_Door_Open.m4a\", \"/audio/se/Rope.m4a\", \"/audio/se/AVG_Card_Reader.m4a\", \"/audio/se/AVG_20Winter_Bar_Cheering_V2.m4a\", \"/audio/se/ClothingUp.m4a\", \"/audio/bgm/BGM_Saga_AVG_Live_Good.m4a\", \"/audio/se/AVG_tele_disconnect.m4a\", \"/audio/se/AVG_BaseDoor_Close.m4a\", \"/audio/se/AVG_tele_connect.m4a\", \"/audio/se/AVG_Creep.m4a\", \"/audio/bgm/GF_Daily_01_loop.m4a\", \"/images/background/2022winter_bedroom.png\", \"/audio/se/AVG_Team_Running.m4a\", \"/images/background/black.png\", \"/images/background/2023saga_login_d.png\", \"/images/background/bg-dorm.png\", \"/images/background/2023saga_success_c.png\", \"/audio/se/AVG_AMB_waves_and_seagulls_oneshot.m4a\", \"/audio/se/AVG_20Winter_Door_Close.m4a\", \"/audio/bgm/BGM_Saga_AVG_Day.m4a\", \"/images/background/2022saros_corridor.png\", \"/audio/bgm/BGM_Empty.m4a\", \"/images/background/2023saga_revengelive_a.png\", \"/audio/se/AVG_Cheerful.m4a\", \"/audio/se/Heartbeat.m4a\"]")
 ```
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask1,10,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2023saga_success_c.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2023saga_success_c.png
 
 :audio[] /audio/bgm/BGM_Saga_Song_2.m4a
 
@@ -23,9 +23,9 @@ extern.preloadResources("[\"/audio/bgm/BGM_Saga_Song_2.m4a\", \"/audio/se/Stop_A
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>你紧绷的身体松软下来，身边的掌声和欢呼声犹如托起你的潮水般涌来。</p>
 
-:se[] /audio/se/AVG_20Winter_Bar_Cheering_V2.m4a
+:ctrl_shake[2,4,0.1,10] :se[] /audio/se/AVG_20Winter_Bar_Cheering_V2.m4a
 
-:sprites[/0/] :remote[] :narrator[观众] :color[#fff] <p><span style="font-size: 1.0em">法兰秀秀！！！</span></p>
+:cg_effect[visual:white-out:0:1:1] :sprites[/0/] :remote[] :narrator[观众] :color[#fff] <p><span style="font-size: 1.0em">法兰秀秀！！！</span></p>
 
 :sprites[/0/] :remote[] :narrator[观众] :color[#fff] <p><span style="font-size: 1.0em">安可——安可——</span></p>
 
@@ -43,13 +43,13 @@ extern.preloadResources("[\"/audio/bgm/BGM_Saga_Song_2.m4a\", \"/audio/se/Stop_A
 
 :sprites[/0/] :remote[] :narrator[水野爱] :color[#fff] <p>谢谢大家！！！</p>
 
-:se[] /audio/se/ClothingUp.m4a
+:ctrl_shake[2,4,0.1,8] :se[] /audio/se/ClothingUp.m4a
 
 :sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p><span style="font-size: 1.0em">法兰秀秀——！！！</span></p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :se[] /audio/se/AVG_BaseDoor_Close.m4a
 
@@ -59,9 +59,9 @@ extern.preloadResources("[\"/audio/bgm/BGM_Saga_Song_2.m4a\", \"/audio/se/Stop_A
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>现在，你该前往她们身边，和她们一起欢呼庆祝了。</p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2023saga_revengelive_a.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2023saga_revengelive_a.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
@@ -79,7 +79,7 @@ extern.preloadResources("[\"/audio/bgm/BGM_Saga_Song_2.m4a\", \"/audio/se/Stop_A
 
 :se[] /audio/se/ClothingUp.m4a
 
-:sprites[NPC-Fans/0/position,scale] :remote[] :narrator[狂热粉丝] :color[#fff] <p>哟，又见面了。</p>
+:sprites[NPC-Fans/0/position=0:-250,scale=1.7] :remote[] :narrator[狂热粉丝] :color[#fff] <p>哟，又见面了。</p>
 
 :sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>……</p>
 
@@ -87,7 +87,7 @@ extern.preloadResources("[\"/audio/bgm/BGM_Saga_Song_2.m4a\", \"/audio/se/Stop_A
 
 :sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>你怎么在这里？</p>
 
-:sprites[NPC-Fans/0/position,scale] :remote[] :narrator[狂热粉丝] :color[#fff] <p>我可是法兰秀秀的头号粉丝，这么重要的演出我当然要来。</p>
+:sprites[NPC-Fans/0/position=0:-250,scale=1.7] :remote[] :narrator[狂热粉丝] :color[#fff] <p>我可是法兰秀秀的头号粉丝，这么重要的演出我当然要来。</p>
 
 :sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>……</p>
 
@@ -97,13 +97,13 @@ extern.preloadResources("[\"/audio/bgm/BGM_Saga_Song_2.m4a\", \"/audio/se/Stop_A
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>而其中，灰树的成员里多出了一位你未曾见过的键盘手……</p>
 
-:sprites[NPC-Fans/0/position,scale] :remote[] :narrator[狂热粉丝] :color[#fff] <p>什么？</p>
+:sprites[NPC-Fans/0/position=0:-250,scale=1.7] :remote[] :narrator[狂热粉丝] :color[#fff] <p>什么？</p>
 
-:sprites[NPC-Fans/0/position,scale,同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>是你吧，灰树的神秘成员。</p>
+:sprites[NPC-Fans/0/position=0:-250,scale=1.7,同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>是你吧，灰树的神秘成员。</p>
 
-:sprites[NPC-Fans/0/position,scale] :remote[] :narrator[狂热粉丝] :color[#fff] <p>你在说什么？</p>
+:sprites[NPC-Fans/0/position=0:-250,scale=1.7] :remote[] :narrator[狂热粉丝] :color[#fff] <p>你在说什么？</p>
 
-:sprites[NPC-Fans/0/position,scale] :remote[] :narrator[狂热粉丝] :color[#fff] <p>灰树？不过是我之前粉过的团体罢了。</p>
+:sprites[NPC-Fans/0/position=0:-250,scale=1.7] :remote[] :narrator[狂热粉丝] :color[#fff] <p>灰树？不过是我之前粉过的团体罢了。</p>
 
 :sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>……</p>
 
@@ -123,37 +123,37 @@ extern.preloadResources("[\"/audio/bgm/BGM_Saga_Song_2.m4a\", \"/audio/se/Stop_A
 
 `branch == 0 or branch == 2` :sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>你一直在我附近观察，到底有什么目的？</p>
 
-`branch == 0 or branch == 2` :sprites[NPC-Fans/0/position,scale] :remote[] :narrator[狂热粉丝] :color[#fff] <p>被你发现了。</p>
+`branch == 0 or branch == 2` :sprites[NPC-Fans/0/position=0:-250,scale=1.7] :remote[] :narrator[狂热粉丝] :color[#fff] <p>被你发现了。</p>
 
 `branch == 0 or branch == 2` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>你冷笑一声，果然如你的猜测。</p>
 
-`branch == 0 or branch == 2` :sprites[NPC-Fans/0/position,scale] :remote[] :narrator[狂热粉丝] :color[#fff] <p>实际上我在收集法兰秀秀的情报。</p>
+`branch == 0 or branch == 2` :sprites[NPC-Fans/0/position=0:-250,scale=1.7] :remote[] :narrator[狂热粉丝] :color[#fff] <p>实际上我在收集法兰秀秀的情报。</p>
 
-`branch == 0 or branch == 2` :sprites[NPC-Fans/0/position,scale,同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>……什么？</p>
+`branch == 0 or branch == 2` :sprites[NPC-Fans/0/position=0:-250,scale=1.7,同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>……什么？</p>
 
-`branch == 0 or branch == 2` :sprites[NPC-Fans/0/position,scale] :remote[] :narrator[狂热粉丝] :color[#fff] <p>以前，法兰秀秀还是个冷门小团体，情报也不值钱。</p>
+`branch == 0 or branch == 2` :sprites[NPC-Fans/0/position=0:-250,scale=1.7] :remote[] :narrator[狂热粉丝] :color[#fff] <p>以前，法兰秀秀还是个冷门小团体，情报也不值钱。</p>
 
-`branch == 0 or branch == 2` :sprites[NPC-Fans/0/position,scale] :remote[] :narrator[狂热粉丝] :color[#fff] <p>现在，法兰秀秀火了，我也正好可以小小赚上一笔……</p>
+`branch == 0 or branch == 2` :sprites[NPC-Fans/0/position=0:-250,scale=1.7] :remote[] :narrator[狂热粉丝] :color[#fff] <p>现在，法兰秀秀火了，我也正好可以小小赚上一笔……</p>
 
-`branch == 0 or branch == 2` :sprites[NPC-Fans/0/position,scale,同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>……</p>
+`branch == 0 or branch == 2` :sprites[NPC-Fans/0/position=0:-250,scale=1.7,同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>……</p>
 
-`branch == 0 or branch == 2` :sprites[NPC-Fans/0/position,scale] :remote[] :narrator[狂热粉丝] :color[#fff] <p>别想了，你没有渠道，卖不出去的。</p>
+`branch == 0 or branch == 2` :sprites[NPC-Fans/0/position=0:-250,scale=1.7] :remote[] :narrator[狂热粉丝] :color[#fff] <p>别想了，你没有渠道，卖不出去的。</p>
 
 `branch == 0 or branch == 1` :sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>你一直不敢揭下面具，我想是因为身份特殊吧？</p>
 
-`branch == 0 or branch == 1` :sprites[NPC-Fans/0/position,scale] :remote[] :narrator[狂热粉丝] :color[#fff] <p>被你发现了。</p>
+`branch == 0 or branch == 1` :sprites[NPC-Fans/0/position=0:-250,scale=1.7] :remote[] :narrator[狂热粉丝] :color[#fff] <p>被你发现了。</p>
 
 `branch == 0 or branch == 1` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>你冷笑一声，果然如你的猜测。</p>
 
-`branch == 0 or branch == 1` :sprites[NPC-Fans/0/position,scale] :remote[] :narrator[狂热粉丝] :color[#fff] <p>实际上我已经被各大演出地禁止出入了。</p>
+`branch == 0 or branch == 1` :sprites[NPC-Fans/0/position=0:-250,scale=1.7] :remote[] :narrator[狂热粉丝] :color[#fff] <p>实际上我已经被各大演出地禁止出入了。</p>
 
-`branch == 0 or branch == 1` :sprites[NPC-Fans/0/position,scale,同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>……为什么？</p>
+`branch == 0 or branch == 1` :sprites[NPC-Fans/0/position=0:-250,scale=1.7,同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>……为什么？</p>
 
-`branch == 0 or branch == 1` :sprites[NPC-Fans/0/position,scale] :remote[] :narrator[狂热粉丝] :color[#fff] <p>哦，因为有好几个偶像团体投诉我是私生饭。</p>
+`branch == 0 or branch == 1` :sprites[NPC-Fans/0/position=0:-250,scale=1.7] :remote[] :narrator[狂热粉丝] :color[#fff] <p>哦，因为有好几个偶像团体投诉我是私生饭。</p>
 
-`branch == 0 or branch == 1` :sprites[NPC-Fans/0/position,scale,同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>……</p>
+`branch == 0 or branch == 1` :sprites[NPC-Fans/0/position=0:-250,scale=1.7,同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>……</p>
 
-`branch == 0 or branch == 1` :sprites[NPC-Fans/0/position,scale] :remote[] :narrator[狂热粉丝] :color[#fff] <p>别误会，我不是私生饭，我只是对偶像团体的垃圾桶还有生活琐事比较感兴趣而已。</p>
+`branch == 0 or branch == 1` :sprites[NPC-Fans/0/position=0:-250,scale=1.7] :remote[] :narrator[狂热粉丝] :color[#fff] <p>别误会，我不是私生饭，我只是对偶像团体的垃圾桶还有生活琐事比较感兴趣而已。</p>
 
 :sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>你……</p>
 
@@ -163,21 +163,21 @@ extern.preloadResources("[\"/audio/bgm/BGM_Saga_Song_2.m4a\", \"/audio/se/Stop_A
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>于是你有些恼怒地指向对方，却被一把握住了手指。</p>
 
-:sprites[NPC-Fans/0/position,scale] :remote[] :narrator[狂热粉丝] :color[#fff] <p>刚刚看你在这一通乱转，是在找去后台的路吗？</p>
+:sprites[NPC-Fans/0/position=0:-250,scale=1.7] :remote[] :narrator[狂热粉丝] :color[#fff] <p>刚刚看你在这一通乱转，是在找去后台的路吗？</p>
 
-:sprites[NPC-Fans/0/position,scale,同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>你又知道了。</p>
+:sprites[NPC-Fans/0/position=0:-250,scale=1.7,同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>你又知道了。</p>
 
-:sprites[NPC-Fans/0/position,scale] :remote[] :narrator[狂热粉丝] :color[#fff] <p>是的，而且，我还知道小路怎么走。</p>
+:sprites[NPC-Fans/0/position=0:-250,scale=1.7] :remote[] :narrator[狂热粉丝] :color[#fff] <p>是的，而且，我还知道小路怎么走。</p>
 
 :sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>……</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>你刚刚还满溢愤懑的言语顿在胸中，犹疑不前。</p>
 
-:sprites[NPC-Fans/0/position,scale] :remote[] :narrator[狂热粉丝] :color[#fff] <p>走吧，我给你带路。</p>
+:sprites[NPC-Fans/0/position=0:-250,scale=1.7] :remote[] :narrator[狂热粉丝] :color[#fff] <p>走吧，我给你带路。</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[night] /images/background/2022saros_corridor.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[night] /images/background/2022saros_corridor.png
 
 :se[] /audio/se/AVG_Team_Running.m4a
 
@@ -187,7 +187,7 @@ extern.preloadResources("[\"/audio/bgm/BGM_Saga_Song_2.m4a\", \"/audio/se/Stop_A
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>你不去和法兰秀秀打个招呼？</p>
 
-:sprites[NPC-Fans/0/position,scale] :remote[] :narrator[狂热粉丝] :color[#fff] <p>不去了，现在的时间是留给你们的。</p>
+:sprites[NPC-Fans/0/position=0:-250,scale=1.7] :remote[] :narrator[狂热粉丝] :color[#fff] <p>不去了，现在的时间是留给你们的。</p>
 
 :sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>好，谢了。</p>
 
@@ -199,13 +199,13 @@ extern.preloadResources("[\"/audio/bgm/BGM_Saga_Song_2.m4a\", \"/audio/se/Stop_A
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>你回过头，走廊上已经只剩下你一个人了。</p>
 
-:audio[] /audio/bgm/BGM_Empty.m4a
+:avg_anim[BlackMask1,1,0] :audio[] /audio/bgm/BGM_Empty.m4a
 
 :se[] /audio/se/AVG_20Winter_Door_Open.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2023saga_login_d.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/2023saga_login_d.png
 
 :se[] /audio/se/AVG_20Winter_Door_Close.m4a
 
@@ -217,7 +217,7 @@ extern.preloadResources("[\"/audio/bgm/BGM_Saga_Song_2.m4a\", \"/audio/se/Stop_A
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[二阶堂咲] :color[#fff] <p><span style="font-size: 1.0em">我们演出成功了——！！！</span></p>
 
-:se[] /audio/se/AVG_Rromantic.m4a
+:new_shake[Shake] :se[] /audio/se/AVG_Rromantic.m4a
 
 :sprites[/0/] :remote[] :narrator[山田多惠] :color[#fff] <p><span style="font-size: 1.0em">啊啊哇唔啊啊啊——！！！（好像在激动些什么）</span></p>
 
@@ -227,13 +227,13 @@ extern.preloadResources("[\"/audio/bgm/BGM_Saga_Song_2.m4a\", \"/audio/se/Stop_A
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>就好像为了舞会而盛装打扮的灰姑娘，在迎来最为热闹的十二点时，慌乱离场。</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>……</p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>……</p>
 
-:background[] :classes[!night] /images/background/2022winter_bedroom.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/2022winter_bedroom.png
 
-:classes[fade-in !blank] :sprites[NPC-Sakura/14/position,scale] :remote[] :narrator[源樱] :color[#fff] <p>指挥官，你终于来了！</p>
+:classes[fade-in !blank] :sprites[NPC-Sakura/14/position=0:-250,scale=1.69] :remote[] :narrator[源樱] :color[#fff] <p>指挥官，你终于来了！</p>
 
-:classes[!fade-in] :sprites[NPC-MizunoAi/9/position,scale] :remote[] :narrator[水野爱] :color[#fff] <p>你再不来，她们快把这里的天花板都掀了。</p>
+:classes[!fade-in] :sprites[NPC-MizunoAi/9/position=60:-180,scale=1.47] :remote[] :narrator[水野爱] :color[#fff] <p>你再不来，她们快把这里的天花板都掀了。</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>你笑了笑，走向闹成一团的女孩们。</p>
 
@@ -241,19 +241,19 @@ extern.preloadResources("[\"/audio/bgm/BGM_Saga_Song_2.m4a\", \"/audio/se/Stop_A
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>夕雾将备好的饮料递给你。</p>
 
-:sprites[NPC-Yugiri/11/position,scale] :remote[] :narrator[夕雾] :color[#fff] <p>这就当做是我们的庆功酒了，应该让最大的功臣来开。</p>
+:sprites[NPC-Yugiri/11/position=180:-290,scale=1.8] :remote[] :narrator[夕雾] :color[#fff] <p>这就当做是我们的庆功酒了，应该让最大的功臣来开。</p>
 
-:sprites[NPC-Junko/15/position,scale] :remote[] :narrator[绀野纯子] :color[#fff] <p>嗯，指挥官为了我们真的很不容易……</p>
+:sprites[NPC-Junko/15/position=60:-290,scale=1.55] :remote[] :narrator[绀野纯子] :color[#fff] <p>嗯，指挥官为了我们真的很不容易……</p>
 
 :sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>怎么突然开始见外了？</p>
 
-:sprites[NPC-Lily/17/position,scale] :remote[] :narrator[星川莉莉] :color[#fff] <p>快打开吧，指挥官，莉莉已经渴了！</p>
+:sprites[NPC-Lily/17/position=-40:30,scale=1.35] :remote[] :narrator[星川莉莉] :color[#fff] <p>快打开吧，指挥官，莉莉已经渴了！</p>
 
 :sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>好，我去找个起子。</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:audio[] /audio/bgm/BGM_Empty.m4a
+:avg_anim[BlackPoint2,1,0] :audio[] /audio/bgm/BGM_Empty.m4a
 
 :se[] /audio/se/AVG_Creep.m4a
 
@@ -271,9 +271,9 @@ extern.preloadResources("[\"/audio/bgm/BGM_Saga_Song_2.m4a\", \"/audio/se/Stop_A
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>你从杂物中翻找出了一副奇怪的墨镜，你鬼使神差地戴在了自己的脸上……</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>这幅墨镜的镜片漆黑无比，一戴上，你的世界也黑暗了。</p>
 
@@ -305,13 +305,13 @@ extern.preloadResources("[\"/audio/bgm/BGM_Saga_Song_2.m4a\", \"/audio/se/Stop_A
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>船只高速飞驰起来，耳边能听见海面被划破的声音……</p>
 
-:se[] /audio/se/Stop_AVG_loop.m4a
+:avg_anim[BlackMask1,1,0] :se[] /audio/se/Stop_AVG_loop.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :background[] :classes[!night] /images/background/bg-dorm.png
 
-:classes[!blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……</p>
+:cg_effect[eye-open] :classes[!blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……</p>
 
 :classes[!blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>你睁开双眼，此刻的你，似乎正躺在地板上，身上胡乱地裹着毛毯。</p>
 
@@ -329,7 +329,7 @@ extern.preloadResources("[\"/audio/bgm/BGM_Saga_Song_2.m4a\", \"/audio/se/Stop_A
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>桌上的通讯器发出刺耳的响声。</p>
 
-:audio[] /audio/bgm/GF_Daily_01_loop.m4a
+:new_shake[Shake] :audio[] /audio/bgm/GF_Daily_01_loop.m4a
 
 :sprites[NPC-Kalin/4/通讯框] :remote[NPC-Kalin/4] :narrator[格琳娜] :color[#fff] <p><span style="color: #00CCFF"><span style="font-size: 1.0em">指挥官，你终于接通讯了！你没事吧？！</span></span></p>
 
@@ -371,9 +371,9 @@ extern.preloadResources("[\"/audio/bgm/BGM_Saga_Song_2.m4a\", \"/audio/se/Stop_A
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>你没有注意到，你的鼠标无视了你的想法，坚定地走向了选项C……</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :se[] /audio/se/AVG_Card_Reader.m4a
 
@@ -381,4 +381,4 @@ extern.preloadResources("[\"/audio/bgm/BGM_Saga_Song_2.m4a\", \"/audio/se/Stop_A
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>命运的转轮重启了。</p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

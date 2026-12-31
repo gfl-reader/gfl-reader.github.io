@@ -3,17 +3,17 @@ extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": 
 extern.preloadResources("[\"/audio/bgm/BGM_ev2408_StungtotheMorrow.m4a\", \"/audio/se/Rope.m4a\", \"/audio/se/AVG_Door_Hit.m4a\", \"/audio/bgm/GF_21summer_intro_DemonVariation.m4a\", \"/audio/se/ClothingUp.m4a\", \"/audio/se/AVG_tele_disconnect.m4a\", \"/images/background/202404_bedroom.png\", \"/images/background/2021summer_office.png\", \"/audio/se/AVG_tele_connect.m4a\", \"/images/background/2021white_newstitle.png\", \"/audio/se/AVG_20Winter_Book.m4a\", \"/audio/se/RunStep.m4a\", \"/audio/se/AVG_XXS_kick.m4a\", \"/images/background/black.png\", \"/images/background/bg_inner.png\", \"/audio/se/AVG_20Winter_Door_Close.m4a\", \"/audio/se/AVG_File_Put.m4a\", \"/audio/se/AirRaidWarning.m4a\", \"/images/background/2022saros_corridor.png\", \"/audio/se/AVG_Zipper.m4a\", \"/audio/bgm/BGM_Empty.m4a\", \"/audio/se/Tape_Start.m4a\", \"/audio/bgm/BGM_ev2412_2064.m4a\", \"/audio/se/AVG_The_Division_Camera.m4a\", \"/audio/se/AVG_whitenoise.m4a\"]")
 ```
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask1,10,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/bg_inner.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/bg_inner.png
 
 :audio[] /audio/bgm/BGM_ev2412_2064.m4a
 
-:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……DDR2电视台，采编部办公室。</p>
+:bg_move[1] :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……DDR2电视台，采编部办公室。</p>
 
 :se[] /audio/se/RunStep.m4a
 
@@ -69,7 +69,7 @@ extern.preloadResources("[\"/audio/bgm/BGM_ev2408_StungtotheMorrow.m4a\", \"/aud
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>夏朵利兹冷淡地挂断通讯，扛起摄像机和麦克风走向办公室外。</p>
 
-:se[] /audio/se/AVG_XXS_kick.m4a
+:new_shake[Shake] :se[] /audio/se/AVG_XXS_kick.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>咚——恰好撞上返回的法尔克。</p>
 
@@ -89,13 +89,13 @@ extern.preloadResources("[\"/audio/bgm/BGM_ev2408_StungtotheMorrow.m4a\", \"/aud
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>夏朵利兹冷漠地和法尔克擦肩而过。</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2022saros_corridor.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/2022saros_corridor.png
 
 :se[] /audio/se/AVG_20Winter_Door_Close.m4a
 
-:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>法尔克匆匆拿上自己的包追上来。</p>
+:bg_move[2] :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>法尔克匆匆拿上自己的包追上来。</p>
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[法尔克] :color[#fff] <p>你根本不明白你在做什么！</p>
 
@@ -131,7 +131,7 @@ extern.preloadResources("[\"/audio/bgm/BGM_ev2408_StungtotheMorrow.m4a\", \"/aud
 
 :sprites[NPC-Shadowless/10/] :remote[] :narrator[夏朵利兹] :color[#fff] <p>亲人离去是什么样的感觉，我很清楚。</p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.5] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :sprites[/0/] :remote[] :narrator[法尔克] :color[#fff] <p>抱歉……</p>
 
@@ -145,7 +145,7 @@ extern.preloadResources("[\"/audio/bgm/BGM_ev2408_StungtotheMorrow.m4a\", \"/aud
 
 :sprites[/0/] :remote[] :narrator[法尔克] :color[#fff] <p>……</p>
 
-:audio[] /audio/bgm/BGM_Empty.m4a
+:new_shake[Shake] :audio[] /audio/bgm/BGM_Empty.m4a
 
 :se[] /audio/se/AVG_Door_Hit.m4a
 
@@ -153,15 +153,15 @@ extern.preloadResources("[\"/audio/bgm/BGM_ev2408_StungtotheMorrow.m4a\", \"/aud
 
 :sprites[NPC-Shadowless/8/] :remote[] :narrator[夏朵利兹] :color[#fff] <p>我要代替他，继续看清这个血淋淋的世界。</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2021summer_office.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2021summer_office.png
 
 :audio[] /audio/bgm/BGM_ev2408_StungtotheMorrow.m4a
 
@@ -241,25 +241,25 @@ extern.preloadResources("[\"/audio/bgm/BGM_ev2408_StungtotheMorrow.m4a\", \"/aud
 
 :sprites[NPC-Romy/0/] :remote[] :narrator[罗密] :color[#fff] <p>对了，Q那边怎么样了？</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/202404_bedroom.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/202404_bedroom.png
 
-:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……SED办公室。</p>
+:cg_delay[0.5] :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……SED办公室。</p>
+
+:cg_effect[visual:white-out:0:1:1] :se[] /audio/se/AVG_The_Division_Camera.m4a
+
+:cg_delay[0.1] :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :se[] /audio/se/AVG_The_Division_Camera.m4a
 
-:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
-
-:se[] /audio/se/AVG_The_Division_Camera.m4a
-
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>咔擦。咔擦。警员认真拍摄着现场的痕迹。</p>
+:cg_delay[0.1] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>咔擦。咔擦。警员认真拍摄着现场的痕迹。</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>像纸片一样被轻松撕裂的家具，淋漓不尽的呈现出死者生前挣扎的血滴。以及圆睁着残留最后一丝情感的双眼，胸口却不会再有起伏的奥贝斯坦。</p>
 
@@ -325,13 +325,13 @@ extern.preloadResources("[\"/audio/bgm/BGM_ev2408_StungtotheMorrow.m4a\", \"/aud
 
 :se[] /audio/se/AVG_The_Division_Camera.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.7] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2021white_newstitle.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2021white_newstitle.png
 
-:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.5] :bg_move[3] :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :audio[] /audio/bgm/GF_21summer_intro_DemonVariation.m4a
 
@@ -359,15 +359,15 @@ extern.preloadResources("[\"/audio/bgm/BGM_ev2408_StungtotheMorrow.m4a\", \"/aud
 
 :sprites[/0/] :remote[] :narrator[沉痛的声音] :color[#fff] <p><span style="color: #00CCFF">我们会像过去那样，紧紧地团结在一起，和真正的民心团结在一起。</span></p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
-:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:bg_move[4] :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……</p>
+:avg_anim[BlackMask2,1,0] :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……</p>
 
 :se[] /audio/se/AVG_tele_connect.m4a
 
@@ -385,6 +385,6 @@ extern.preloadResources("[\"/audio/bgm/BGM_ev2408_StungtotheMorrow.m4a\", \"/aud
 
 :sprites[NPC-William/6/|NPC-Lunasia/4/] :remote[NPC-William/6] :narrator[露尼西亚] :color[#fff] <p>……全部的人都会死吗？</p>
 
-:sprites[NPC-William/2/通讯框] :remote[NPC-William/2] :narrator[威廉] :color[#fff] <p><span style="color: #00CCFF">除了登上诺亚方舟的幸运儿。</span></p>
+:cg_delay[0.5] :sprites[NPC-William/2/通讯框] :remote[NPC-William/2] :narrator[威廉] :color[#fff] <p><span style="color: #00CCFF">除了登上诺亚方舟的幸运儿。</span></p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

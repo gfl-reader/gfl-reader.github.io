@@ -3,13 +3,13 @@ extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": 
 extern.preloadResources("[\"/images/background/bg-corridor.png\", \"/audio/se/AVG_The_Division_Machine_Gun_Tower_Shooting.m4a\", \"/audio/se/AVG_doorknock_wood.m4a\", \"/audio/se/Rope.m4a\", \"/audio/se/AVG_Door_Hit.m4a\", \"/audio/se/AVG_Slime_Movement.m4a\", \"/audio/bgm/BGM_Danger.m4a\", \"/images/background/作战室avg.png\", \"/audio/se/ClothingUp.m4a\", \"/audio/se/AVG_weapon_reload.m4a\", \"/audio/se/AVG_splash_water.m4a\", \"/audio/bgm/GF_Daily_01_loop.m4a\", \"/images/background/black.png\", \"/images/background/bg-dorm.png\", \"/audio/se/AVG_door_elecport.m4a\", \"/audio/se/AVG_The_Division_Flash_Bomb_Explosion.m4a\", \"/audio/se/Alarm.m4a\", \"/audio/bgm/BGM_Empty.m4a\", \"/images/background/fullwhite.png\"]")
 ```
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask1,10,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/bg-dorm.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/bg-dorm.png
 
 :audio[] /audio/bgm/GF_Daily_01_loop.m4a
 
@@ -101,9 +101,9 @@ extern.preloadResources("[\"/images/background/bg-corridor.png\", \"/audio/se/AV
 
 :sprites[59type/0/|80type/4/] :remote[] :narrator[80式] :color[#fff] <p>……怎么样？</p>
 
-:sprites[59type/0/shake|80type/4/] :remote[] :narrator[59式] :color[#fff] <p>呃……还、还不错，至少我现在就快习惯了。</p>
+:sprites[59type/0/shake=0.1|80type/4/] :remote[] :narrator[59式] :color[#fff] <p>呃……还、还不错，至少我现在就快习惯了。</p>
 
-:sprites[59type/0/shake|80type/4/] :remote[] :narrator[59式] :color[#fff] <p>……</p>
+:sprites[59type/0/shake=0.1|80type/4/] :remote[] :narrator[59式] :color[#fff] <p>……</p>
 
 :sprites[59type/0/|80type/4/] :remote[] :narrator[80式] :color[#fff] <p>59前辈，为什么把脸扭到一边去？</p>
 
@@ -129,7 +129,7 @@ extern.preloadResources("[\"/images/background/bg-corridor.png\", \"/audio/se/AV
 
 :sprites[59type/0/|80type/4/] :remote[] :narrator[80式] :color[#fff] <p>啊……是我昨天说要请你吃东西，结果还没付的钱啊。</p>
 
-:sprites[59type/0/|80type/4/] :remote[] :narrator[59式] :color[#fff] <p>还不都是你害的！</p>
+:new_shake[Shake] :sprites[59type/0/|80type/4/] :remote[] :narrator[59式] :color[#fff] <p>还不都是你害的！</p>
 
 :sprites[59type/0/|80type/4/] :remote[] :narrator[80式] :color[#fff] <p>没问题，我现在就去把账结了。</p>
 
@@ -139,7 +139,7 @@ extern.preloadResources("[\"/images/background/bg-corridor.png\", \"/audio/se/AV
 
 :sprites[80type/4/] :remote[] :narrator[80式] :color[#fff] <p>63式吗？我来把账结一下……</p>
 
-:sprites[63type/1/] :remote[] :narrator[63式] :color[#fff] <p>鬼呀——！</p>
+:new_shake[Shake] :sprites[63type/1/] :remote[] :narrator[63式] :color[#fff] <p>鬼呀——！</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>还没确定眼前是不是63式，对方就已经逃得无影无踪了。</p>
 
@@ -163,17 +163,17 @@ extern.preloadResources("[\"/images/background/bg-corridor.png\", \"/audio/se/AV
 
 :sprites[59type/0/|80type/4/] :remote[] :narrator[80式] :color[#fff] <p>我知道了。</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……</p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/bg-corridor.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/bg-corridor.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……</p>
 
@@ -187,11 +187,11 @@ extern.preloadResources("[\"/images/background/bg-corridor.png\", \"/audio/se/AV
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>不多时，一个娇小的身影从走廊里出现，看到P7之后，突然朝这边冲了过来。</p>
 
-:audio[] /audio/bgm/BGM_Danger.m4a
+:new_shake[Shake] :audio[] /audio/bgm/BGM_Danger.m4a
 
 :sprites[80type/4/] :remote[] :narrator[80式] :color[#fff] <p><span style="font-size: 1.1em">下午好P7——！！！吃饭了吗——？？？</span></p>
 
-:sprites[P7/0/] :remote[] :narrator[P7] :color[#fff] <p><span style="font-size: 1.1em">咿呀啊啊啊啊啊啊啊！</span></p>
+:new_shake[Shake] :sprites[P7/0/] :remote[] :narrator[P7] :color[#fff] <p><span style="font-size: 1.1em">咿呀啊啊啊啊啊啊啊！</span></p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>P7转身就要逃走，然而却没能跑得过全速冲刺的80式。</p>
 
@@ -215,7 +215,7 @@ extern.preloadResources("[\"/images/background/bg-corridor.png\", \"/audio/se/AV
 
 :background[] :classes[!night] /images/background/bg-corridor.png
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>烟幕散去，80式手里只剩下了P7的衣服。</p>
+:cg_effect[visual:white-out:0:1:1] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>烟幕散去，80式手里只剩下了P7的衣服。</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>而P7本体则甩下一道烟尘，冲进了控制室。</p>
 
@@ -291,9 +291,9 @@ extern.preloadResources("[\"/images/background/bg-corridor.png\", \"/audio/se/AV
 
 :sprites[80type/4/] :remote[] :narrator[80式] :color[#fff] <p>……</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :se[] /audio/se/AVG_weapon_reload.m4a
 
@@ -303,9 +303,9 @@ extern.preloadResources("[\"/images/background/bg-corridor.png\", \"/audio/se/AV
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[80式] :color[#fff] <p><span style="font-size: 1.1em">泡——泡——糖——！！！</span></p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/作战室avg.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/作战室avg.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>指挥室——</p>
 
@@ -355,9 +355,9 @@ extern.preloadResources("[\"/images/background/bg-corridor.png\", \"/audio/se/AV
 
 :sprites[59type/0/] :remote[] :narrator[59式] :color[#fff] <p>哇哦……</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
@@ -365,4 +365,4 @@ extern.preloadResources("[\"/images/background/bg-corridor.png\", \"/audio/se/AV
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[59式] :color[#fff] <p>那个时候，80式的眼睛里确实流露出了孩子一样可爱的光芒。</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

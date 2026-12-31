@@ -3,11 +3,11 @@ extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": 
 extern.preloadResources("[\"/images/background/white.png\", \"/audio/bgm/BGM_Empty.m4a\", \"/audio/se/RunStep.m4a\", \"/images/background/black.png\", \"/audio/se/MachineGunBurst.m4a\", \"/images/background/bg-ruinedcity.png\", \"/audio/bgm/BGM_Room.m4a\", \"/images/background/bg_inner.png\", \"/audio/se/Gunfight.m4a\", \"/images/background/bg-temporarybase.png\", \"/audio/bgm/BGM_Sneak.m4a\", \"/audio/se/Explode.m4a\", \"/audio/bgm/GF_EV4_Map2.m4a\", \"/audio/bgm/BGM_Battle.m4a\"]")
 ```
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask1,10,0] :background[] :classes[!night] /images/background/black.png
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/bg-ruinedcity.png
+:avg_anim[BlackMask2,1,0] :cg_effect[spark-start,0] :background[] :classes[!night] /images/background/bg-ruinedcity.png
 
 :audio[] /audio/bgm/BGM_Battle.m4a
 
@@ -31,7 +31,7 @@ extern.preloadResources("[\"/images/background/white.png\", \"/audio/bgm/BGM_Emp
 
 :sprites[Mk12/0/] :remote[] :narrator[Mk 12] :color[#fff] <p></p>
 
-:sprites[Mk12/0/] :remote[] :narrator[] :color[#fff] <p>...BOOM!</p>
+:avg_anim[Shake,1,0] :cg_effect[visual:flicker:0:5:0:1] :sprites[Mk12/0/] :remote[] :narrator[] :color[#fff] <p>...BOOM!</p>
 
 :sprites[Mk12/0/] :remote[] :narrator[Mk 12] :color[#fff] <p>Whoa—!</p>
 
@@ -47,9 +47,9 @@ extern.preloadResources("[\"/images/background/white.png\", \"/audio/bgm/BGM_Emp
 
 :sprites[AK74U/0/] :remote[] :narrator[AK-74U] :color[#fff] <p><span style="color: #A9A9A9">(9A-91...)</span></p>
 
-:classes[blank] :sprites[AK74U/0/] :remote[] :narrator[AK-74U] :color[#fff] <p>...Dammit! I'll go after her. Catch up when you can!</p>
+:avg_anim[BlackMask1,1,0] :cg_effect[spark-stop,0;box-gone-last] :classes[blank] :sprites[AK74U/0/] :remote[] :narrator[AK-74U] :color[#fff] <p>...Dammit! I'll go after her. Catch up when you can!</p>
 
-:background[] :classes[!night] /images/background/bg_inner.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/bg_inner.png
 
 :se[] /audio/se/RunStep.m4a
 
@@ -61,9 +61,9 @@ extern.preloadResources("[\"/images/background/white.png\", \"/audio/bgm/BGM_Emp
 
 :sprites[HK416/3/] :remote[] :narrator[416] :color[#fff] <p>A rescuer from Griffin. Stop wasting time, leave everything but your weapon and ammo. Schnell! Schnell!</p>
 
-:classes[blank] :sprites[9A91/0/] :remote[] :narrator[9A-91] :color[#fff] <p>Right! Everyone get up and follow me out of here!</p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[9A91/0/] :remote[] :narrator[9A-91] :color[#fff] <p>Right! Everyone get up and follow me out of here!</p>
 
-:background[] :classes[!night] /images/background/bg-ruinedcity.png
+:avg_anim[BlackMask2,1,0] :cg_effect[spark-start,0] :background[] :classes[!night] /images/background/bg-ruinedcity.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...416 leads the trapped echelon out of the strongpoint.</p>
 
@@ -77,11 +77,11 @@ extern.preloadResources("[\"/images/background/white.png\", \"/audio/bgm/BGM_Emp
 
 :sprites[HK416/3/] :remote[] :narrator[416] :color[#fff] <p>We have a fireteam... Scheiße! Where are they?</p>
 
-:se[] /audio/se/Gunfight.m4a
+:cg_effect[sfx_drop:MachineGunBurst] :se[] /audio/se/Gunfight.m4a
 
 :sprites[HK416/3/] :remote[] :narrator[] :color[#fff] <p>...Bang bang! The T-Dolls come under heavy gunfire.</p>
 
-:sprites[9A91/0/shake] :remote[] :narrator[9A-91] :color[#fff] <p>Ah!</p>
+:cg_effect[visual:flicker:0:5:0:1] :sprites[9A91/0/shake] :remote[] :narrator[9A-91] :color[#fff] <p>Ah!</p>
 
 :sprites[AK74U/0/] :remote[] :narrator[AK-74U] :color[#fff] <p>9A-91!</p>
 
@@ -113,9 +113,9 @@ extern.preloadResources("[\"/images/background/white.png\", \"/audio/bgm/BGM_Emp
 
 :sprites[Python/0/] :remote[] :narrator[Python] :color[#fff] <p>Let me do it. I'm stronger and my firepower isn't much help—</p>
 
-:classes[blank] :sprites[HK416/3/] :remote[] :narrator[416] :color[#fff] <p>Listen to what I say and don't make me repeat myself! Quick! Suppressive fire! Center peel!</p>
+:avg_anim[BlackMask1,1,0] :cg_effect[spark-stop,0;box-gone-last] :classes[blank] :sprites[HK416/3/] :remote[] :narrator[416] :color[#fff] <p>Listen to what I say and don't make me repeat myself! Quick! Suppressive fire! Center peel!</p>
 
-:background[] :classes[!night] /images/background/bg-temporarybase.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/bg-temporarybase.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
@@ -255,13 +255,13 @@ extern.preloadResources("[\"/images/background/white.png\", \"/audio/bgm/BGM_Emp
 
 :sprites[A91/0/] :remote[] :narrator[A-91] :color[#fff] <p>Next time, even if you order us to be meat shields, we'll do it.</p>
 
-:classes[blank] :sprites[HK416/0/] :remote[] :narrator[416] :color[#fff] <p>That's not enough... </p>
+:avg_anim[BlackMask1,1,0] :classes[blank] :sprites[HK416/0/] :remote[] :narrator[416] :color[#fff] <p>That's not enough... </p>
 
 :classes[blank] :sprites[HK416/0/] :remote[] :narrator[416] :color[#fff] <p>You must do it IMMEDIATELY. </p>
 
-:classes[blank] :sprites[HK416/0/] :remote[] :narrator[416] :color[#fff] <p>It's almost time. Get ready to move to our next location.</p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[HK416/0/] :remote[] :narrator[416] :color[#fff] <p>It's almost time. Get ready to move to our next location.</p>
 
-:background[] :classes[!night] /images/background/bg-temporarybase.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/bg-temporarybase.png
 
 :audio[] /audio/bgm/BGM_Sneak.m4a
 
@@ -349,9 +349,9 @@ extern.preloadResources("[\"/images/background/white.png\", \"/audio/bgm/BGM_Emp
 
 :sprites[HK416/0/] :remote[] :narrator[416] :color[#fff] <p>On another note, we've noticed that some abandoned troops from the Military are standing guard along our route. It will be difficult to take them head-on, but if we seize the comms station nearby, we can disable the military troops. It's up to you, Commander.</p>
 
-:classes[blank] :sprites[HK416/0/] :remote[] :narrator[416] :color[#fff] <p>Time is running out, we have to start the operation soon!</p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[HK416/0/] :remote[] :narrator[416] :color[#fff] <p>Time is running out, we have to start the operation soon!</p>
 
-:background[] :classes[!night] /images/background/bg_inner.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/bg_inner.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
@@ -373,9 +373,9 @@ extern.preloadResources("[\"/images/background/white.png\", \"/audio/bgm/BGM_Emp
 
 :sprites[M1928A1/0/] :remote[] :narrator[Thompson] :color[#fff] <p>The Commander might come to our rescue, but even in the best-case scenario, I can't promise we'll all get to witness that moment.</p>
 
-:classes[blank] :sprites[M1928A1/0/] :remote[] :narrator[Thompson] :color[#fff] <p>What I can promise...is that I will never abandon you.</p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[M1928A1/0/] :remote[] :narrator[Thompson] :color[#fff] <p>What I can promise...is that I will never abandon you.</p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[Thompson] :color[#fff] <p>What I can also promise...is that I will fight to my last breath.</p>
 
@@ -387,7 +387,7 @@ extern.preloadResources("[\"/images/background/white.png\", \"/audio/bgm/BGM_Emp
 
 :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p><span style="color: #fff775">Your decision will affect the campaign progression, so please choose wisely.</span> </p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p><span style="color: #fff775">Completing different objectives in this mission will lead to different routes. Once you complete an objective, you will not be able to proceed to other, uncleared routes during this playthrough. You will only be allowed to pick a new choice by backtracking.</span></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p><span style="color: #fff775">Completing different objectives in this mission will lead to different routes. Once you complete an objective, you will not be able to proceed to other, uncleared routes during this playthrough. You will only be allowed to pick a new choice by backtracking.</span></p>
 
 :background[] :classes[!night] /images/background/white.png
 

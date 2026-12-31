@@ -3,13 +3,13 @@ extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": 
 extern.preloadResources("[\"/images/background/black.png\", \"/audio/bgm/BGM_Empty.m4a\", \"/images/background/bg-burncity.png\", \"/audio/bgm/GF_MAP9_BGM.m4a\", \"/audio/se/Explode.m4a\", \"/audio/se/AVG_tele_connect.m4a\", \"/audio/se/Gunfight.m4a\", \"/images/background/bg-ruinedcity.png\", \"/audio/bgm/BGM_21Christmas_DeathMetal.m4a\", \"/audio/se/AVG_Cannon_Fire.m4a\", \"/audio/se/AVG_whitenoise.m4a\", \"/audio/se/ClothingUp.m4a\", \"/images/background/202408_room.png\", \"/images/background/bg-wildbattle.png\", \"/audio/se/AVG_wind_grass.m4a\", \"/audio/bgm/m_halloween19_host.m4a\", \"/audio/se/AVG_Explo_Distance.m4a\"]")
 ```
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask1,10,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/bg-burncity.png
+:new_shake[Shake] :avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/bg-burncity.png
 
 :audio[] /audio/bgm/GF_MAP9_BGM.m4a
 
@@ -33,9 +33,9 @@ extern.preloadResources("[\"/images/background/black.png\", \"/audio/bgm/BGM_Emp
 
 :sprites[MDR/0/通讯框] :remote[MDR/0] :narrator[MDR] :color[#fff] <p><span style="color: #00CCFF">Currently, there are three factions trying to seize "naming rights" over this patch of sky! This isn't just a clash of firepower, but a duel of aesthetics!</span></p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:se[] /audio/se/Gunfight.m4a
+:avg_anim[BlackMask2,1,0] :se[] /audio/se/Gunfight.m4a
 
 :classes[!blank fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The camera suddenly turns towards a military base. Green lasers and yellow shellfire crisscross on the screen, like they're trying to plow the soil.</p>
 
@@ -47,7 +47,7 @@ extern.preloadResources("[\"/images/background/black.png\", \"/audio/bgm/BGM_Emp
 
 :sprites[/0/] :remote[] :narrator[Frontier Officer] :color[#fff] <p>We will dye the sky a Soviet Red! Let these mercenaries witness a solemn torrent of iron and blood!</p>
 
-:se[] /audio/se/Explode.m4a
+:new_shake[Shake] :se[] /audio/se/Explode.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Several ear-shattering explosions later, huge orbs of light rise from the horizon, dying the skies a brilliant shade of...</p>
 
@@ -65,9 +65,9 @@ extern.preloadResources("[\"/images/background/black.png\", \"/audio/bgm/BGM_Emp
 
 :sprites[MDR/0/通讯框] :remote[MDR/0] :narrator[MDR] :color[#fff] <p><span style="color: #00CCFF">Tut tut, Comrade Commander, did someone sell off all the red ammo to buy vodka?</span></p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/bg-ruinedcity.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/bg-ruinedcity.png
 
 :classes[!blank fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The scene shifts to the Sangvis Ferri base. Red and black energy blasts fill the air in chaotic barrages. It would seem the mental state of whoever is in charge here is even more unstable than in the previous location.</p>
 
@@ -87,7 +87,7 @@ extern.preloadResources("[\"/images/background/black.png\", \"/audio/bgm/BGM_Emp
 
 :sprites[BOSS-9/0/] :remote[] :narrator[Architect] :color[#fff] <p>Set the Jupiter Cannons' particle beam frequencies to RGB loop mode! I want the sky to look like a CPU with a burning graphics card! NOW FIRE!!</p>
 
-:se[] /audio/se/AVG_Cannon_Fire.m4a
+:ctrl_shake[2,3,0,4] :se[] /audio/se/AVG_Cannon_Fire.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>In response, the Jupiter Cannons fire rainbow-colored beams which spasm in the air like epileptic neon tubes, lighting the ground up like a cheap disco.</p>
 
@@ -97,7 +97,7 @@ extern.preloadResources("[\"/images/background/black.png\", \"/audio/bgm/BGM_Emp
 
 :se[] /audio/se/AVG_whitenoise.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The camera shows a bleak, stark white beam of light that pierces the RGB beams.</p>
+:cg_effect[visual:white-out:0:1:1] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The camera shows a bleak, stark white beam of light that pierces the RGB beams.</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>It's silent, but it seems to burn a hole in onlookers' retinas.</p>
 
@@ -115,13 +115,13 @@ extern.preloadResources("[\"/images/background/black.png\", \"/audio/bgm/BGM_Emp
 
 :sprites[Nyto/0/] :remote[] :narrator[Black Nyto] :color[#fff] <p>Purify it. Overwrite those lurid colors with a pure white nothingness.</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/202408_room.png
+:new_shake[Shake] :avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/202408_room.png
 
 :se[] /audio/se/Explode.m4a
 
-:classes[!blank fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.5] :classes[!blank fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>In a corner of the battlefield, Zas M21 is taking cover and using the light of nearby explosions to paint her nails. Beside her is a Dinergate that's jumping up and down on the spot like it's doing radio exercises.</p>
 
@@ -135,17 +135,17 @@ extern.preloadResources("[\"/images/background/black.png\", \"/audio/bgm/BGM_Emp
 
 :sprites[MDR/0/通讯框] :remote[MDR/0] :narrator[MDR] :color[#fff] <p><span style="color: #00CCFF">Where is our dear Commander? Are we not getting a speech to go with this grand opening?</span></p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
 :classes[!blank fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/bg-wildbattle.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/bg-wildbattle.png
 
 :classes[!blank fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>At the Griffin temporary command post in the wasteland.</p>
 
@@ -211,4 +211,4 @@ extern.preloadResources("[\"/images/background/black.png\", \"/audio/bgm/BGM_Emp
 
 :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p><span style="font-size: 1.0em">Commence battle! Silence all their guns!!</span></p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

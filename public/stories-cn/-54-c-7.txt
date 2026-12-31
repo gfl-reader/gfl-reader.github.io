@@ -3,13 +3,13 @@ extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": 
 extern.preloadResources("[\"/audio/se/AVG_whitenoise.m4a\", \"/images/background/2021summer_toilet.png\", \"/audio/bgm/m_avg_labyrinth.m4a\", \"/audio/se/AVG_Cloak_Whoosh.m4a\", \"/images/background/black.png\", \"/audio/bgm/BGM_Empty.m4a\", \"/audio/se/ClothingUp.m4a\", \"/audio/bgm/GF_EV9_Story.m4a\", \"/audio/se/Rope.m4a\", \"/images/background/bg-slum.png\", \"/audio/se/Heartbeat.m4a\", \"/audio/se/AVG_tele_connect.m4a\", \"/audio/se/AVG_Door_Hit.m4a\"]")
 ```
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask1,10,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/bg-slum.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/bg-slum.png
 
 :audio[] /audio/bgm/m_avg_labyrinth.m4a
 
@@ -25,21 +25,21 @@ extern.preloadResources("[\"/audio/se/AVG_whitenoise.m4a\", \"/images/background
 
 :sprites[Erma/0/] :remote[] :narrator[艾尔玛] :color[#fff] <p>艾尔玛。</p>
 
-:se[] /audio/se/ClothingUp.m4a
+:avg_anim[BlackMask1,1,0] :cg_effect[sfx_drop:AVG_whitenoise] :se[] /audio/se/ClothingUp.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>艾尔玛向对方伸出手，却被拉入了暗红色的世界……</p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>艾尔玛向对方伸出手，却被拉入了暗红色的世界……</p>
 
-:background[] :classes[!night] /images/background/2021summer_toilet.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2021summer_toilet.png
 
-:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>“未来号”洲际列车 F09车厢（餐车） 洗手间内</p>
+:cg_effect[narrator-mode] :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>“未来号”洲际列车 F09车厢（餐车） 洗手间内</p>
 
 :se[] /audio/se/Rope.m4a
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>握着自己的那只手，质感宛如记忆中的那把枪。</p>
 
-:sprites[AR18/2/position] :remote[] :narrator[柳德米拉] :color[#fff] <p>……子弹留给你太浪费了。</p>
+:sprites[AR18/2/position=0:70] :remote[] :narrator[柳德米拉] :color[#fff] <p>……子弹留给你太浪费了。</p>
 
-:sprites[AR18/2/position] :remote[] :narrator[柳德米拉] :color[#fff] <p>你等会儿躲进通风管道。</p>
+:sprites[AR18/2/position=0:70] :remote[] :narrator[柳德米拉] :color[#fff] <p>你等会儿躲进通风管道。</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>艾尔玛完全听不进她说的话。</p>
 
@@ -61,7 +61,7 @@ extern.preloadResources("[\"/audio/se/AVG_whitenoise.m4a\", \"/images/background
 
 :se[] /audio/se/AVG_Cloak_Whoosh.m4a
 
-:sprites[AR18/4/position,shake] :remote[] :narrator[柳德米拉] :color[#fff] <p>你干什么！</p>
+:sprites[AR18/4/position=0:70,shake=0.1] :remote[] :narrator[柳德米拉] :color[#fff] <p>你干什么！</p>
 
 :se[] /audio/se/Rope.m4a
 
@@ -85,31 +85,31 @@ extern.preloadResources("[\"/audio/se/AVG_whitenoise.m4a\", \"/images/background
 
 :sprites[Erma/0/] :remote[] :narrator[艾尔玛] :color[#fff] <p><span style="color: #66CDAA">63-Я-180</span></p>
 
-:sprites[AR18/5/position] :remote[] :narrator[柳德米拉] :color[#fff] <p><span style="color: #66CDAA">……</span></p>
+:sprites[AR18/5/position=0:70] :remote[] :narrator[柳德米拉] :color[#fff] <p><span style="color: #66CDAA">……</span></p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>柳德米拉冷漠的脸上第一次出现了稍显惊讶的神情。</p>
 
 :sprites[Erma/0/] :remote[] :narrator[艾尔玛] :color[#fff] <p><span style="color: #66CDAA">……原来你就是“Я”教官。</span></p>
 
-:sprites[AR18/2/position|Erma/0/] :remote[] :narrator[柳德米拉] :color[#fff] <p><span style="color: #66CDAA">……</span></p>
+:sprites[AR18/2/position=0:70|Erma/0/] :remote[] :narrator[柳德米拉] :color[#fff] <p><span style="color: #66CDAA">……</span></p>
 
-:sprites[AR18/2/position|Erma/0/] :remote[] :narrator[艾尔玛] :color[#fff] <p><span style="color: #66CDAA">你和我一样，是“妈妈”的孩子。</span></p>
+:sprites[AR18/2/position=0:70|Erma/0/] :remote[] :narrator[艾尔玛] :color[#fff] <p><span style="color: #66CDAA">你和我一样，是“妈妈”的孩子。</span></p>
 
-:sprites[AR18/2/position|Erma/0/] :remote[] :narrator[柳德米拉] :color[#fff] <p><span style="color: #66CDAA">……</span></p>
+:sprites[AR18/2/position=0:70|Erma/0/] :remote[] :narrator[柳德米拉] :color[#fff] <p><span style="color: #66CDAA">……</span></p>
 
-:sprites[AR18/2/position|Erma/0/] :remote[] :narrator[艾尔玛] :color[#fff] <p><span style="color: #66CDAA">我的心智空间其中一间房子里，记载了休谟所有的孩子。</span></p>
+:sprites[AR18/2/position=0:70|Erma/0/] :remote[] :narrator[艾尔玛] :color[#fff] <p><span style="color: #66CDAA">我的心智空间其中一间房子里，记载了休谟所有的孩子。</span></p>
 
-:sprites[AR18/2/position|Erma/0/] :remote[] :narrator[艾尔玛] :color[#fff] <p><span style="color: #66CDAA">我是第一个，而你……是第63个。</span></p>
+:sprites[AR18/2/position=0:70|Erma/0/] :remote[] :narrator[艾尔玛] :color[#fff] <p><span style="color: #66CDAA">我是第一个，而你……是第63个。</span></p>
 
-:sprites[AR18/2/position] :remote[] :narrator[柳德米拉] :color[#fff] <p>……</p>
+:sprites[AR18/2/position=0:70] :remote[] :narrator[柳德米拉] :color[#fff] <p>……</p>
 
-:se[] /audio/se/AVG_Door_Hit.m4a
+:new_shake[Shake] :se[] /audio/se/AVG_Door_Hit.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>砰砰砰——</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>洗手间的门被猛烈地敲击着。</p>
 
-:sprites[AR18/4/position] :remote[] :narrator[柳德米拉] :color[#fff] <p>没时间废话了。</p>
+:sprites[AR18/4/position=0:70] :remote[] :narrator[柳德米拉] :color[#fff] <p>没时间废话了。</p>
 
 :se[] /audio/se/AVG_Cloak_Whoosh.m4a
 
@@ -119,12 +119,12 @@ extern.preloadResources("[\"/audio/se/AVG_whitenoise.m4a\", \"/images/background
 
 :se[] /audio/se/Rope.m4a
 
-:sprites[Erma/0/shake] :remote[] :narrator[艾尔玛] :color[#fff] <p>……你的车厢号！</p>
+:sprites[Erma/0/shake=0.1] :remote[] :narrator[艾尔玛] :color[#fff] <p>……你的车厢号！</p>
 
-:sprites[Erma/0/shake] :remote[] :narrator[艾尔玛] :color[#fff] <p>我们的事还没完！</p>
+:sprites[Erma/0/shake=0.1] :remote[] :narrator[艾尔玛] :color[#fff] <p>我们的事还没完！</p>
 
-:sprites[AR18/2/position] :remote[] :narrator[柳德米拉] :color[#fff] <p>……</p>
+:sprites[AR18/2/position=0:70] :remote[] :narrator[柳德米拉] :color[#fff] <p>……</p>
 
-:sprites[AR18/2/position] :remote[] :narrator[柳德米拉] :color[#fff] <p>F02。</p>
+:sprites[AR18/2/position=0:70] :remote[] :narrator[柳德米拉] :color[#fff] <p>F02。</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

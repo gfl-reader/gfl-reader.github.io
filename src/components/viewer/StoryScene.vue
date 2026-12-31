@@ -3093,7 +3093,9 @@ html.force-landscape .story-background .background-image {
     calc(3.4 * var(--dialog-vmin))
     0
     calc(4.5 * var(--dialog-vmin));
-  padding-bottom: calc(1.05 * var(--dialog-vmin));
+  /* Mirror the top inset at the bottom so text stays above the G.F.System
+   * mark and long lines scale via --dialog-text-fit into the available area. */
+  padding-bottom: calc(4.45 * var(--dialog-ui-vmin));
   color: #f5f6f5;
   word-wrap: break-word;
   /* Long lines auto-size via --dialog-text-fit instead of scrolling. */

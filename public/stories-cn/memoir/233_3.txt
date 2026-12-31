@@ -3,13 +3,13 @@ extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": 
 extern.preloadResources("[\"/audio/se/Stop_AVG_loop.m4a\", \"/audio/se/AVG_Cloak_Whoosh.m4a\", \"/audio/bgm/GF_MAP11_BGM.m4a\", \"/audio/bgm/GF_21summer_avg_SecretAgent.m4a\", \"/audio/se/AVG_Car_Skid.m4a\", \"/images/background/2022winter_unicornteam.png\", \"/audio/se/Rope.m4a\", \"/audio/se/AVG_Cut_Watermelon.m4a\", \"/audio/se/AVG_engine_speedup.m4a\", \"/audio/se/AVG_pistol_finalshot_n.m4a\", \"/audio/se/GF_Halloween_Wind_loop.m4a\", \"/audio/se/AVG_Card_Reader.m4a\", \"/audio/se/AVG_Spanner.m4a\", \"/images/background/2021white_bernvillage.png\", \"/audio/se/AVG_Car_Crash.m4a\", \"/images/background/大桥.png\", \"/audio/se/ClothingUp.m4a\", \"/audio/bgm/BGM_Scar_Battle.m4a\", \"/audio/se/AVG_21Winter_Error.m4a\", \"/audio/se/AVG_weapon_reload.m4a\", \"/audio/se/AVG_Punch_Hit.m4a\", \"/audio/se/AVG_Bullet_Hit_Wall.m4a\", \"/audio/bgm/GF_Daily_01_loop.m4a\", \"/audio/se/AVG_20Winter_Door_Car_Open.m4a\", \"/audio/se/AVG_Bullet_Hit_Body.m4a\", \"/images/background/black.png\", \"/audio/se/AVG_Combat_Hits.m4a\", \"/audio/se/AVG_The_Division_Flash_Bomb_Explosion.m4a\", \"/audio/se/AVG_wind_grass.m4a\", \"/audio/se/AVG_Punch.m4a\", \"/audio/bgm/m_20winter_2_n.m4a\", \"/audio/se/AVG_20Winter_Chains_Break.m4a\", \"/audio/se/AVG_Broken_Glass.m4a\", \"/audio/se/AVG_21Winter_Open_Light.m4a\", \"/audio/bgm/BGM_Empty.m4a\", \"/audio/se/Heartbeat.m4a\", \"/audio/se/AVG_Robots_Walk.m4a\"]")
 ```
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask1,10,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[night] /images/background/大桥.png
+:avg_anim[BlackMask2,1,0] :cg_effect[frame-start] :background[] :classes[night] /images/background/大桥.png
 
 :audio[] /audio/bgm/m_20winter_2_n.m4a
 
@@ -19,7 +19,7 @@ extern.preloadResources("[\"/audio/se/Stop_AVG_loop.m4a\", \"/audio/se/AVG_Cloak
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Px4风暴切换夜视模式，瞄准后车的车胎一枪开出！</p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>哐当，一个颠簸，枪口无可避免地偏移，子弹不知飞向了何处。</p>
+:ctrl_shake[2,1,0.1,8] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>哐当，一个颠簸，枪口无可避免地偏移，子弹不知飞向了何处。</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>妮妲抠着方向盘左右微操，终于稳住车身。</p>
 
@@ -69,9 +69,9 @@ extern.preloadResources("[\"/audio/se/Stop_AVG_loop.m4a\", \"/audio/se/AVG_Cloak
 
 :sprites[Px4Storm/0/] :remote[] :narrator[Px4风暴] :color[#fff] <p>一把漂亮的“小星星”。</p>
 
-:classes[blank] :sprites[Px4Storm/0/] :remote[] :narrator[Px4风暴] :color[#fff] <p>万一司机驾驶技术不行，他们就真要上天做星星了。</p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[Px4Storm/0/] :remote[] :narrator[Px4风暴] :color[#fff] <p>万一司机驾驶技术不行，他们就真要上天做星星了。</p>
 
-:background[] :classes[night] /images/background/2021white_bernvillage.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[night] /images/background/2021white_bernvillage.png
 
 :classes[fade-in !blank night] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>拐了个弯，车子开入一片空旷地带。</p>
 
@@ -95,7 +95,7 @@ extern.preloadResources("[\"/audio/se/Stop_AVG_loop.m4a\", \"/audio/se/AVG_Cloak
 
 :sprites[Px4Storm/0/] :remote[] :narrator[Px4风暴] :color[#fff] <p>刹车！！！</p>
 
-:se[] /audio/se/AVG_Car_Skid.m4a
+:ctrl_shake[2,1,0.1,8] :se[] /audio/se/AVG_Car_Skid.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Px4风暴一声疾喝，妮妲下意识踩下刹车！</p>
 
@@ -115,13 +115,13 @@ extern.preloadResources("[\"/audio/se/Stop_AVG_loop.m4a\", \"/audio/se/AVG_Cloak
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>砰——</p>
 
-:audio[] /audio/bgm/BGM_Empty.m4a
+:avg_anim[BlackMask1,1,0] :audio[] /audio/bgm/BGM_Empty.m4a
 
 :se[] /audio/se/AVG_Broken_Glass.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>挡风玻璃上弹孔接连炸开，细碎的玻璃渣劈里啪啦砸下来。</p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>挡风玻璃上弹孔接连炸开，细碎的玻璃渣劈里啪啦砸下来。</p>
 
-:background[] :classes[!night] /images/background/大桥.png
+:avg_anim[BlackMask2,1,0] :cg_effect[frame-stop] :background[] :classes[!night] /images/background/大桥.png
 
 :classes[fade-in !blank !night] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……</p>
 
@@ -179,9 +179,9 @@ extern.preloadResources("[\"/audio/se/Stop_AVG_loop.m4a\", \"/audio/se/AVG_Cloak
 
 :sprites[Px4StormMod/0/] :remote[] :narrator[Px4风暴] :color[#fff] <p>……</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>V-PM5捂着嘴偷笑起来。</p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>V-PM5捂着嘴偷笑起来。</p>
 
-:background[] :classes[!night] /images/background/2022winter_unicornteam.png
+:avg_anim[BlackMask2,1,0] :cg_effect[frame-start] :background[] :classes[!night] /images/background/2022winter_unicornteam.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
@@ -221,7 +221,7 @@ extern.preloadResources("[\"/audio/se/Stop_AVG_loop.m4a\", \"/audio/se/AVG_Cloak
 
 :sprites[NPC_baolan/0/] :remote[] :narrator[妮妲] :color[#fff] <p>……什么英雄，这辈子既然当了人，总得对得起良心吧？</p>
 
-:se[] /audio/se/AVG_Car_Crash.m4a
+:ctrl_shake[2,1,0.1,8] :se[] /audio/se/AVG_Car_Crash.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>嘭——来人不耐烦地踢了引擎盖一脚，妮妲一个哆嗦。</p>
 
@@ -261,11 +261,11 @@ extern.preloadResources("[\"/audio/se/Stop_AVG_loop.m4a\", \"/audio/se/AVG_Cloak
 
 :sprites[Px4Storm/0/] :remote[] :narrator[Px4风暴] :color[#fff] <p>你不会……没钱了吧……</p>
 
-:audio[] /audio/bgm/BGM_Empty.m4a
+:avg_anim[BlackMask1,1,0] :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[NPC_baolan/0/] :remote[] :narrator[妮妲] :color[#fff] <p>……</p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[NPC_baolan/0/] :remote[] :narrator[妮妲] :color[#fff] <p>……</p>
 
-:background[] :classes[!night] /images/background/2021white_bernvillage.png
+:avg_anim[BlackMask2,1,0] :cg_effect[frame-stop] :background[] :classes[!night] /images/background/2021white_bernvillage.png
 
 :audio[] /audio/bgm/GF_Daily_01_loop.m4a
 
@@ -315,11 +315,11 @@ extern.preloadResources("[\"/audio/se/Stop_AVG_loop.m4a\", \"/audio/se/AVG_Cloak
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>吧嗒，零件扭开了。</p>
 
-:audio[] /audio/bgm/BGM_Empty.m4a
+:avg_anim[BlackPoint1,1,0] :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[night] /images/background/2021white_bernvillage.png
+:avg_anim[BlackPoint2,1,0] :cg_effect[frame-start] :background[] :classes[night] /images/background/2021white_bernvillage.png
 
 :audio[] /audio/bgm/GF_21summer_avg_SecretAgent.m4a
 
@@ -363,7 +363,7 @@ extern.preloadResources("[\"/audio/se/Stop_AVG_loop.m4a\", \"/audio/se/AVG_Cloak
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>几乎同时，Px4风暴动了！左侧人形瞬间被拆掉两只胳膊，通讯器也掉落在地。</p>
 
-:se[] /audio/se/AVG_pistol_finalshot_n.m4a
+:ctrl_shake[2,1,0.1,8] :se[] /audio/se/AVG_pistol_finalshot_n.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>下一秒，Px4风暴已经掐到了对方的头部关节，右侧人形见状立刻开枪！</p>
 
@@ -435,11 +435,11 @@ extern.preloadResources("[\"/audio/se/Stop_AVG_loop.m4a\", \"/audio/se/AVG_Cloak
 
 :sprites[NPC-Bodyguard2/0/] :remote[] :narrator[克里斯] :color[#fff] <p>别耍花样。</p>
 
-:audio[] /audio/bgm/BGM_Empty.m4a
+:avg_anim[BlackPoint1,1,0] :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[night] /images/background/2021white_bernvillage.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[night] /images/background/2021white_bernvillage.png
 
 :audio[] /audio/bgm/BGM_Scar_Battle.m4a
 
@@ -559,6 +559,6 @@ extern.preloadResources("[\"/audio/se/Stop_AVG_loop.m4a\", \"/audio/se/AVG_Cloak
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>人形关机，双眼失去神采。</p>
 
-:audio[] /audio/bgm/BGM_Empty.m4a
+:avg_anim[BlackMask1,1,0] :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

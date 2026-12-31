@@ -3,13 +3,13 @@ extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": 
 extern.preloadResources("[\"/audio/bgm/BGM_Brain.m4a\", \"/audio/se/Stop_AVG_loop.m4a\", \"/images/background/2022winter_tower_inside_e.png\", \"/audio/se/AVG_lifttable.m4a\", \"/images/background/2022winter_tower_inside_w.png\", \"/images/background/2022winter_bridge.png\", \"/audio/se/AVG_Gunfire.m4a\", \"/audio/se/ClothingUp.m4a\", \"/audio/se/AVG_weapon_reload.m4a\", \"/audio/se/AVG_Punch_Hit.m4a\", \"/audio/se/AVG_Creep.m4a\", \"/images/background/2022winter_tower.png\", \"/images/background/black.png\", \"/audio/se/AVG_Stiff.m4a\", \"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/bgm/m_avg_labyrinth.m4a\", \"/audio/se/Select.m4a\", \"/audio/se/AVG_Jet_Passby.m4a\", \"/audio/bgm/BGM_Empty.m4a\", \"/images/background/2022winter_onway.png\", \"/audio/se/Gunfight.m4a\"]")
 ```
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask1,10,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2022winter_bridge.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2022winter_bridge.png
 
 :audio[] /audio/bgm/BGM_Brain.m4a
 
@@ -45,11 +45,11 @@ extern.preloadResources("[\"/audio/bgm/BGM_Brain.m4a\", \"/audio/se/Stop_AVG_loo
 
 :sprites[NytoIsomer/9/] :remote[] :narrator[丹德莱] :color[#fff] <p>艾莉安娜已经从内部关闭了福音枢椎——</p>
 
-:se[] /audio/se/AVG_Punch_Hit.m4a
+:new_shake[Shake] :se[] /audio/se/AVG_Punch_Hit.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>AR15狠狠踹了一脚丹德莱身边的装置——</p>
 
-:se[] /audio/se/AVG_lifttable.m4a
+:ctrl_shake[2,4,0.1,8] :se[] /audio/se/AVG_lifttable.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>咚——装置落地崩裂的瞬间，上一刻还在冷酷地围剿她们的涅托，在同一时间轰然倒地，仿佛抽去了支撑她们行动的动力。</p>
 
@@ -63,9 +63,9 @@ extern.preloadResources("[\"/audio/bgm/BGM_Brain.m4a\", \"/audio/se/Stop_AVG_loo
 
 :sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>不管是怎么做到的，总之现在涅托应该彻底失控了。</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2022winter_onway.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2022winter_onway.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
@@ -77,9 +77,9 @@ extern.preloadResources("[\"/audio/bgm/BGM_Brain.m4a\", \"/audio/se/Stop_AVG_loo
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>洁白如天鹅的轰炸机掠过长空。</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2022winter_tower_inside_e.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2022winter_tower_inside_e.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>阿佛那斯塔内</p>
 
@@ -105,7 +105,7 @@ extern.preloadResources("[\"/audio/bgm/BGM_Brain.m4a\", \"/audio/se/Stop_AVG_loo
 
 :sprites[Nyto/2/] :remote[] :narrator[黑涅托] :color[#fff] <p>这不是真的！</p>
 
-:sprites[NytoWhite/1/shake] :remote[] :narrator[白涅托] :color[#fff] <p>……呜呜呜啊……</p>
+:sprites[NytoWhite/1/shake=0.1] :remote[] :narrator[白涅托] :color[#fff] <p>……呜呜呜啊……</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>另一名白衣少女抱住好友的尸体，凄厉嚎哭着。</p>
 
@@ -119,19 +119,19 @@ extern.preloadResources("[\"/audio/bgm/BGM_Brain.m4a\", \"/audio/se/Stop_AVG_loo
 
 :background[] :classes[!night] /images/background/black.png
 
-:se[] /audio/se/AVG_Stiff.m4a
+:cg_effect[sfx_drop:AVG_Door_Hit] :se[] /audio/se/AVG_Stiff.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>啪，她摔在了神像之前，鲜血漫过基座……</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2022winter_tower.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2022winter_tower.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>她仰面睁大着眼睛，无头女神的躯体在模拟的天光中永远圣洁。</p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2022winter_tower_inside_w.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2022winter_tower_inside_w.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>西塔</p>
 
@@ -169,4 +169,4 @@ extern.preloadResources("[\"/audio/bgm/BGM_Brain.m4a\", \"/audio/se/Stop_AVG_loo
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>爬出去，就有光了。</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

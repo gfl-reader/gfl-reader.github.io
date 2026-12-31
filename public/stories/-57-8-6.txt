@@ -3,13 +3,13 @@ extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": 
 extern.preloadResources("[\"/audio/se/AVG_Punch_Hit.m4a\", \"/audio/se/AVG_Crowd.m4a\", \"/audio/se/AVG_2022Saros_button.m4a\", \"/audio/bgm/m_halloween19_host.m4a\", \"/images/background/作战室avg.png\", \"/images/background/2023saga_success_c.png\", \"/images/background/2023saga_co-stars.png\", \"/images/background/black.png\", \"/audio/se/Rope.m4a\", \"/audio/se/AVG_AMB_waves_and_seagulls_oneshot.m4a\", \"/audio/se/AVG_20Winter_Bar_Cheering_V2.m4a\", \"/audio/se/AVG_tele_connect.m4a\", \"/audio/bgm/BGM_Empty.m4a\", \"/audio/bgm/BGM_Saga_AVG_Live_Good.m4a\", \"/audio/bgm/BGM_21Christmas_DeathMetal.m4a\", \"/audio/se/AVG_tele_disconnect.m4a\", \"/audio/bgm/BGM_Saga_Song_1.m4a\", \"/images/background/2023saga_revengelive_a.png\", \"/audio/se/AVG_Rromantic.m4a\", \"/audio/se/Stop_AVG_loop.m4a\", \"/audio/se/ClothingUp.m4a\", \"/audio/se/AVG_21Winter_Open_Light.m4a\"]")
 ```
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask1,10,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2023saga_success_c.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/2023saga_success_c.png
 
 :audio[] /audio/bgm/BGM_Saga_AVG_Live_Good.m4a
 
@@ -23,7 +23,7 @@ extern.preloadResources("[\"/audio/se/AVG_Punch_Hit.m4a\", \"/audio/se/AVG_Crowd
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>You let out an ecstatic shout from the auditorium, but your voice is completely drowned out by the thunderous applause and cheers.</p>
 
-:se[] /audio/se/AVG_20Winter_Bar_Cheering_V2.m4a
+:ctrl_shake[2,3,0.1,8] :se[] /audio/se/AVG_20Winter_Bar_Cheering_V2.m4a
 
 :sprites[/0/] :remote[] :narrator[Audience] :color[#fff] <p><span style="font-size: 1.0em">WAAAAAHHH! FRANCHOUCHOU!!!</span></p>
 
@@ -31,13 +31,13 @@ extern.preloadResources("[\"/audio/se/AVG_Punch_Hit.m4a\", \"/audio/se/AVG_Crowd
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>You breathe a sigh of relief. Next up is Late Night Café's guest performance. At least Franchouchou can take a short break.</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2023saga_revengelive_a.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/2023saga_revengelive_a.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[Host] :color[#fff] <p>After a great performance from Franchouchou, let's relax a little and get ready for a guest performance from Late Night Café!</p>
 
-:se[] /audio/se/AVG_Crowd.m4a
+:new_shake[Shake] :se[] /audio/se/AVG_Crowd.m4a
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[Coffee Lover] :color[#fff] <p><span style="font-size: 1.0em">LATE NIGHT CAFÉ!!!</span></p>
 
@@ -53,7 +53,7 @@ extern.preloadResources("[\"/audio/se/AVG_Punch_Hit.m4a\", \"/audio/se/AVG_Crowd
 
 :se[] /audio/se/AVG_21Winter_Open_Light.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>As you ponder whether to do something about it, the stage lights come back on—</p>
+:cg_effect[visual:white-out:0:1:1] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>As you ponder whether to do something about it, the stage lights come back on—</p>
 
 :audio[] /audio/bgm/BGM_21Christmas_DeathMetal.m4a
 
@@ -61,25 +61,25 @@ extern.preloadResources("[\"/audio/se/AVG_Punch_Hit.m4a\", \"/audio/se/AVG_Crowd
 
 :se[] /audio/se/ClothingUp.m4a
 
-:sprites[HK21/4/position,scale,shake] :remote[] :narrator[HMG21] :color[#fff] <p>Big Sis!</p>
+:sprites[HK21/4/position=0:-150,scale=1.15,shake=0.1] :remote[] :narrator[HMG21] :color[#fff] <p>Big Sis!</p>
 
-:sprites[HK21/4/position,scale,同时置暗] :remote[] :narrator[Coffee Lover] :color[#fff] <p><span style="font-size: 1.0em">Kitty, hoover, gray hair dye!</span></p>
-
-:se[] /audio/se/ClothingUp.m4a
-
-:sprites[JS-127/4/position,scale] :remote[] :narrator[JS-05] :color[#fff] <p>Angle of the bangs!</p>
-
-:sprites[JS-127/4/position,scale,同时置暗] :remote[] :narrator[Coffee Lover] :color[#fff] <p><span style="font-size: 1.0em">Green shoots, gossip, hair straighteners!</span></p>
+:new_shake[Shake] :sprites[HK21/4/position=0:-150,scale=1.15,同时置暗] :remote[] :narrator[Coffee Lover] :color[#fff] <p><span style="font-size: 1.0em">Kitty, hoover, gray hair dye!</span></p>
 
 :se[] /audio/se/ClothingUp.m4a
 
-:sprites[PM06/2/position,scale] :remote[] :narrator[PM06] :color[#fff] <p>Red all over!</p>
+:sprites[JS-127/4/position=0:-250,scale=1.38] :remote[] :narrator[JS-05] :color[#fff] <p>Angle of the bangs!</p>
 
-:sprites[PM06/2/position,scale,同时置暗] :remote[] :narrator[Coffee Lover] :color[#fff] <p><span style="font-size: 1.0em">Red wine, red light, red alert!</span></p>
+:new_shake[Shake] :sprites[JS-127/4/position=0:-250,scale=1.38,同时置暗] :remote[] :narrator[Coffee Lover] :color[#fff] <p><span style="font-size: 1.0em">Green shoots, gossip, hair straighteners!</span></p>
 
-:sprites[HK21/4/position,scale] :remote[] :narrator[HMG21] :color[#fff] <p>That's right, we are the flammable and explosive solvents in coffee—Late Night Café!</p>
+:se[] /audio/se/ClothingUp.m4a
 
-:se[] /audio/se/AVG_Crowd.m4a
+:sprites[PM06/2/position=0:-150,scale=1.48] :remote[] :narrator[PM06] :color[#fff] <p>Red all over!</p>
+
+:new_shake[Shake] :sprites[PM06/2/position=0:-150,scale=1.48,同时置暗] :remote[] :narrator[Coffee Lover] :color[#fff] <p><span style="font-size: 1.0em">Red wine, red light, red alert!</span></p>
+
+:sprites[HK21/4/position=0:-150,scale=1.15] :remote[] :narrator[HMG21] :color[#fff] <p>That's right, we are the flammable and explosive solvents in coffee—Late Night Café!</p>
+
+:ctrl_shake[2,3,0.1,8] :se[] /audio/se/AVG_Crowd.m4a
 
 :sprites[/0/] :remote[] :narrator[Coffee Lover] :color[#fff] <p><span style="font-size: 1.0em">AAAAAAHHH!!</span></p>
 
@@ -143,7 +143,7 @@ extern.preloadResources("[\"/audio/se/AVG_Punch_Hit.m4a\", \"/audio/se/AVG_Crowd
 
 `branch == 0 or branch == 2` :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Sakura told me about your idea of a joint performance, but I'm afraid I don't—</p>
 
-:se[] /audio/se/AVG_Punch_Hit.m4a
+:new_shake[Shake] :cg_effect[sfx_drop:Rope] :se[] /audio/se/AVG_Punch_Hit.m4a
 
 `branch == 0 or branch == 2` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>You suddenly feel a sharp pain on your toes. You look up from the large foot crushing your toes and come face-to-face with the production assistant from earlier.</p>
 
@@ -157,19 +157,19 @@ extern.preloadResources("[\"/audio/se/AVG_Punch_Hit.m4a\", \"/audio/se/AVG_Crowd
 
 `branch == 0 or branch == 2` :sprites[NPC-Kalin/2/通讯框] :remote[NPC-Kalin/2] :narrator[Kalina] :color[#fff] <p><span style="color: #00CCFF">Huh?</span></p>
 
-`branch == 0 or branch == 2` :sprites[NPC-Ninja/5/position,scale] :remote[] :narrator[Production Assistant] :color[#fff] <p><span style="font-size: 0.5em">Say yes! Let Franchouchou and Late Night Café perform together!</span></p>
+`branch == 0 or branch == 2` :sprites[NPC-Ninja/5/position=0:-420,scale=1.6] :remote[] :narrator[Production Assistant] :color[#fff] <p><span style="font-size: 0.5em">Say yes! Let Franchouchou and Late Night Café perform together!</span></p>
 
 `branch == 0 or branch == 2` :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>I don't—</p>
 
-:se[] /audio/se/Rope.m4a
+:ctrl_shake[2,2,0.1,5] :se[] /audio/se/Rope.m4a
 
 `branch == 0 or branch == 2` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The pain on your toes grows even sharper.</p>
 
-`branch == 0 or branch == 2` :sprites[NPC-Ninja/5/position,scale] :remote[] :narrator[Production Assistant] :color[#fff] <p><span style="font-size: 0.5em">No! Tell her you accept!</span></p>
+`branch == 0 or branch == 2` :sprites[NPC-Ninja/5/position=0:-420,scale=1.6] :remote[] :narrator[Production Assistant] :color[#fff] <p><span style="font-size: 0.5em">No! Tell her you accept!</span></p>
 
 `branch == 0 or branch == 2` :sprites[NPC-Kalin/4/通讯框] :remote[NPC-Kalin/4] :narrator[Kalina] :color[#fff] <p><span style="color: #00CCFF">Hello? Commander, you still there?</span></p>
 
-:se[] /audio/se/Rope.m4a
+:new_shake[Shake] :se[] /audio/se/Rope.m4a
 
 `branch == 0 or branch == 2` :sprites[NPC-Kalin/4/同时置暗] :remote[NPC-Kalin/4] :narrator[Commander] :color[#fff] <p>Hiss... Argh... Yes, let's do it!</p>
 
@@ -177,7 +177,7 @@ extern.preloadResources("[\"/audio/se/AVG_Punch_Hit.m4a\", \"/audio/se/AVG_Crowd
 
 `branch == 0 or branch == 2` :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Hiss... Let go already!</p>
 
-`branch == 0 or branch == 2` :sprites[NPC-Ninja/5/position,scale] :remote[] :narrator[Production Assistant] :color[#fff] <p>That's better.</p>
+`branch == 0 or branch == 2` :sprites[NPC-Ninja/5/position=0:-420,scale=1.6] :remote[] :narrator[Production Assistant] :color[#fff] <p>That's better.</p>
 
 :se[] /audio/se/ClothingUp.m4a
 
@@ -213,27 +213,27 @@ extern.preloadResources("[\"/audio/se/AVG_Punch_Hit.m4a\", \"/audio/se/AVG_Crowd
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>You look toward the stage. Late Night Café has paused the performance and is in communication with the crew.</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...</p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2023saga_revengelive_a.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/2023saga_revengelive_a.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[fade-in !blank] :sprites[HK21/4/position,scale] :remote[] :narrator[HMG21] :color[#fff] <p>Ladies and gentlemen! Our performance will resume shortly!</p>
+:classes[fade-in !blank] :sprites[HK21/4/position=0:-150,scale=1.15] :remote[] :narrator[HMG21] :color[#fff] <p>Ladies and gentlemen! Our performance will resume shortly!</p>
 
-:classes[!fade-in] :sprites[PM06/2/position,scale] :remote[] :narrator[PM06] :color[#fff] <p>Please be prepared for a surprise!</p>
+:classes[!fade-in] :sprites[PM06/2/position=0:-150,scale=1.48] :remote[] :narrator[PM06] :color[#fff] <p>Please be prepared for a surprise!</p>
 
-:sprites[JS-127/4/position,scale] :remote[] :narrator[JS-05] :color[#fff] <p>Let our journey begin!</p>
+:sprites[JS-127/4/position=0:-250,scale=1.38] :remote[] :narrator[JS-05] :color[#fff] <p>Let our journey begin!</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Saga_Song_1.m4a
 
@@ -243,37 +243,37 @@ extern.preloadResources("[\"/audio/se/AVG_Punch_Hit.m4a\", \"/audio/se/AVG_Crowd
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>As their formation shifts, only a single spotlight illuminates the member who is singing.</p>
 
-:se[] /audio/se/AVG_Crowd.m4a
+:ctrl_shake[2,3,0.1,8] :se[] /audio/se/AVG_Crowd.m4a
 
 :sprites[/0/] :remote[] :narrator[Coffee Lover] :color[#fff] <p><span style="font-size: 1.0em">Late Night Café!!!</span></p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Standing under the spotlight, HMG21 raises her microphone and points it toward the audience.</p>
 
-:sprites[HK21/4/position,scale] :remote[] :narrator[HMG21] :color[#fff] <p>Big Sis!</p>
+:sprites[HK21/4/position=0:-150,scale=1.15] :remote[] :narrator[HMG21] :color[#fff] <p>Big Sis!</p>
 
 :sprites[/0/] :remote[] :narrator[Coffee Lover] :color[#fff] <p>Kitty!</p>
 
 :se[] /audio/se/ClothingUp.m4a
 
-:sprites[NPC-Sakura/14/position,scale] :remote[] :narrator[Sakura Minamoto] :color[#fff] <p>Hoover, gray hair dye!</p>
+:sprites[NPC-Sakura/14/position=0:-250,scale=1.69] :remote[] :narrator[Sakura Minamoto] :color[#fff] <p>Hoover, gray hair dye!</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Sakura jogs out of the darkness and stops next to HMG21.</p>
 
 :sprites[/0/] :remote[] :narrator[Audience] :color[#fff] <p>That's No. 1! Franchouchou is joining in!</p>
 
-:sprites[PM06/2/position,scale] :remote[] :narrator[PM06] :color[#fff] <p>Angle of the bangs!</p>
+:sprites[PM06/2/position=0:-150,scale=1.48] :remote[] :narrator[PM06] :color[#fff] <p>Angle of the bangs!</p>
 
 :se[] /audio/se/ClothingUp.m4a
 
-:sprites[NPC-MizunoAi/9/position,scale] :remote[] :narrator[Ai Mizuno] :color[#fff] <p>Green shoots, gossip, hair straighteners!</p>
+:sprites[NPC-MizunoAi/9/position=60:-180,scale=1.47] :remote[] :narrator[Ai Mizuno] :color[#fff] <p>Green shoots, gossip, hair straighteners!</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Then Ai also appears under the spotlight.</p>
 
-:sprites[JS-127/4/position,scale] :remote[] :narrator[JS-05] :color[#fff] <p>Red all over!</p>
+:sprites[JS-127/4/position=0:-250,scale=1.38] :remote[] :narrator[JS-05] :color[#fff] <p>Red all over!</p>
 
 :se[] /audio/se/ClothingUp.m4a
 
-:sprites[NPC-Junko/15/position,scale] :remote[] :narrator[Junko Konno] :color[#fff] <p>Red wine, red light, red alert!</p>
+:sprites[NPC-Junko/15/position=60:-290,scale=1.55] :remote[] :narrator[Junko Konno] :color[#fff] <p>Red wine, red light, red alert!</p>
 
 :background[] :classes[!night] /images/background/2023saga_revengelive_a.png
 
@@ -281,7 +281,7 @@ extern.preloadResources("[\"/audio/se/AVG_Punch_Hit.m4a\", \"/audio/se/AVG_Crowd
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>All the stage lights go on once again, revealing Franchouchou and Late Night Café on the same stage.</p>
 
-:se[] /audio/se/AVG_20Winter_Bar_Cheering_V2.m4a
+:ctrl_shake[2,4,0.1,8] :se[] /audio/se/AVG_20Winter_Bar_Cheering_V2.m4a
 
 :sprites[/0/] :remote[] :narrator[Audience] :color[#fff] <p><span style="font-size: 1.0em">FRANCHOUCHOU!!! LATE NIGHT CAFÉ!!!</span></p>
 
@@ -289,13 +289,13 @@ extern.preloadResources("[\"/audio/se/AVG_Punch_Hit.m4a\", \"/audio/se/AVG_Crowd
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The audience's frenzied screams fill the auditorium. Sakura and HMG21 smile at each other, then they step forward together, hand-in-hand.</p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last;visual:white-in:0:1:1] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2023saga_co-stars.png
+:cg_effect[common_fx:CJ_piaodai:1] :background[] :classes[!night] /images/background/2023saga_co-stars.png
 
 :se[] /audio/se/AVG_Rromantic.m4a
 
-:sprites[/0/] :remote[] :narrator[HMG21] :color[#fff] <p>Hello, we are Late Night Café!</p>
+:cg_effect[visual:white-out:0:1:1] :sprites[/0/] :remote[] :narrator[HMG21] :color[#fff] <p>Hello, we are Late Night Café!</p>
 
 :sprites[/0/] :remote[] :narrator[Sakura Minamoto] :color[#fff] <p>And we are Franchouchou!</p>
 
@@ -321,13 +321,13 @@ extern.preloadResources("[\"/audio/se/AVG_Punch_Hit.m4a\", \"/audio/se/AVG_Crowd
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>They reach out to the audience, as if to invite them along on this musical journey, and also to share their dazzling joy with everyone.</p>
 
-:se[] /audio/se/AVG_20Winter_Bar_Cheering_V2.m4a
+:new_shake[Shake] :se[] /audio/se/AVG_20Winter_Bar_Cheering_V2.m4a
 
 :sprites[/0/] :remote[] :narrator[Audience] :color[#fff] <p><span style="font-size: 1.0em">FRANCHOUCHOU!!! LATE NIGHT CAFÉ!!!</span></p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2023saga_revengelive_a.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/2023saga_revengelive_a.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Drawn by the idols on stage, the fans that were at each other's throats just a moment ago are now completely engrossed in the performance. </p>
 
@@ -343,9 +343,9 @@ extern.preloadResources("[\"/audio/se/AVG_Punch_Hit.m4a\", \"/audio/se/AVG_Crowd
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Because...</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>I want to fight for more. ♪ </p>
 
@@ -375,13 +375,13 @@ extern.preloadResources("[\"/audio/se/AVG_Punch_Hit.m4a\", \"/audio/se/AVG_Crowd
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The boat suddenly surges forward at high speed. You can hear the sound of its bow cutting through the surface of the sea...</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :background[] :classes[!night] /images/background/作战室avg.png
 
 :se[] /audio/se/Stop_AVG_loop.m4a
 
-:classes[!blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>... </p>
+:cg_effect[eye-open] :classes[!blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>... </p>
 
 :classes[!blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>You open your eyes. You seem to have fallen asleep at your desk in the command centre. A thick and heavy coat has been draped over you.</p>
 
@@ -411,9 +411,9 @@ extern.preloadResources("[\"/audio/se/AVG_Punch_Hit.m4a\", \"/audio/se/AVG_Crowd
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>So you lay down your head on the warm desk and close your eyes...</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Saga_Song_1.m4a
 
@@ -427,4 +427,4 @@ extern.preloadResources("[\"/audio/se/AVG_Punch_Hit.m4a\", \"/audio/se/AVG_Crowd
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The wheel of fate starts spinning again.</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

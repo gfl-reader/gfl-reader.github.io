@@ -141,7 +141,6 @@ const SANGFIS: OrderEntry[] = [
     chapterNames: ['EP. 8.5 Audio Files'],
     mangaBundle: false,
     nightStage: true,
-    optional: true,
   },
   main('Chapter 10', 10),
   { ...main('Singularity', 10.5, '10.5'), mangaBundle: false },
@@ -193,6 +192,7 @@ const FRANKFURT: OrderEntry[] = [
   main('Isolation Forest', 15.5, '15.5'),
   main('Convolutional Kernel', 15.6, '15.6'),
   main('Roche Limit', 15.7, '15.7'),
+  mod('Tokarev MOD', 'Tokarev'),
   main('Virtual Pair', 15.8, '15.8'),
   main('Quantum Fluctuation', 15.9, '15.9'),
 ];

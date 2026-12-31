@@ -3,11 +3,11 @@ extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": 
 extern.preloadResources("[\"/images/background/bg-ruinedcity.png\", \"/audio/se/Explode.m4a\", \"/audio/se/Rope.m4a\", \"/audio/se/AVG_Door_Hit.m4a\", \"/audio/se/AVG_Gatling_gun.m4a\", \"/audio/se/AVG_lifttable.m4a\", \"/audio/se/ClothingUp.m4a\", \"/audio/se/AVG_tele_disconnect.m4a\", \"/audio/bgm/GF_EV6_G&K_pt3.m4a\", \"/audio/bgm/m_avg_hope.m4a\", \"/audio/se/Battlefield.m4a\", \"/audio/se/RunStep.m4a\", \"/images/background/black.png\", \"/audio/se/AVG_Pause.m4a\", \"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/se/Select.m4a\", \"/images/background/2020summerorphanage.png\", \"/audio/bgm/BGM_Empty.m4a\", \"/audio/se/AVG_Grey_Hand_Mech.m4a\", \"/audio/bgm/GF_EV4_Boss2.m4a\", \"/images/background/fullwhite.png\", \"/audio/se/Gunfight.m4a\", \"/audio/se/AVG_whitenoise.m4a\"]")
 ```
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask1,10,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :background[] :classes[night] /images/background/2020summerorphanage.png
 
@@ -25,7 +25,7 @@ extern.preloadResources("[\"/images/background/bg-ruinedcity.png\", \"/audio/se/
 
 :sprites[PPSh41/0/] :remote[] :narrator[波波沙] :color[#fff] <p>小心！！！</p>
 
-:se[] /audio/se/Explode.m4a
+:new_shake[Shake] :se[] /audio/se/Explode.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>在留守民兵们的掩护下，波波沙掩护着巴甫洛夫躲过了爆炸，并迅速进入到掩体内。</p>
 
@@ -47,7 +47,7 @@ extern.preloadResources("[\"/images/background/bg-ruinedcity.png\", \"/audio/se/
 
 :sprites[PPSh41/0/] :remote[] :narrator[波波沙] :color[#fff] <p>我压制了它的重型武器操控系统，但……这也是我能做到的极限了。</p>
 
-:se[] /audio/se/AVG_Gatling_gun.m4a
+:ctrl_shake[2,1,0.1,5] :se[] /audio/se/AVG_Gatling_gun.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>然而，即便被黑掉了榴弹炮，这台重型兵器所搭载的自动机枪仍然喷吐着凶猛的火舌。</p>
 
@@ -69,7 +69,7 @@ extern.preloadResources("[\"/images/background/bg-ruinedcity.png\", \"/audio/se/
 
 :sprites[PPSh41/0/] :remote[] :narrator[波波沙] :color[#fff] <p>可以用这些炸药集中爆破这台重型兵器最脆弱的地方，但前提是必须有人去引爆炸药……</p>
 
-:se[] /audio/se/AVG_lifttable.m4a
+:new_shake[Shake] :se[] /audio/se/AVG_lifttable.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>轰——！</p>
 
@@ -101,7 +101,7 @@ extern.preloadResources("[\"/images/background/bg-ruinedcity.png\", \"/audio/se/
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>所有人一齐开枪掩护，趁这个机会，拿上炸药的民兵迅速冲出了掩体。</p>
 
-:se[] /audio/se/AVG_Gatling_gun.m4a
+:new_shake[Shake] :se[] /audio/se/AVG_Gatling_gun.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>然而，还没来得及靠近目标，机枪的火线就已穿透了民兵的身体，他甚至没来得及发出声响，便倒在了血泊之中。</p>
 
@@ -115,7 +115,7 @@ extern.preloadResources("[\"/images/background/bg-ruinedcity.png\", \"/audio/se/
 
 :sprites[NPC-Arla/0/] :remote[] :narrator[巴甫洛夫] :color[#fff] <p>该死的！该死的！！！</p>
 
-:se[] /audio/se/RunStep.m4a
+:new_shake[Shake] :se[] /audio/se/RunStep.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>看到战友们不断倒下，巴甫洛夫再难抑制自己的愤怒，他也拿起炸药冲出了掩体。</p>
 
@@ -149,13 +149,13 @@ extern.preloadResources("[\"/images/background/bg-ruinedcity.png\", \"/audio/se/
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>随着激烈的碰撞，她感觉到自己从半空中摔落在了地上。</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :background[] :classes[night] /images/background/2020summerorphanage.png
 
 :se[] /audio/se/AVG_whitenoise.m4a
 
-:classes[!blank night] :sprites[PPSh41/1/shake] :remote[] :narrator[波波沙] :color[#fff] <p>唔……唔……！</p>
+:cg_effect[eye-open] :classes[!blank night] :sprites[PPSh41/1/shake=0.1] :remote[] :narrator[波波沙] :color[#fff] <p>唔……唔……！</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>素体大部受损，波波沙甚至可以听到心智紊乱的电流声。</p>
 
@@ -185,9 +185,9 @@ extern.preloadResources("[\"/images/background/bg-ruinedcity.png\", \"/audio/se/
 
 :sprites[PPSh41/1/] :remote[] :narrator[波波沙] :color[#fff] <p>……</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :classes[fade-in !blank !night] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>波波沙就要过载的心智再次运转起来。</p>
 
@@ -233,9 +233,9 @@ extern.preloadResources("[\"/images/background/bg-ruinedcity.png\", \"/audio/se/
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……</p>
 
@@ -277,9 +277,9 @@ extern.preloadResources("[\"/images/background/bg-ruinedcity.png\", \"/audio/se/
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>两个月后……</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/bg-ruinedcity.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/bg-ruinedcity.png
 
 :audio[] /audio/bgm/m_avg_hope.m4a
 
@@ -333,4 +333,4 @@ extern.preloadResources("[\"/images/background/bg-ruinedcity.png\", \"/audio/se/
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>而她斗篷上的两枚勋章，在穿透阴云的阳光下反射出了耀眼的光芒。</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

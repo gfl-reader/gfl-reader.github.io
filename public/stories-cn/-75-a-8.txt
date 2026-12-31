@@ -3,13 +3,13 @@ extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": 
 extern.preloadResources("[\"/audio/se/AVG_Door_Open_Close.m4a\", \"/audio/se/AVG_footsteps_woodfloor.m4a\", \"/audio/bgm/GF_Daily02_loop.m4a\", \"/audio/se/Stop_AVG_loop.m4a\", \"/images/background/black.png\", \"/audio/bgm/BGM_Empty.m4a\", \"/images/background/bg-theatre.png\", \"/audio/bgm/GF_EV9_Story.m4a\", \"/audio/se/AVG_doorknock_wood.m4a\", \"/audio/se/ClothingUp.m4a\", \"/audio/se/AVG_whitenoise.m4a\", \"/audio/se/Heartbeat.m4a\"]")
 ```
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask1,10,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/bg-theatre.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/bg-theatre.png
 
 :audio[] /audio/bgm/GF_EV9_Story.m4a
 
@@ -205,11 +205,11 @@ extern.preloadResources("[\"/audio/se/AVG_Door_Open_Close.m4a\", \"/audio/se/AVG
 
 :se[] /audio/se/ClothingUp.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>指挥官挠了挠头，似乎也对人形们的迷茫有所预料。</p>
+:cg_delay[0.3] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>指挥官挠了挠头，似乎也对人形们的迷茫有所预料。</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>在走下讲台之后，指挥官也没有立刻离开，而是走向前排，与马卡洛夫和另外几名人形低声交谈起来。</p>
+:avg_anim[BlackPoint2,1,0] :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>在走下讲台之后，指挥官也没有立刻离开，而是走向前排，与马卡洛夫和另外几名人形低声交谈起来。</p>
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>格琳娜则穿梭在人群中，热情地向围拢过来的人形们介绍着详细安排。</p>
 
@@ -221,9 +221,9 @@ extern.preloadResources("[\"/audio/se/AVG_Door_Open_Close.m4a\", \"/audio/se/AVG
 
 :sprites[gsh18/0/] :remote[] :narrator[GSh-18] :color[#fff] <p>还能自己选择副业？我，我早就想去医务室试试了……</p>
 
-:sprites[GepardM1/0/position] :remote[] :narrator[猎豹M1] :color[#fff] <p>但是……能源消耗怎么办？</p>
+:sprites[GepardM1/0/position=0:100] :remote[] :narrator[猎豹M1] :color[#fff] <p>但是……能源消耗怎么办？</p>
 
-:sprites[GepardM1/0/position] :remote[] :narrator[猎豹M1] :color[#fff] <p>非必要的活动会增加损耗……这不符合成本效益。</p>
+:sprites[GepardM1/0/position=0:100] :remote[] :narrator[猎豹M1] :color[#fff] <p>非必要的活动会增加损耗……这不符合成本效益。</p>
 
 :sprites[PM/0/] :remote[] :narrator[马卡洛夫] :color[#fff] <p>或许是一种策略，或者三分钟热度，偶尔就会有这样的人，但都坚持不了几天。</p>
 
@@ -237,7 +237,7 @@ extern.preloadResources("[\"/audio/se/AVG_Door_Open_Close.m4a\", \"/audio/se/AVG
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>托卡列夫的目光定格在指挥官的背影上。</p>
 
-:se[] /audio/se/ClothingUp.m4a
+:cg_effect[sfx_drop:AVG_footsteps_cave] :se[] /audio/se/ClothingUp.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>她站起身，没有加入任何讨论小组，向大厅出口走去。</p>
 
@@ -305,16 +305,16 @@ extern.preloadResources("[\"/audio/se/AVG_Door_Open_Close.m4a\", \"/audio/se/AVG
 
 :se[] /audio/se/AVG_whitenoise.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>滋啦——！！！</p>
+:cg_effect[visual:white-out:0:1:1] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>滋啦——！！！</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>强烈的白光瞬间吞噬了视野，刺耳的静电噪音淹没了所有声音。</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>集会大厅的穹顶、格琳娜温暖的笑容、指挥官平静的目光、那种难以名状的悸动……所有记忆的碎片都在剧烈的信号干扰中扭曲、闪烁、褪色。</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
-:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>黑暗重新降临，深不见底。</p>
+:cg_delay[0.7] :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>黑暗重新降临，深不见底。</p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

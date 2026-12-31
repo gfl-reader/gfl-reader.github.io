@@ -3,21 +3,21 @@ extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": 
 extern.preloadResources("[\"/audio/se/Stop_AVG_loop.m4a\", \"/audio/se/AVG_Cloak_Whoosh.m4a\", \"/audio/se/Rope.m4a\", \"/audio/bgm/m_avg_tension.m4a\", \"/audio/se/AVG_Button_Click.m4a\", \"/images/background/bg-beachnight.png\", \"/audio/se/AVG_Crowd_Run.m4a\", \"/audio/se/ClothingUp.m4a\", \"/audio/se/AVG_tele_disconnect.m4a\", \"/audio/se/AVG_tele_connect.m4a\", \"/audio/se/AVG_Punch_Hit.m4a\", \"/audio/se/DealCards.m4a\", \"/audio/se/RunStep.m4a\", \"/audio/bgm/GF_20HW_Scene_BPM82_loop.m4a\", \"/images/background/black.png\", \"/audio/bgm/BGM_22Swim_langrensha.m4a\", \"/audio/se/AVG_AMB_waves_and_seagulls_oneshot.m4a\", \"/audio/bgm/GF_Swim_Marnie.m4a\", \"/audio/se/AVG_Combat_Hits.m4a\", \"/audio/se/AVG_File_Put.m4a\", \"/audio/se/AVG_Zipper.m4a\", \"/images/background/bg-grass.png\", \"/audio/bgm/BGM_Empty.m4a\", \"/audio/se/AVG_whitenoise.m4a\"]")
 ```
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask1,10,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
-:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>夜色笼罩下的海滩，投票环节终于落下帷幕。</p>
+:cg_effect[narrator-mode] :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>夜色笼罩下的海滩，投票环节终于落下帷幕。</p>
 
-:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>四式凭借“群狼之牌”的助力，荣登MVP宝座。</p>
+:cg_effect[narrator-mode] :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>四式凭借“群狼之牌”的助力，荣登MVP宝座。</p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/bg-beachnight.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/bg-beachnight.png
 
 :audio[] /audio/bgm/BGM_22Swim_langrensha.m4a
 
@@ -121,11 +121,11 @@ extern.preloadResources("[\"/audio/se/Stop_AVG_loop.m4a\", \"/audio/se/AVG_Cloak
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>FN-57揉了揉四式的小脑袋，与DP-12相视一笑……</p>
 
-:audio[] /audio/bgm/BGM_Empty.m4a
+:avg_anim[BlackMask1,1,0] :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[night] /images/background/bg-grass.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[night] /images/background/bg-grass.png
 
 :classes[fade-in !blank night] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……领奖台。</p>
 
@@ -141,11 +141,11 @@ extern.preloadResources("[\"/audio/se/Stop_AVG_loop.m4a\", \"/audio/se/AVG_Cloak
 
 :se[] /audio/se/AVG_Punch_Hit.m4a
 
-:sprites[G41/2/position,shake] :remote[] :narrator[G41] :color[#fff] <p>啊！抱歉！</p>
+:sprites[G41/2/position=0:60,shake] :remote[] :narrator[G41] :color[#fff] <p>啊！抱歉！</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>毛茸茸的小脑袋在转身的瞬间撞向FN-57。</p>
 
-:sprites[FN57/6/position] :remote[] :narrator[FN-57] :color[#fff] <p>嗯？你在做什么？</p>
+:sprites[FN57/6/position=0:60] :remote[] :narrator[FN-57] :color[#fff] <p>嗯？你在做什么？</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>FN-57笑眯眯地摸了摸G41的头，流露出难得的好兴致。</p>
 
@@ -207,7 +207,7 @@ extern.preloadResources("[\"/audio/se/Stop_AVG_loop.m4a\", \"/audio/se/AVG_Cloak
 
 :sprites[AA12/2/position] :remote[] :narrator[AA-12] :color[#fff] <p>57队长？</p>
 
-:sprites[FN57/6/position] :remote[] :narrator[FN-57] :color[#fff] <p>晚上好啊~</p>
+:sprites[FN57/6/position=0:60] :remote[] :narrator[FN-57] :color[#fff] <p>晚上好啊~</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>FN-57优雅地搭住AA-12的肩膀，正好能将领奖台上的景色一览无余。</p>
 
@@ -223,9 +223,9 @@ extern.preloadResources("[\"/audio/se/Stop_AVG_loop.m4a\", \"/audio/se/AVG_Cloak
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>AA-12不解地望了望莫名自信的FN-57，重新将目光投向颁奖台……</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……数分钟后。</p>
+:avg_anim[BlackPoint2,1,0] :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……数分钟后。</p>
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>颁奖台上，探照灯渲染着热烈的氛围。</p>
 
@@ -369,7 +369,7 @@ extern.preloadResources("[\"/audio/se/Stop_AVG_loop.m4a\", \"/audio/se/AVG_Cloak
 
 :sprites[G36/8/] :remote[] :narrator[G36] :color[#fff] <p>G28。</p>
 
-:sprites[G28/4/position] :remote[] :narrator[G28] :color[#fff] <p>收到！</p>
+:sprites[G28/4/position=0:130] :remote[] :narrator[G28] :color[#fff] <p>收到！</p>
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
@@ -441,7 +441,7 @@ extern.preloadResources("[\"/audio/se/Stop_AVG_loop.m4a\", \"/audio/se/AVG_Cloak
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>滴！</p>
 
-:audio[] /audio/bgm/BGM_Empty.m4a
+:new_shake[Shake] :audio[] /audio/bgm/BGM_Empty.m4a
 
 :sprites[/0/] :remote[] :narrator[？？？] :color[#fff] <p><span style="font-size: 1.0em"><span style="color: #00CCFF">啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊！！！！！</span></span></p>
 
@@ -557,11 +557,11 @@ extern.preloadResources("[\"/audio/se/Stop_AVG_loop.m4a\", \"/audio/se/AVG_Cloak
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>打闹与叫嚣声中，一场新的混乱正在酝酿……</p>
 
-:audio[] /audio/bgm/BGM_Empty.m4a
+:avg_anim[BlackMask1,1,0] :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/bg-beachnight.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/bg-beachnight.png
 
 :audio[] /audio/bgm/GF_Swim_Marnie.m4a
 
@@ -615,4 +615,4 @@ extern.preloadResources("[\"/audio/se/Stop_AVG_loop.m4a\", \"/audio/se/AVG_Cloak
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>里坎禁猎区【END】</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

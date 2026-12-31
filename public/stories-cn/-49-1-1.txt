@@ -3,13 +3,13 @@ extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": 
 extern.preloadResources("[\"/images/background/树林.png\", \"/images/background/bg-corridor.png\", \"/audio/se/Stop_AVG_loop.m4a\", \"/audio/se/AVG_Cloak_Whoosh.m4a\", \"/audio/se/AVG_flag.m4a\", \"/audio/se/AVG_20Winter_Door_Open.m4a\", \"/audio/bgm/BGM_21Christmas_Christmas.m4a\", \"/audio/se/Rope.m4a\", \"/images/background/bg-djmaxlight.png\", \"/audio/se/AVG_Door_Hit.m4a\", \"/audio/bgm/GF_Memorial.m4a\", \"/audio/bgm/m_wv_scenario.m4a\", \"/audio/se/ClothingUp.m4a\", \"/audio/se/AVG_tele_connect.m4a\", \"/images/background/bg-barxmas.png\", \"/audio/se/AVG_Door_Open_Close.m4a\", \"/audio/bgm/m_avg_casual.m4a\", \"/audio/bgm/m_wv_title.m4a\", \"/audio/se/AVG_21Winter_Clock.m4a\", \"/images/background/bg-warehouseon.png\", \"/audio/bgm/GF_20HW_Scene_BPM82_loop.m4a\", \"/audio/bgm/GF_Daily02_loop.m4a\", \"/audio/se/AVG_XXS_kick.m4a\", \"/images/background/black.png\", \"/audio/se/AVG_door_elecport.m4a\", \"/images/background/bg-dorm.png\", \"/audio/se/AVG_20Winter_Door_Close.m4a\", \"/audio/se/AVG_wind_grass.m4a\", \"/audio/bgm/BGM_Empty.m4a\", \"/audio/bgm/BGM_Sneak.m4a\"]")
 ```
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask1,10,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/bg-barxmas.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/bg-barxmas.png
 
 :audio[] /audio/bgm/BGM_21Christmas_Christmas.m4a
 
@@ -29,11 +29,11 @@ extern.preloadResources("[\"/images/background/树林.png\", \"/images/backgroun
 
 :sprites[M21/2/] :remote[] :narrator[M21] :color[#fff] <p><span style="color: #A9A9A9">要是能拿到M14的……就代表着……</span></p>
 
-:audio[] /audio/bgm/BGM_Empty.m4a
+:avg_anim[BlackPoint1,1,0] :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/bg-djmaxlight.png
+:avg_anim[BlackPoint2,1,0] :cg_effect[frame-start] :background[] :classes[!night] /images/background/bg-djmaxlight.png
 
 :audio[] /audio/bgm/GF_Memorial.m4a
 
@@ -49,11 +49,11 @@ extern.preloadResources("[\"/images/background/树林.png\", \"/images/backgroun
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>手与手紧紧相握，传递着彼此的心意……</p>
 
-:audio[] /audio/bgm/BGM_Empty.m4a
+:avg_anim[BlackPoint1,1,0] :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/bg-barxmas.png
+:avg_anim[BlackPoint2,1,0] :cg_effect[frame-stop] :background[] :classes[!night] /images/background/bg-barxmas.png
 
 :audio[] /audio/bgm/m_wv_scenario.m4a
 
@@ -83,7 +83,7 @@ extern.preloadResources("[\"/images/background/树林.png\", \"/images/backgroun
 
 :sprites[M21/2/] :remote[] :narrator[M21] :color[#fff] <p>不会真的有人想特意把这样的硬币送给谁吧哈哈……</p>
 
-:se[] /audio/se/AVG_XXS_kick.m4a
+:ctrl_shake[2,1,0.1,5] :se[] /audio/se/AVG_XXS_kick.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>M21心虚地笑着，肩膀被谁拍了一下，她回过身去，身后却空无一人。</p>
 
@@ -105,7 +105,7 @@ extern.preloadResources("[\"/images/background/树林.png\", \"/images/backgroun
 
 :sprites[M14/2/|M9/0/] :remote[] :narrator[M14] :color[#fff] <p>唔，好啊。</p>
 
-:sprites[M14/2/|M21/4/shake] :remote[] :narrator[M21] :color[#fff] <p>什——等等！</p>
+:sprites[M14/2/|M21/4/shake=0.1] :remote[] :narrator[M21] :color[#fff] <p>什——等等！</p>
 
 :sprites[M14/2/|M21/4/] :remote[] :narrator[M14] :color[#fff] <p>怎么了，M21？</p>
 
@@ -127,17 +127,17 @@ extern.preloadResources("[\"/images/background/树林.png\", \"/images/backgroun
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>正，反，正义，邪恶……</p>
 
-:se[] /audio/se/Stop_AVG_loop.m4a
+:cg_effect[sfx_drop:Rope] :se[] /audio/se/Stop_AVG_loop.m4a
 
 :sprites[M9/0/] :remote[] :narrator[M9] :color[#fff] <p>好耶，是刻着M14名字的反面！</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>等到M9志得意满地接到圣诞币并揭晓了正反面时，一个邪恶的计划已经在M21心智中酿成。</p>
 
-:audio[] /audio/bgm/BGM_Empty.m4a
+:avg_anim[BlackPoint1,1,0] :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[night] /images/background/树林.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[night] /images/background/树林.png
 
 :audio[] /audio/bgm/GF_20HW_Scene_BPM82_loop.m4a
 
@@ -157,11 +157,11 @@ extern.preloadResources("[\"/images/background/树林.png\", \"/images/backgroun
 
 :sprites[M21/5/] :remote[] :narrator[M21] :color[#fff] <p><span style="color: #A9A9A9">别担心，至少麻袋颜色是你喜欢的红色……</span></p>
 
-:se[] /audio/se/AVG_Cloak_Whoosh.m4a
+:new_shake[Shake] :se[] /audio/se/AVG_Cloak_Whoosh.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>几轮深呼吸后，一声猝不及防的惊叫划破黑夜，来自被从天而降的麻袋套了头的M9。</p>
 
-:se[] /audio/se/AVG_flag.m4a
+:ctrl_shake[2,4,0.1,10] :se[] /audio/se/AVG_flag.m4a
 
 :sprites[/0/] :remote[] :narrator[M9] :color[#fff] <p>谁？！谁敢用麻袋套我！我可是格里芬的人气王！我的粉丝会网暴你的！</p>
 
@@ -175,7 +175,7 @@ extern.preloadResources("[\"/images/background/树林.png\", \"/images/backgroun
 
 :sprites[M21/5/] :remote[] :narrator[M21] :color[#fff] <p><span style="color: #A9A9A9">下次任务我一定冲在你前面给你挡子弹！</span></p>
 
-:se[] /audio/se/AVG_Cloak_Whoosh.m4a
+:ctrl_shake[2,2,0.1,10] :se[] /audio/se/AVG_Cloak_Whoosh.m4a
 
 :sprites[/0/] :remote[] :narrator[M9] :color[#fff] <p>卑鄙小人，给我出来！</p>
 
@@ -183,9 +183,9 @@ extern.preloadResources("[\"/images/background/树林.png\", \"/images/backgroun
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>M21沉痛地紧了紧M9头上的麻袋套索，头也不回地离开了犯罪现场……</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/bg-barxmas.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/bg-barxmas.png
 
 :audio[] /audio/bgm/BGM_21Christmas_Christmas.m4a
 
@@ -213,7 +213,7 @@ extern.preloadResources("[\"/images/background/树林.png\", \"/images/backgroun
 
 :sprites[M1911Mod/0/] :remote[] :narrator[M1911] :color[#fff] <p>既然情况变成这样，那你们的圣诞币可以给我吗？</p>
 
-:sprites[M21/5/] :remote[] :narrator[M21] :color[#fff] <p>绝无可能！</p>
+:new_shake[Shake] :sprites[M21/5/] :remote[] :narrator[M21] :color[#fff] <p>绝无可能！</p>
 
 :sprites[M14/2/] :remote[] :narrator[M14] :color[#fff] <p>抱歉哦，我的圣诞币已经给了——</p>
 
@@ -223,7 +223,7 @@ extern.preloadResources("[\"/images/background/树林.png\", \"/images/backgroun
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>却没想到，她的手指触到了一个圆圆扁扁的存在。</p>
 
-:sprites[M14/4/shake] :remote[] :narrator[M14] :color[#fff] <p>诶？！怎么回来了！</p>
+:sprites[M14/4/shake=0.1] :remote[] :narrator[M14] :color[#fff] <p>诶？！怎么回来了！</p>
 
 :sprites[M1911Mod/0/] :remote[] :narrator[M1911] :color[#fff] <p>啊呀，这一定是命运的安排！</p>
 
@@ -239,11 +239,11 @@ extern.preloadResources("[\"/images/background/树林.png\", \"/images/backgroun
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>随意找了个借口离开咖啡厅，M21掏出蓝色的麻袋沉痛地跟了上去……</p>
 
-:audio[] /audio/bgm/BGM_Empty.m4a
+:avg_anim[BlackPoint1,1,0] :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/bg-barxmas.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/bg-barxmas.png
 
 :audio[] /audio/bgm/m_wv_scenario.m4a
 
@@ -339,9 +339,9 @@ extern.preloadResources("[\"/images/background/树林.png\", \"/images/backgroun
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>痛心不已的M21挤出了一个难看的笑容。</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[night] /images/background/树林.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[night] /images/background/树林.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
@@ -383,7 +383,7 @@ extern.preloadResources("[\"/images/background/树林.png\", \"/images/backgroun
 
 :sprites[/0/] :remote[] :narrator[M21] :color[#fff] <p><span style="font-size: 1.0em">救命啊——抢人了！！！</span></p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :background[] :classes[!night] /images/background/bg-warehouseon.png
 
@@ -391,7 +391,7 @@ extern.preloadResources("[\"/images/background/树林.png\", \"/images/backgroun
 
 :se[] /audio/se/ClothingUp.m4a
 
-:classes[!blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>等到眼前的麻袋被揭下时，M21发现自己被绑在了仓库。</p>
+:cg_effect[eye-open] :classes[!blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>等到眼前的麻袋被揭下时，M21发现自己被绑在了仓库。</p>
 
 :classes[!blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>汤姆森坐在自己面前，手里正把玩着差点套到自己的紫色麻袋。</p>
 
@@ -473,7 +473,7 @@ extern.preloadResources("[\"/images/background/树林.png\", \"/images/backgroun
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>圣诞币落在了M9的鼻梁，向着深渊的入口而去……</p>
 
-:sprites[M21/4/shake] :remote[] :narrator[M21] :color[#fff] <p>快住手啊！</p>
+:sprites[M21/4/shake=0.1] :remote[] :narrator[M21] :color[#fff] <p>快住手啊！</p>
 
 :sprites[M1928A1/0/] :remote[] :narrator[汤姆森] :color[#fff] <p>想要说实话了？</p>
 
@@ -483,7 +483,7 @@ extern.preloadResources("[\"/images/background/树林.png\", \"/images/backgroun
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>圣诞币弱小的身影已经没入了深渊。</p>
 
-:sprites[M21/4/] :remote[] :narrator[M21] :color[#fff] <p>我说！我什么都说！！！</p>
+:new_shake[Shake] :sprites[M21/4/] :remote[] :narrator[M21] :color[#fff] <p>我说！我什么都说！！！</p>
 
 :sprites[M1928A1/0/] :remote[] :narrator[汤姆森] :color[#fff] <p>好了，收手吧。</p>
 
@@ -535,11 +535,11 @@ extern.preloadResources("[\"/images/background/树林.png\", \"/images/backgroun
 
 :sprites[/0/] :remote[] :narrator[M9] :color[#fff] <p>咳……呃……咳咳……</p>
 
-:sprites[M21/4/] :remote[] :narrator[M21] :color[#fff] <p><span style="font-size: 1.0em">喂！她吞下去了啊！！！</span></p>
+:new_shake[Shake] :sprites[M21/4/] :remote[] :narrator[M21] :color[#fff] <p><span style="font-size: 1.0em">喂！她吞下去了啊！！！</span></p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[night] /images/background/bg-dorm.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[night] /images/background/bg-dorm.png
 
 :audio[] /audio/bgm/GF_Daily02_loop.m4a
 
@@ -563,15 +563,15 @@ extern.preloadResources("[\"/images/background/树林.png\", \"/images/backgroun
 
 :sprites[M21/5/] :remote[] :narrator[M21] :color[#fff] <p><span style="color: #A9A9A9">我是不是真的做错了……</span></p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :classes[fade-in !blank !night] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>困意一阵阵袭来，M21的眼皮渐渐沉重起来。</p>
 
 :classes[fade-in !blank !night] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>但来自回忆的只言片语还在她耳边叫嚣……</p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :background[] :classes[night] /images/background/bg-dorm.png
 
@@ -583,17 +583,17 @@ extern.preloadResources("[\"/images/background/树林.png\", \"/images/backgroun
 
 :sprites[M21/2/] :remote[] :narrator[M21] :color[#fff] <p>我明天就要告诉M14，我想要她的圣诞币！</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
 :classes[fade-in !blank !night] :sprites[/0/] :remote[] :narrator[M21] :color[#fff] <p>等她醒来，我就告诉她！</p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/bg-dorm.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/bg-dorm.png
 
 :audio[] /audio/bgm/m_avg_casual.m4a
 
@@ -643,7 +643,7 @@ extern.preloadResources("[\"/images/background/树林.png\", \"/images/backgroun
 
 :sprites[M21/2/] :remote[] :narrator[M21] :color[#fff] <p>M14，你的圣诞币，请给——</p>
 
-:audio[] /audio/bgm/BGM_Empty.m4a
+:new_shake[Shake] :audio[] /audio/bgm/BGM_Empty.m4a
 
 :se[] /audio/se/AVG_Door_Hit.m4a
 
@@ -705,7 +705,7 @@ extern.preloadResources("[\"/images/background/树林.png\", \"/images/backgroun
 
 :sprites[Px4Storm/2/] :remote[] :narrator[Px4 风暴] :color[#fff] <p>那我们就不多打扰了，回见♪</p>
 
-:se[] /audio/se/AVG_20Winter_Door_Close.m4a
+:cg_effect[sfx_drop:RunStep] :se[] /audio/se/AVG_20Winter_Door_Close.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Px4风暴和CAWS迅速离开了宿舍，只留下了石化的M21和开心的M14。</p>
 
@@ -731,9 +731,9 @@ extern.preloadResources("[\"/images/background/树林.png\", \"/images/backgroun
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/bg-corridor.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/bg-corridor.png
 
 :audio[] /audio/bgm/BGM_Sneak.m4a
 
@@ -765,13 +765,13 @@ extern.preloadResources("[\"/images/background/树林.png\", \"/images/backgroun
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>在她的手覆盖上礼物时，一只不知好歹的脚踩了上来。</p>
 
-:audio[] /audio/bgm/BGM_Empty.m4a
+:new_shake[Shake] :audio[] /audio/bgm/BGM_Empty.m4a
 
 :se[] /audio/se/AVG_XXS_kick.m4a
 
 :sprites[M21/4/] :remote[] :narrator[M21] :color[#fff] <p>啊！</p>
 
-:sprites[KP31/2/] :remote[] :narrator[索米] :color[#fff] <p>啊！</p>
+:new_shake[Shake] :sprites[KP31/2/] :remote[] :narrator[索米] :color[#fff] <p>啊！</p>
 
 :audio[] /audio/bgm/BGM_21Christmas_Christmas.m4a
 
@@ -841,11 +841,11 @@ extern.preloadResources("[\"/images/background/树林.png\", \"/images/backgroun
 
 :sprites[M21/5/] :remote[] :narrator[M21] :color[#fff] <p><span style="color: #A9A9A9">到时候，我正式向M14提出圣诞币的请求，她就会……</span></p>
 
-:audio[] /audio/bgm/BGM_Empty.m4a
+:avg_anim[BlackPoint1,1,0] :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/bg-djmaxlight.png
+:avg_anim[BlackPoint2,1,0] :cg_effect[frame-start] :background[] :classes[!night] /images/background/bg-djmaxlight.png
 
 :audio[] /audio/bgm/GF_Daily02_loop.m4a
 
@@ -859,9 +859,9 @@ extern.preloadResources("[\"/images/background/树林.png\", \"/images/backgroun
 
 :sprites[M14/2/] :remote[] :narrator[M14] :color[#fff] <p>请你收下我的圣诞币吧！</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/bg-corridor.png
+:avg_anim[BlackPoint2,1,0] :cg_effect[frame-stop] :background[] :classes[!night] /images/background/bg-corridor.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
@@ -879,9 +879,9 @@ extern.preloadResources("[\"/images/background/树林.png\", \"/images/backgroun
 
 :sprites[M21/2/] :remote[] :narrator[M21] :color[#fff] <p>喂，FP6吗？我有一件紧急重要的事要汇报……</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/bg-corridor.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/bg-corridor.png
 
 :audio[] /audio/bgm/m_avg_casual.m4a
 
@@ -945,4 +945,4 @@ extern.preloadResources("[\"/images/background/树林.png\", \"/images/backgroun
 
 :sprites[M21/5/] :remote[] :narrator[M21] :color[#fff] <p><span style="color: #A9A9A9">先完成任务，再找个机会提起这件事吧！</span></p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

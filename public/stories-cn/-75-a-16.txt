@@ -3,13 +3,13 @@ extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": 
 extern.preloadResources("[\"/audio/bgm/BGM_ev2412_tranquility.m4a\", \"/images/background/202505_kalina_b.png\", \"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/se/Stop_AVG_loop.m4a\", \"/audio/se/AVG_Cloak_Whoosh.m4a\", \"/audio/se/AVG_Spanner.m4a\", \"/images/background/black.png\", \"/audio/se/AVG_XXS_kick.m4a\", \"/audio/bgm/GF_Emotional_Normal_loop.m4a\", \"/audio/bgm/BGM_Empty.m4a\", \"/audio/se/ClothingUp.m4a\", \"/audio/se/AVG_footsteps_cave.m4a\", \"/audio/se/Rope.m4a\", \"/images/background/202505_wreckage.png\", \"/audio/se/Heartbeat.m4a\", \"/audio/se/AVG_tele_connect.m4a\", \"/images/background/2022winter_redarea.png\"]")
 ```
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask1,10,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2022winter_redarea.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2022winter_redarea.png
 
 :audio[] /audio/bgm/BGM_ev2412_tranquility.m4a
 
@@ -25,9 +25,9 @@ extern.preloadResources("[\"/audio/bgm/BGM_ev2412_tranquility.m4a\", \"/images/b
 
 :sprites[NPC_TT33/1/] :remote[] :narrator[托卡列夫] :color[#fff] <p>这很不寻常……按理说，这么重大的事件，现场应该有专业调查人员。</p>
 
-:sprites[NPC_Kalina_OL/0/position] :remote[] :narrator[格琳娜] :color[#fff] <p>也许……他们已经调查完了？</p>
+:sprites[NPC_Kalina_OL/0/position=0:-90] :remote[] :narrator[格琳娜] :color[#fff] <p>也许……他们已经调查完了？</p>
 
-:sprites[NPC_Kalina_OL/0/position] :remote[] :narrator[格琳娜] :color[#fff] <p>或者说……根本不想调查？</p>
+:sprites[NPC_Kalina_OL/0/position=0:-90] :remote[] :narrator[格琳娜] :color[#fff] <p>或者说……根本不想调查？</p>
 
 :se[] /audio/se/AVG_keyboardtype_sci.m4a
 
@@ -45,9 +45,9 @@ extern.preloadResources("[\"/audio/bgm/BGM_ev2412_tranquility.m4a\", \"/images/b
 
 :sprites[NPC_TT33/2/] :remote[] :narrator[托卡列夫] :color[#fff] <p>格琳娜小姐，您的状态……</p>
 
-:sprites[NPC_Kalina_OL/0/position] :remote[] :narrator[格琳娜] :color[#fff] <p>我没事。</p>
+:sprites[NPC_Kalina_OL/0/position=0:-90] :remote[] :narrator[格琳娜] :color[#fff] <p>我没事。</p>
 
-:sprites[NPC_Kalina_OL/0/position] :remote[] :narrator[格琳娜] :color[#fff] <p>我们得抓紧时间。</p>
+:sprites[NPC_Kalina_OL/0/position=0:-90] :remote[] :narrator[格琳娜] :color[#fff] <p>我们得抓紧时间。</p>
 
 :sprites[NPC_TT33/1/] :remote[] :narrator[托卡列夫] :color[#fff] <p>这是战场，格琳娜小姐。</p>
 
@@ -55,15 +55,15 @@ extern.preloadResources("[\"/audio/bgm/BGM_ev2412_tranquility.m4a\", \"/images/b
 
 :sprites[NPC_TT33/1/] :remote[] :narrator[托卡列夫] :color[#fff] <p>如有危险，立即趴下。</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
-:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.3] :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/202505_wreckage.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/202505_wreckage.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>成功绕过守卫后，托卡列夫和格琳娜终于进入了爆炸现场核心区域。</p>
 
@@ -75,9 +75,9 @@ extern.preloadResources("[\"/audio/bgm/BGM_ev2412_tranquility.m4a\", \"/images/b
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>爆炸的中心区域，一辆军用坦克的残骸扭曲变形地横在那里，炮塔已经被炸飞，装甲板撕裂开来，黑色的焦痕从内部蔓延到外部。</p>
 
-:sprites[NPC_Kalina_OL/2/position] :remote[] :narrator[格琳娜] :color[#fff] <p>这……这不可能是普通爆炸造成的……</p>
+:sprites[NPC_Kalina_OL/2/position=0:-90] :remote[] :narrator[格琳娜] :color[#fff] <p>这……这不可能是普通爆炸造成的……</p>
 
-:sprites[NPC_Kalina_OL/2/position] :remote[] :narrator[格琳娜] :color[#fff] <p>范围太大了……</p>
+:sprites[NPC_Kalina_OL/2/position=0:-90] :remote[] :narrator[格琳娜] :color[#fff] <p>范围太大了……</p>
 
 :sprites[NPC_TT33/1/] :remote[] :narrator[托卡列夫] :color[#fff] <p>可能是坦克弹药库殉爆。</p>
 
@@ -87,11 +87,11 @@ extern.preloadResources("[\"/audio/bgm/BGM_ev2412_tranquility.m4a\", \"/images/b
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>托卡列夫注意到她的步伐不稳，但格琳娜依然咬着牙，一步步向着坦克残骸走去。</p>
 
-:sprites[NPC_Kalina_OL/0/position] :remote[] :narrator[格琳娜] :color[#fff] <p>我们分头调查吧。</p>
+:sprites[NPC_Kalina_OL/0/position=0:-90] :remote[] :narrator[格琳娜] :color[#fff] <p>我们分头调查吧。</p>
 
-:sprites[NPC_Kalina_OL/0/position] :remote[] :narrator[格琳娜] :color[#fff] <p>我去检查周围，你看看坦克内部。</p>
+:sprites[NPC_Kalina_OL/0/position=0:-90] :remote[] :narrator[格琳娜] :color[#fff] <p>我去检查周围，你看看坦克内部。</p>
 
-:sprites[NPC_Kalina_OL/0/position] :remote[] :narrator[格琳娜] :color[#fff] <p>有什么发现立刻通知我。</p>
+:sprites[NPC_Kalina_OL/0/position=0:-90] :remote[] :narrator[格琳娜] :color[#fff] <p>有什么发现立刻通知我。</p>
 
 :sprites[NPC_TT33/2/] :remote[] :narrator[托卡列夫] :color[#fff] <p>格琳娜小姐，现场可能有危险……</p>
 
@@ -99,9 +99,9 @@ extern.preloadResources("[\"/audio/bgm/BGM_ev2412_tranquility.m4a\", \"/images/b
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>格琳娜摇摇头，眼神坚定。</p>
 
-:sprites[NPC_Kalina_OL/0/position] :remote[] :narrator[格琳娜] :color[#fff] <p>时间不多。</p>
+:sprites[NPC_Kalina_OL/0/position=0:-90] :remote[] :narrator[格琳娜] :color[#fff] <p>时间不多。</p>
 
-:sprites[NPC_Kalina_OL/0/position] :remote[] :narrator[格琳娜] :color[#fff] <p>别担心我，我知道怎么保护自己。</p>
+:sprites[NPC_Kalina_OL/0/position=0:-90] :remote[] :narrator[格琳娜] :color[#fff] <p>别担心我，我知道怎么保护自己。</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>托卡列夫犹豫了一下，最终点头同意。</p>
 
@@ -121,9 +121,9 @@ extern.preloadResources("[\"/audio/bgm/BGM_ev2412_tranquility.m4a\", \"/images/b
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>有些破损处显示出被高能武器切割的特征，像是两种不同性质的破坏混合在一起。</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :se[] /audio/se/ClothingUp.m4a
 
@@ -145,7 +145,7 @@ extern.preloadResources("[\"/audio/bgm/BGM_ev2412_tranquility.m4a\", \"/images/b
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……简直就像是，故意留下来给人看的一样。</p>
 
-:se[] /audio/se/AVG_Spanner.m4a
+:cg_effect[sfx_drop:AVG_Creep] :se[] /audio/se/AVG_Spanner.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>她继续搜索，很快在坦克内壁和座椅上发现了大量干涸的血迹。</p>
 
@@ -165,11 +165,11 @@ extern.preloadResources("[\"/audio/bgm/BGM_ev2412_tranquility.m4a\", \"/images/b
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>就在这时，托卡列夫的通讯器响起格琳娜微弱的声音。</p>
 
-:sprites[NPC_Kalina_OL/2/position,通讯框] :remote[NPC_Kalina_OL/2] :narrator[格琳娜] :color[#fff] <p>托卡列夫……快来这边……</p>
+:sprites[NPC_Kalina_OL/2/position=0:-90,通讯框] :remote[NPC_Kalina_OL/2] :narrator[格琳娜] :color[#fff] <p>托卡列夫……快来这边……</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/202505_wreckage.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/202505_wreckage.png
 
 :se[] /audio/se/ClothingUp.m4a
 
@@ -187,7 +187,7 @@ extern.preloadResources("[\"/audio/bgm/BGM_ev2412_tranquility.m4a\", \"/images/b
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>托卡列夫顺着她的手指望去——在那面焦黑的墙壁上，挂着一件被撕裂的外套。</p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>那是格里芬的制服外套，袖口和领口都已经破损，布料上沾满了血迹和灰尘。但即使在这种状态下，托卡列夫依然认出了这件外套的主人。</p>
+:cg_delay[0.4] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>那是格里芬的制服外套，袖口和领口都已经破损，布料上沾满了血迹和灰尘。但即使在这种状态下，托卡列夫依然认出了这件外套的主人。</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>指挥官的外套。</p>
 
@@ -199,7 +199,7 @@ extern.preloadResources("[\"/audio/bgm/BGM_ev2412_tranquility.m4a\", \"/images/b
 
 :se[] /audio/se/ClothingUp.m4a
 
-:sprites[NPC_Kalina_OL/2/position] :remote[] :narrator[格琳娜] :color[#fff] <p>……</p>
+:sprites[NPC_Kalina_OL/2/position=0:-90] :remote[] :narrator[格琳娜] :color[#fff] <p>……</p>
 
 :se[] /audio/se/ClothingUp.m4a
 
@@ -207,17 +207,17 @@ extern.preloadResources("[\"/audio/bgm/BGM_ev2412_tranquility.m4a\", \"/images/b
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>袖口处有明显的灼烧痕迹，一侧衣襟被某种尖锐物体撕裂。</p>
 
-:sprites[NPC_Kalina_OL/1/position,shake] :remote[] :narrator[格琳娜] :color[#fff] <p>这是……这是指挥官的……</p>
+:sprites[NPC_Kalina_OL/1/position=0:-90,shake] :remote[] :narrator[格琳娜] :color[#fff] <p>这是……这是指挥官的……</p>
 
 :sprites[NPC_TT33/2/] :remote[] :narrator[托卡列夫] :color[#fff] <p>格琳娜小姐，这只是——</p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask1,1,0] :background[] :classes[!night] /images/background/black.png
 
 :se[] /audio/se/AVG_XXS_kick.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[1] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/202505_kalina_b.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/202505_kalina_b.png
 
 :audio[] /audio/bgm/GF_Emotional_Normal_loop.m4a
 
@@ -237,13 +237,13 @@ extern.preloadResources("[\"/audio/bgm/BGM_ev2412_tranquility.m4a\", \"/images/b
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>她只能静静地守在格琳娜身旁，看着这个坚强的女孩终于在压力和悲痛面前崩溃。</p>
 
-:sprites[/0/] :remote[] :narrator[格琳娜] :color[#fff] <p>我们一起走过了那么多……那么多……为什么，为什么唯独这次……</p>
+:cg_delay[0.3] :sprites[/0/] :remote[] :narrator[格琳娜] :color[#fff] <p>我们一起走过了那么多……那么多……为什么，为什么唯独这次……</p>
 
-:sprites[/0/] :remote[] :narrator[格琳娜] :color[#fff] <p>你明明答应过……再也不跟我开这种恶劣的玩笑了的……</p>
+:cg_delay[0.3] :sprites[/0/] :remote[] :narrator[格琳娜] :color[#fff] <p>你明明答应过……再也不跟我开这种恶劣的玩笑了的……</p>
 
 :sprites[/0/] :remote[] :narrator[格琳娜] :color[#fff] <p>为什么……为什么要留下这个……</p>
 
-:sprites[/0/] :remote[] :narrator[格琳娜] :color[#fff] <p>是想告诉我指挥官真的……</p>
+:cg_delay[0.4] :sprites[/0/] :remote[] :narrator[格琳娜] :color[#fff] <p>是想告诉我指挥官真的……</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>她的声音越来越弱，眼神渐渐失去焦点。</p>
 
@@ -251,9 +251,9 @@ extern.preloadResources("[\"/audio/bgm/BGM_ev2412_tranquility.m4a\", \"/images/b
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>托卡列夫立刻意识到不对，迅速扶住格琳娜摇摇欲坠的身体。</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/202505_wreckage.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/202505_wreckage.png
 
 :classes[fade-in !blank] :sprites[NPC_TT33/2/] :remote[] :narrator[托卡列夫] :color[#fff] <p>格琳娜小姐！</p>
 
@@ -281,6 +281,6 @@ extern.preloadResources("[\"/audio/bgm/BGM_ev2412_tranquility.m4a\", \"/images/b
 
 :se[] /audio/se/AVG_Cloak_Whoosh.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>她怀抱着昏迷的格琳娜，悄无声息地消失在废墟的阴影中。</p>
+:cg_delay[0.7] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>她怀抱着昏迷的格琳娜，悄无声息地消失在废墟的阴影中。</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

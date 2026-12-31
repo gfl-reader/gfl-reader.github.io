@@ -3,13 +3,13 @@ extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": 
 extern.preloadResources("[\"/audio/se/Stop_AVG_loop.m4a\", \"/audio/bgm/GF_EV9_Story.m4a\", \"/images/background/bg-bar.png\", \"/images/background/单挑.png\", \"/audio/bgm/GF_Memorial.m4a\", \"/audio/se/GF_Halloween_Wind_loop.m4a\", \"/images/background/2021white_safehouse.png\", \"/images/background/作战室avg.png\", \"/audio/bgm/GF_21winter_avg_mahaline.m4a\", \"/audio/bgm/GF_Daily_01_loop.m4a\", \"/audio/se/AVG_Door_Open_Close.m4a\", \"/audio/bgm/m_avg_casual.m4a\", \"/images/background/bg-warehouseon.png\", \"/audio/se/RunStep.m4a\", \"/images/background/black.png\", \"/images/background/bg-sanatorium.png\", \"/images/background/bg-dorm.png\", \"/images/background/冰湖.png\", \"/audio/bgm/BGM_Empty.m4a\"]")
 ```
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask1,10,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/bg-dorm.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/bg-dorm.png
 
 :audio[] /audio/bgm/GF_Daily_01_loop.m4a
 
@@ -17,11 +17,11 @@ extern.preloadResources("[\"/audio/se/Stop_AVG_loop.m4a\", \"/audio/bgm/GF_EV9_S
 
 :classes[!fade-in] :sprites[AAT52/0/] :remote[] :narrator[AAT52] :color[#fff] <p>喂喂喂，大事不妙啊，你们看格里芬论坛了吗？</p>
 
-:sprites[StenMK2Mod/0/position] :remote[] :narrator[司登] :color[#fff] <p>发生什么了？</p>
+:sprites[StenMK2Mod/0/position=0:70] :remote[] :narrator[司登] :color[#fff] <p>发生什么了？</p>
 
-:classes[blank] :sprites[92type/0/] :remote[] :narrator[92式] :color[#fff] <p>MDR又发新帖子了啊。</p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[92type/0/] :remote[] :narrator[92式] :color[#fff] <p>MDR又发新帖子了啊。</p>
 
-:background[] :classes[!night] /images/background/作战室avg.png
+:avg_anim[BlackMask2,1,0;BlackPoint1,1,0] :background[] :classes[!night] /images/background/作战室avg.png
 
 :classes[fade-in blank !blank] :sprites[MDR/0/] :remote[] :narrator[MDR] :color[#fff] <p>大家好！好久不见，没想到今天是以这样的方式再次见面！</p>
 
@@ -31,9 +31,9 @@ extern.preloadResources("[\"/audio/se/Stop_AVG_loop.m4a\", \"/audio/bgm/GF_EV9_S
 
 :classes[fade-in blank !blank] :sprites[MDR/0/] :remote[] :narrator[MDR] :color[#fff] <p>我采访了一些当事人，获得了一些有趣的说法。</p>
 
-:classes[fade-in blank !blank] :sprites[MDR/0/] :remote[] :narrator[MDR] :color[#fff] <p>别走开，让我们一起来看当事人和神秘黑影的接触吧！</p>
+:cg_effect[box-gone-last] :classes[fade-in blank !blank] :sprites[MDR/0/] :remote[] :narrator[MDR] :color[#fff] <p>别走开，让我们一起来看当事人和神秘黑影的接触吧！</p>
 
-:background[] :classes[!night] /images/background/bg-warehouseon.png
+:avg_anim[BlackPoint2,1,0] :cg_effect[frame-start] :background[] :classes[!night] /images/background/bg-warehouseon.png
 
 :classes[fade-in] :sprites[QSB91/0/] :remote[] :narrator[QSB-91] :color[#fff] <p>是、是这样的。</p>
 
@@ -47,7 +47,7 @@ extern.preloadResources("[\"/audio/se/Stop_AVG_loop.m4a\", \"/audio/bgm/GF_EV9_S
 
 :sprites[QSB91/0/同时置暗] :remote[] :narrator[MDR] :color[#fff] <p>说回正题！</p>
 
-:classes[blank] :sprites[QSB91/0/] :remote[] :narrator[QSB-91] :color[#fff] <p>等我醒来的时候，发现仓库已经被整理好了，还被仔细打扫了一遍！</p>
+:avg_anim[BlackPoint1,1,0] :classes[blank] :sprites[QSB91/0/] :remote[] :narrator[QSB-91] :color[#fff] <p>等我醒来的时候，发现仓库已经被整理好了，还被仔细打扫了一遍！</p>
 
 :classes[blank] :sprites[QSB91/0/] :remote[] :narrator[QSB-91] :color[#fff] <p>更恐怖的是，明天要进的食材清单已经被写好了，格式还是模仿着我的来……</p>
 
@@ -55,9 +55,9 @@ extern.preloadResources("[\"/audio/se/Stop_AVG_loop.m4a\", \"/audio/bgm/GF_EV9_S
 
 :classes[blank] :sprites[QSB91/0/] :remote[] :narrator[QSB-91] :color[#fff] <p>地板上还有水渍的痕迹，显然这个人刚走……</p>
 
-:classes[blank] :sprites[QSB91/0/] :remote[] :narrator[QSB-91] :color[#fff] <p>我当时吓坏了，可是仓库里没有一个人在！附近也没有人！</p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[QSB91/0/] :remote[] :narrator[QSB-91] :color[#fff] <p>我当时吓坏了，可是仓库里没有一个人在！附近也没有人！</p>
 
-:background[] :classes[!night] /images/background/单挑.png
+:avg_anim[BlackPoint2,1,0;BlackPoint1,1,0] :background[] :classes[!night] /images/background/单挑.png
 
 :classes[fade-in blank !blank] :sprites[Liberator/0/] :remote[] :narrator[解放者] :color[#fff] <p>我前几天晚上跟室友一起点了外卖，吃完之后，实在是不想垃圾分类了！</p>
 
@@ -79,9 +79,9 @@ extern.preloadResources("[\"/audio/se/Stop_AVG_loop.m4a\", \"/audio/bgm/GF_EV9_S
 
 :classes[fade-in blank !blank] :sprites[Liberator/0/] :remote[] :narrator[解放者] :color[#fff] <p>那个……G36小姐，我已经知道错了……</p>
 
-:classes[fade-in blank !blank] :sprites[Liberator/0/] :remote[] :narrator[解放者] :color[#fff] <p>可以不用罚站了吗……</p>
+:cg_effect[box-gone-last] :classes[fade-in blank !blank] :sprites[Liberator/0/] :remote[] :narrator[解放者] :color[#fff] <p>可以不用罚站了吗……</p>
 
-:background[] :classes[!night] /images/background/bg-bar.png
+:avg_anim[BlackPoint2,1,0;BlackPoint1,1,0] :background[] :classes[!night] /images/background/bg-bar.png
 
 :classes[fade-in blank !blank] :sprites[WA2000/0/] :remote[] :narrator[WA2000] :color[#fff] <p>我那天刚从修理槽出来，浑身酸痛，就到咖啡厅找春田想让她帮我按按。</p>
 
@@ -101,9 +101,9 @@ extern.preloadResources("[\"/audio/se/Stop_AVG_loop.m4a\", \"/audio/bgm/GF_EV9_S
 
 :classes[fade-in blank !blank] :sprites[WA2000/0/] :remote[] :narrator[WA2000] :color[#fff] <p>说什么“别转啦别转啦，我快被你转吐了……”</p>
 
-:classes[fade-in blank !blank] :sprites[WA2000/0/] :remote[] :narrator[WA2000] :color[#fff] <p>呜呜呜呜……简直就是一场噩梦……</p>
+:cg_effect[box-gone-last] :classes[fade-in blank !blank] :sprites[WA2000/0/] :remote[] :narrator[WA2000] :color[#fff] <p>呜呜呜呜……简直就是一场噩梦……</p>
 
-:background[] :classes[!night] /images/background/bg-sanatorium.png
+:avg_anim[BlackPoint2,1,0;BlackMask1,1,0] :background[] :classes[!night] /images/background/bg-sanatorium.png
 
 :classes[fade-in blank !blank] :sprites[06TypeSMG/0/] :remote[] :narrator[CF05] :color[#fff] <p>嗨呀，我跟你说嘛，那天晚上把我吓惨了。</p>
 
@@ -117,9 +117,9 @@ extern.preloadResources("[\"/audio/se/Stop_AVG_loop.m4a\", \"/audio/bgm/GF_EV9_S
 
 :classes[fade-in blank !blank] :sprites[06TypeSMG/0/] :remote[] :narrator[CF05] :color[#fff] <p>速度太快了！简直是战术人形的身手！</p>
 
-:classes[fade-in blank !blank] :sprites[06TypeSMG/0/] :remote[] :narrator[CF05] :color[#fff] <p>幸好水不深，等我好不容易爬上来的时候，河边什么都没有了。</p>
+:cg_effect[box-gone-last] :classes[fade-in blank !blank] :sprites[06TypeSMG/0/] :remote[] :narrator[CF05] :color[#fff] <p>幸好水不深，等我好不容易爬上来的时候，河边什么都没有了。</p>
 
-:background[] :classes[!night] /images/background/2021white_safehouse.png
+:avg_anim[BlackMask2,1,0] :cg_effect[frame-stop] :background[] :classes[!night] /images/background/2021white_safehouse.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
@@ -133,13 +133,13 @@ extern.preloadResources("[\"/audio/se/Stop_AVG_loop.m4a\", \"/audio/bgm/GF_EV9_S
 
 :sprites[PM/0/|K11/0/] :remote[] :narrator[K11] :color[#fff] <p>这么些天的功夫，地盘就已经扩大到格里芬基地了，服务意识不是吹的啊。</p>
 
-:sprites[PM/0/|NPC_Golyat/5/position] :remote[] :narrator[艾莉塔] :color[#fff] <p>我只是想帮助顾客，怎么大家都害怕我？</p>
+:sprites[PM/0/|NPC_Golyat/5/position=0:150] :remote[] :narrator[艾莉塔] :color[#fff] <p>我只是想帮助顾客，怎么大家都害怕我？</p>
 
-:sprites[PM/0/|NPC_Golyat/5/position] :remote[] :narrator[马卡洛夫] :color[#fff] <p>这些天你身上的部件挨个坏了一遍，怎么唯独你的发声部件这么坚强？</p>
+:sprites[PM/0/|NPC_Golyat/5/position=0:150] :remote[] :narrator[马卡洛夫] :color[#fff] <p>这些天你身上的部件挨个坏了一遍，怎么唯独你的发声部件这么坚强？</p>
 
-:sprites[PM/0/|NPC_Golyat/6/position] :remote[] :narrator[艾莉塔] :color[#fff] <p>嘿嘿，是夸奖艾莉塔的意思吗？</p>
+:sprites[PM/0/|NPC_Golyat/6/position=0:150] :remote[] :narrator[艾莉塔] :color[#fff] <p>嘿嘿，是夸奖艾莉塔的意思吗？</p>
 
-:sprites[PM/0/|NPC_Golyat/6/position] :remote[] :narrator[马卡洛夫] :color[#fff] <p>……</p>
+:sprites[PM/0/|NPC_Golyat/6/position=0:150] :remote[] :narrator[马卡洛夫] :color[#fff] <p>……</p>
 
 :sprites[PM/0/|K11/0/] :remote[] :narrator[K11] :color[#fff] <p>倒是你，马卡洛夫，感觉你很疲惫啊。</p>
 
@@ -155,9 +155,9 @@ extern.preloadResources("[\"/audio/se/Stop_AVG_loop.m4a\", \"/audio/bgm/GF_EV9_S
 
 :sprites[PM/0/|K11/0/] :remote[] :narrator[马卡洛夫] :color[#fff] <p>这家伙现在光是原地起跳，都能卡出几秒延迟，简直是机器人中的AAT。</p>
 
-:sprites[NPC_Golyat/4/position|K11/0/] :remote[] :narrator[艾莉塔] :color[#fff] <p>我那不是原地起跳，我是在学你把CF05踹进河里！</p>
+:sprites[NPC_Golyat/4/position=0:150|K11/0/] :remote[] :narrator[艾莉塔] :color[#fff] <p>我那不是原地起跳，我是在学你把CF05踹进河里！</p>
 
-:sprites[NPC_Golyat/4/position|K11/0/] :remote[] :narrator[K11] :color[#fff] <p>主板快不行了啊。</p>
+:sprites[NPC_Golyat/4/position=0:150|K11/0/] :remote[] :narrator[K11] :color[#fff] <p>主板快不行了啊。</p>
 
 :sprites[K11/0/] :remote[] :narrator[K11] :color[#fff] <p>我上次不是跟你说，我回去尝试联系制造艾莉塔的厂商了吗？</p>
 
@@ -173,29 +173,29 @@ extern.preloadResources("[\"/audio/se/Stop_AVG_loop.m4a\", \"/audio/bgm/GF_EV9_S
 
 :sprites[PM/0/] :remote[] :narrator[马卡洛夫] :color[#fff] <p>我明白了，那就——</p>
 
-:sprites[NPC_Golyat/5/position] :remote[] :narrator[艾莉塔] :color[#fff] <p>不行！我不同意！</p>
+:sprites[NPC_Golyat/5/position=0:150] :remote[] :narrator[艾莉塔] :color[#fff] <p>不行！我不同意！</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>因为并没有被设置愤怒的表情，艾莉塔只能用着急的蹦跳来表达自己的气急败坏。</p>
 
 :sprites[PM/0/] :remote[] :narrator[马卡洛夫] :color[#fff] <p>你的主板已经快烧坏了，换上一个新的还能升级成最新版本。</p>
 
-:sprites[NPC_Golyat/5/position] :remote[] :narrator[艾莉塔] :color[#fff] <p>那我的记忆全没了啊！</p>
+:sprites[NPC_Golyat/5/position=0:150] :remote[] :narrator[艾莉塔] :color[#fff] <p>那我的记忆全没了啊！</p>
 
 :sprites[PM/0/] :remote[] :narrator[马卡洛夫] :color[#fff] <p>把你的目光放得长远一点，不要只停留在现在，也要看看未来。</p>
 
 :sprites[PM/0/] :remote[] :narrator[马卡洛夫] :color[#fff] <p>只要你还能运行，就能创造出更多的记忆。</p>
 
-:sprites[NPC_Golyat/5/position] :remote[] :narrator[艾莉塔] :color[#fff] <p>可那也不是我了……</p>
+:sprites[NPC_Golyat/5/position=0:150] :remote[] :narrator[艾莉塔] :color[#fff] <p>可那也不是我了……</p>
 
 :sprites[PM/0/] :remote[] :narrator[马卡洛夫] :color[#fff] <p>你还是你，你的程序设定并没有改变。</p>
 
 :sprites[PM/0/] :remote[] :narrator[马卡洛夫] :color[#fff] <p>就算把你的记忆清空，你也还是会做出一样的行为。</p>
 
-:sprites[NPC_Golyat/5/position] :remote[] :narrator[艾莉塔] :color[#fff] <p>……</p>
+:sprites[NPC_Golyat/5/position=0:150] :remote[] :narrator[艾莉塔] :color[#fff] <p>……</p>
 
-:sprites[NPC_Golyat/5/position] :remote[] :narrator[艾莉塔] :color[#fff] <p>你根本不在意我……</p>
+:sprites[NPC_Golyat/5/position=0:150] :remote[] :narrator[艾莉塔] :color[#fff] <p>你根本不在意我……</p>
 
-:sprites[NPC_Golyat/3/position] :remote[] :narrator[艾莉塔] :color[#fff] <p><span style="font-size: 1.0em">你这样做，和那些想要拆掉我的坏蛋又有什么区别！！！</span></p>
+:avg_anim[Shake,1,0] :sprites[NPC_Golyat/3/position=0:150] :remote[] :narrator[艾莉塔] :color[#fff] <p><span style="font-size: 1.0em">你这样做，和那些想要拆掉我的坏蛋又有什么区别！！！</span></p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>艾莉塔跃下工具台，顺势从墙边的小洞滚了出去。</p>
 
@@ -211,11 +211,11 @@ extern.preloadResources("[\"/audio/se/Stop_AVG_loop.m4a\", \"/audio/bgm/GF_EV9_S
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>一直旁观的K11抱着胳膊，饶有兴味地看着我。</p>
 
-:audio[] /audio/bgm/BGM_Empty.m4a
+:avg_anim[BlackMask1,1,0] :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[PM/0/] :remote[] :narrator[马卡洛夫] :color[#fff] <p>别废话了，快去找！</p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[PM/0/] :remote[] :narrator[马卡洛夫] :color[#fff] <p>别废话了，快去找！</p>
 
-:background[] :classes[!night] /images/background/bg-dorm.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/bg-dorm.png
 
 :audio[] /audio/bgm/GF_Daily_01_loop.m4a
 
@@ -225,23 +225,23 @@ extern.preloadResources("[\"/audio/se/Stop_AVG_loop.m4a\", \"/audio/bgm/GF_EV9_S
 
 :classes[!fade-in] :sprites[92type/0/|AAT52/0/] :remote[] :narrator[AAT52] :color[#fff] <p>我怕被她捶，憋在心里好久了……</p>
 
-:sprites[92type/0/|StenMK2Mod/0/position] :remote[] :narrator[司登] :color[#fff] <p>确实呢，最近都不怎么跟我们一起活动了。</p>
+:sprites[92type/0/|StenMK2Mod/0/position=0:70] :remote[] :narrator[司登] :color[#fff] <p>确实呢，最近都不怎么跟我们一起活动了。</p>
 
-:sprites[92type/0/|StenMK2Mod/0/position] :remote[] :narrator[司登] :color[#fff] <p>虽然之前也经常不知道跑到哪里去，思考一些深奥的问题……</p>
+:sprites[92type/0/|StenMK2Mod/0/position=0:70] :remote[] :narrator[司登] :color[#fff] <p>虽然之前也经常不知道跑到哪里去，思考一些深奥的问题……</p>
 
-:sprites[92type/0/|StenMK2Mod/0/position] :remote[] :narrator[92式] :color[#fff] <p>但这次不一样！</p>
+:sprites[92type/0/|StenMK2Mod/0/position=0:70] :remote[] :narrator[92式] :color[#fff] <p>但这次不一样！</p>
 
-:sprites[92type/0/|StenMK2Mod/0/position] :remote[] :narrator[92式] :color[#fff] <p>最近她很忙的样子，我们明明没什么任务……</p>
+:sprites[92type/0/|StenMK2Mod/0/position=0:70] :remote[] :narrator[92式] :color[#fff] <p>最近她很忙的样子，我们明明没什么任务……</p>
 
 :sprites[92type/0/|AAT52/0/] :remote[] :narrator[AAT52] :color[#fff] <p>而且神色疲惫。</p>
 
 :sprites[AAT52/0/] :remote[] :narrator[AAT52] :color[#fff] <p>像是在做什么不得了的大事……</p>
 
-:sprites[StenMK2Mod/0/position] :remote[] :narrator[司登] :color[#fff] <p>诶？！该不会……</p>
+:sprites[StenMK2Mod/0/position=0:70] :remote[] :narrator[司登] :color[#fff] <p>诶？！该不会……</p>
 
-:classes[blank] :sprites[AAT52/0/] :remote[] :narrator[AAT52] :color[#fff] <p>我怀疑，她在外面有人了！</p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[AAT52/0/] :remote[] :narrator[AAT52] :color[#fff] <p>我怀疑，她在外面有人了！</p>
 
-:background[] :classes[!night] /images/background/冰湖.png
+:avg_anim[BlackMask2,1,0] :cg_effect[common_fx:CJ_snow:1] :background[] :classes[!night] /images/background/冰湖.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
@@ -267,13 +267,13 @@ extern.preloadResources("[\"/audio/se/Stop_AVG_loop.m4a\", \"/audio/bgm/GF_EV9_S
 
 :sprites[PM/0/] :remote[] :narrator[马卡洛夫] :color[#fff] <p>……</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>从什么时候开始，身为观察者，我却无法理智客观地看着艾莉塔所剩不多的时间流逝。</p>
+:avg_anim[BlackMask1,1,0] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>从什么时候开始，身为观察者，我却无法理智客观地看着艾莉塔所剩不多的时间流逝。</p>
 
 :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>我放下了记录的笔，伸出手去想要抓住时间沙漏里奔涌不停的流沙，甚至不惜伤害艾莉塔。</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>明明最开始，我只是想……</p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>明明最开始，我只是想……</p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :classes[fade-in memories !blank] :sprites[/0/] :remote[] :narrator[K11] :color[#fff] <p>我很好奇，马卡洛夫，你会对这小家伙做些什么呢？</p>
 
@@ -283,13 +283,13 @@ extern.preloadResources("[\"/audio/se/Stop_AVG_loop.m4a\", \"/audio/bgm/GF_EV9_S
 
 :sprites[/0/] :remote[] :narrator[K11] :color[#fff] <p>你真的能置身事外，而不去改变什么吗？</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[马卡洛夫] :color[#fff] <p>当然。</p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[马卡洛夫] :color[#fff] <p>当然。</p>
 
-:background[] :classes[!night] /images/background/冰湖.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/冰湖.png
 
 :classes[fade-in !blank !memories] :sprites[PM/0/] :remote[] :narrator[马卡洛夫] :color[#fff] <p>……</p>
 
-:se[] /audio/se/GF_Halloween_Wind_loop.m4a
+:cg_effect[common_fx:CJ_snow:2] :se[] /audio/se/GF_Halloween_Wind_loop.m4a
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>冰冷的风呼啸着吹过，我站在风里心里也像结了冰一样沉沉的。</p>
 
@@ -299,33 +299,33 @@ extern.preloadResources("[\"/audio/se/Stop_AVG_loop.m4a\", \"/audio/bgm/GF_EV9_S
 
 :se[] /audio/se/Stop_AVG_loop.m4a
 
-:sprites[NPC_Golyat/3/position] :remote[] :narrator[艾莉塔] :color[#fff] <p>……</p>
+:sprites[NPC_Golyat/3/position=0:150] :remote[] :narrator[艾莉塔] :color[#fff] <p>……</p>
 
-:sprites[NPC_Golyat/3/position] :remote[] :narrator[艾莉塔] :color[#fff] <p>唔……</p>
+:sprites[NPC_Golyat/3/position=0:150] :remote[] :narrator[艾莉塔] :color[#fff] <p>唔……</p>
 
-:sprites[NPC_Golyat/3/position] :remote[] :narrator[艾莉塔] :color[#fff] <p>马卡洛夫大人……</p>
+:sprites[NPC_Golyat/3/position=0:150] :remote[] :narrator[艾莉塔] :color[#fff] <p>马卡洛夫大人……</p>
 
 :sprites[PM/0/] :remote[] :narrator[马卡洛夫] :color[#fff] <p>艾莉塔。</p>
 
-:sprites[PM/0/|NPC_Golyat/3/position] :remote[] :narrator[艾莉塔] :color[#fff] <p>对不起，刚刚乱发脾气了……</p>
+:sprites[PM/0/|NPC_Golyat/3/position=0:150] :remote[] :narrator[艾莉塔] :color[#fff] <p>对不起，刚刚乱发脾气了……</p>
 
-:sprites[PM/0/|NPC_Golyat/3/position] :remote[] :narrator[艾莉塔] :color[#fff] <p>你惩罚我吧，马卡洛夫大人！</p>
+:sprites[PM/0/|NPC_Golyat/3/position=0:150] :remote[] :narrator[艾莉塔] :color[#fff] <p>你惩罚我吧，马卡洛夫大人！</p>
 
-:sprites[PM/0/|NPC_Golyat/3/position] :remote[] :narrator[马卡洛夫] :color[#fff] <p>我也做了不对的事，把我的期望强加在你身上。</p>
+:sprites[PM/0/|NPC_Golyat/3/position=0:150] :remote[] :narrator[马卡洛夫] :color[#fff] <p>我也做了不对的事，把我的期望强加在你身上。</p>
 
-:sprites[PM/0/|NPC_Golyat/3/position] :remote[] :narrator[马卡洛夫] :color[#fff] <p>你的寿命太过短暂，让我忍不住想要帮你延长……</p>
+:sprites[PM/0/|NPC_Golyat/3/position=0:150] :remote[] :narrator[马卡洛夫] :color[#fff] <p>你的寿命太过短暂，让我忍不住想要帮你延长……</p>
 
-:sprites[PM/0/|NPC_Golyat/4/position] :remote[] :narrator[艾莉塔] :color[#fff] <p>我的寿命确实不算长，所以每一天才格外值得珍惜啊。</p>
+:sprites[PM/0/|NPC_Golyat/4/position=0:150] :remote[] :narrator[艾莉塔] :color[#fff] <p>我的寿命确实不算长，所以每一天才格外值得珍惜啊。</p>
 
-:sprites[PM/0/|NPC_Golyat/4/position] :remote[] :narrator[马卡洛夫] :color[#fff] <p>……</p>
+:sprites[PM/0/|NPC_Golyat/4/position=0:150] :remote[] :narrator[马卡洛夫] :color[#fff] <p>……</p>
 
-:sprites[PM/0/|NPC_Golyat/4/position] :remote[] :narrator[艾莉塔] :color[#fff] <p>虽然我不懂的事情还有很多，可是，马卡洛夫大人……</p>
+:sprites[PM/0/|NPC_Golyat/4/position=0:150] :remote[] :narrator[艾莉塔] :color[#fff] <p>虽然我不懂的事情还有很多，可是，马卡洛夫大人……</p>
 
-:sprites[PM/0/|NPC_Golyat/4/position] :remote[] :narrator[艾莉塔] :color[#fff] <p>我就想做我喜欢的事，把身边打扫得干干净净，服务好每一位客人。</p>
+:sprites[PM/0/|NPC_Golyat/4/position=0:150] :remote[] :narrator[艾莉塔] :color[#fff] <p>我就想做我喜欢的事，把身边打扫得干干净净，服务好每一位客人。</p>
 
-:sprites[PM/0/|NPC_Golyat/4/position] :remote[] :narrator[艾莉塔] :color[#fff] <p>然后等马卡洛夫大人来检查。</p>
+:sprites[PM/0/|NPC_Golyat/4/position=0:150] :remote[] :narrator[艾莉塔] :color[#fff] <p>然后等马卡洛夫大人来检查。</p>
 
-:sprites[NPC_Golyat/4/position] :remote[] :narrator[艾莉塔] :color[#fff] <p>就像现在这样。</p>
+:sprites[NPC_Golyat/4/position=0:150] :remote[] :narrator[艾莉塔] :color[#fff] <p>就像现在这样。</p>
 
 :sprites[PM/0/] :remote[] :narrator[马卡洛夫] :color[#fff] <p>嗯，我不会再勉强你了。</p>
 
@@ -333,9 +333,9 @@ extern.preloadResources("[\"/audio/se/Stop_AVG_loop.m4a\", \"/audio/bgm/GF_EV9_S
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>艾莉塔的重量无比真实，远比虚无缥缈的未来具体多了。</p>
 
-:classes[blank] :sprites[NPC_Golyat/5/position] :remote[] :narrator[艾莉塔] :color[#fff] <p>马卡洛夫大人，你在哭吗……</p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[NPC_Golyat/5/position=0:150] :remote[] :narrator[艾莉塔] :color[#fff] <p>马卡洛夫大人，你在哭吗……</p>
 
-:background[] :classes[!night] /images/background/bg-dorm.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/bg-dorm.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
@@ -347,7 +347,7 @@ extern.preloadResources("[\"/audio/se/Stop_AVG_loop.m4a\", \"/audio/bgm/GF_EV9_S
 
 :sprites[AAT52/0/] :remote[] :narrator[AAT52] :color[#fff] <p>你怎么打人啊？！</p>
 
-:sprites[StenMK2Mod/0/position] :remote[] :narrator[司登] :color[#fff] <p>别打啦……</p>
+:sprites[StenMK2Mod/0/position=0:70] :remote[] :narrator[司登] :color[#fff] <p>别打啦……</p>
 
 :se[] /audio/se/AVG_Door_Open_Close.m4a
 
@@ -361,31 +361,31 @@ extern.preloadResources("[\"/audio/se/Stop_AVG_loop.m4a\", \"/audio/bgm/GF_EV9_S
 
 :sprites[PM/0/] :remote[] :narrator[马卡洛夫] :color[#fff] <p>这是艾莉塔，那边三个就是我的队友。</p>
 
-:classes[blank] :sprites[NPC_Golyat/4/position] :remote[] :narrator[艾莉塔] :color[#fff] <p>你们好！很荣幸为你们服务！</p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[NPC_Golyat/4/position=0:150] :remote[] :narrator[艾莉塔] :color[#fff] <p>你们好！很荣幸为你们服务！</p>
 
-:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……几个小时后。</p>
+:avg_anim[BlackPoint2,1,0] :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……几个小时后。</p>
 
 :classes[!fade-in] :sprites[AAT52/0/] :remote[] :narrator[AAT52] :color[#fff] <p>哈哈哈哈哈……艾莉塔，你这家伙太有趣了！</p>
 
-:sprites[NPC_Golyat/6/position] :remote[] :narrator[艾莉塔] :color[#fff] <p>没有啦，是你们讲的故事有意思！</p>
+:sprites[NPC_Golyat/6/position=0:150] :remote[] :narrator[艾莉塔] :color[#fff] <p>没有啦，是你们讲的故事有意思！</p>
 
 :sprites[92type/0/] :remote[] :narrator[92式] :color[#fff] <p>喂，马卡洛夫，真的不能想点什么办法把艾莉塔混进格里芬吗？</p>
 
-:sprites[StenMK2Mod/0/position] :remote[] :narrator[司登] :color[#fff] <p>要是艾莉塔能成为我们的新伙伴就好了呢。</p>
+:sprites[StenMK2Mod/0/position=0:70] :remote[] :narrator[司登] :color[#fff] <p>要是艾莉塔能成为我们的新伙伴就好了呢。</p>
 
 :sprites[PM/0/] :remote[] :narrator[马卡洛夫] :color[#fff] <p>艾莉塔，我们该走了。</p>
 
-:sprites[NPC_Golyat/4/position] :remote[] :narrator[艾莉塔] :color[#fff] <p>好！我知道啦！</p>
+:sprites[NPC_Golyat/4/position=0:150] :remote[] :narrator[艾莉塔] :color[#fff] <p>好！我知道啦！</p>
 
 :sprites[AAT52/0/] :remote[] :narrator[AAT52] :color[#fff] <p>不急啦，让我再跟艾莉塔聊一会！</p>
 
-:sprites[StenMK2Mod/0/position] :remote[] :narrator[司登] :color[#fff] <p>AAT，以后有的是机会哦！</p>
+:sprites[StenMK2Mod/0/position=0:70] :remote[] :narrator[司登] :color[#fff] <p>AAT，以后有的是机会哦！</p>
 
 :sprites[PM/0/] :remote[] :narrator[马卡洛夫] :color[#fff] <p>……</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>我将艾莉塔放进背包，走出了宿舍，身后的欢声笑语一路紧随。</p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>我将艾莉塔放进背包，走出了宿舍，身后的欢声笑语一路紧随。</p>
 
-:background[] :classes[night] /images/background/2021white_safehouse.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[night] /images/background/2021white_safehouse.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
@@ -395,7 +395,7 @@ extern.preloadResources("[\"/audio/se/Stop_AVG_loop.m4a\", \"/audio/bgm/GF_EV9_S
 
 :audio[] /audio/bgm/GF_Memorial.m4a
 
-:classes[!fade-in] :sprites[NPC_Golyat/4/position] :remote[] :narrator[艾莉塔] :color[#fff] <p>要去很久吗，马卡洛夫大人？</p>
+:classes[!fade-in] :sprites[NPC_Golyat/4/position=0:150] :remote[] :narrator[艾莉塔] :color[#fff] <p>要去很久吗，马卡洛夫大人？</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>艾莉塔笨拙地从我的背包里钻出来。</p>
 
@@ -403,33 +403,33 @@ extern.preloadResources("[\"/audio/se/Stop_AVG_loop.m4a\", \"/audio/bgm/GF_EV9_S
 
 :sprites[PM/0/] :remote[] :narrator[马卡洛夫] :color[#fff] <p>你这几天乖乖待在屋子里吧，虽然我叫K11来帮忙看着你了，但她也有自己的任务，只能来照看你两三天。</p>
 
-:sprites[PM/0/|NPC_Golyat/4/position] :remote[] :narrator[艾莉塔] :color[#fff] <p>放心吧！</p>
+:sprites[PM/0/|NPC_Golyat/4/position=0:150] :remote[] :narrator[艾莉塔] :color[#fff] <p>放心吧！</p>
 
-:sprites[PM/0/|NPC_Golyat/4/position] :remote[] :narrator[马卡洛夫] :color[#fff] <p>注意安全。</p>
+:sprites[PM/0/|NPC_Golyat/4/position=0:150] :remote[] :narrator[马卡洛夫] :color[#fff] <p>注意安全。</p>
 
-:sprites[PM/0/|NPC_Golyat/4/position] :remote[] :narrator[艾莉塔] :color[#fff] <p>没问题！</p>
+:sprites[PM/0/|NPC_Golyat/4/position=0:150] :remote[] :narrator[艾莉塔] :color[#fff] <p>没问题！</p>
 
-:sprites[PM/0/|NPC_Golyat/4/position] :remote[] :narrator[马卡洛夫] :color[#fff] <p>别往河边跑，你已经不防水了。</p>
+:sprites[PM/0/|NPC_Golyat/4/position=0:150] :remote[] :narrator[马卡洛夫] :color[#fff] <p>别往河边跑，你已经不防水了。</p>
 
-:sprites[PM/0/|NPC_Golyat/4/position] :remote[] :narrator[艾莉塔] :color[#fff] <p>我知道啦！</p>
+:sprites[PM/0/|NPC_Golyat/4/position=0:150] :remote[] :narrator[艾莉塔] :color[#fff] <p>我知道啦！</p>
 
-:sprites[PM/0/|NPC_Golyat/4/position] :remote[] :narrator[马卡洛夫] :color[#fff] <p>火什么的也别碰了。</p>
+:sprites[PM/0/|NPC_Golyat/4/position=0:150] :remote[] :narrator[马卡洛夫] :color[#fff] <p>火什么的也别碰了。</p>
 
-:sprites[PM/0/|NPC_Golyat/6/position] :remote[] :narrator[艾莉塔] :color[#fff] <p>哈哈哈哈，你今天怎么说了这么多话？</p>
+:sprites[PM/0/|NPC_Golyat/6/position=0:150] :remote[] :narrator[艾莉塔] :color[#fff] <p>哈哈哈哈，你今天怎么说了这么多话？</p>
 
-:sprites[PM/0/|NPC_Golyat/6/position] :remote[] :narrator[马卡洛夫] :color[#fff] <p>……</p>
+:sprites[PM/0/|NPC_Golyat/6/position=0:150] :remote[] :narrator[马卡洛夫] :color[#fff] <p>……</p>
 
 :sprites[PM/0/] :remote[] :narrator[马卡洛夫] :color[#fff] <p>我走了。</p>
 
-:sprites[NPC_Golyat/6/position] :remote[] :narrator[艾莉塔] :color[#fff] <p>等你回来哟♪</p>
+:sprites[NPC_Golyat/6/position=0:150] :remote[] :narrator[艾莉塔] :color[#fff] <p>等你回来哟♪</p>
 
-:se[] /audio/se/AVG_Door_Open_Close.m4a
+:avg_anim[BlackMask1,1,0] :se[] /audio/se/AVG_Door_Open_Close.m4a
 
 :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>我关上门，看见艾莉塔跳到窗边向自己猛挥手。</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>不知道为什么，我感觉自己的身体里有什么东西狠狠地酸了一下。</p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>不知道为什么，我感觉自己的身体里有什么东西狠狠地酸了一下。</p>
 
-:background[] :classes[!night] /images/background/冰湖.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/冰湖.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
@@ -441,7 +441,7 @@ extern.preloadResources("[\"/audio/se/Stop_AVG_loop.m4a\", \"/audio/bgm/GF_EV9_S
 
 :sprites[92type/0/] :remote[] :narrator[92式] :color[#fff] <p>小番茄跑得还挺快？</p>
 
-:sprites[StenMK2Mod/0/position] :remote[] :narrator[司登] :color[#fff] <p>等等我啦！</p>
+:sprites[StenMK2Mod/0/position=0:70] :remote[] :narrator[司登] :color[#fff] <p>等等我啦！</p>
 
 :sprites[PM/0/] :remote[] :narrator[马卡洛夫] :color[#fff] <p>……</p>
 
@@ -449,4 +449,4 @@ extern.preloadResources("[\"/audio/se/Stop_AVG_loop.m4a\", \"/audio/bgm/GF_EV9_S
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>一瞬将我拉回了机械公墓，被踩踏得乱糟糟的零件，倒在小坡下面的艾莉塔……</p>
 
-:classes[blank] :sprites[92type/0/] :remote[] :narrator[92式] :color[#fff] <p>马卡洛夫！艾莉塔不在里面……</p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[92type/0/] :remote[] :narrator[92式] :color[#fff] <p>马卡洛夫！艾莉塔不在里面……</p>

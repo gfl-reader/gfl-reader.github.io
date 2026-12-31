@@ -3,17 +3,17 @@ extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": 
 extern.preloadResources("[\"/images/background/树林.png\", \"/audio/se/Stop_AVG_loop.m4a\", \"/images/background/2022summer_garden.png\", \"/audio/se/AVG_Cloak_Whoosh.m4a\", \"/audio/se/Rope.m4a\", \"/audio/bgm/GF_2022_Summer_AVG_2.m4a\", \"/audio/se/AVG_whitenoise.m4a\", \"/audio/se/AVG_pistol_finalshot_n.m4a\", \"/audio/se/AVG_House.m4a\", \"/audio/se/ClothingUp.m4a\", \"/audio/se/AVG_Wheelchair.m4a\", \"/audio/bgm/GF_EV6_90w_pt3.m4a\", \"/audio/se/AVG_bigglassbreak.m4a\", \"/audio/se/AVG_weapon_reload.m4a\", \"/audio/se/AVG_20Winter_Door_Car_Open.m4a\", \"/audio/se/AVG_rifle_finalshot_n.m4a\", \"/audio/se/RunStep.m4a\", \"/audio/se/AVG_Team_Running.m4a\", \"/audio/se/AVG_XXS_kick.m4a\", \"/images/background/black.png\", \"/audio/se/AVG_rifle_finalshot_h.m4a\", \"/audio/se/AVG_Supershorty.m4a\", \"/audio/se/AVG_Applause.m4a\", \"/images/background/2022summer_diningcar.png\", \"/audio/se/AVG_ElecSpace.m4a\", \"/audio/bgm/GF_EV6_90w_pt2.m4a\", \"/images/background/2022summer_deadend.png\", \"/audio/se/AVG_wind_grass.m4a\", \"/audio/se/AVG_Punch.m4a\", \"/audio/se/Select.m4a\", \"/audio/se/AVG_Water_Drip.m4a\", \"/audio/bgm/BGM_Empty.m4a\", \"/audio/se/Gunfight.m4a\", \"/audio/bgm/GF_EV6_90w_pt1.m4a\", \"/images/background/whitenet.png\"]")
 ```
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask1,10,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[night] /images/background/树林.png
+:avg_anim[BlackMask2,1,0] :cg_effect[common_fx:CJ_rain:1] :background[] :classes[night] /images/background/树林.png
 
 :audio[] /audio/bgm/GF_EV6_90w_pt2.m4a
 
-:se[] /audio/se/AVG_Team_Running.m4a
+:cg_effect[sfx_drop:AVG_Amb_Rain_0] :se[] /audio/se/AVG_Team_Running.m4a
 
 :classes[fade-in !blank night] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>咚，咚，咚。</p>
 
@@ -101,7 +101,7 @@ extern.preloadResources("[\"/images/background/树林.png\", \"/audio/se/Stop_AV
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>柳芭老妈的神情里第一次出现压抑过后的愤怒。</p>
 
-:se[] /audio/se/AVG_weapon_reload.m4a
+:cg_effect[sfx_drop:ClothingUp] :se[] /audio/se/AVG_weapon_reload.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>她站了起来，手里的两把枪同样指向了伊文上尉。</p>
 
@@ -131,7 +131,7 @@ extern.preloadResources("[\"/images/background/树林.png\", \"/audio/se/Stop_AV
 
 :sprites[NPC-Bodyguard1/0/] :remote[] :narrator[丹尼尔] :color[#fff] <p>……你在律贼，就是个笑话。</p>
 
-:se[] /audio/se/AVG_rifle_finalshot_n.m4a
+:cg_effect[sfx_drop:AVG_Bullet_Hit_Body] :new_shake[Shake] :se[] /audio/se/AVG_rifle_finalshot_n.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>嘭——</p>
 
@@ -145,35 +145,35 @@ extern.preloadResources("[\"/images/background/树林.png\", \"/audio/se/Stop_AV
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>这是使用过的证明，在雨夜里散发出难言的诡异。</p>
 
-:sprites[NPC-NervousMan/2/shake] :remote[] :narrator[尼古拉] :color[#fff] <p>丹尼尔——你……</p>
+:sprites[NPC-NervousMan/2/shake=0.1] :remote[] :narrator[尼古拉] :color[#fff] <p>丹尼尔——你……</p>
 
 :se[] /audio/se/AVG_Water_Drip.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>鲜血从胸口蔓延……</p>
 
-:se[] /audio/se/AVG_XXS_kick.m4a
+:ctrl_shake[2,2,0.1,8] :se[] /audio/se/AVG_XXS_kick.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>他带着一脸费解倒了下去。</p>
 
-:se[] /audio/se/AVG_rifle_finalshot_n.m4a
+:cg_effect[sfx_drop:AVG_Bullet_Hit_Body] :new_shake[Shake] :se[] /audio/se/AVG_rifle_finalshot_n.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>在尼古拉震惊的目光中，丹尼尔连半点犹豫都没有，直接对准他的胸口又补了一枪。</p>
 
 :sprites[NPC-OldLady/1/] :remote[] :narrator[柳芭老妈] :color[#fff] <p>……</p>
 
-:se[] /audio/se/Gunfight.m4a
+:ctrl_shake[2,4,0.1,5] :se[] /audio/se/Gunfight.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>呯！呯！呯——！</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>以丹尼尔的这一枪为爆发点，激烈的枪火交鸣的声音再次响起。</p>
 
-:se[] /audio/se/AVG_Supershorty.m4a
+:new_shake[Shake] :se[] /audio/se/AVG_Supershorty.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>柳芭老妈发出尖利的咆哮，对着身后连开数枪。</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>随着枪口迸发的火焰，三四个律贼成员应声倒地——</p>
 
-:se[] /audio/se/AVG_rifle_finalshot_n.m4a
+:cg_effect[sfx_drop:AVG_Bullet_Hit_Body] :new_shake[Shake] :se[] /audio/se/AVG_rifle_finalshot_n.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>呯！</p>
 
@@ -183,9 +183,9 @@ extern.preloadResources("[\"/images/background/树林.png\", \"/audio/se/Stop_AV
 
 :se[] /audio/se/Rope.m4a
 
-:sprites[NPC-OldLady/1/shake] :remote[] :narrator[柳芭老妈] :color[#fff] <p>噗……咳……</p>
+:sprites[NPC-OldLady/1/shake=0.1] :remote[] :narrator[柳芭老妈] :color[#fff] <p>噗……咳……</p>
 
-:se[] /audio/se/AVG_XXS_kick.m4a
+:new_shake[Shake] :se[] /audio/se/AVG_XXS_kick.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>柳芭老妈踉跄着脚步，一脚摔在泥泞之中。</p>
 
@@ -209,9 +209,9 @@ extern.preloadResources("[\"/images/background/树林.png\", \"/audio/se/Stop_AV
 
 :sprites[NPC-Bodyguard1/0/] :remote[] :narrator[丹尼尔] :color[#fff] <p>不，是你，柳芭老妈。</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2022summer_deadend.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/2022summer_deadend.png
 
 :se[] /audio/se/Select.m4a
 
@@ -245,7 +245,7 @@ extern.preloadResources("[\"/images/background/树林.png\", \"/audio/se/Stop_AV
 
 :sprites[/0/] :remote[] :narrator[丹尼尔] :color[#fff] <p>——！</p>
 
-:background[] :classes[!night] /images/background/black.png
+:new_shake[Shake] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
@@ -255,31 +255,31 @@ extern.preloadResources("[\"/images/background/树林.png\", \"/audio/se/Stop_AV
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>柳芭老妈反手抓住了丹尼尔的枪管，猝不及防之中，丹尼尔直接扣下了扳机。</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[night] /images/background/树林.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[night] /images/background/树林.png
 
 :classes[fade-in !blank night] :sprites[NPC-Bodyguard1/0/] :remote[] :narrator[丹尼尔] :color[#fff] <p>……不愧是柳芭老妈，真是个疯子。</p>
 
-:se[] /audio/se/AVG_XXS_kick.m4a
+:new_shake[Shake] :se[] /audio/se/AVG_XXS_kick.m4a
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>柳芭老妈倒了下去，和身边的尼古拉一起。</p>
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>在厚重的深夜里，永远失去了呼吸。</p>
 
-:se[] /audio/se/AVG_Punch.m4a
+:ctrl_shake[2,1,0.1,5] :se[] /audio/se/AVG_Punch.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>伊文上尉走上前去，一脚踹在柳芭老妈那华丽的披肩上，披肩沾染着血和泥水，裹挟着它的主人沉入了污浊的泥沼里。</p>
 
 :sprites[/0/] :remote[] :narrator[伊文上尉] :color[#fff] <p>感谢你为新苏联做出的贡献。</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2022summer_diningcar.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2022summer_diningcar.png
 
 :audio[] /audio/bgm/GF_EV6_90w_pt1.m4a
 
-:classes[fade-in !blank !night] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>“未来号”洲际列车 F09车厢</p>
+:cg_effect[narrator-mode] :classes[fade-in !blank !night] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>“未来号”洲际列车 F09车厢</p>
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……这一幕，清楚地落在了站在窗前的众人眼底。</p>
 
@@ -299,7 +299,7 @@ extern.preloadResources("[\"/images/background/树林.png\", \"/audio/se/Stop_AV
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>空气中的绝望悄然扩散，幸存的乘客们在车厢中移动也渐渐慢下来，不少人在车窗前驻足，开始为自己接下来的命运悲伤起来。</p>
 
-:sprites[AR18/6/position] :remote[] :narrator[柳德米拉] :color[#fff] <p>……不能再耽搁了，快点转移到1号车厢。</p>
+:sprites[AR18/6/position=0:70] :remote[] :narrator[柳德米拉] :color[#fff] <p>……不能再耽搁了，快点转移到1号车厢。</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>现在还不是最后时刻，还不能真正绝望。</p>
 
@@ -321,15 +321,15 @@ extern.preloadResources("[\"/images/background/树林.png\", \"/audio/se/Stop_AV
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2022summer_garden.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2022summer_garden.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:se[] /audio/se/AVG_House.m4a
+:cg_effect[sfx_drop:AVG_Piano_Ambience] :se[] /audio/se/AVG_House.m4a
 
-:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>“夏园”</p>
+:cg_effect[narrator-mode] :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>“夏园”</p>
 
 :audio[] /audio/bgm/GF_2022_Summer_AVG_2.m4a
 
@@ -399,9 +399,9 @@ extern.preloadResources("[\"/images/background/树林.png\", \"/audio/se/Stop_AV
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2022summer_garden.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2022summer_garden.png
 
 :se[] /audio/se/AVG_House.m4a
 
@@ -415,9 +415,9 @@ extern.preloadResources("[\"/images/background/树林.png\", \"/audio/se/Stop_AV
 
 :sprites[/0/] :remote[] :narrator[？？] :color[#fff] <p><span style="color: #00CCFF">你是我最好的作品，是我唯一的“女儿”。</span></p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/whitenet.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/whitenet.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[？？] :color[#fff] <p><span style="color: #00CCFF">你跑什么？</span></p>
 
@@ -457,11 +457,11 @@ extern.preloadResources("[\"/images/background/树林.png\", \"/audio/se/Stop_AV
 
 :sprites[/0/] :remote[] :narrator[？？] :color[#fff] <p><span style="color: #00CCFF">艾尔玛，我迫不及待看到你的表现了。</span></p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2022summer_garden.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2022summer_garden.png
 
-:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>“夏园”</p>
+:cg_effect[narrator-mode] :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>“夏园”</p>
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>温暖的午后，阳光越过落地窗外的向日葵探入客厅，在木质地板上伸了个长长的懒腰。</p>
 
@@ -481,9 +481,9 @@ extern.preloadResources("[\"/images/background/树林.png\", \"/audio/se/Stop_AV
 
 :sprites[/0/] :remote[] :narrator[？？] :color[#fff] <p><span style="color: #00CCFF">艾尔玛，你怎么不听话了？</span></p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :se[] /audio/se/Stop_AVG_loop.m4a
 
@@ -495,21 +495,21 @@ extern.preloadResources("[\"/images/background/树林.png\", \"/audio/se/Stop_AV
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>砰——</p>
 
-:se[] /audio/se/AVG_Cloak_Whoosh.m4a
+:avg_anim[BlackMask1,1,0] :se[] /audio/se/AVG_Cloak_Whoosh.m4a
 
 :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>一道身影拉过了自己。</p>
 
 :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>躲过了这一道枪击。</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>艾尔玛缓缓地睁开眼睛。</p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>艾尔玛缓缓地睁开眼睛。</p>
 
-:background[] :classes[!night] /images/background/2022summer_garden.png
+:avg_anim[BlackPoint1,1,0] :background[] :classes[!night] /images/background/2022summer_garden.png
 
-:classes[blank !blank] :sprites[AR18/6/position] :remote[] :narrator[柳德米拉] :color[#fff] <p>——醒醒，不要迷失在这里。</p>
+:cg_effect[eye-open] :classes[blank !blank] :sprites[AR18/6/position=0:70] :remote[] :narrator[柳德米拉] :color[#fff] <p>——醒醒，不要迷失在这里。</p>
 
-:classes[blank !blank] :sprites[AR18/6/position] :remote[] :narrator[柳德米拉] :color[#fff] <p>这些回忆会让你疯狂。</p>
+:cg_effect[box-gone-last] :classes[blank !blank] :sprites[AR18/6/position=0:70] :remote[] :narrator[柳德米拉] :color[#fff] <p>这些回忆会让你疯狂。</p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :se[] /audio/se/AVG_bigglassbreak.m4a
 
@@ -517,22 +517,22 @@ extern.preloadResources("[\"/images/background/树林.png\", \"/audio/se/Stop_AV
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>“夏园”碎成一片又一片，如同沙子从天花板泄露……</p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2022summer_diningcar.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2022summer_diningcar.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>眼前的场景换成了车厢。</p>
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>胳膊被一个人紧紧拉住，艾尔玛迷茫地看向眼前。</p>
 
-:classes[!fade-in] :sprites[AR18/6/position] :remote[] :narrator[柳德米拉] :color[#fff] <p>……醒了吗？</p>
+:classes[!fade-in] :sprites[AR18/6/position=0:70] :remote[] :narrator[柳德米拉] :color[#fff] <p>……醒了吗？</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>艾尔玛的神志恢复了些许。</p>
 
 :sprites[Erma/1/] :remote[] :narrator[艾尔玛] :color[#fff] <p>……嗯。</p>
 
-:sprites[AR18/6/position] :remote[] :narrator[柳德米拉] :color[#fff] <p>该走了。</p>
+:sprites[AR18/6/position=0:70] :remote[] :narrator[柳德米拉] :color[#fff] <p>该走了。</p>
 
 :sprites[Erma/0/] :remote[] :narrator[艾尔玛] :color[#fff] <p>嗯。</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

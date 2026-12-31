@@ -3,13 +3,13 @@ extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": 
 extern.preloadResources("[\"/audio/se/Stop_AVG_loop.m4a\", \"/audio/se/AVG_21Winter_Phone_Crash.m4a\", \"/images/background/202412_metro.png\", \"/audio/bgm/GF_EV9_Story.m4a\", \"/audio/se/Rope.m4a\", \"/audio/se/AVG_lifttable.m4a\", \"/images/background/202412_substation.png\", \"/images/background/2024ab_operating_room.png\", \"/audio/se/AVG_Explo_Close.m4a\", \"/audio/se/ClothingUp.m4a\", \"/audio/se/AVG_tele_disconnect.m4a\", \"/audio/se/AVG_tele_connect.m4a\", \"/audio/se/AVG_Bomber_Flyby.m4a\", \"/audio/se/AVG_Creep.m4a\", \"/audio/se/Battlefield.m4a\", \"/audio/se/RunStep.m4a\", \"/audio/se/AVG_XXS_kick.m4a\", \"/images/background/black.png\", \"/audio/se/AVG_Cash_register.m4a\", \"/images/background/2022winter_ruins.png\", \"/audio/bgm/GF_21winter_avg_nightbar.m4a\", \"/images/background/17xh-networld.png\", \"/audio/se/AVG_Explo_Distance.m4a\", \"/audio/bgm/BGM_ev2412_tranquility.m4a\", \"/images/background/2019summer_7.png\", \"/audio/bgm/BGM_Empty.m4a\", \"/audio/bgm/BGM_ev2412_2064.m4a\"]")
 ```
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask1,10,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/202412_substation.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/202412_substation.png
 
 :audio[] /audio/bgm/BGM_ev2412_2064.m4a
 
@@ -39,9 +39,9 @@ extern.preloadResources("[\"/audio/se/Stop_AVG_loop.m4a\", \"/audio/se/AVG_21Win
 
 :background[] :classes[!night] /images/background/black.png
 
-:se[] /audio/se/AVG_Explo_Close.m4a
+:cg_effect[sfx_drop:AVG_lifttable] :se[] /audio/se/AVG_Explo_Close.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>轰！！！</p>
+:cg_delay[1] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>轰！！！</p>
 
 :se[] /audio/se/AVG_Creep.m4a
 
@@ -57,11 +57,11 @@ extern.preloadResources("[\"/audio/se/Stop_AVG_loop.m4a\", \"/audio/se/AVG_21Win
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>喉头涌出的热血淹没了剩余的话语，组长倒在了通讯器前。</p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>他没能听见，对面自始至终都是忙音。</p>
+:cg_delay[0.5] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>他没能听见，对面自始至终都是忙音。</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2022winter_ruins.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2022winter_ruins.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……配电站附近。</p>
 
@@ -85,45 +85,45 @@ extern.preloadResources("[\"/audio/se/Stop_AVG_loop.m4a\", \"/audio/se/AVG_21Win
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>确认站位无误后，法尔克对她比出了完成手势。</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[common_fx:202412_LIVE:1;common_fx:202412_LIVE:2] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2022winter_ruins.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/2022winter_ruins.png
 
-:classes[fade-in !blank] :sprites[NPC-Shadowless/3/position,scale] :remote[] :narrator[夏朵利兹] :color[#fff] <p><span style="color: #00CCFF">这里是DDR2台记者夏朵利兹，现在我们所处的位置是埃施博恩区-埃特姆配电站前。</span></p>
+:classes[fade-in !blank] :sprites[NPC-Shadowless/3/position=0:-350,scale=1.4] :remote[] :narrator[夏朵利兹] :color[#fff] <p><span style="color: #00CCFF">这里是DDR2台记者夏朵利兹，现在我们所处的位置是埃施博恩区-埃特姆配电站前。</span></p>
 
-:classes[fade-in !blank] :sprites[NPC-Shadowless/3/position,scale] :remote[] :narrator[夏朵利兹] :color[#fff] <p><span style="color: #00CCFF">因为在最新一次空袭里遭到导弹命中，配电站现在已经停止运行。</span></p>
+:classes[fade-in !blank] :sprites[NPC-Shadowless/3/position=0:-350,scale=1.4] :remote[] :narrator[夏朵利兹] :color[#fff] <p><span style="color: #00CCFF">因为在最新一次空袭里遭到导弹命中，配电站现在已经停止运行。</span></p>
 
-:classes[fade-in !blank] :sprites[NPC-Shadowless/3/position,scale] :remote[] :narrator[夏朵利兹] :color[#fff] <p><span style="color: #00CCFF">据逃出配电站的工作人员所说，配电站内部早已化作一片火海，暂时无法得知具体修复时间。</span></p>
+:classes[fade-in !blank] :sprites[NPC-Shadowless/3/position=0:-350,scale=1.4] :remote[] :narrator[夏朵利兹] :color[#fff] <p><span style="color: #00CCFF">据逃出配电站的工作人员所说，配电站内部早已化作一片火海，暂时无法得知具体修复时间。</span></p>
 
-:classes[fade-in !blank] :sprites[NPC-Shadowless/3/position,scale] :remote[] :narrator[夏朵利兹] :color[#fff] <p><span style="color: #00CCFF">另外，北冰洋1号输油管道和多处重要干道都遭到空袭破坏，欧罗巴塔也被炸毁，目前法兰克福市区的电力、能源供应以及通讯都陷入瘫痪状态。</span></p>
+:classes[fade-in !blank] :sprites[NPC-Shadowless/3/position=0:-350,scale=1.4] :remote[] :narrator[夏朵利兹] :color[#fff] <p><span style="color: #00CCFF">另外，北冰洋1号输油管道和多处重要干道都遭到空袭破坏，欧罗巴塔也被炸毁，目前法兰克福市区的电力、能源供应以及通讯都陷入瘫痪状态。</span></p>
 
-:classes[fade-in !blank] :sprites[NPC-Shadowless/3/position,scale] :remote[] :narrator[夏朵利兹] :color[#fff] <p><span style="color: #00CCFF">目前配电站有多名工作人员伤亡，这里急需医护人员和消防人员的援助！</span></p>
+:classes[fade-in !blank] :sprites[NPC-Shadowless/3/position=0:-350,scale=1.4] :remote[] :narrator[夏朵利兹] :color[#fff] <p><span style="color: #00CCFF">目前配电站有多名工作人员伤亡，这里急需医护人员和消防人员的援助！</span></p>
 
-:se[] /audio/se/AVG_lifttable.m4a
+:ctrl_shake[2,3,0,4] :se[] /audio/se/AVG_lifttable.m4a
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>轰隆——摇摇欲坠的建筑轰然倒下。</p>
 
 :se[] /audio/se/ClothingUp.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>夏朵利兹稍微瑟缩了下，但没有离开原地，她坚定地看向镜头。</p>
+:cg_delay[0.5] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>夏朵利兹稍微瑟缩了下，但没有离开原地，她坚定地看向镜头。</p>
 
-:sprites[NPC-Shadowless/4/position,scale] :remote[] :narrator[夏朵利兹] :color[#fff] <p><span style="color: #00CCFF">战争给了法兰克福太多的摧残，战火蔓延到每一位平民的身上。</span></p>
+:sprites[NPC-Shadowless/4/position=0:-350,scale=1.4] :remote[] :narrator[夏朵利兹] :color[#fff] <p><span style="color: #00CCFF">战争给了法兰克福太多的摧残，战火蔓延到每一位平民的身上。</span></p>
 
-:sprites[NPC-Shadowless/4/position,scale] :remote[] :narrator[夏朵利兹] :color[#fff] <p><span style="color: #00CCFF">死亡和悲剧再一次离我们如此之近。</span></p>
+:cg_delay[0.5] :sprites[NPC-Shadowless/4/position=0:-350,scale=1.4] :remote[] :narrator[夏朵利兹] :color[#fff] <p><span style="color: #00CCFF">死亡和悲剧再一次离我们如此之近。</span></p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/17xh-networld.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/17xh-networld.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……斯塔西特殊通讯频道。</p>
 
@@ -219,23 +219,23 @@ extern.preloadResources("[\"/audio/se/Stop_AVG_loop.m4a\", \"/audio/se/AVG_21Win
 
 :se[] /audio/se/AVG_tele_disconnect.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>斯塔西特殊通讯频道关闭。</p>
+:cg_delay[0.5] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>斯塔西特殊通讯频道关闭。</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/202412_metro.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/202412_metro.png
 
 :audio[] /audio/bgm/BGM_ev2412_tranquility.m4a
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……法兰克福，美因茨大学地铁站。</p>
 
-:se[] /audio/se/Battlefield.m4a
+:ctrl_shake[2,3,0,3] :se[] /audio/se/Battlefield.m4a
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>轰炸仍在继续，沉闷的轰鸣像是永远不会停下。</p>
 
@@ -273,7 +273,7 @@ extern.preloadResources("[\"/audio/se/Stop_AVG_loop.m4a\", \"/audio/se/AVG_21Win
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>女人避开了她的眼神，嘴唇嗫嚅着，像是准备说些什么——</p>
 
-:se[] /audio/se/AVG_Explo_Distance.m4a
+:ctrl_shake[2,3,0,3] :se[] /audio/se/AVG_Explo_Distance.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>轰隆……</p>
 
@@ -329,17 +329,17 @@ extern.preloadResources("[\"/audio/se/Stop_AVG_loop.m4a\", \"/audio/se/AVG_21Win
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>波林立刻走向附近的人群。</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
-
-:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
-
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
-
-:background[] :classes[!night] /images/background/202412_metro.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/202412_metro.png
+
+:cg_delay[0.5] :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :se[] /audio/se/Rope.m4a
 
@@ -437,33 +437,33 @@ extern.preloadResources("[\"/audio/se/Stop_AVG_loop.m4a\", \"/audio/se/AVG_21Win
 
 :sprites[NPC-People_Female/4/] :remote[] :narrator[奥利维亚组长] :color[#fff] <p>您是怎么考虑的，奈乐医生？</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
-:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.7] :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :classes[!fade-in] :sprites[NPC-MrsGray/1/] :remote[] :narrator[格雷] :color[#fff] <p>当黑暗推开你们的窗时，记住，你们是来改变这个世界，而不是被这个世界改变的。</p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.4] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :sprites[NPC-Laplace/11/] :remote[] :narrator[拉普拉斯] :color[#fff] <p>承认吧，解剖格雷的时候，你从中得到了知识……以及快乐。</p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.4] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :sprites[NPC-MrsGray/1/] :remote[] :narrator[格雷] :color[#fff] <p>不是因为正确，才去选择。</p>
 
 :sprites[NPC-MrsGray/1/] :remote[] :narrator[格雷] :color[#fff] <p>而是因为你的选择，所以才正确。</p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.4] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:sprites[NPC-Laplace/11/] :remote[] :narrator[拉普拉斯] :color[#fff] <p>比起格雷，比起威廉，你更像我。</p>
+:cg_delay[0.5] :sprites[NPC-Laplace/11/] :remote[] :narrator[拉普拉斯] :color[#fff] <p>比起格雷，比起威廉，你更像我。</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/202412_metro.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/202412_metro.png
 
-:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.5] :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :classes[!fade-in] :sprites[NPC-People_Female/4/] :remote[] :narrator[奥利维亚组长] :color[#fff] <p>奈乐医生，请您不要有任何顾虑，说出您的想法就好。</p>
 
@@ -477,15 +477,15 @@ extern.preloadResources("[\"/audio/se/Stop_AVG_loop.m4a\", \"/audio/se/AVG_21Win
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>奈乐轻轻握住了汉娜的小手。</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/202412_metro.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/202412_metro.png
 
 :se[] /audio/se/RunStep.m4a
 
@@ -513,17 +513,17 @@ extern.preloadResources("[\"/audio/se/Stop_AVG_loop.m4a\", \"/audio/se/AVG_21Win
 
 :sprites[NPC-People_Female/0/] :remote[] :narrator[波林] :color[#fff] <p>就在前面那个用尼龙布临时搭建的小棚子附近。</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
-
-:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
-
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
-
-:background[] :classes[!night] /images/background/2024ab_operating_room.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/2024ab_operating_room.png
+
+:cg_delay[0.5] :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :se[] /audio/se/ClothingUp.m4a
 
@@ -595,61 +595,61 @@ extern.preloadResources("[\"/audio/se/Stop_AVG_loop.m4a\", \"/audio/se/AVG_21Win
 
 :se[] /audio/se/AVG_tele_connect.m4a
 
-:sprites[NPC-SCAR-H/0/] :remote[] :narrator[阿玛瑞丝] :color[#fff] <p>……喂，说话。</p>
+:cg_delay[0.5] :sprites[NPC-SCAR-H/0/] :remote[] :narrator[阿玛瑞丝] :color[#fff] <p>……喂，说话。</p>
 
-:sprites[NPC_Stevens520/1/position,通讯框|NPC-SCAR-H/0/] :remote[NPC_Stevens520/1] :narrator[史蒂文斯520] :color[#fff] <p><span style="color: #99CC33">阿玛瑞丝？</span></p>
+:sprites[NPC_Stevens520/1/position=0:60,通讯框|NPC-SCAR-H/0/] :remote[NPC_Stevens520/1] :narrator[史蒂文斯520] :color[#fff] <p><span style="color: #99CC33">阿玛瑞丝？</span></p>
 
-:sprites[NPC_Stevens520/1/position,通讯框|NPC-SCAR-H/0/] :remote[NPC_Stevens520/1] :narrator[史蒂文斯520] :color[#fff] <p><span style="color: #99CC33">格雷已经回收，我们的合作结束了，你不是应该回斯塔西了吗？</span></p>
+:sprites[NPC_Stevens520/1/position=0:60,通讯框|NPC-SCAR-H/0/] :remote[NPC_Stevens520/1] :narrator[史蒂文斯520] :color[#fff] <p><span style="color: #99CC33">格雷已经回收，我们的合作结束了，你不是应该回斯塔西了吗？</span></p>
 
-:sprites[NPC_Stevens520/1/position|NPC-SCAR-H/0/] :remote[NPC_Stevens520/1] :narrator[阿玛瑞丝] :color[#fff] <p>理论是这样没错，但大概德国克我。</p>
+:sprites[NPC_Stevens520/1/position=0:60|NPC-SCAR-H/0/] :remote[NPC_Stevens520/1] :narrator[阿玛瑞丝] :color[#fff] <p>理论是这样没错，但大概德国克我。</p>
 
-:sprites[NPC_Stevens520/1/position|NPC-SCAR-H/0/] :remote[NPC_Stevens520/1] :narrator[阿玛瑞丝] :color[#fff] <p>我现在正陪着医生小姐，做她的保镖。</p>
+:sprites[NPC_Stevens520/1/position=0:60|NPC-SCAR-H/0/] :remote[NPC_Stevens520/1] :narrator[阿玛瑞丝] :color[#fff] <p>我现在正陪着医生小姐，做她的保镖。</p>
 
-:sprites[NPC_Stevens520/1/position,通讯框|NPC-SCAR-H/0/] :remote[NPC_Stevens520/1] :narrator[史蒂文斯520] :color[#fff] <p><span style="color: #99CC33">而她的保镖米娅小姐，正在这里做医护人形。</span></p>
+:sprites[NPC_Stevens520/1/position=0:60,通讯框|NPC-SCAR-H/0/] :remote[NPC_Stevens520/1] :narrator[史蒂文斯520] :color[#fff] <p><span style="color: #99CC33">而她的保镖米娅小姐，正在这里做医护人形。</span></p>
 
-:sprites[NPC_Stevens520/1/position|NPC-SCAR-H/0/] :remote[NPC_Stevens520/1] :narrator[阿玛瑞丝] :color[#fff] <p>那你呢？你不是啥也做不了？</p>
+:sprites[NPC_Stevens520/1/position=0:60|NPC-SCAR-H/0/] :remote[NPC_Stevens520/1] :narrator[阿玛瑞丝] :color[#fff] <p>那你呢？你不是啥也做不了？</p>
 
-:sprites[NPC_Stevens520/1/position,通讯框|NPC-SCAR-H/0/] :remote[NPC_Stevens520/1] :narrator[史蒂文斯520] :color[#fff] <p><span style="color: #99CC33">拜托，让我这样的精锐人形去做保镖和医护，也太浪费了。</span></p>
+:sprites[NPC_Stevens520/1/position=0:60,通讯框|NPC-SCAR-H/0/] :remote[NPC_Stevens520/1] :narrator[史蒂文斯520] :color[#fff] <p><span style="color: #99CC33">拜托，让我这样的精锐人形去做保镖和医护，也太浪费了。</span></p>
 
-:sprites[NPC_Stevens520/1/position,通讯框|NPC-SCAR-H/0/] :remote[NPC_Stevens520/1] :narrator[史蒂文斯520] :color[#fff] <p><span style="color: #99CC33">上次可是AR-18反复哀求我帮你，我才勉强同意的。</span></p>
+:sprites[NPC_Stevens520/1/position=0:60,通讯框|NPC-SCAR-H/0/] :remote[NPC_Stevens520/1] :narrator[史蒂文斯520] :color[#fff] <p><span style="color: #99CC33">上次可是AR-18反复哀求我帮你，我才勉强同意的。</span></p>
 
-:sprites[NPC_Stevens520/1/position|NPC-SCAR-H/0/] :remote[NPC_Stevens520/1] :narrator[阿玛瑞丝] :color[#fff] <p>是吗？没想到精锐人形还有空闲秒接通讯，怕是现在闲得发慌了吧。</p>
+:sprites[NPC_Stevens520/1/position=0:60|NPC-SCAR-H/0/] :remote[NPC_Stevens520/1] :narrator[阿玛瑞丝] :color[#fff] <p>是吗？没想到精锐人形还有空闲秒接通讯，怕是现在闲得发慌了吧。</p>
 
-:sprites[NPC_Stevens520/1/position,通讯框|NPC-SCAR-H/0/] :remote[NPC_Stevens520/1] :narrator[史蒂文斯520] :color[#fff] <p><span style="color: #99CC33">不对，我在这边也没有闲着好吧？我在维护网络！</span></p>
+:sprites[NPC_Stevens520/1/position=0:60,通讯框|NPC-SCAR-H/0/] :remote[NPC_Stevens520/1] :narrator[史蒂文斯520] :color[#fff] <p><span style="color: #99CC33">不对，我在这边也没有闲着好吧？我在维护网络！</span></p>
 
-:sprites[NPC_Stevens520/1/position,通讯框|NPC-SCAR-H/0/] :remote[NPC_Stevens520/1] :narrator[史蒂文斯520] :color[#fff] <p><span style="color: #99CC33">倒是你，为什么这么闲？</span></p>
+:sprites[NPC_Stevens520/1/position=0:60,通讯框|NPC-SCAR-H/0/] :remote[NPC_Stevens520/1] :narrator[史蒂文斯520] :color[#fff] <p><span style="color: #99CC33">倒是你，为什么这么闲？</span></p>
 
-:sprites[NPC_Stevens520/1/position|NPC-SCAR-H/0/] :remote[NPC_Stevens520/1] :narrator[阿玛瑞丝] :color[#fff] <p>做保镖是这样的。</p>
+:sprites[NPC_Stevens520/1/position=0:60|NPC-SCAR-H/0/] :remote[NPC_Stevens520/1] :narrator[阿玛瑞丝] :color[#fff] <p>做保镖是这样的。</p>
 
-:sprites[NPC_Stevens520/1/position,通讯框|NPC-SCAR-H/0/] :remote[NPC_Stevens520/1] :narrator[史蒂文斯520] :color[#fff] <p><span style="color: #99CC33">你身为三战老兵，不是应该现在去炸飞机吗？</span></p>
+:sprites[NPC_Stevens520/1/position=0:60,通讯框|NPC-SCAR-H/0/] :remote[NPC_Stevens520/1] :narrator[史蒂文斯520] :color[#fff] <p><span style="color: #99CC33">你身为三战老兵，不是应该现在去炸飞机吗？</span></p>
 
-:sprites[NPC_Stevens520/1/position|NPC-SCAR-H/0/] :remote[NPC_Stevens520/1] :narrator[阿玛瑞丝] :color[#fff] <p>我记得你之前也在苏联军方服役过，难道不应该你现在去炸飞机？</p>
+:sprites[NPC_Stevens520/1/position=0:60|NPC-SCAR-H/0/] :remote[NPC_Stevens520/1] :narrator[阿玛瑞丝] :color[#fff] <p>我记得你之前也在苏联军方服役过，难道不应该你现在去炸飞机？</p>
 
 :se[] /audio/se/Rope.m4a
 
-:sprites[NPC_Stevens520/1/position,通讯框|NPC-SCAR-H/0/] :remote[NPC_Stevens520/1] :narrator[史蒂文斯520] :color[#fff] <p><span style="color: #99CC33">……这太不优雅了。</span></p>
+:sprites[NPC_Stevens520/1/position=0:60,通讯框|NPC-SCAR-H/0/] :remote[NPC_Stevens520/1] :narrator[史蒂文斯520] :color[#fff] <p><span style="color: #99CC33">……这太不优雅了。</span></p>
 
-:sprites[NPC_Stevens520/1/position|NPC-SCAR-H/0/] :remote[NPC_Stevens520/1] :narrator[阿玛瑞丝] :color[#fff] <p>对，这太勤奋了。</p>
+:sprites[NPC_Stevens520/1/position=0:60|NPC-SCAR-H/0/] :remote[NPC_Stevens520/1] :narrator[阿玛瑞丝] :color[#fff] <p>对，这太勤奋了。</p>
 
-:sprites[NPC_Stevens520/1/position|NPC-SCAR-H/0/] :remote[NPC_Stevens520/1] :narrator[阿玛瑞丝] :color[#fff] <p>不符合我的废物人形设定。</p>
+:sprites[NPC_Stevens520/1/position=0:60|NPC-SCAR-H/0/] :remote[NPC_Stevens520/1] :narrator[阿玛瑞丝] :color[#fff] <p>不符合我的废物人形设定。</p>
 
-:sprites[NPC_Stevens520/1/position,通讯框|NPC-SCAR-H/0/] :remote[NPC_Stevens520/1] :narrator[史蒂文斯520] :color[#fff] <p><span style="color: #99CC33">你是这种设定？</span></p>
+:sprites[NPC_Stevens520/1/position=0:60,通讯框|NPC-SCAR-H/0/] :remote[NPC_Stevens520/1] :narrator[史蒂文斯520] :color[#fff] <p><span style="color: #99CC33">你是这种设定？</span></p>
 
-:sprites[NPC_Stevens520/1/position|NPC-SCAR-H/0/] :remote[NPC_Stevens520/1] :narrator[阿玛瑞丝] :color[#fff] <p>我是啊。</p>
+:sprites[NPC_Stevens520/1/position=0:60|NPC-SCAR-H/0/] :remote[NPC_Stevens520/1] :narrator[阿玛瑞丝] :color[#fff] <p>我是啊。</p>
 
-:sprites[NPC_Stevens520/1/position|NPC-SCAR-H/0/] :remote[NPC_Stevens520/1] :narrator[阿玛瑞丝] :color[#fff] <p>老妈死了，全家都死了。</p>
+:sprites[NPC_Stevens520/1/position=0:60|NPC-SCAR-H/0/] :remote[NPC_Stevens520/1] :narrator[阿玛瑞丝] :color[#fff] <p>老妈死了，全家都死了。</p>
 
-:sprites[NPC_Stevens520/1/position|NPC-SCAR-H/0/] :remote[NPC_Stevens520/1] :narrator[阿玛瑞丝] :color[#fff] <p>总算没有人督促我上进了。</p>
+:sprites[NPC_Stevens520/1/position=0:60|NPC-SCAR-H/0/] :remote[NPC_Stevens520/1] :narrator[阿玛瑞丝] :color[#fff] <p>总算没有人督促我上进了。</p>
 
-:sprites[NPC_Stevens520/1/position|NPC-SCAR-H/0/] :remote[NPC_Stevens520/1] :narrator[阿玛瑞丝] :color[#fff] <p>现在可以心安理得地混吃等死。</p>
+:sprites[NPC_Stevens520/1/position=0:60|NPC-SCAR-H/0/] :remote[NPC_Stevens520/1] :narrator[阿玛瑞丝] :color[#fff] <p>现在可以心安理得地混吃等死。</p>
 
-:sprites[NPC_Stevens520/1/position,通讯框|NPC-SCAR-H/0/] :remote[NPC_Stevens520/1] :narrator[史蒂文斯520] :color[#fff] <p><span style="color: #99CC33">你也太不上进了！</span></p>
+:sprites[NPC_Stevens520/1/position=0:60,通讯框|NPC-SCAR-H/0/] :remote[NPC_Stevens520/1] :narrator[史蒂文斯520] :color[#fff] <p><span style="color: #99CC33">你也太不上进了！</span></p>
 
-:sprites[NPC_Stevens520/1/position,通讯框|NPC-SCAR-H/0/] :remote[NPC_Stevens520/1] :narrator[史蒂文斯520] :color[#fff] <p><span style="color: #99CC33">我妈也死了，全家都死了。</span></p>
+:sprites[NPC_Stevens520/1/position=0:60,通讯框|NPC-SCAR-H/0/] :remote[NPC_Stevens520/1] :narrator[史蒂文斯520] :color[#fff] <p><span style="color: #99CC33">我妈也死了，全家都死了。</span></p>
 
-:sprites[NPC_Stevens520/1/position,通讯框|NPC-SCAR-H/0/] :remote[NPC_Stevens520/1] :narrator[史蒂文斯520] :color[#fff] <p><span style="color: #99CC33">可我继承了他们的遗产，照样努力工作！</span></p>
+:sprites[NPC_Stevens520/1/position=0:60,通讯框|NPC-SCAR-H/0/] :remote[NPC_Stevens520/1] :narrator[史蒂文斯520] :color[#fff] <p><span style="color: #99CC33">可我继承了他们的遗产，照样努力工作！</span></p>
 
-:sprites[NPC_Stevens520/1/position,通讯框|NPC-SCAR-H/0/] :remote[NPC_Stevens520/1] :narrator[史蒂文斯520] :color[#fff] <p><span style="color: #99CC33">斯塔西怎么会允许你这么闲？</span></p>
+:sprites[NPC_Stevens520/1/position=0:60,通讯框|NPC-SCAR-H/0/] :remote[NPC_Stevens520/1] :narrator[史蒂文斯520] :color[#fff] <p><span style="color: #99CC33">斯塔西怎么会允许你这么闲？</span></p>
 
 :sprites[NPC-SCAR-H/0/] :remote[] :narrator[阿玛瑞丝] :color[#fff] <p>实不相瞒，斯塔西甚至都不想付我工钱。</p>
 
@@ -661,41 +661,41 @@ extern.preloadResources("[\"/audio/se/Stop_AVG_loop.m4a\", \"/audio/se/AVG_21Win
 
 :sprites[NPC-SCAR-H/0/] :remote[] :narrator[阿玛瑞丝] :color[#fff] <p>你干什么？</p>
 
-:sprites[NPC_Stevens520/0/position,通讯框|NPC-SCAR-H/0/] :remote[NPC_Stevens520/0] :narrator[史蒂文斯520] :color[#fff] <p><span style="color: #99CC33">你这不是找我要钱吗？</span></p>
+:sprites[NPC_Stevens520/0/position=0:60,通讯框|NPC-SCAR-H/0/] :remote[NPC_Stevens520/0] :narrator[史蒂文斯520] :color[#fff] <p><span style="color: #99CC33">你这不是找我要钱吗？</span></p>
 
-:sprites[NPC_Stevens520/0/position,通讯框|NPC-SCAR-H/0/] :remote[NPC_Stevens520/0] :narrator[史蒂文斯520] :color[#fff] <p><span style="color: #99CC33">艾尔玛每次要钱的时候都会这么说——“妈妈每次都不给我零花钱……”</span></p>
+:sprites[NPC_Stevens520/0/position=0:60,通讯框|NPC-SCAR-H/0/] :remote[NPC_Stevens520/0] :narrator[史蒂文斯520] :color[#fff] <p><span style="color: #99CC33">艾尔玛每次要钱的时候都会这么说——“妈妈每次都不给我零花钱……”</span></p>
 
-:sprites[NPC_Stevens520/0/position|NPC-SCAR-H/0/] :remote[NPC_Stevens520/0] :narrator[阿玛瑞丝] :color[#fff] <p>……</p>
+:sprites[NPC_Stevens520/0/position=0:60|NPC-SCAR-H/0/] :remote[NPC_Stevens520/0] :narrator[阿玛瑞丝] :color[#fff] <p>……</p>
 
-:sprites[NPC_Stevens520/0/position,通讯框|NPC-SCAR-H/0/] :remote[NPC_Stevens520/0] :narrator[史蒂文斯520] :color[#fff] <p><span style="color: #99CC33">没别的事了吧？</span></p>
+:sprites[NPC_Stevens520/0/position=0:60,通讯框|NPC-SCAR-H/0/] :remote[NPC_Stevens520/0] :narrator[史蒂文斯520] :color[#fff] <p><span style="color: #99CC33">没别的事了吧？</span></p>
 
-:sprites[NPC_Stevens520/0/position|NPC-SCAR-H/0/] :remote[NPC_Stevens520/0] :narrator[阿玛瑞丝] :color[#fff] <p>还有，我记得AR-18也是休谟的人形吧。</p>
+:sprites[NPC_Stevens520/0/position=0:60|NPC-SCAR-H/0/] :remote[NPC_Stevens520/0] :narrator[阿玛瑞丝] :color[#fff] <p>还有，我记得AR-18也是休谟的人形吧。</p>
 
-:sprites[NPC_Stevens520/0/position|NPC-SCAR-H/0/] :remote[NPC_Stevens520/0] :narrator[阿玛瑞丝] :color[#fff] <p>你上次骗了我。</p>
+:sprites[NPC_Stevens520/0/position=0:60|NPC-SCAR-H/0/] :remote[NPC_Stevens520/0] :narrator[阿玛瑞丝] :color[#fff] <p>你上次骗了我。</p>
 
-:sprites[NPC_Stevens520/1/position,通讯框|NPC-SCAR-H/0/] :remote[NPC_Stevens520/1] :narrator[史蒂文斯520] :color[#fff] <p><span style="color: #99CC33">……也不是。</span></p>
+:sprites[NPC_Stevens520/1/position=0:60,通讯框|NPC-SCAR-H/0/] :remote[NPC_Stevens520/1] :narrator[史蒂文斯520] :color[#fff] <p><span style="color: #99CC33">……也不是。</span></p>
 
-:sprites[NPC_Stevens520/1/position,通讯框|NPC-SCAR-H/0/] :remote[NPC_Stevens520/1] :narrator[史蒂文斯520] :color[#fff] <p><span style="color: #99CC33">主要是她自己不承认。</span></p>
+:sprites[NPC_Stevens520/1/position=0:60,通讯框|NPC-SCAR-H/0/] :remote[NPC_Stevens520/1] :narrator[史蒂文斯520] :color[#fff] <p><span style="color: #99CC33">主要是她自己不承认。</span></p>
 
-:sprites[NPC_Stevens520/1/position,通讯框|NPC-SCAR-H/0/] :remote[NPC_Stevens520/1] :narrator[史蒂文斯520] :color[#fff] <p><span style="color: #99CC33">而且……她从来不问我要钱。</span></p>
+:sprites[NPC_Stevens520/1/position=0:60,通讯框|NPC-SCAR-H/0/] :remote[NPC_Stevens520/1] :narrator[史蒂文斯520] :color[#fff] <p><span style="color: #99CC33">而且……她从来不问我要钱。</span></p>
 
-:sprites[NPC_Stevens520/1/position|NPC-SCAR-H/0/] :remote[NPC_Stevens520/1] :narrator[阿玛瑞丝] :color[#fff] <p>哦，那你接下来有什么打算。</p>
+:sprites[NPC_Stevens520/1/position=0:60|NPC-SCAR-H/0/] :remote[NPC_Stevens520/1] :narrator[阿玛瑞丝] :color[#fff] <p>哦，那你接下来有什么打算。</p>
 
-:sprites[NPC_Stevens520/0/position,通讯框|NPC-SCAR-H/0/] :remote[NPC_Stevens520/0] :narrator[史蒂文斯520] :color[#fff] <p><span style="color: #99CC33">……替艾尔玛看看指挥官的结局吧。</span></p>
+:sprites[NPC_Stevens520/0/position=0:60,通讯框|NPC-SCAR-H/0/] :remote[NPC_Stevens520/0] :narrator[史蒂文斯520] :color[#fff] <p><span style="color: #99CC33">……替艾尔玛看看指挥官的结局吧。</span></p>
 
-:sprites[NPC_Stevens520/0/position|NPC-SCAR-H/0/] :remote[NPC_Stevens520/0] :narrator[阿玛瑞丝] :color[#fff] <p>我还以为是看AR-18呢。</p>
+:sprites[NPC_Stevens520/0/position=0:60|NPC-SCAR-H/0/] :remote[NPC_Stevens520/0] :narrator[阿玛瑞丝] :color[#fff] <p>我还以为是看AR-18呢。</p>
 
-:sprites[NPC_Stevens520/1/position,通讯框|NPC-SCAR-H/0/] :remote[NPC_Stevens520/1] :narrator[史蒂文斯520] :color[#fff] <p><span style="color: #99CC33">……顺便，顺便。</span></p>
+:sprites[NPC_Stevens520/1/position=0:60,通讯框|NPC-SCAR-H/0/] :remote[NPC_Stevens520/1] :narrator[史蒂文斯520] :color[#fff] <p><span style="color: #99CC33">……顺便，顺便。</span></p>
 
-:sprites[NPC_Stevens520/1/position|NPC-SCAR-H/0/] :remote[NPC_Stevens520/1] :narrator[阿玛瑞丝] :color[#fff] <p>真是无聊。</p>
+:sprites[NPC_Stevens520/1/position=0:60|NPC-SCAR-H/0/] :remote[NPC_Stevens520/1] :narrator[阿玛瑞丝] :color[#fff] <p>真是无聊。</p>
 
-:sprites[NPC_Stevens520/1/position,通讯框|NPC-SCAR-H/0/] :remote[NPC_Stevens520/1] :narrator[史蒂文斯520] :color[#fff] <p><span style="color: #99CC33">对啊，我们这种有钱又强还没有主人约束的人形。</span></p>
+:sprites[NPC_Stevens520/1/position=0:60,通讯框|NPC-SCAR-H/0/] :remote[NPC_Stevens520/1] :narrator[史蒂文斯520] :color[#fff] <p><span style="color: #99CC33">对啊，我们这种有钱又强还没有主人约束的人形。</span></p>
 
-:sprites[NPC_Stevens520/1/position,通讯框|NPC-SCAR-H/0/] :remote[NPC_Stevens520/1] :narrator[史蒂文斯520] :color[#fff] <p><span style="color: #99CC33">余生最大的目标，就是抵抗无聊好吧。</span></p>
+:sprites[NPC_Stevens520/1/position=0:60,通讯框|NPC-SCAR-H/0/] :remote[NPC_Stevens520/1] :narrator[史蒂文斯520] :color[#fff] <p><span style="color: #99CC33">余生最大的目标，就是抵抗无聊好吧。</span></p>
 
-:sprites[NPC_Stevens520/1/position|NPC-SCAR-H/0/] :remote[NPC_Stevens520/1] :narrator[阿玛瑞丝] :color[#fff] <p>……啧啧，那你再给我点钱。</p>
+:sprites[NPC_Stevens520/1/position=0:60|NPC-SCAR-H/0/] :remote[NPC_Stevens520/1] :narrator[阿玛瑞丝] :color[#fff] <p>……啧啧，那你再给我点钱。</p>
 
-:sprites[NPC_Stevens520/1/position,通讯框|NPC-SCAR-H/0/] :remote[NPC_Stevens520/1] :narrator[史蒂文斯520] :color[#fff] <p><span style="color: #99CC33">我是有钱又强，不是人傻钱多。</span></p>
+:sprites[NPC_Stevens520/1/position=0:60,通讯框|NPC-SCAR-H/0/] :remote[NPC_Stevens520/1] :narrator[史蒂文斯520] :color[#fff] <p><span style="color: #99CC33">我是有钱又强，不是人傻钱多。</span></p>
 
 :sprites[NPC-SCAR-H/0/] :remote[] :narrator[阿玛瑞丝] :color[#fff] <p>卖你一个消息，刚刚J给我发了信息。</p>
 
@@ -705,31 +705,31 @@ extern.preloadResources("[\"/audio/se/Stop_AVG_loop.m4a\", \"/audio/se/AVG_21Win
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>叮叮叮，阿玛瑞丝看着账户里多出来的钱笑弯了嘴角。</p>
 
-:sprites[NPC_Stevens520/0/position,通讯框] :remote[NPC_Stevens520/0] :narrator[史蒂文斯520] :color[#fff] <p><span style="color: #99CC33">情报呢？</span></p>
+:sprites[NPC_Stevens520/0/position=0:60,通讯框] :remote[NPC_Stevens520/0] :narrator[史蒂文斯520] :color[#fff] <p><span style="color: #99CC33">情报呢？</span></p>
 
 :sprites[NPC-SCAR-H/0/] :remote[] :narrator[阿玛瑞丝] :color[#fff] <p>哦忘记说了，这个信息本来就是要转给指挥官的。</p>
 
 :sprites[NPC-SCAR-H/0/] :remote[] :narrator[阿玛瑞丝] :color[#fff] <p>其实是免费的。</p>
 
-:sprites[NPC_Stevens520/1/position,通讯框] :remote[NPC_Stevens520/1] :narrator[史蒂文斯520] :color[#fff] <p><span style="color: #99CC33">……</span></p>
+:sprites[NPC_Stevens520/1/position=0:60,通讯框] :remote[NPC_Stevens520/1] :narrator[史蒂文斯520] :color[#fff] <p><span style="color: #99CC33">……</span></p>
 
-:audio[] /audio/bgm/BGM_Empty.m4a
+:new_shake[Shake] :audio[] /audio/bgm/BGM_Empty.m4a
 
-:se[] /audio/se/AVG_21Winter_Phone_Crash.m4a
+:cg_effect[sfx_drop:AVG_tele_disconnect] :se[] /audio/se/AVG_21Winter_Phone_Crash.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>咚。</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>通讯的另一端愤怒地挂断了。</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2019summer_7.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2019summer_7.png
 
 :audio[] /audio/bgm/GF_EV9_Story.m4a
 
@@ -739,9 +739,9 @@ extern.preloadResources("[\"/audio/se/Stop_AVG_loop.m4a\", \"/audio/se/AVG_21Win
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>AR-18使用通讯器，将阿玛瑞丝提供的情报转交给指挥官。</p>
 
-:sprites[AR18/2/position,通讯框] :remote[AR18/2] :narrator[AR-18] :color[#fff] <p><span style="color: #00CCFF">指挥官，斯塔西那边的情报指出，这些地下防控设施可能存在伊阿索之匣。</span></p>
+:sprites[AR18/2/position=0:100,通讯框] :remote[AR18/2] :narrator[AR-18] :color[#fff] <p><span style="color: #00CCFF">指挥官，斯塔西那边的情报指出，这些地下防控设施可能存在伊阿索之匣。</span></p>
 
-:sprites[AR18/2/position,通讯框] :remote[AR18/2] :narrator[AR-18] :color[#fff] <p><span style="color: #00CCFF">阿玛瑞丝可以帮助排查美因茨大学地铁站附近的部分，剩下的需要我们派遣小队排查。</span></p>
+:sprites[AR18/2/position=0:100,通讯框] :remote[AR18/2] :narrator[AR-18] :color[#fff] <p><span style="color: #00CCFF">阿玛瑞丝可以帮助排查美因茨大学地铁站附近的部分，剩下的需要我们派遣小队排查。</span></p>
 
 :sprites[AR18/2/同时置暗,通讯框] :remote[AR18/2] :narrator[指挥官] :color[#fff] <p>……伊阿索之匣？</p>
 
@@ -749,10 +749,10 @@ extern.preloadResources("[\"/audio/se/Stop_AVG_loop.m4a\", \"/audio/se/AVG_21Win
 
 :sprites[AR18/2/同时置暗,通讯框] :remote[AR18/2] :narrator[指挥官] :color[#fff] <p>我们还有可以派遣的小队吗？</p>
 
-:sprites[AR18/2/position,通讯框] :remote[AR18/2] :narrator[AR-18] :color[#fff] <p><span style="color: #00CCFF">嗯，请您过目。</span></p>
+:sprites[AR18/2/position=0:100,通讯框] :remote[AR18/2] :narrator[AR-18] :color[#fff] <p><span style="color: #00CCFF">嗯，请您过目。</span></p>
 
 :sprites[AR18/2/同时置暗,通讯框] :remote[AR18/2] :narrator[指挥官] :color[#fff] <p>让她们准备好，立刻出发。</p>
 
-:sprites[AR18/2/position,通讯框] :remote[AR18/2] :narrator[AR-18] :color[#fff] <p>是。</p>
+:cg_delay[0.5] :sprites[AR18/2/position=0:100,通讯框] :remote[AR18/2] :narrator[AR-18] :color[#fff] <p>是。</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

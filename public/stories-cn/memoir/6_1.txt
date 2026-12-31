@@ -3,13 +3,13 @@ extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": 
 extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/audio/se/AVG_Cloak_Whoosh.m4a\", \"/images/background/202407_passageway_c.png\", \"/audio/se/AVG_door_storehouse.m4a\", \"/audio/se/Rope.m4a\", \"/audio/se/AVG_Cut_Watermelon.m4a\", \"/audio/se/AVG_Button_Click.m4a\", \"/audio/se/AVG_pistol_finalshot_n.m4a\", \"/audio/se/ClothingUp.m4a\", \"/audio/bgm/BGM_ev2408_DanceWithDeath.m4a\", \"/audio/bgm/BGM_Sad.m4a\", \"/audio/se/AVG_magic_circle_start.m4a\", \"/audio/se/RunStep.m4a\", \"/audio/se/AVG_Team_Running.m4a\", \"/audio/se/AVG_Bullet_Hit_Body.m4a\", \"/audio/se/AVG_XXS_kick.m4a\", \"/images/background/black.png\", \"/images/background/bg-dorm.png\", \"/audio/bgm/BGM_AuguriesofInnocence.m4a\", \"/audio/se/Select.m4a\", \"/audio/bgm/BGM_Empty.m4a\", \"/images/background/fullwhite.png\", \"/audio/se/Gunfight.m4a\", \"/audio/se/AVG_whitenoise.m4a\", \"/audio/se/Heartbeat.m4a\"]")
 ```
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask1,10,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_ev2408_DanceWithDeath.m4a
 
@@ -23,13 +23,13 @@ extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/audio/se/AVG_Cloak_Whoos
 
 :se[] /audio/se/Gunfight.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.7] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :sprites[/0/] :remote[] :narrator[托卡列夫] :color[#fff] <p>C14小姐！麻烦您掩护我们！我要骇入这道电子门了！</p>
 
 :se[] /audio/se/AVG_door_storehouse.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.7] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :sprites[/0/] :remote[] :narrator[格琳娜] :color[#fff] <p>托卡列夫！</p>
 
@@ -39,9 +39,9 @@ extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/audio/se/AVG_Cloak_Whoos
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>然而，战斗还未结束……</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[night] /images/background/202407_passageway_c.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[night] /images/background/202407_passageway_c.png
 
 :classes[fade-in !blank night] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
@@ -57,9 +57,9 @@ extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/audio/se/AVG_Cloak_Whoos
 
 :sprites[NPC_TT33/1/] :remote[] :narrator[托卡列夫] :color[#fff] <p>指挥官……现在，到我了。</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:se[] /audio/se/AVG_Team_Running.m4a
+:avg_anim[BlackMask2,1,0] :se[] /audio/se/AVG_Team_Running.m4a
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>另一边，自律人形朝着托卡列夫所在的方向行进。</p>
 
@@ -71,7 +71,7 @@ extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/audio/se/AVG_Cloak_Whoos
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>咔哒。</p>
 
-:se[] /audio/se/Gunfight.m4a
+:ctrl_shake[2,4,0,3] :se[] /audio/se/Gunfight.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>砰砰砰砰！</p>
 
@@ -87,13 +87,13 @@ extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/audio/se/AVG_Cloak_Whoos
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>击毁一名自律人形后，托卡列夫再次遁入黑暗。</p>
 
+:new_shake[Shake] :se[] /audio/se/AVG_pistol_finalshot_n.m4a
+
+:cg_delay[0.2] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
 :se[] /audio/se/AVG_pistol_finalshot_n.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
-
-:se[] /audio/se/AVG_pistol_finalshot_n.m4a
-
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.4] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :se[] /audio/se/AVG_pistol_finalshot_n.m4a
 
@@ -107,7 +107,7 @@ extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/audio/se/AVG_Cloak_Whoos
 
 :sprites[NPC_TT33/1/] :remote[] :narrator[托卡列夫] :color[#fff] <p><span style="color: #A9A9A9">只要敌人所剩不多，就算是用肉搏的方式，应该也可以……</span></p>
 
-:se[] /audio/se/Explode.m4a
+:new_shake[Shake] :se[] /audio/se/Explode.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>轰！</p>
 
@@ -127,13 +127,13 @@ extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/audio/se/AVG_Cloak_Whoos
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>已顾不上隐蔽，托卡列夫抢在对方引爆第二枚炸弹之前冲了出来。</p>
 
+:new_shake[Shake] :se[] /audio/se/AVG_pistol_finalshot_n.m4a
+
+:cg_delay[0.2] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
 :se[] /audio/se/AVG_pistol_finalshot_n.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
-
-:se[] /audio/se/AVG_pistol_finalshot_n.m4a
-
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.4] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :se[] /audio/se/AVG_pistol_finalshot_n.m4a
 
@@ -147,23 +147,23 @@ extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/audio/se/AVG_Cloak_Whoos
 
 :sprites[NPC_TT33/1/shake] :remote[] :narrator[托卡列夫] :color[#fff] <p>喝——！</p>
 
-:se[] /audio/se/AVG_Cut_Watermelon.m4a
+:new_shake[Shake] :se[] /audio/se/AVG_Cut_Watermelon.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>咔！</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>刀锋刺破了自律人形的表皮，插入藏匿其中的核心，随着一阵火花闪起，眼前的自律人形失去了动力。</p>
 
-:se[] /audio/se/Gunfight.m4a
+:ctrl_shake[2,4,0,3] :se[] /audio/se/Gunfight.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>砰砰砰砰！</p>
 
+:new_shake[Shake] :se[] /audio/se/AVG_Bullet_Hit_Body.m4a
+
+:cg_delay[0.2] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
 :se[] /audio/se/AVG_Bullet_Hit_Body.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
-
-:se[] /audio/se/AVG_Bullet_Hit_Body.m4a
-
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.4] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :se[] /audio/se/AVG_Bullet_Hit_Body.m4a
 
@@ -195,7 +195,7 @@ extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/audio/se/AVG_Cloak_Whoos
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>托卡列夫沉默片刻，便将手伸向了炸弹——</p>
 
-:audio[] /audio/bgm/BGM_Empty.m4a
+:cg_effect[visual:white-out:0:1:1] :audio[] /audio/bgm/BGM_Empty.m4a
 
 :se[] /audio/se/AVG_whitenoise.m4a
 
@@ -209,21 +209,21 @@ extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/audio/se/AVG_Cloak_Whoos
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>在电流激起的痛觉和信号杂波当中，托卡列夫隐约听到一个少女的呢喃。</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
-:classes[fade-in !blank !night] :sprites[/0/] :remote[] :narrator[？？？？] :color[#fff] <p>为了……</p>
+:cg_effect[narrator-mode] :classes[fade-in !blank !night] :sprites[/0/] :remote[] :narrator[？？？？] :color[#fff] <p>为了……</p>
 
-:classes[fade-in !blank !night] :sprites[/0/] :remote[] :narrator[？？？？] :color[#fff] <p>这样……吗……？</p>
+:cg_effect[narrator-mode] :classes[fade-in !blank !night] :sprites[/0/] :remote[] :narrator[？？？？] :color[#fff] <p>这样……吗……？</p>
 
 :classes[!fade-in] :sprites[NPC_TT33/2/] :remote[] :narrator[托卡列夫] :color[#fff] <p>什、什么……！？</p>
 
 :classes[!fade-in] :sprites[NPC_TT33/2/] :remote[] :narrator[托卡列夫] :color[#fff] <p>谁在说话！？</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>怪异的是，这声音来源好像是自己的心智。</p>
 
@@ -245,7 +245,7 @@ extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/audio/se/AVG_Cloak_Whoos
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/fullwhite.png
+:cg_effect[visual:white-out:0:1:1] :background[] :classes[!night] /images/background/fullwhite.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
@@ -257,13 +257,13 @@ extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/audio/se/AVG_Cloak_Whoos
 
 :background[] :classes[!night] /images/background/bg-dorm.png
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.7] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :sprites[NPC_TT33/2/] :remote[] :narrator[托卡列夫] :color[#fff] <p>这……这里是……！？</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>托卡列夫不敢相信自己的眼睛，她所看到的，的确是那个她曾经和众多同伴一起生活过的地方——格里芬基地。</p>
 
-:sprites[/0/] :remote[] :narrator[？？？] :color[#fff] <p>托卡列夫？</p>
+:cg_effect[box-gone-last;visual:white-in:0:1:1;visual:white-out:0:1:1] :sprites[/0/] :remote[] :narrator[？？？] :color[#fff] <p>托卡列夫？</p>
 
 :audio[] /audio/bgm/BGM_Sad.m4a
 
@@ -277,7 +277,7 @@ extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/audio/se/AVG_Cloak_Whoos
 
 :sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>你怎么了？为什么在这里……</p>
 
-:se[] /audio/se/AVG_Cloak_Whoosh.m4a
+:new_shake[Shake] :se[] /audio/se/AVG_Cloak_Whoosh.m4a
 
 :sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>哇！</p>
 
@@ -313,7 +313,7 @@ extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/audio/se/AVG_Cloak_Whoos
 
 :sprites[NPC_TT33/3/] :remote[] :narrator[托卡列夫] :color[#fff] <p>唔……不行……</p>
 
-:se[] /audio/se/AVG_whitenoise.m4a
+:cg_effect[visual:white-out:0:1:1] :se[] /audio/se/AVG_whitenoise.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>嗞嗞——！</p>
 
@@ -321,10 +321,10 @@ extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/audio/se/AVG_Cloak_Whoos
 
 :sprites[NPC_TT33/3/] :remote[] :narrator[托卡列夫] :color[#fff] <p>……我、我好像……</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[托卡列夫] :color[#fff] <p>好像忘记了一件非常重要的事情……</p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

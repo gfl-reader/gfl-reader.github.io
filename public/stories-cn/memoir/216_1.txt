@@ -3,13 +3,13 @@ extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": 
 extern.preloadResources("[\"/images/background/bg-corridor.png\", \"/audio/se/AVG_20Winter_Door_Car_Close.m4a\", \"/audio/se/AVG_lifttable.m4a\", \"/audio/bgm/m_avg_casual.m4a\", \"/audio/se/AVG_Door_Open_Close.m4a\", \"/audio/bgm/GF_Daily_01_loop.m4a\", \"/images/background/bg-warehouseon.png\", \"/audio/se/RunStep.m4a\", \"/images/background/black.png\", \"/audio/bgm/BGM_Empty.m4a\", \"/audio/se/ClothingUp.m4a\", \"/audio/se/AVG_door_elecport.m4a\", \"/audio/se/AVG_tele_disconnect.m4a\", \"/images/background/bg_base.png\", \"/images/background/bg-dorm.png\", \"/audio/se/AVG_engine_speedup.m4a\", \"/audio/se/AVG_tele_connect.m4a\", \"/audio/se/AVG_Door_Hit.m4a\"]")
 ```
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask1,10,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/bg-warehouseon.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/bg-warehouseon.png
 
 :audio[] /audio/bgm/m_avg_casual.m4a
 
@@ -35,11 +35,11 @@ extern.preloadResources("[\"/images/background/bg-corridor.png\", \"/audio/se/AV
 
 :sprites[NPC-Kalin/3/] :remote[] :narrator[格琳娜] :color[#fff] <p>哎……趁着新快递没到还是赶紧收工吧。</p>
 
-:background[] :classes[!night] /images/background/bg-warehouseon.png
+:avg_anim[BlackPoint1,1,0] :background[] :classes[!night] /images/background/bg-warehouseon.png
 
-:classes[blank] :sprites[NPC-Kalin/3/] :remote[] :narrator[格琳娜] :color[#fff] <p>希望能多跟指挥官要到些加班费。</p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[NPC-Kalin/3/] :remote[] :narrator[格琳娜] :color[#fff] <p>希望能多跟指挥官要到些加班费。</p>
 
-:background[] :classes[!night] /images/background/bg_base.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/bg_base.png
 
 :se[] /audio/se/AVG_door_elecport.m4a
 
@@ -47,7 +47,7 @@ extern.preloadResources("[\"/images/background/bg-corridor.png\", \"/audio/se/AV
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>不过室外迎接她的除了和煦阳光还有辆黑色高级卡车。</p>
 
-:se[] /audio/se/AVG_lifttable.m4a
+:avg_anim[Shake,1,0] :se[] /audio/se/AVG_lifttable.m4a
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>以及一声回荡良久的闷响。</p>
 
@@ -73,9 +73,9 @@ extern.preloadResources("[\"/images/background/bg-corridor.png\", \"/audio/se/AV
 
 :sprites[NPC-Kalin/4/] :remote[] :narrator[格琳娜] :color[#fff] <p>所有格里芬人形！立刻到仓库认领邮件！到底是谁扔了一百多件ID为别连科的快递！</p>
 
-:classes[blank] :sprites[NPC-Kalin/4/shake] :remote[] :narrator[格琳娜] :color[#fff] <p>如果再没人接收我可要把它们丢出去腾地方了！</p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[NPC-Kalin/4/shake=0.5] :remote[] :narrator[格琳娜] :color[#fff] <p>如果再没人接收我可要把它们丢出去腾地方了！</p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :se[] /audio/se/AVG_tele_disconnect.m4a
 
@@ -83,9 +83,9 @@ extern.preloadResources("[\"/images/background/bg-corridor.png\", \"/audio/se/AV
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>就在她准备履行诺言时一个银色身影挤了过来。</p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/bg_base.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/bg_base.png
 
 :classes[fade-in !blank] :sprites[XM8/0/] :remote[] :narrator[XM8] :color[#fff] <p>别连科，对这个名字好像有些印象呢。</p>
 
@@ -109,11 +109,11 @@ extern.preloadResources("[\"/images/background/bg-corridor.png\", \"/audio/se/AV
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>XM8迅速装载快递，然后急匆匆地消失在仓库前，差点撞到从门缝挤进来的TS12。</p>
 
-:sprites[TavorTS12/0/shake] :remote[] :narrator[TS12] :color[#fff] <p>真是的，怎么这么冒失……</p>
+:sprites[TavorTS12/0/shake=0.5] :remote[] :narrator[TS12] :color[#fff] <p>真是的，怎么这么冒失……</p>
 
-:sprites[TavorTS12/0/shake] :remote[] :narrator[TS12] :color[#fff] <p>咦？格琳娜小姐，我搬东西前放在这里的试验箱呢？</p>
+:sprites[TavorTS12/0/shake=0.5] :remote[] :narrator[TS12] :color[#fff] <p>咦？格琳娜小姐，我搬东西前放在这里的试验箱呢？</p>
 
-:sprites[TavorTS12/0/shake] :remote[] :narrator[TS12] :color[#fff] <p>那可是我攒了半年的工资才买到的限量款！</p>
+:sprites[TavorTS12/0/shake=0.5] :remote[] :narrator[TS12] :color[#fff] <p>那可是我攒了半年的工资才买到的限量款！</p>
 
 :sprites[TavorTS12/0/|NPC-Kalin/5/] :remote[] :narrator[格琳娜] :color[#fff] <p>原来那个橘黄色的箱子是你的东西啊。</p>
 
@@ -121,35 +121,35 @@ extern.preloadResources("[\"/images/background/bg-corridor.png\", \"/audio/se/AV
 
 :sprites[NPC-Kalin/1/] :remote[] :narrator[格琳娜] :color[#fff] <p>总之不好意思啦……去宿舍找她要回来吧。</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>脸色发青的TS12还没有等格琳娜讲完便挥手冲出仓库……</p>
+:avg_anim[BlackMask1,1,0] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>脸色发青的TS12还没有等格琳娜讲完便挥手冲出仓库……</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>这也许是她今天听到最大的噩耗。</p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>这也许是她今天听到最大的噩耗。</p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……XM8宿舍外。</p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/bg-corridor.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/bg-corridor.png
 
 :classes[fade-in !blank] :sprites[TavorTS12/0/] :remote[] :narrator[TS12] :color[#fff] <p>XM8！</p>
 
 :classes[fade-in !blank] :sprites[TavorTS12/0/] :remote[] :narrator[TS12] :color[#fff] <p>XM8在哪里！</p>
 
-:classes[!fade-in] :sprites[TavorTS12/0/] :remote[] :narrator[TS12] :color[#fff] <p><span style="font-size: 1.0em">XM8！！！！</span></p>
+:avg_anim[Shake,1,0] :classes[!fade-in] :sprites[TavorTS12/0/] :remote[] :narrator[TS12] :color[#fff] <p><span style="font-size: 1.0em">XM8！！！！</span></p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>风风火火的声音在门外响起，接着是一阵快要把墙面拆掉的敲门声。</p>
 
-:se[] /audio/se/AVG_Door_Hit.m4a
+:avg_anim[Shake,1,0] :se[] /audio/se/AVG_Door_Hit.m4a
 
 :sprites[TavorTS12/0/] :remote[] :narrator[TS12] :color[#fff] <p>快开门！我知道你在里面，别不吭声！</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[XM8] :color[#fff] <p>噫！吵死了吵死了！门没锁。</p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[XM8] :color[#fff] <p>噫！吵死了吵死了！门没锁。</p>
 
-:background[] :classes[!night] /images/background/bg-dorm.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/bg-dorm.png
 
 :se[] /audio/se/AVG_Door_Open_Close.m4a
 
@@ -195,7 +195,7 @@ extern.preloadResources("[\"/images/background/bg-corridor.png\", \"/audio/se/AV
 
 :sprites[TavorTS12/0/|XM8/0/] :remote[] :narrator[XM8] :color[#fff] <p>我是说，我指的这棋盘上有两个超级显眼的字母……</p>
 
-:sprites[TavorTS12/0/shake] :remote[] :narrator[TS12] :color[#fff] <p>原来如此！</p>
+:sprites[TavorTS12/0/shake=0.5] :remote[] :narrator[TS12] :color[#fff] <p>原来如此！</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>TS12发出了恍然大悟的声音。</p>
 
@@ -235,4 +235,4 @@ extern.preloadResources("[\"/images/background/bg-corridor.png\", \"/audio/se/AV
 
 :sprites[XM8/0/] :remote[] :narrator[XM8] :color[#fff] <p>好吧，但我们的动作要快，休息日的时间可不多了……</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

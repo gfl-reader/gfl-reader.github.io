@@ -3,17 +3,17 @@ extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": 
 extern.preloadResources("[\"/audio/se/AVG_Punch_Hit.m4a\", \"/images/background/2021summer_office.png\", \"/audio/bgm/m_avg_casual.m4a\", \"/audio/bgm/m_halloween19_host.m4a\", \"/images/background/202408_room_c.png\", \"/audio/se/AVG_footsteps_woodfloor.m4a\", \"/audio/se/AVG_20Winter_Door_Open.m4a\", \"/images/background/black.png\", \"/audio/se/AVG_20Winter_Door_Car_Open.m4a\", \"/audio/se/Rope.m4a\", \"/audio/se/AVG_20Winter_Book.m4a\", \"/audio/se/AVG_BaseDoor_Close.m4a\", \"/audio/se/AVG_tele_connect.m4a\", \"/audio/bgm/BGM_Empty.m4a\", \"/audio/se/AVG_2023Slow_Keyboard_Correct.m4a\", \"/audio/se/AVG_20Winter_Drink_Tea.m4a\", \"/audio/se/AVG_Rromantic.m4a\", \"/audio/se/Stop_AVG_loop.m4a\", \"/audio/bgm/GF_MAP13_1_BGM.m4a\", \"/audio/se/ClothingUp.m4a\", \"/images/background/202408_whitezone_street.png\", \"/audio/se/AVG_Punch.m4a\", \"/audio/se/AVG_20Winter_Door_Close.m4a\", \"/audio/bgm/GF_21winter_avg_nightbar.m4a\"]")
 ```
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask1,10,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2021summer_office.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2021summer_office.png
 
 :audio[] /audio/bgm/GF_MAP13_1_BGM.m4a
 
-:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.5] :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...Director's office, Stasi HQ, Frankfurt White Zone.</p>
 
@@ -103,9 +103,9 @@ extern.preloadResources("[\"/audio/se/AVG_Punch_Hit.m4a\", \"/images/background/
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Finn quickly leans closer to his monitor to check it.</p>
 
-:se[] /audio/se/ClothingUp.m4a
+:cg_effect[sfx_drop:AVG_2023Slow_Keyboard_Enter] :se[] /audio/se/ClothingUp.m4a
 
-:sprites[NPC-Hoffmann/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.6] :sprites[NPC-Hoffmann/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :sprites[NPC-Hoffmann/1/] :remote[] :narrator[Finn Hoffmann] :color[#fff] <p>You're right.</p>
 
@@ -133,21 +133,21 @@ extern.preloadResources("[\"/audio/se/AVG_Punch_Hit.m4a\", \"/images/background/
 
 :sprites[NPC-maya/1/] :remote[] :narrator[Q] :color[#fff] <p>I don't care what the food tastes like, I'm just gonna pick the most expensive one.</p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.5] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/202408_room_c.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/202408_room_c.png
 
-:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.5] :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :audio[] /audio/bgm/m_avg_casual.m4a
 
@@ -155,7 +155,7 @@ extern.preloadResources("[\"/audio/se/AVG_Punch_Hit.m4a\", \"/images/background/
 
 :se[] /audio/se/AVG_20Winter_Door_Open.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.5] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :sprites[NPC-MK18/0/] :remote[] :narrator[Sonya] :color[#fff] <p>Please go in, Frau Nele.</p>
 
@@ -167,11 +167,11 @@ extern.preloadResources("[\"/audio/se/AVG_Punch_Hit.m4a\", \"/images/background/
 
 :sprites[NPC-Nele/0/] :remote[] :narrator[Nele] :color[#fff] <p>Good afternoon, Grandfather.</p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.5] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :sprites[/0/] :remote[] :narrator[Vogt] :color[#fff] <p>...Take a seat.</p>
 
-:se[] /audio/se/Rope.m4a
+:cg_effect[sfx_drop:ClothingUp] :se[] /audio/se/Rope.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Sonya leads Nele over to a chair opposite the sofa. After pouring her a coffee, she retreats quietly to the side.</p>
 
@@ -187,7 +187,7 @@ extern.preloadResources("[\"/audio/se/AVG_Punch_Hit.m4a\", \"/images/background/
 
 :sprites[NPC-Nele/0/] :remote[] :narrator[Nele] :color[#fff] <p>...No, I got a 1.0 for my Abitur and was given advanced entry.</p>
 
-:sprites[/0/] :remote[] :narrator[Vogt] :color[#fff] <p>Not bad.</p>
+:cg_delay[0.5] :sprites[/0/] :remote[] :narrator[Vogt] :color[#fff] <p>Not bad.</p>
 
 :sprites[/0/] :remote[] :narrator[Vogt] :color[#fff] <p>But you were involved in the Galatea scandal?</p>
 
@@ -211,7 +211,7 @@ extern.preloadResources("[\"/audio/se/AVG_Punch_Hit.m4a\", \"/images/background/
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Vogt puts down his coffee and slowly gets to his feet to leave the lounge.</p>
 
-:sprites[NPC-Nele/1/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.5] :sprites[NPC-Nele/1/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
@@ -239,7 +239,7 @@ extern.preloadResources("[\"/audio/se/AVG_Punch_Hit.m4a\", \"/images/background/
 
 :audio[] /audio/bgm/GF_21winter_avg_nightbar.m4a
 
-:se[] /audio/se/Rope.m4a
+:cg_effect[sfx_drop:ClothingUp] :se[] /audio/se/Rope.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Ignoring the old man's ire, Nele stands up coolly.</p>
 
@@ -287,11 +287,11 @@ extern.preloadResources("[\"/audio/se/AVG_Punch_Hit.m4a\", \"/images/background/
 
 :sprites[NPC-MK18/0/] :remote[] :narrator[Sonya] :color[#fff] <p>Frau Nele, this way please.</p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.5] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
@@ -299,11 +299,11 @@ extern.preloadResources("[\"/audio/se/AVG_Punch_Hit.m4a\", \"/images/background/
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/202408_whitezone_street.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/202408_whitezone_street.png
 
-:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.5] :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :se[] /audio/se/AVG_tele_connect.m4a
 
@@ -321,7 +321,7 @@ extern.preloadResources("[\"/audio/se/AVG_Punch_Hit.m4a\", \"/images/background/
 
 :sprites[NPC-Keven/14/|NPC-Bodyguard2/0/通讯框] :remote[NPC-Bodyguard2/0] :narrator[J] :color[#fff] <p>...</p>
 
-:se[] /audio/se/AVG_Punch_Hit.m4a
+:new_shake[Shake] :se[] /audio/se/AVG_Punch_Hit.m4a
 
 :sprites[NPC-Keven/12/shake|NPC-Bodyguard2/0/通讯框] :remote[NPC-Bodyguard2/0] :narrator[J] :color[#fff] <p><span style="font-size: 1.0em">We are Stasi agents! Not security guards!</span></p>
 
@@ -337,19 +337,19 @@ extern.preloadResources("[\"/audio/se/AVG_Punch_Hit.m4a\", \"/images/background/
 
 :se[] /audio/se/Rope.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>J rubs his forehead in frustration.</p>
+:cg_delay[0.5] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>J rubs his forehead in frustration.</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:se[] /audio/se/AVG_BaseDoor_Close.m4a
+:avg_anim[BlackPoint1,1,0] :se[] /audio/se/AVG_BaseDoor_Close.m4a
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/202408_whitezone_street.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/202408_whitezone_street.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Click.</p>
 
@@ -371,15 +371,15 @@ extern.preloadResources("[\"/audio/se/AVG_Punch_Hit.m4a\", \"/images/background/
 
 :se[] /audio/se/ClothingUp.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Nele turns around.</p>
+:cg_delay[0.5] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Nele turns around.</p>
 
-:se[] /audio/se/AVG_Punch.m4a
+:new_shake[Shake] :se[] /audio/se/AVG_Punch.m4a
 
 :sprites[NPC-Keven/9/shake|NPC-Nele/2/shake,同时点亮] :remote[] :narrator[J & Nele] :color[#fff] <p><span style="font-size: 1.0em">It's you?!</span></p>
 
 :sprites[NPC-Keven/9/|NPC-Nele/2/] :remote[] :narrator[J] :color[#fff] <p>What are you doing here?</p>
 
-:sprites[NPC-Nele/2/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.5] :sprites[NPC-Nele/2/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :se[] /audio/se/ClothingUp.m4a
 
@@ -407,4 +407,4 @@ extern.preloadResources("[\"/audio/se/AVG_Punch_Hit.m4a\", \"/images/background/
 
 :sprites[NPC-Keven/6/] :remote[] :narrator[J] :color[#fff] <p>Well, since a lady finds herself lost in the White Zone, it is my duty to ensure your safety.</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

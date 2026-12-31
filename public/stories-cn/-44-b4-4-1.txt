@@ -3,17 +3,17 @@ extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": 
 extern.preloadResources("[\"/images/background/2021white_machlian04.png\", \"/images/background/2021white_galatea_old.png\", \"/audio/se/AVG_doorknock_wood.m4a\", \"/audio/se/Rope.m4a\", \"/audio/se/AVG_Cut_Watermelon.m4a\", \"/audio/se/AVG_20Winter_Prison_Door.m4a\", \"/images/background/white.png\", \"/audio/bgm/GF_Memorial.m4a\", \"/audio/bgm/BGM_Danger.m4a\", \"/audio/se/AVG_Walk.m4a\", \"/audio/se/ClothingUp.m4a\", \"/audio/bgm/GF_21winter_avg_mahaline.m4a\", \"/audio/se/AVG_weapon_reload.m4a\", \"/audio/se/AVG_Punch_Hit.m4a\", \"/images/background/2021white_machlian05.png\", \"/images/background/19winter_lab.png\", \"/audio/se/RunStep.m4a\", \"/images/background/black.png\", \"/audio/bgm/GF_Emotional_Without_Chorus_loop.m4a\", \"/images/background/2021white_machlian03.png\", \"/audio/bgm/BGM_Empty.m4a\", \"/audio/se/AVG_whitenoise.m4a\", \"/audio/bgm/BGM_Room.m4a\"]")
 ```
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask1,10,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[night] /images/background/19winter_lab.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[night] /images/background/19winter_lab.png
 
 :audio[] /audio/bgm/BGM_Danger.m4a
 
-:se[] /audio/se/RunStep.m4a
+:cg_effect[sfx_drop:Gunfight] :se[] /audio/se/RunStep.m4a
 
 :classes[fade-in !blank night] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>枪火齐鸣的响声渐行渐远，错综复杂的药厂里，指挥官与丹德莱在AR小队的保护下沉默的前行。</p>
 
@@ -41,7 +41,7 @@ extern.preloadResources("[\"/images/background/2021white_machlian04.png\", \"/im
 
 :sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>……再拖下去，帕拉蒂斯的追兵赶上来，我们都会死在这。</p>
 
-:se[] /audio/se/AVG_Punch_Hit.m4a
+:new_shake[Shake] :se[] /audio/se/AVG_Punch_Hit.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>指挥官咬着牙，一拳锤在了走廊的墙壁上。</p>
 
@@ -389,9 +389,9 @@ extern.preloadResources("[\"/images/background/2021white_machlian04.png\", \"/im
 
 `branch == 0 or branch == 1` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>玛赫莲借着SOP2的肩膀，将手里的血清全都交给了RO，随即走在了最前面。</p>
 
-`branch == 0 or branch == 1` :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] `branch == 0 or branch == 1` :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2021white_galatea_old.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/2021white_galatea_old.png
 
 `branch == 0 or branch == 1` :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>在玛赫莲的引导下，众人前进的速度一下快了很多。</p>
 
@@ -487,9 +487,9 @@ extern.preloadResources("[\"/images/background/2021white_machlian04.png\", \"/im
 
 `branch == 0 or branch == 1` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>——！</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2021white_machlian05.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2021white_machlian05.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[“玛赫莲”] :color[#fff] <p>……抓到你了，我亲爱的姐姐。</p>
 
@@ -539,7 +539,7 @@ extern.preloadResources("[\"/images/background/2021white_machlian04.png\", \"/im
 
 :sprites[/0/] :remote[] :narrator[“玛赫莲”] :color[#fff] <p>真是可怜。</p>
 
-:se[] /audio/se/AVG_Cut_Watermelon.m4a
+:new_shake[Shake] :se[] /audio/se/AVG_Cut_Watermelon.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>巨大的义肢瞬间收束。</p>
 
@@ -547,9 +547,9 @@ extern.preloadResources("[\"/images/background/2021white_machlian04.png\", \"/im
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>只能依稀从唇形中去猜测。</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>“……谢谢你，罗宾。”</p>
 
@@ -557,6 +557,6 @@ extern.preloadResources("[\"/images/background/2021white_machlian04.png\", \"/im
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>随着玛赫莲的倒下，默莉朵的肩头，荧粉的亮光夺目而又刺眼。</p>
 
-:background[] :classes[!night] /images/background/white.png
+:avg_anim[BlackPoint1,1,0] :background[] :classes[!night] /images/background/white.png
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

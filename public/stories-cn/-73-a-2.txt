@@ -3,27 +3,27 @@ extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": 
 extern.preloadResources("[\"/images/background/bg-wildbattle.png\", \"/audio/se/Explode.m4a\", \"/audio/se/Stop_AVG_loop.m4a\", \"/audio/se/AVG_Cloak_Whoosh.m4a\", \"/audio/bgm/GF_MAP10_BGM.m4a\", \"/images/background/2022winter_blackcity.png\", \"/audio/se/AVG_20Winter_Door_Open.m4a\", \"/audio/se/Rope.m4a\", \"/audio/se/AVG_2022Saros_Gunpast.m4a\", \"/audio/se/AVG_Button_Click.m4a\", \"/audio/se/AVG_Door_Hit.m4a\", \"/audio/se/AVG_pistol_finalshot_n.m4a\", \"/images/background/2021white_safehouse.png\", \"/audio/se/ClothingUp.m4a\", \"/images/background/202408_room.png\", \"/audio/se/AVG_weapon_reload.m4a\", \"/audio/bgm/GF_EV9_Intermission.m4a\", \"/audio/se/AVG_Punch_Hit.m4a\", \"/audio/se/AVG_splash_water.m4a\", \"/audio/se/AVG_Creep.m4a\", \"/audio/se/AVG_Door_Open_Close.m4a\", \"/audio/se/AVG_rifle_finalshot_n.m4a\", \"/audio/se/AVG_footsteps_woodfloor.m4a\", \"/audio/se/RunStep.m4a\", \"/audio/se/AVG_Team_Running.m4a\", \"/audio/bgm/GF_22W_BGM_4.m4a\", \"/audio/se/AVG_XXS_kick.m4a\", \"/images/background/black.png\", \"/audio/se/AVG_Tinnitus.m4a\", \"/audio/se/AVG_20Winter_Door_Close.m4a\", \"/audio/se/AVG_File_Put.m4a\", \"/audio/se/AVG_The_Division_Flash_Bomb_Explosion.m4a\", \"/audio/se/Select.m4a\", \"/audio/se/AVG_Zipper.m4a\", \"/images/background/主界面背景.png\", \"/images/background/202407_taskforcedefy_room.png\", \"/audio/bgm/BGM_Empty.m4a\", \"/images/background/fullwhite.png\", \"/audio/se/AVG_footsteps_cave.m4a\", \"/audio/se/AVG_Amb_Rain_0.m4a\", \"/audio/bgm/BGM_Sneak.m4a\", \"/audio/se/Gunfight.m4a\", \"/audio/bgm/GF_EV4_Map2.m4a\", \"/images/background/bg-slum.png\", \"/audio/bgm/BGM_TK_face.m4a\", \"/audio/se/AVG_Fire_Bonfire.m4a\", \"/audio/se/AVG_2022Saros_SCARL3.m4a\", \"/audio/bgm/BGM_TK_loading.m4a\"]")
 ```
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask1,10,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_TK_loading.m4a
 
 :se[] /audio/se/AVG_footsteps_cave.m4a
 
-:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>卡莫纳，暗区地带。</p>
+:cg_delay[0.3] :cg_effect[narrator-mode] :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>卡莫纳，暗区地带。</p>
 
-:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>一个有无数规则，却也没有规则的世界。</p>
+:cg_effect[narrator-mode] :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>一个有无数规则，却也没有规则的世界。</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.5] :avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2022winter_blackcity.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2022winter_blackcity.png
 
-:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.5] :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :se[] /audio/se/Stop_AVG_loop.m4a
 
@@ -43,7 +43,7 @@ extern.preloadResources("[\"/images/background/bg-wildbattle.png\", \"/audio/se/
 
 :sprites[/0/] :remote[] :narrator[妇人] :color[#fff] <p>太好了！求您帮帮我，救救我的孩子！</p>
 
-:se[] /audio/se/AVG_XXS_kick.m4a
+:new_shake[Shake] :se[] /audio/se/AVG_XXS_kick.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>妇人闻言大喜，猛地跪到地上想去抱住指挥官的腿。</p>
 
@@ -57,7 +57,7 @@ extern.preloadResources("[\"/images/background/bg-wildbattle.png\", \"/audio/se/
 
 :sprites[/0/] :remote[] :narrator[妇人] :color[#fff] <p>对不起，我听说特遣队员们能接暗区里的一切委托。</p>
 
-:sprites[/0/] :remote[] :narrator[妇人] :color[#fff] <p>我只是想请您救救我的孩子，他叫托尼……</p>
+:cg_delay[0.5] :sprites[/0/] :remote[] :narrator[妇人] :color[#fff] <p>我只是想请您救救我的孩子，他叫托尼……</p>
 
 :sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>听说？</p>
 
@@ -75,15 +75,15 @@ extern.preloadResources("[\"/images/background/bg-wildbattle.png\", \"/audio/se/
 
 :sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>说说吧，或许我可以帮你。</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[night] /images/background/2021white_safehouse.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[night] /images/background/2021white_safehouse.png
 
 :classes[fade-in !blank night] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>深夜，暗区东部，某临时营地。</p>
 
@@ -105,17 +105,17 @@ extern.preloadResources("[\"/images/background/bg-wildbattle.png\", \"/audio/se/
 
 :sprites[/0/] :remote[] :narrator[黑帮] :color[#fff] <p>出去看看。</p>
 
-:se[] /audio/se/AVG_Door_Open_Close.m4a
+:avg_anim[BlackPoint1,1,0] :se[] /audio/se/AVG_Door_Open_Close.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :classes[fade-in !blank !night] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[night] /images/background/主界面背景.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[night] /images/background/主界面背景.png
 
 :audio[] /audio/bgm/GF_EV9_Intermission.m4a
 
@@ -133,7 +133,7 @@ extern.preloadResources("[\"/images/background/bg-wildbattle.png\", \"/audio/se/
 
 :se[] /audio/se/ClothingUp.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>几道手电光同时射来，奔跑中的二人变得无处遁形。</p>
+:cg_effect[visual:white-out:0:1:1] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>几道手电光同时射来，奔跑中的二人变得无处遁形。</p>
 
 :sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>趴下！</p>
 
@@ -141,7 +141,7 @@ extern.preloadResources("[\"/images/background/bg-wildbattle.png\", \"/audio/se/
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:se[] /audio/se/Gunfight.m4a
+:new_shake[Shake] :se[] /audio/se/Gunfight.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>指挥官把旁边的少年拽倒，一梭子弹从他们的头顶扫过。</p>
 
@@ -163,7 +163,7 @@ extern.preloadResources("[\"/images/background/bg-wildbattle.png\", \"/audio/se/
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>没有回答，指挥官示意少年噤声，而后悄悄移动脚步，借助草垛的掩护移动到右侧，突然——</p>
 
-:se[] /audio/se/AVG_pistol_finalshot_n.m4a
+:new_shake[Shake] :se[] /audio/se/AVG_pistol_finalshot_n.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>“呯——”</p>
 
@@ -171,11 +171,11 @@ extern.preloadResources("[\"/images/background/bg-wildbattle.png\", \"/audio/se/
 
 :sprites[/0/] :remote[] :narrator[黑帮] :color[#fff] <p>*！这边！</p>
 
-:se[] /audio/se/AVG_pistol_finalshot_n.m4a
+:new_shake[Shake] :se[] /audio/se/AVG_pistol_finalshot_n.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>“呯——”</p>
 
-:se[] /audio/se/AVG_Cloak_Whoosh.m4a
+:ctrl_shake[2,3,0,3] :cg_effect[sfx_drop:Gunfight] :se[] /audio/se/AVG_Cloak_Whoosh.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>指挥官迅速解决掉两个敌人，然后一个翻滚移动到另一侧的货车后，子弹追在后面在夜色中爆起一串火花。</p>
 
@@ -185,13 +185,13 @@ extern.preloadResources("[\"/images/background/bg-wildbattle.png\", \"/audio/se/
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>位置已经被暴露，指挥官无路可退，眼见两个黑帮已经包围上来。</p>
 
-:se[] /audio/se/Explode.m4a
+:new_shake[Shake] :se[] /audio/se/Explode.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>“轰！——”</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>爆炸的烟尘散开，草垛后露出少年不敢置信的脸，右手还保持着投掷的姿势没收回来。</p>
+:avg_anim[BlackMask2,1,0] :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>爆炸的烟尘散开，草垛后露出少年不敢置信的脸，右手还保持着投掷的姿势没收回来。</p>
 
 :classes[!fade-in] :sprites[NPC-Tony_AB/0/] :remote[] :narrator[托尼] :color[#fff] <p>成……成功了？！</p>
 
@@ -199,17 +199,17 @@ extern.preloadResources("[\"/images/background/bg-wildbattle.png\", \"/audio/se/
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>货车后，指挥官走了出来，手中握着还没来及拉开的烟雾弹，踢了踢旁边倒下的黑帮，确认对方没有反应后，朝少年挥了挥手。</p>
 
-:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>哪里捡的手榴弹？干得不错！</p>
+:cg_delay[0.3] :sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>哪里捡的手榴弹？干得不错！</p>
 
 :sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>过来找找，看有什么能用的。</p>
 
-:audio[] /audio/bgm/BGM_Empty.m4a
+:avg_anim[BlackPoint1,1,0] :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:se[] /audio/se/AVG_Zipper.m4a
+:avg_anim[BlackPoint2,1,0] :se[] /audio/se/AVG_Zipper.m4a
 
-:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.5] :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :se[] /audio/se/ClothingUp.m4a
 
@@ -217,7 +217,7 @@ extern.preloadResources("[\"/images/background/bg-wildbattle.png\", \"/audio/se/
 
 :sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>接着。</p>
 
-:se[] /audio/se/AVG_rifle_finalshot_n.m4a
+:cg_effect[sfx_drop:AVG_Bullte_Ricochet] :new_shake[Shake] :se[] /audio/se/AVG_rifle_finalshot_n.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>“咣啷——”</p>
 
@@ -233,7 +233,7 @@ extern.preloadResources("[\"/images/background/bg-wildbattle.png\", \"/audio/se/
 
 :sprites[NPC-Tony_AB/0/] :remote[] :narrator[托尼] :color[#fff] <p>你快——</p>
 
-:se[] /audio/se/Explode.m4a
+:new_shake[Shake] :se[] /audio/se/Explode.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>爆炸的轰鸣打断了少年没说完的话。</p>
 
@@ -261,17 +261,17 @@ extern.preloadResources("[\"/images/background/bg-wildbattle.png\", \"/audio/se/
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>看清了来者的面容，少年松了一口气，抱歉地扔掉了手里的石头，一脚踢到了车盘底下。</p>
 
-:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>先走吧。带上包，保持警惕，随时可能有子弹射向你。</p>
+:cg_delay[0.5] :sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>先走吧。带上包，保持警惕，随时可能有子弹射向你。</p>
 
-:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>要记住，这里是暗区。</p>
+:cg_delay[0.5] :sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>要记住，这里是暗区。</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[night] /images/background/bg-wildbattle.png
+:avg_anim[BlackMask2,1,0] :cg_effect[common_fx:CJ_rain:1] :background[] :classes[night] /images/background/bg-wildbattle.png
 
 :se[] /audio/se/AVG_Amb_Rain_0.m4a
 
-:classes[fade-in !blank night] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.7] :classes[fade-in !blank night] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :audio[] /audio/bgm/BGM_Sneak.m4a
 
@@ -283,7 +283,7 @@ extern.preloadResources("[\"/images/background/bg-wildbattle.png\", \"/audio/se/
 
 :sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>没想到对方这么不好对付……这趟怕是要亏本了。</p>
 
-:se[] /audio/se/ClothingUp.m4a
+:cg_effect[sfx_drop:AVG_Zipper] :se[] /audio/se/ClothingUp.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>少年见状，把自己的背包递了过去。</p>
 
@@ -319,19 +319,19 @@ extern.preloadResources("[\"/images/background/bg-wildbattle.png\", \"/audio/se/
 
 :sprites[NPC-Tony_AB/0/同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>没事，好好睡一觉，我守夜。</p>
 
-:sprites[NPC-Tony_AB/0/同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>天亮，送你回家。</p>
+:cg_delay[0.5] :sprites[NPC-Tony_AB/0/同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>天亮，送你回家。</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :classes[fade-in !blank !night] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/bg-slum.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/bg-slum.png
 
-:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.5] :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
@@ -345,11 +345,11 @@ extern.preloadResources("[\"/images/background/bg-wildbattle.png\", \"/audio/se/
 
 :sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>等——</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/202408_room.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/202408_room.png
 
-:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.5] :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>刺目的血红，淌满了霉迹斑斑的地面；房间里，一对中年男女倒在血泊中。</p>
 
@@ -359,7 +359,7 @@ extern.preloadResources("[\"/images/background/bg-wildbattle.png\", \"/audio/se/
 
 :sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>走！</p>
 
-:se[] /audio/se/RunStep.m4a
+:new_shake[Shake] :se[] /audio/se/RunStep.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>完全听不到外界的声音，反应过来的托尼挣开指挥官的手，冲了进去。</p>
 
@@ -377,19 +377,19 @@ extern.preloadResources("[\"/images/background/bg-wildbattle.png\", \"/audio/se/
 
 :sprites[/0/] :remote[] :narrator[黑帮] :color[#fff] <p>离开？</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackPoint2,1,0] :new_shake[Shake] :background[] :classes[!night] /images/background/black.png
 
 :se[] /audio/se/AVG_20Winter_Door_Close.m4a
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>身后的门被关上了。</p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/202408_room.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/202408_room.png
 
-:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>四五个黑帮从另一个房间走了出来，围住了两人。</p>
+:cg_delay[0.5] :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>四五个黑帮从另一个房间走了出来，围住了两人。</p>
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[黑帮] :color[#fff] <p>我的钱都敢骗？胆子挺大啊。</p>
 
@@ -429,7 +429,7 @@ extern.preloadResources("[\"/images/background/bg-wildbattle.png\", \"/audio/se/
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:se[] /audio/se/Rope.m4a
+:cg_effect[sfx_drop:ClothingUp] :se[] /audio/se/Rope.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>指挥官缓缓下蹲，而后右手把包脱下，放到地上。</p>
 
@@ -439,7 +439,7 @@ extern.preloadResources("[\"/images/background/bg-wildbattle.png\", \"/audio/se/
 
 :sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p><span style="font-size: 1.0em">托尼！</span></p>
 
-:audio[] /audio/bgm/GF_22W_BGM_4.m4a
+:new_shake[Shake] :audio[] /audio/bgm/GF_22W_BGM_4.m4a
 
 :se[] /audio/se/AVG_Cloak_Whoosh.m4a
 
@@ -447,7 +447,7 @@ extern.preloadResources("[\"/images/background/bg-wildbattle.png\", \"/audio/se/
 
 :sprites[/0/] :remote[] :narrator[黑帮] :color[#fff] <p><span style="font-size: 1.0em">*的！把他给我拉开！</span></p>
 
-:se[] /audio/se/AVG_Punch_Hit.m4a
+:new_shake[Shake] :se[] /audio/se/AVG_Punch_Hit.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>不想真的把少年打死，头目举起枪托，砸向少年的脑袋。</p>
 
@@ -461,13 +461,13 @@ extern.preloadResources("[\"/images/background/bg-wildbattle.png\", \"/audio/se/
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last;visual:white-in:0:1:1] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/202408_room.png
+:ctrl_shake[2,50000,0,2] :background[] :classes[!night] /images/background/202408_room.png
 
 :se[] /audio/se/AVG_Tinnitus.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>“嗡…………”</p>
+:cg_effect[visual:white-out:0:1:1] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>“嗡…………”</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>刺耳的声音响彻了整个房间。</p>
 
@@ -475,23 +475,23 @@ extern.preloadResources("[\"/images/background/bg-wildbattle.png\", \"/audio/se/
 
 :se[] /audio/se/RunStep.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.5] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:se[] /audio/se/AVG_Door_Hit.m4a
+:new_shake[Shake] :se[] /audio/se/AVG_Door_Hit.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>拉起失去行动能力的少年，指挥官在巨大的晕眩中撞开门口的守卫，朝外奔去。</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
-
-:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
-
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
-
-:background[] :classes[!night] /images/background/bg-slum.png
+:ctrl_shake[2,1,0,1] :avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/bg-slum.png
+
+:cg_delay[0.5] :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :se[] /audio/se/RunStep.m4a
 
@@ -499,7 +499,7 @@ extern.preloadResources("[\"/images/background/bg-wildbattle.png\", \"/audio/se/
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>跌撞着跑了一段，少年受震爆弹影响的方向感勉强恢复了一些，努力站稳，分辨着眼前的街道。</p>
 
-:sprites[NPC-Tony_AB/0/] :remote[] :narrator[托尼] :color[#fff] <p></p>
+:cg_delay[0.5] :sprites[NPC-Tony_AB/0/] :remote[] :narrator[托尼] :color[#fff] <p></p>
 
 :sprites[NPC-Tony_AB/0/] :remote[] :narrator[托尼] :color[#fff] <p>……能。</p>
 
@@ -509,7 +509,7 @@ extern.preloadResources("[\"/images/background/bg-wildbattle.png\", \"/audio/se/
 
 :sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>没时间了，我去引开他们，走！</p>
 
-:se[] /audio/se/AVG_XXS_kick.m4a
+:new_shake[Shake] :se[] /audio/se/AVG_XXS_kick.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>用力推了少年一把，确认他已经跑远，指挥官原地停了一会儿，直到看见远处黑帮的人追了上来。</p>
 
@@ -519,17 +519,17 @@ extern.preloadResources("[\"/images/background/bg-wildbattle.png\", \"/audio/se/
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>指挥官转身朝另一个方向跑去。</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[night] /images/background/202407_taskforcedefy_room.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[night] /images/background/202407_taskforcedefy_room.png
 
-:classes[fade-in !blank night] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.5] :classes[fade-in !blank night] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
@@ -547,7 +547,7 @@ extern.preloadResources("[\"/images/background/bg-wildbattle.png\", \"/audio/se/
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>指挥官走了进来，小心地把身后的门关上。</p>
 
-:se[] /audio/se/AVG_Button_Click.m4a
+:new_shake[Shake] :se[] /audio/se/AVG_Button_Click.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>“咔哒”。</p>
 
@@ -577,7 +577,7 @@ extern.preloadResources("[\"/images/background/bg-wildbattle.png\", \"/audio/se/
 
 :sprites[NPC-Tony_AB/1/shake] :remote[] :narrator[托尼] :color[#fff] <p>放我出去！放我出去！</p>
 
-:se[] /audio/se/AVG_Door_Hit.m4a
+:new_shake[Shake] :se[] /audio/se/AVG_Door_Hit.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>托尼扑到门前，用力捶着不厚的门板，指挥官早已避开闪在一旁。</p>
 
@@ -585,21 +585,21 @@ extern.preloadResources("[\"/images/background/bg-wildbattle.png\", \"/audio/se/
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>“刺啦——”是火柴的声音。</p>
 
-:se[] /audio/se/AVG_Fire_Bonfire.m4a
+:cg_effect[common_fx:CJ_fire:2] :se[] /audio/se/AVG_Fire_Bonfire.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>火，着了起来。</p>
+:cg_effect[visual:white-out:0:1:1] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>火，着了起来。</p>
 
 :sprites[NPC-Tony_AB/1/] :remote[] :narrator[托尼] :color[#fff] <p>可恶！</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :classes[fade-in !blank !night] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[night] /images/background/202407_taskforcedefy_room.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[night] /images/background/202407_taskforcedefy_room.png
 
 :se[] /audio/se/RunStep.m4a
 
@@ -611,13 +611,13 @@ extern.preloadResources("[\"/images/background/bg-wildbattle.png\", \"/audio/se/
 
 :sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>省点力气，他们就在外面等着我们破门。掩住口鼻，等他们放松警惕……</p>
 
-:se[] /audio/se/Gunfight.m4a
+:new_shake[Shake] :se[] /audio/se/Gunfight.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>指挥官的话没有说完，外面突然响起了一阵枪鸣。</p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.5] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:se[] /audio/se/AVG_Door_Hit.m4a
+:new_shake[Shake] :se[] /audio/se/AVG_Door_Hit.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>“嘭——”，门从外面被踹开了。</p>
 
@@ -625,9 +625,9 @@ extern.preloadResources("[\"/images/background/bg-wildbattle.png\", \"/audio/se/
 
 :sprites[AK12/0/] :remote[] :narrator[？？？] :color[#fff] <p>准备集火！</p>
 
-:se[] /audio/se/AVG_2022Saros_SCARL3.m4a
+:new_shake[Shake] :se[] /audio/se/AVG_2022Saros_SCARL3.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.7] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :sprites[/0/] :remote[] :narrator[黑帮] :color[#fff] <p>多管闲事……</p>
 
@@ -637,11 +637,11 @@ extern.preloadResources("[\"/images/background/bg-wildbattle.png\", \"/audio/se/
 
 :se[] /audio/se/AVG_rifle_finalshot_n.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.2] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :se[] /audio/se/AVG_rifle_finalshot_n.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.5] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :se[] /audio/se/AVG_rifle_finalshot_n.m4a
 
@@ -651,21 +651,21 @@ extern.preloadResources("[\"/images/background/bg-wildbattle.png\", \"/audio/se/
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>黑发女子甩给指挥官一把UMP9，转身加入了战斗。指挥官没有理会还躲在角落的托尼，跟了上去。</p>
 
-:se[] /audio/se/Gunfight.m4a
+:new_shake[Shake] :se[] /audio/se/Gunfight.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.7] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
 :classes[fade-in !blank !night] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[night] /images/background/202407_taskforcedefy_room.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[night] /images/background/202407_taskforcedefy_room.png
 
 :audio[] /audio/bgm/BGM_TK_face.m4a
 
@@ -719,7 +719,7 @@ extern.preloadResources("[\"/images/background/bg-wildbattle.png\", \"/audio/se/
 
 :sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>暗区里的常事，不是吗？</p>
 
-:se[] /audio/se/Rope.m4a
+:cg_effect[sfx_drop:ClothingUp] :se[] /audio/se/Rope.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>指挥官无所谓地摆了摆手；之前一直在旁边沉默寡言的艾尔文却把托尼拎了起来。</p>
 
@@ -739,7 +739,7 @@ extern.preloadResources("[\"/images/background/bg-wildbattle.png\", \"/audio/se/
 
 :sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>背叛、利用……或许有一天会要了他的命，但也或许这才是暗区里正确的生存方式。</p>
 
-:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>我没资格给他做老师。</p>
+:cg_delay[0.5] :sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>我没资格给他做老师。</p>
 
 :sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>你走吧。</p>
 
@@ -799,19 +799,19 @@ extern.preloadResources("[\"/images/background/bg-wildbattle.png\", \"/audio/se/
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>自嘲地笑了笑，指挥官抬手看了看表。</p>
 
-:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>今晚还能做很多事啊……</p>
+:cg_delay[0.5] :sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>今晚还能做很多事啊……</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :classes[fade-in !blank !night] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/bg-slum.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/bg-slum.png
 
-:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>转天。</p>
+:cg_delay[0.5] :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>转天。</p>
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[小镇居民] :color[#fff] <p>听说了吗？硕鼠帮在河边的那个别墅被人端了。真是大快人心！</p>
 
@@ -831,6 +831,6 @@ extern.preloadResources("[\"/images/background/bg-wildbattle.png\", \"/audio/se/
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>把颈间那枚水滴形的金坠子又往里藏了藏，指挥官苦笑着摇了摇头，向人群走去。</p>
 
-:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>请问，马尔洛斯怎么走？</p>
+:cg_delay[0.5] :sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>请问，马尔洛斯怎么走？</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

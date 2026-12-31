@@ -3,13 +3,13 @@ extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": 
 extern.preloadResources("[\"/audio/bgm/GF_EV4_Map3.m4a\", \"/audio/se/AVG_Gunfire.m4a\", \"/audio/se/Battlefield.m4a\", \"/audio/se/AVG_Punch_Hit.m4a\", \"/audio/se/AVG_wind_grass.m4a\", \"/audio/se/AVG_engine_speedup.m4a\", \"/audio/se/AVG_Water_Drip.m4a\", \"/images/background/2019summer_12.png\", \"/audio/se/AVG_footsteps_woodfloor.m4a\", \"/audio/se/AVG_Cloak_Whoosh.m4a\", \"/images/background/black.png\", \"/audio/se/AVG_Rifle.m4a\", \"/audio/se/AVG_20Winter_Door_Car_Open.m4a\", \"/audio/se/Select.m4a\", \"/audio/se/AVG_weapon_reload.m4a\", \"/audio/se/AVG_Bullet_Hit_Body.m4a\", \"/audio/se/Rope.m4a\", \"/audio/se/AVG_lifttable.m4a\", \"/images/background/2022winter_town.png\", \"/audio/se/AVG_tele_connect.m4a\", \"/audio/bgm/BGM_Empty.m4a\", \"/images/background/2022winter_redarea.png\", \"/audio/se/AVG_Creep.m4a\", \"/audio/se/AVG_tele_disconnect.m4a\", \"/audio/se/Gunfight.m4a\", \"/audio/bgm/BGM_23S_Winter_Night_Slow_3.m4a\", \"/audio/bgm/BGM_23S_Expedition_Story.m4a\", \"/audio/se/AVG_rifle_finalshot_h.m4a\", \"/audio/bgm/BGM_Truth.m4a\", \"/audio/se/AVG_Team_Running.m4a\", \"/audio/se/AVG_rifle_finalshot_n.m4a\", \"/images/background/bg-burncity.png\", \"/audio/se/Stop_AVG_loop.m4a\", \"/images/background/cg4n.png\", \"/audio/bgm/BGM_Brain.m4a\", \"/images/background/19winter_inbg_2.png\", \"/audio/se/ClothingUp.m4a\", \"/audio/se/AVG_rifle_finalshot_3h.m4a\", \"/audio/se/RunStep.m4a\", \"/audio/se/AVG_Punch.m4a\", \"/images/background/bg-wildbattle.png\", \"/audio/se/AVG_2022Saros_Gunpast.m4a\", \"/audio/se/AVG_flag.m4a\", \"/audio/bgm/GF_EV6_90w_pt2.m4a\", \"/images/background/2022winter_nps.png\", \"/audio/se/Explode.m4a\"]")
 ```
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask1,10,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/cg4n.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/cg4n.png
 
 :audio[] /audio/bgm/GF_EV4_Map3.m4a
 
@@ -29,7 +29,7 @@ extern.preloadResources("[\"/audio/bgm/GF_EV4_Map3.m4a\", \"/audio/se/AVG_Gunfir
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Beep.</p>
 
-:se[] /audio/se/AVG_Punch.m4a
+:new_shake[Shake] :se[] /audio/se/AVG_Punch.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Anna kicks at the mud beneath her feet and looks toward the four remaining survivors of 3rd Platoon.</p>
 
@@ -37,11 +37,11 @@ extern.preloadResources("[\"/audio/bgm/GF_EV4_Map3.m4a\", \"/audio/se/AVG_Gunfir
 
 :se[] /audio/se/AVG_tele_disconnect.m4a
 
-:sprites[NPC-Wiktor/0/position] :remote[] :narrator[Wiktor  Squad 1 Leader] :color[#fff] <p>I've lost their signal! I can't!</p>
+:sprites[NPC-Wiktor/0/position=0:60] :remote[] :narrator[Wiktor  Squad 1 Leader] :color[#fff] <p>I've lost their signal! I can't!</p>
 
 :sprites[NPC-Ange/29/] :remote[] :narrator[Anna] :color[#fff] <p>There are three more guys at the temporary rendezvous point! Get them to come and support us!</p>
 
-:sprites[NPC-Wiktor/0/position] :remote[] :narrator[Wiktor  Squad 1 Leader] :color[#fff] <p>I have the signal, but nobody is answering!</p>
+:sprites[NPC-Wiktor/0/position=0:60] :remote[] :narrator[Wiktor  Squad 1 Leader] :color[#fff] <p>I have the signal, but nobody is answering!</p>
 
 :sprites[NPC-Ange/29/] :remote[] :narrator[Anna] :color[#fff] <p>...Conserve ammo and stay low!</p>
 
@@ -49,17 +49,17 @@ extern.preloadResources("[\"/audio/bgm/GF_EV4_Map3.m4a\", \"/audio/se/AVG_Gunfir
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Anna locks onto a target through her scope and pulls the trigger.</p>
 
-:se[] /audio/se/AVG_rifle_finalshot_n.m4a
+:new_shake[Shake] :se[] /audio/se/AVG_rifle_finalshot_n.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Bang! An enemy collapses, and Anna ducks back down immediately.</p>
 
-:se[] /audio/se/AVG_2022Saros_Gunpast.m4a
+:ctrl_shake[2,2,0.1,5] :se[] /audio/se/AVG_2022Saros_Gunpast.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>A bullet whizzes past the wall she is hiding behind in the next instant.</p>
 
 :se[] /audio/se/AVG_weapon_reload.m4a
 
-:sprites[NPC-Alexander/0/position] :remote[] :narrator[Alexander] :color[#fff] <p>Ma'am, the captain's forces will soon be in position!</p>
+:sprites[NPC-Alexander/0/position=0:60] :remote[] :narrator[Alexander] :color[#fff] <p>Ma'am, the captain's forces will soon be in position!</p>
 
 :sprites[NPC-Ange/29/] :remote[] :narrator[Anna] :color[#fff] <p>3rd Platoon, tighten up the line and prepare to fall back!</p>
 
@@ -67,37 +67,37 @@ extern.preloadResources("[\"/audio/bgm/GF_EV4_Map3.m4a\", \"/audio/se/AVG_Gunfir
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Anna quickly plots the next stretch of their retreat route.</p>
 
-:sprites[NPC-Alexander/0/position] :remote[] :narrator[Alexander] :color[#fff] <p>Are they black mambas or what? They just won't let go!</p>
+:sprites[NPC-Alexander/0/position=0:60] :remote[] :narrator[Alexander] :color[#fff] <p>Are they black mambas or what? They just won't let go!</p>
 
-:se[] /audio/se/AVG_rifle_finalshot_n.m4a
+:cg_effect[sfx_drop:RunStep] :se[] /audio/se/AVG_rifle_finalshot_n.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Bang! Alexander fires a single shot to stave off some enemy fire, then sprints up to several meters away from Anna.</p>
 
-:sprites[NPC-Alexander/0/position] :remote[] :narrator[Alexander] :color[#fff] <p>Wiktor, forget about that stupid gadget for now! Just get over here!</p>
+:sprites[NPC-Alexander/0/position=0:60] :remote[] :narrator[Alexander] :color[#fff] <p>Wiktor, forget about that stupid gadget for now! Just get over here!</p>
 
-:sprites[NPC-Wiktor/0/position] :remote[] :narrator[Wiktor  Squad 1 Leader] :color[#fff] <p>I'm coming! Huh? The signal's back?!</p>
+:sprites[NPC-Wiktor/0/position=0:60] :remote[] :narrator[Wiktor  Squad 1 Leader] :color[#fff] <p>I'm coming! Huh? The signal's back?!</p>
 
 :se[] /audio/se/ClothingUp.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Wiktor raises the communicator excitedly—</p>
 
-:se[] /audio/se/AVG_rifle_finalshot_h.m4a
+:new_shake[Shake] :se[] /audio/se/AVG_rifle_finalshot_h.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Bang!</p>
 
-:se[] /audio/se/AVG_Bullet_Hit_Body.m4a
+:cg_effect[sfx_drop:AVG_21Winter_Phone_Crash] :se[] /audio/se/AVG_Bullet_Hit_Body.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>A bullet smashes the machine to pieces... along with Wiktor's hand.</p>
 
-:sprites[NPC-Wiktor/0/position,shake] :remote[] :narrator[Wiktor  Squad 1 Leader] :color[#fff] <p><span style="font-size: 1.0em">AAAAAAARGHHH!!!</span></p>
+:ctrl_shake[2,3,0.1,8] :sprites[NPC-Wiktor/0/position=0:60,shake=0.1] :remote[] :narrator[Wiktor  Squad 1 Leader] :color[#fff] <p><span style="font-size: 1.0em">AAAAAAARGHHH!!!</span></p>
 
-:sprites[NPC-Alexander/0/position] :remote[] :narrator[Alexander] :color[#fff] <p>Wiktor, find cover!</p>
+:sprites[NPC-Alexander/0/position=0:60] :remote[] :narrator[Alexander] :color[#fff] <p>Wiktor, find cover!</p>
 
-:se[] /audio/se/ClothingUp.m4a
+:cg_effect[sfx_drop:AVG_XXS_kick] :se[] /audio/se/ClothingUp.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Wiktor tries to catch up with Alexander but ends up stumbling and falling out from behind his cover.</p>
 
-:se[] /audio/se/Gunfight.m4a
+:new_shake[Shake] :se[] /audio/se/Gunfight.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>A hail of bullets rain down on him immediately. Blood spurts from his body.</p>
 
@@ -105,15 +105,15 @@ extern.preloadResources("[\"/audio/bgm/GF_EV4_Map3.m4a\", \"/audio/se/AVG_Gunfir
 
 :sprites[/0/] :remote[] :narrator[Soldier] :color[#fff] <p>Squad Leader!</p>
 
-:sprites[NPC-Alexander/0/position] :remote[] :narrator[Alexander] :color[#fff] <p>Stay where you are, moron!</p>
+:sprites[NPC-Alexander/0/position=0:60] :remote[] :narrator[Alexander] :color[#fff] <p>Stay where you are, moron!</p>
 
-:se[] /audio/se/AVG_Bullet_Hit_Body.m4a
+:new_shake[Shake] :cg_effect[sfx_drop:Gunfight] :se[] /audio/se/AVG_Bullet_Hit_Body.m4a
 
 :sprites[/0/] :remote[] :narrator[Soldier] :color[#fff] <p>Aaaaaahh!</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Two soldiers try to drag Wiktor away, but bullets also penetrate their bodies in the next instant.</p>
 
-:se[] /audio/se/ClothingUp.m4a
+:ctrl_shake[2,1,0.1,5] :cg_effect[sfx_drop:AVG_XXS_kick] :se[] /audio/se/ClothingUp.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The soldiers fall next to Wiktor and scream in pain.</p>
 
@@ -123,13 +123,13 @@ extern.preloadResources("[\"/audio/bgm/GF_EV4_Map3.m4a\", \"/audio/se/AVG_Gunfir
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>On the other side, Ramzan is finally in position. He promptly leads his Doll squad in setting up an attack formation to cover their allies.</p>
 
-:sprites[NPC-Wiktor/0/position,shake] :remote[] :narrator[Wiktor  Squad 1 Leader] :color[#fff] <p>Ma'am!</p>
+:sprites[NPC-Wiktor/0/position=0:60,shake=0.1] :remote[] :narrator[Wiktor  Squad 1 Leader] :color[#fff] <p>Ma'am!</p>
 
-:se[] /audio/se/Gunfight.m4a
+:new_shake[Shake] :se[] /audio/se/Gunfight.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Alexander sees a chance to make his way back to Wiktor, but he has only taken two steps before another barrage punches a string of bullet holes next to Wiktor, forcing him to duck behind cover again.</p>
 
-:sprites[NPC-Wiktor/0/position] :remote[] :narrator[Wiktor  Squad 1 Leader] :color[#fff] <p>Help—</p>
+:sprites[NPC-Wiktor/0/position=0:60] :remote[] :narrator[Wiktor  Squad 1 Leader] :color[#fff] <p>Help—</p>
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
@@ -137,7 +137,7 @@ extern.preloadResources("[\"/audio/bgm/GF_EV4_Map3.m4a\", \"/audio/se/AVG_Gunfir
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Bang! The cry for help is cut off abruptly. Wiktor's head hits the ground and stops moving.</p>
 
-:audio[] /audio/bgm/BGM_Truth.m4a
+:new_shake[Shake] :audio[] /audio/bgm/BGM_Truth.m4a
 
 :se[] /audio/se/AVG_Punch_Hit.m4a
 
@@ -145,7 +145,7 @@ extern.preloadResources("[\"/audio/bgm/GF_EV4_Map3.m4a\", \"/audio/se/AVG_Gunfir
 
 :sprites[NPC-Ange/29/] :remote[] :narrator[Anna] :color[#fff] <p>Alexander, stay close!</p>
 
-:sprites[NPC-Alexander/0/position] :remote[] :narrator[Alexander] :color[#fff] <p>...</p>
+:sprites[NPC-Alexander/0/position=0:60] :remote[] :narrator[Alexander] :color[#fff] <p>...</p>
 
 :se[] /audio/se/ClothingUp.m4a
 
@@ -159,11 +159,11 @@ extern.preloadResources("[\"/audio/bgm/GF_EV4_Map3.m4a\", \"/audio/se/AVG_Gunfir
 
 :sprites[NPC-Ange/29/] :remote[] :narrator[Anna] :color[#fff] <p>Copy that!</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2022winter_redarea.png
+:ctrl_shake[2,3,0.1,4] :avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2022winter_redarea.png
 
-:se[] /audio/se/Battlefield.m4a
+:cg_effect[sfx_drop:Gunfight] :se[] /audio/se/Battlefield.m4a
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Outside an abandoned house, Alexander tosses away his rifle since he is now out of ammo.</p>
 
@@ -171,9 +171,9 @@ extern.preloadResources("[\"/audio/bgm/GF_EV4_Map3.m4a\", \"/audio/se/AVG_Gunfir
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>A Doll gives them cover as they retreat eastward.</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/bg-burncity.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/bg-burncity.png
 
 :se[] /audio/se/ClothingUp.m4a
 
@@ -181,17 +181,17 @@ extern.preloadResources("[\"/audio/bgm/GF_EV4_Map3.m4a\", \"/audio/se/AVG_Gunfir
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The remaining three soldiers continue heading east.</p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>... </p>
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...</p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2022winter_town.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2022winter_town.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Outside the temporary rendezvous point near the Red Zone. </p>
 
@@ -203,9 +203,9 @@ extern.preloadResources("[\"/audio/bgm/GF_EV4_Map3.m4a\", \"/audio/se/AVG_Gunfir
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Anna is just about to answer when she suddenly stops in her tracks behind the building.</p>
 
-:sprites[NPC-Alexander/0/position] :remote[] :narrator[Alexander] :color[#fff] <p>...There's a sentry. Not ours.</p>
+:sprites[NPC-Alexander/0/position=0:60] :remote[] :narrator[Alexander] :color[#fff] <p>...There's a sentry. Not ours.</p>
 
-:audio[] /audio/bgm/BGM_Empty.m4a
+:ctrl_shake[2,1,0.1,5] :audio[] /audio/bgm/BGM_Empty.m4a
 
 :se[] /audio/se/AVG_Rifle.m4a
 
@@ -219,7 +219,7 @@ extern.preloadResources("[\"/audio/bgm/GF_EV4_Map3.m4a\", \"/audio/se/AVG_Gunfir
 
 :sprites[NPC-Ange/31/] :remote[] :narrator[Anna] :color[#fff] <p>There was only one gunshot...</p>
 
-:sprites[NPC-Alexander/0/position] :remote[] :narrator[Alexander] :color[#fff] <p>They're the only ones left of 3rd Platoon.</p>
+:sprites[NPC-Alexander/0/position=0:60] :remote[] :narrator[Alexander] :color[#fff] <p>They're the only ones left of 3rd Platoon.</p>
 
 :sprites[NPC-Ange/29/] :remote[] :narrator[Anna] :color[#fff] <p>I know that!</p>
 
@@ -231,7 +231,7 @@ extern.preloadResources("[\"/audio/bgm/GF_EV4_Map3.m4a\", \"/audio/se/AVG_Gunfir
 
 :sprites[NPC-Ange/29/] :remote[] :narrator[Anna] :color[#fff] <p>There may still be a chance.</p>
 
-:sprites[NPC-Alexander/0/position] :remote[] :narrator[Alexander] :color[#fff] <p>Then what are we waiting for?</p>
+:sprites[NPC-Alexander/0/position=0:60] :remote[] :narrator[Alexander] :color[#fff] <p>Then what are we waiting for?</p>
 
 :se[] /audio/se/Stop_AVG_loop.m4a
 
@@ -239,9 +239,9 @@ extern.preloadResources("[\"/audio/bgm/GF_EV4_Map3.m4a\", \"/audio/se/AVG_Gunfir
 
 :sprites[NPC-Pamzan/4/] :remote[] :narrator[Ramzan] :color[#fff] <p>Don't alert them to our presence. We'll make it up as we go.</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/19winter_inbg_2.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/19winter_inbg_2.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Inside the plant.</p>
 
@@ -265,7 +265,7 @@ extern.preloadResources("[\"/audio/bgm/GF_EV4_Map3.m4a\", \"/audio/se/AVG_Gunfir
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>One of the soldiers takes out three syringes from a medkit.</p>
 
-:se[] /audio/se/ClothingUp.m4a
+:new_shake[Shake] :se[] /audio/se/ClothingUp.m4a
 
 :sprites[/0/] :remote[] :narrator[Transport Driver A] :color[#fff] <p><span style="font-size: 1.0em">No, no... Let me go! Urgh...</span></p>
 
@@ -275,7 +275,7 @@ extern.preloadResources("[\"/audio/bgm/GF_EV4_Map3.m4a\", \"/audio/se/AVG_Gunfir
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The needle pierces the skin in the back of the driver's neck, and a light green fluid is injected. The syringe is empty in just a second.</p>
 
-:se[] /audio/se/ClothingUp.m4a
+:ctrl_shake[2,4,0.1,4] :se[] /audio/se/ClothingUp.m4a
 
 :sprites[/0/] :remote[] :narrator[Transport Driver B] :color[#fff] <p><span style="font-size: 1.0em">Squad Leader, save me! Alexander! Platoon Leader! Aaarrgh!!!</span></p>
 
@@ -289,7 +289,7 @@ extern.preloadResources("[\"/audio/bgm/GF_EV4_Map3.m4a\", \"/audio/se/AVG_Gunfir
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The grotesque howl sounds utterly inhuman.</p>
 
-:se[] /audio/se/AVG_flag.m4a
+:ctrl_shake[2,4,0.1,4] :se[] /audio/se/AVG_flag.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The three drivers' skin turns ashen, and their faces quickly become shriveled. They spasm and writhe violently, their upper and lower teeth knocking and gnawing against each other. </p>
 
@@ -299,7 +299,7 @@ extern.preloadResources("[\"/audio/bgm/GF_EV4_Map3.m4a\", \"/audio/se/AVG_Gunfir
 
 :sprites[/0/] :remote[] :narrator[Soldier-in-Charge (?)] :color[#fff] <p>We're out of time. Load them into the car and clear the site.</p>
 
-:se[] /audio/se/AVG_rifle_finalshot_3h.m4a
+:new_shake[Shake] :se[] /audio/se/AVG_rifle_finalshot_3h.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Bang-bang-bang! The soldier-in-charge opens fire, and the other soldiers follow suit.</p>
 
@@ -309,15 +309,15 @@ extern.preloadResources("[\"/audio/bgm/GF_EV4_Map3.m4a\", \"/audio/se/AVG_Gunfir
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Soon, the plant is still and quiet once more.</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>In the back of the plant, Alexander's eyes grow red as he watches what just transpired through a crack in the wall.</p>
 
-:se[] /audio/se/AVG_Punch_Hit.m4a
+:new_shake[Shake] :se[] /audio/se/AVG_Punch_Hit.m4a
 
-:classes[!fade-in] :sprites[NPC-Alexander/0/position] :remote[] :narrator[Alexander] :color[#fff] <p>Черт побери! These devils! Human scum!!!</p>
+:classes[!fade-in] :sprites[NPC-Alexander/0/position=0:60] :remote[] :narrator[Alexander] :color[#fff] <p>Черт побери! These devils! Human scum!!!</p>
 
 :se[] /audio/se/Rope.m4a
 
@@ -341,23 +341,23 @@ extern.preloadResources("[\"/audio/bgm/GF_EV4_Map3.m4a\", \"/audio/se/AVG_Gunfir
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:sprites[NPC-Pamzan/6/shake] :remote[] :narrator[Ramzan] :color[#fff] <p>Get down!</p>
+:sprites[NPC-Pamzan/6/shake=0.1] :remote[] :narrator[Ramzan] :color[#fff] <p>Get down!</p>
 
-:se[] /audio/se/Explode.m4a
+:new_shake[Shake] :se[] /audio/se/Explode.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Boom! Tongues of flames leap up, and the empty plant is instantly blown apart.</p>
 
 :se[] /audio/se/RunStep.m4a
 
-:sprites[NPC-Alexander/0/position,shake] :remote[] :narrator[Alexander] :color[#fff] <p>Watch out!</p>
+:sprites[NPC-Alexander/0/position=0:60,shake=0.1] :remote[] :narrator[Alexander] :color[#fff] <p>Watch out!</p>
 
 :se[] /audio/se/AVG_lifttable.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Anna feels a shove on her back and is sent flying. She rolls on the ground several times before coming to a stop in the mud.</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2022winter_nps.png
+:avg_anim[BlackPoint2,1,0] :cg_effect[common_fx:AVG_hui:1] :background[] :classes[!night] /images/background/2022winter_nps.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>A wave of heat and dust rolls over them, and small chunks of rubble rain down from above. </p>
 
@@ -373,7 +373,7 @@ extern.preloadResources("[\"/audio/bgm/GF_EV4_Map3.m4a\", \"/audio/se/AVG_Gunfir
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The wall has collapsed, completely crushing Alexander's lower body...</p>
 
-:sprites[NPC-Ange/29/shake] :remote[] :narrator[Anna] :color[#fff] <p><span style="font-size: 1.0em">Alexander!!!</span></p>
+:sprites[NPC-Ange/29/shake=0.1] :remote[] :narrator[Anna] :color[#fff] <p><span style="font-size: 1.0em">Alexander!!!</span></p>
 
 :se[] /audio/se/Rope.m4a
 
@@ -397,9 +397,9 @@ extern.preloadResources("[\"/audio/bgm/GF_EV4_Map3.m4a\", \"/audio/se/AVG_Gunfir
 
 :se[] /audio/se/AVG_Punch_Hit.m4a
 
-:sprites[NPC-Ange/29/shake] :remote[] :narrator[Anna] :color[#fff] <p>Go away! </p>
+:sprites[NPC-Ange/29/shake=0.1] :remote[] :narrator[Anna] :color[#fff] <p>Go away! </p>
 
-:sprites[NPC-Ange/29/shake] :remote[] :narrator[Anna] :color[#fff] <p><span style="font-size: 1.0em">Alexander, I'm ordering you to stay alive!!!</span></p>
+:sprites[NPC-Ange/29/shake=0.1] :remote[] :narrator[Anna] :color[#fff] <p><span style="font-size: 1.0em">Alexander, I'm ordering you to stay alive!!!</span></p>
 
 :sprites[NPC-Pamzan/6/] :remote[] :narrator[Ramzan] :color[#fff] <p>Anna, let him speak.</p>
 
@@ -425,7 +425,7 @@ extern.preloadResources("[\"/audio/bgm/GF_EV4_Map3.m4a\", \"/audio/se/AVG_Gunfir
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Teardrops fall on the ground, sinking into the soil dyed red. Anna grabs his shoulders and growls.</p>
 
-:se[] /audio/se/ClothingUp.m4a
+:new_shake[Shake] :se[] /audio/se/ClothingUp.m4a
 
 :sprites[NPC-Ange/32/] :remote[] :narrator[Anna] :color[#fff] <p><span style="font-size: 1.0em">Open your eyes, asshole!! Open them!!!</span></p>
 
@@ -435,17 +435,17 @@ extern.preloadResources("[\"/audio/bgm/GF_EV4_Map3.m4a\", \"/audio/se/AVG_Gunfir
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Ramzan straightens up and honors Alexander with a salute.</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The dust created by the explosion is still drifting in the air like gray snow.</p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2022winter_town.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2022winter_town.png
 
-:audio[] /audio/bgm/BGM_Empty.m4a
+:cg_effect[sfx_drop:bgm:BGM_23S_Expedition_Story] :audio[] /audio/bgm/BGM_Empty.m4a
 
 :se[] /audio/se/ClothingUp.m4a
 
@@ -523,9 +523,9 @@ extern.preloadResources("[\"/audio/bgm/GF_EV4_Map3.m4a\", \"/audio/se/AVG_Gunfir
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Anna does not look back as she brushes past him.</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/bg-wildbattle.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/bg-wildbattle.png
 
 :se[] /audio/se/AVG_wind_grass.m4a
 
@@ -535,9 +535,9 @@ extern.preloadResources("[\"/audio/bgm/GF_EV4_Map3.m4a\", \"/audio/se/AVG_Gunfir
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2019summer_12.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2019summer_12.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
@@ -583,7 +583,7 @@ extern.preloadResources("[\"/audio/bgm/GF_EV4_Map3.m4a\", \"/audio/se/AVG_Gunfir
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Anna growls. She thrusts her elbow backward and whirls around.</p>
 
-:se[] /audio/se/AVG_Punch.m4a
+:new_shake[Shake] :se[] /audio/se/AVG_Punch.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Thunk. Ramzan stumbles back two steps, clutching at his chest.</p>
 
@@ -625,4 +625,4 @@ extern.preloadResources("[\"/audio/bgm/GF_EV4_Map3.m4a\", \"/audio/se/AVG_Gunfir
 
 :sprites[NPC-Pamzan/4/] :remote[] :narrator[Ramzan] :color[#fff] <p>Now pay attention, rookie. Let me give you a proper demonstration of how to infiltrate an enemy camp.</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

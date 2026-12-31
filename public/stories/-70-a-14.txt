@@ -3,13 +3,13 @@ extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": 
 extern.preloadResources("[\"/audio/se/AVG_Punch_Hit.m4a\", \"/audio/se/SAC_2045_LighterOpen.m4a\", \"/audio/se/AVG_footsteps_woodfloor.m4a\", \"/audio/se/AVG_20Winter_Door_Open.m4a\", \"/audio/bgm/BGM_Hume_FourAdventures.m4a\", \"/images/background/black.png\", \"/audio/se/AVG_20Winter_Door_Car_Open.m4a\", \"/audio/se/Select.m4a\", \"/audio/se/AVG_Door_Open_Close.m4a\", \"/audio/se/Heartbeat.m4a\", \"/audio/se/Rope.m4a\", \"/audio/se/AVG_XXS_kick.m4a\", \"/audio/se/AVG_tele_connect.m4a\", \"/audio/se/Alarm.m4a\", \"/audio/bgm/BGM_Hume_ImFutue_Main.m4a\", \"/audio/se/AVG_doorknock_wood.m4a\", \"/audio/bgm/BGM_Empty.m4a\", \"/audio/se/AVG_Creep.m4a\", \"/audio/se/AVG_tele_disconnect.m4a\", \"/images/background/bg_city.png\", \"/audio/se/AVG_Team_Running.m4a\", \"/images/background/2021summer_securitybureau.png\", \"/audio/se/Stop_AVG_loop.m4a\", \"/images/background/bg-wedding.png\", \"/images/background/202407_taskforcedefy_room.png\", \"/audio/se/ClothingUp.m4a\", \"/audio/se/RunStep.m4a\", \"/images/background/202407_bridge_near_a.png\", \"/audio/bgm/BGM_23S_Winter_Night_Bayan_Version.m4a\", \"/audio/bgm/GF_21winter_avg_nightbar.m4a\", \"/audio/bgm/BGM_23S_Winter_Night.m4a\"]")
 ```
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask1,10,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2021summer_securitybureau.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2021summer_securitybureau.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Meeting room, Stasi Headquarters, Frankfurt.</p>
 
@@ -29,7 +29,7 @@ extern.preloadResources("[\"/audio/se/AVG_Punch_Hit.m4a\", \"/audio/se/SAC_2045_
 
 :sprites[NPC-Keven/14/] :remote[] :narrator[J] :color[#fff] <p>I knew I should never have come to Frankfurt...</p>
 
-:sprites[NPC-Keven/14/] :remote[] :narrator[J] :color[#fff] <p></p>
+:cg_delay[0.5] :sprites[NPC-Keven/14/] :remote[] :narrator[J] :color[#fff] <p></p>
 
 :sprites[NPC-Keven/14/] :remote[] :narrator[J] :color[#fff] <p>I am a secret agent. I graduated from my gymnasium in Eberswalde at the top three of my class. I had to pass more than 30 rounds of practical and psychological assessments to get here. </p>
 
@@ -145,7 +145,7 @@ extern.preloadResources("[\"/audio/se/AVG_Punch_Hit.m4a\", \"/audio/se/SAC_2045_
 
 :sprites[NPC-maya/2/] :remote[] :narrator[Q] :color[#fff] <p>And we don't have the directors of a dozen departments having a meeting next door.</p>
 
-:audio[] /audio/bgm/GF_21winter_avg_nightbar.m4a
+:new_shake[Shake] :audio[] /audio/bgm/GF_21winter_avg_nightbar.m4a
 
 :se[] /audio/se/AVG_Punch_Hit.m4a
 
@@ -219,17 +219,17 @@ extern.preloadResources("[\"/audio/se/AVG_Punch_Hit.m4a\", \"/audio/se/SAC_2045_
 
 :sprites[NPC-maya/0/] :remote[] :narrator[Q] :color[#fff] <p>Tsk, it's another new day.</p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.5] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/bg-wedding.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/bg-wedding.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Kaiserdom St. Bartholomaeus, Frankfurt District, Frankfurt.</p>
 
@@ -265,7 +265,7 @@ extern.preloadResources("[\"/audio/se/AVG_Punch_Hit.m4a\", \"/audio/se/SAC_2045_
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The priest leads the woman into the confessional.</p>
 
-:sprites[NPC-AK12Mod/0/stealth] :remote[] :narrator[AK-12] :color[#fff] <p></p>
+:cg_delay[0.6] :sprites[NPC-AK12Mod/0/stealth] :remote[] :narrator[AK-12] :color[#fff] <p></p>
 
 :se[] /audio/se/ClothingUp.m4a
 
@@ -273,9 +273,9 @@ extern.preloadResources("[\"/audio/se/AVG_Punch_Hit.m4a\", \"/audio/se/SAC_2045_
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Perhaps it's because she isn't pressed for time, or maybe she's intrigued by the expression on the traveler's face.</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.4] :avg_anim[BlackPoint2,1,0] :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[Priest] :color[#fff] <p>When did you last confess?</p>
 
@@ -335,9 +335,9 @@ extern.preloadResources("[\"/audio/se/AVG_Punch_Hit.m4a\", \"/audio/se/SAC_2045_
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Out of a sudden sense of piety, she lights a candle.</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.7] :avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/202407_bridge_near_a.png
+:avg_anim[BlackMask2,1,0] :cg_effect[common_fx:AVG_xiaxue:1] :background[] :classes[!night] /images/background/202407_bridge_near_a.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
@@ -361,13 +361,13 @@ extern.preloadResources("[\"/audio/se/AVG_Punch_Hit.m4a\", \"/audio/se/SAC_2045_
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The last time she got to admire the snow so leisurely was probably the Halloween that seemed so very long ago...</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.7] :avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/202407_taskforcedefy_room.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/202407_taskforcedefy_room.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[fade-in memories !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.6] :classes[fade-in memories !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :audio[] /audio/bgm/BGM_23S_Winter_Night.m4a
 
@@ -379,15 +379,15 @@ extern.preloadResources("[\"/audio/se/AVG_Punch_Hit.m4a\", \"/audio/se/SAC_2045_
 
 :sprites[RPK16/4/] :remote[] :narrator[RPK-16] :color[#fff] <p>Morning, 94.</p>
 
-:sprites[AN94/4/position] :remote[] :narrator[AN-94] :color[#fff] <p>...</p>
+:sprites[AN94/4/position=0:60] :remote[] :narrator[AN-94] :color[#fff] <p>...</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>An odious smiling face came into view. AN-94 did her best to ignore the Doll, but she haunted her like a ghost and would not leave her alone.</p>
 
-:sprites[AN94/4/position] :remote[] :narrator[AN-94] :color[#fff] <p>...Good morning.</p>
+:sprites[AN94/4/position=0:60] :remote[] :narrator[AN-94] :color[#fff] <p>...Good morning.</p>
 
 :sprites[RPK16/5/] :remote[] :narrator[RPK-16] :color[#fff] <p>It's such a fascinating occasion today, so why are you still working?</p>
 
-:sprites[AN94/0/position] :remote[] :narrator[AN-94] :color[#fff] <p>...</p>
+:sprites[AN94/0/position=0:60] :remote[] :narrator[AN-94] :color[#fff] <p>...</p>
 
 :sprites[RPK16/0/] :remote[] :narrator[RPK-16] :color[#fff] <p>Halloween is a festival dedicated to the spirits of the dead. </p>
 
@@ -407,11 +407,11 @@ extern.preloadResources("[\"/audio/se/AVG_Punch_Hit.m4a\", \"/audio/se/SAC_2045_
 
 :sprites[AK15/5/] :remote[] :narrator[AK-15] :color[#fff] <p>Not a clue.</p>
 
-:sprites[AK12/0/position] :remote[] :narrator[AK-12] :color[#fff] <p>...Are you really so bored?</p>
+:sprites[AK12/0/position=0:70] :remote[] :narrator[AK-12] :color[#fff] <p>...Are you really so bored?</p>
 
 :sprites[RPK16/4/] :remote[] :narrator[RPK-16] :color[#fff] <p>I am, so to alleviate my boredom, why don't we play a game of "Find the Ghost"?</p>
 
-:sprites[AK12/0/position] :remote[] :narrator[AK-12] :color[#fff] <p>No thanks.</p>
+:sprites[AK12/0/position=0:70] :remote[] :narrator[AK-12] :color[#fff] <p>No thanks.</p>
 
 :sprites[RPK16/0/] :remote[] :narrator[RPK-16] :color[#fff] <p>Shaw has prepared new accessories for you... The list is with me~</p>
 
@@ -427,7 +427,7 @@ extern.preloadResources("[\"/audio/se/AVG_Punch_Hit.m4a\", \"/audio/se/SAC_2045_
 
 :sprites[RPK16/5/] :remote[] :narrator[RPK-16] :color[#fff] <p>We have to find this "ghost".</p>
 
-:sprites[AK12/0/position] :remote[] :narrator[AK-12] :color[#fff] <p>How do we do that?</p>
+:sprites[AK12/0/position=0:70] :remote[] :narrator[AK-12] :color[#fff] <p>How do we do that?</p>
 
 :sprites[RPK16/5/] :remote[] :narrator[RPK-16] :color[#fff] <p>We will each receive a word. When it is your turn, give a specific description of the word without actually stating the word. </p>
 
@@ -441,7 +441,7 @@ extern.preloadResources("[\"/audio/se/AVG_Punch_Hit.m4a\", \"/audio/se/SAC_2045_
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Dolls checked their comms and found that they had each been sent a word.</p>
 
-:sprites[AK12/0/position] :remote[] :narrator[AK-12] :color[#fff] <p>Where did the words come from? Did you choose them?</p>
+:sprites[AK12/0/position=0:70] :remote[] :narrator[AK-12] :color[#fff] <p>Where did the words come from? Did you choose them?</p>
 
 :sprites[RPK16/4/] :remote[] :narrator[RPK-16] :color[#fff] <p>I don't know what they are either. They're just two random words found within 15's neural cloud. </p>
 
@@ -453,13 +453,13 @@ extern.preloadResources("[\"/audio/se/AVG_Punch_Hit.m4a\", \"/audio/se/SAC_2045_
 
 :sprites[RPK16/6/] :remote[] :narrator[RPK-16] :color[#fff] <p>Let's start with you, 94.</p>
 
-:sprites[AN94/0/position] :remote[] :narrator[AN-94] :color[#fff] <p>Me?</p>
+:sprites[AN94/0/position=0:60] :remote[] :narrator[AN-94] :color[#fff] <p>Me?</p>
 
 :se[] /audio/se/ClothingUp.m4a
 
-:sprites[AN94/0/position] :remote[] :narrator[AN-94] :color[#fff] <p>Hm... </p>
+:sprites[AN94/0/position=0:60] :remote[] :narrator[AN-94] :color[#fff] <p>Hm... </p>
 
-:sprites[AN94/0/position] :remote[] :narrator[AN-94] :color[#fff] <p>This is a human.</p>
+:sprites[AN94/0/position=0:60] :remote[] :narrator[AN-94] :color[#fff] <p>This is a human.</p>
 
 :sprites[RPK16/4/] :remote[] :narrator[RPK-16] :color[#fff] <p>15?</p>
 
@@ -473,7 +473,7 @@ extern.preloadResources("[\"/audio/se/AVG_Punch_Hit.m4a\", \"/audio/se/SAC_2045_
 
 :sprites[RPK16/6/] :remote[] :narrator[RPK-16] :color[#fff] <p>Your turn, 12.</p>
 
-:sprites[AK12/3/position] :remote[] :narrator[AK-12] :color[#fff] <p>If she dies, I will avenge her.</p>
+:sprites[AK12/3/position=0:70] :remote[] :narrator[AK-12] :color[#fff] <p>If she dies, I will avenge her.</p>
 
 :sprites[RPK16/5/] :remote[] :narrator[RPK-16] :color[#fff] <p>Huh... </p>
 
@@ -487,7 +487,7 @@ extern.preloadResources("[\"/audio/se/AVG_Punch_Hit.m4a\", \"/audio/se/SAC_2045_
 
 :sprites[RPK16/4/] :remote[] :narrator[RPK-16] :color[#fff] <p>If she dies, I'll live on for her.</p>
 
-:sprites[AK12/0/position] :remote[] :narrator[AK-12] :color[#fff] <p>...</p>
+:sprites[AK12/0/position=0:70] :remote[] :narrator[AK-12] :color[#fff] <p>...</p>
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
@@ -501,11 +501,11 @@ extern.preloadResources("[\"/audio/se/AVG_Punch_Hit.m4a\", \"/audio/se/SAC_2045_
 
 :se[] /audio/se/Select.m4a
 
-:sprites[AK12/0/position] :remote[] :narrator[AK-12] :color[#fff] <p>Off we go.</p>
+:sprites[AK12/0/position=0:70] :remote[] :narrator[AK-12] :color[#fff] <p>Off we go.</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :se[] /audio/se/AVG_Team_Running.m4a
 
@@ -513,9 +513,9 @@ extern.preloadResources("[\"/audio/se/AVG_Punch_Hit.m4a\", \"/audio/se/SAC_2045_
 
 :classes[fade-in !memories !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>And the unfinished game was never mentioned again.</p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/202407_bridge_near_a.png
+:avg_anim[BlackMask2,1,0] :cg_effect[common_fx:AVG_xiaxue:2] :background[] :classes[!night] /images/background/202407_bridge_near_a.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...</p>
 
@@ -581,11 +581,11 @@ extern.preloadResources("[\"/audio/se/AVG_Punch_Hit.m4a\", \"/audio/se/SAC_2045_
 
 :sprites[AR18/3/通讯框] :remote[AR18/3] :narrator[AR-18] :color[#fff] <p><span style="color: #00CCFF">...Then I will give my life to fulfill my duty.</span></p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.6] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.7] :avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/bg_city.png
+:avg_anim[BlackMask2,1,0] :cg_effect[common_fx:AVG_xiaxue:3] :background[] :classes[!night] /images/background/bg_city.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
@@ -617,7 +617,7 @@ extern.preloadResources("[\"/audio/se/AVG_Punch_Hit.m4a\", \"/audio/se/SAC_2045_
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The snow on the ground has not completely melted away, and the little girl barely runs a few steps before she slips on the half-thawed ice.</p>
 
-:se[] /audio/se/AVG_XXS_kick.m4a
+:new_shake[Shake] :se[] /audio/se/AVG_XXS_kick.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Smack!</p>
 
@@ -657,10 +657,10 @@ extern.preloadResources("[\"/audio/se/AVG_Punch_Hit.m4a\", \"/audio/se/SAC_2045_
 
 :se[] /audio/se/Heartbeat.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[3] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :sprites[NPC_Embla_RPK/0/] :remote[] :narrator[Embla] :color[#fff] <p>Listen, the sound of snowfall is like a heartbeat.</p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.5] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

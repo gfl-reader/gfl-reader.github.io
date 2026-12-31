@@ -3,11 +3,11 @@ extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": 
 extern.preloadResources("[\"/audio/bgm/BGM_Brain.m4a\", \"/audio/se/Explode.m4a\", \"/audio/se/Battlefield.m4a\", \"/audio/bgm/BGM_Truth.m4a\", \"/images/background/bg-interrogationroom.png\", \"/images/background/black.png\", \"/audio/bgm/BGM_Empty.m4a\", \"/images/background/bg-temporarybase.png\"]")
 ```
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask1,10,0] :background[] :classes[!night] /images/background/black.png
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/bg-temporarybase.png
+:avg_anim[BlackMask2,1,0] :cg_effect[spark-start,0] :background[] :classes[!night] /images/background/bg-temporarybase.png
 
 :audio[] /audio/bgm/BGM_Brain.m4a
 
@@ -21,17 +21,17 @@ extern.preloadResources("[\"/audio/bgm/BGM_Brain.m4a\", \"/audio/se/Explode.m4a\
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>HK416抬起头……</p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[visual:flicker:0:5:0:1] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:se[] /audio/se/Explode.m4a
+:avg_anim[Shake,1,0] :cg_effect[sfx_drop:Gunfight] :se[] /audio/se/Explode.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>轰——！</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last;visual:flicker:0:5:0:1] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[Shake,1,0] :background[] :classes[!night] /images/background/black.png
 
-:se[] /audio/se/Battlefield.m4a
+:cg_effect[sfx_drop:Explode] :se[] /audio/se/Battlefield.m4a
 
 :classes[!blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>来不及抱有任何期待，她看到的……是运输机在空中被攻入基地的敌人击中，爆炸，而后坠落。</p>
 
@@ -39,9 +39,9 @@ extern.preloadResources("[\"/audio/bgm/BGM_Brain.m4a\", \"/audio/se/Explode.m4a\
 
 :classes[!blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>希望破灭了，连同所有生机一起被摧毁……</p>
 
-:classes[fade-in blank !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……</p>
+:avg_anim[BlackMask2,1,0;BlackMask1,1,0] :cg_effect[spark-stop,0;box-gone-last] :classes[fade-in blank !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……</p>
 
-:background[] :classes[!night] /images/background/bg-interrogationroom.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/bg-interrogationroom.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
@@ -51,7 +51,7 @@ extern.preloadResources("[\"/audio/bgm/BGM_Brain.m4a\", \"/audio/se/Explode.m4a\
 
 :classes[!fade-in] :sprites[Nyto/0/] :remote[] :narrator[涅托] :color[#fff] <p>我无法理解，指挥官，在这种情况下，你还有心情开这种玩笑。</p>
 
-:sprites[Nyto/0/] :remote[] :narrator[] :color[#fff] <p>……砰！</p>
+:avg_anim[Shake,1,0] :cg_effect[visual:flicker:0:5:0:1] :sprites[Nyto/0/] :remote[] :narrator[] :color[#fff] <p>……砰！</p>
 
 :sprites[Nyto/0/] :remote[] :narrator[涅托] :color[#fff] <p>这种多少次都无法骗到我们的低劣玩笑。</p>
 
@@ -75,4 +75,4 @@ extern.preloadResources("[\"/audio/bgm/BGM_Brain.m4a\", \"/audio/se/Explode.m4a\
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>或者说，再可信一点点就好。</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

@@ -3,13 +3,13 @@ extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": 
 extern.preloadResources("[\"/audio/bgm/m_avg_labyrinth.m4a\", \"/audio/bgm/GF_21summer_avg_Demon.m4a\", \"/audio/bgm/BGM_Empty.m4a\", \"/images/background/2022winter_bedroom.png\", \"/audio/bgm/BGM_Room.m4a\", \"/images/background/black.png\", \"/images/background/2022winter_bridge.png\", \"/audio/se/AVG_BaseDoor_Open.m4a\", \"/images/background/fullwhite.png\", \"/audio/se/AVG_Rain_Heavy.m4a\", \"/images/background/2022winter_family_1.png\", \"/audio/bgm/GF_EV6_SF_pt1.m4a\", \"/images/background/2022winter_chesskingteam.png\", \"/audio/se/AVG_20Winter_Drink_Tea.m4a\", \"/images/background/2022saros_spotlight.png\", \"/audio/se/Explode.m4a\", \"/audio/se/Stop_AVG_loop.m4a\", \"/audio/bgm/GF_MAP10_BGM.m4a\"]")
 ```
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask1,10,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2022winter_bedroom.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2022winter_bedroom.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
@@ -35,11 +35,11 @@ extern.preloadResources("[\"/audio/bgm/m_avg_labyrinth.m4a\", \"/audio/bgm/GF_21
 
 `branch = 0`
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Click the magnifying glass to perform sensitive site exploitation.</p>
+:cg_effect[hide-dialogue;tips:Click%20the%20magnifying%20glass%20to%20perform%20Sensitive%20Intel%20Extraction] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Click the magnifying glass to perform sensitive site exploitation.</p>
 
-`branch == 0 or branch == 1` :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] `branch == 0 or branch == 1` :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/m_avg_labyrinth.m4a
 
@@ -49,9 +49,9 @@ extern.preloadResources("[\"/audio/bgm/m_avg_labyrinth.m4a\", \"/audio/bgm/GF_21
 
 `branch == 0 or branch == 1` :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The notes are not labeled, but from their age and the handwriting, they seem to be records of a very old experiment.</p>
 
-`branch == 0 or branch == 1` :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] `branch == 0 or branch == 1` :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2022winter_chesskingteam.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2022winter_chesskingteam.png
 
 `branch == 0 or branch == 1` :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...</p>
 
@@ -83,15 +83,15 @@ extern.preloadResources("[\"/audio/bgm/m_avg_labyrinth.m4a\", \"/audio/bgm/GF_21
 
 `branch == 0 or branch == 1` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The woman somewhat resembles Nemhran, while the young girl's face has been scorched black and is unrecognizable.</p>
 
-`branch == 0 or branch == 1` :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] `branch == 0 or branch == 1` :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2022winter_bedroom.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2022winter_bedroom.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
 `branch == 0 or branch == 1` :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/fullwhite.png
+:cg_effect[video:NoiseVideo:overlay:1] :background[] :classes[!night] /images/background/fullwhite.png
 
 :se[] /audio/se/AVG_Rain_Heavy.m4a
 
@@ -101,7 +101,7 @@ extern.preloadResources("[\"/audio/bgm/m_avg_labyrinth.m4a\", \"/audio/bgm/GF_21
 
 :se[] /audio/se/Stop_AVG_loop.m4a
 
-`branch == 0 or branch == 2` :classes[memories] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...Pzzzt.</p>
+:cg_effect[visual:white-out:0:1:1] `branch == 0 or branch == 2` :classes[memories] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...Pzzzt.</p>
 
 :audio[] /audio/bgm/GF_21summer_avg_Demon.m4a
 
@@ -141,29 +141,29 @@ extern.preloadResources("[\"/audio/bgm/m_avg_labyrinth.m4a\", \"/audio/bgm/GF_21
 
 `branch == 0 or branch == 2` :sprites[/0/] :remote[] :narrator[Nemhran] :color[#fff] <p>Understood, Father.</p>
 
-:background[] :classes[!night] /images/background/fullwhite.png
+:cg_effect[video:NoiseVideo:overlay:1] :background[] :classes[!night] /images/background/fullwhite.png
 
 :se[] /audio/se/AVG_Rain_Heavy.m4a
 
 `branch == 0 or branch == 2` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2022winter_family_1.png
+:cg_effect[visual:white-out:0:1:1] :background[] :classes[!night] /images/background/2022winter_family_1.png
 
 :se[] /audio/se/Stop_AVG_loop.m4a
 
 `branch == 0 or branch == 2` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...Pzzzt.</p>
 
-:audio[] /audio/bgm/BGM_Empty.m4a
+:avg_anim[BlackMask1,1,0] :audio[] /audio/bgm/BGM_Empty.m4a
 
-`branch == 0 or branch == 2` :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] `branch == 0 or branch == 2` :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2022winter_bedroom.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2022winter_bedroom.png
 
 `branch == 0 or branch == 2` :classes[fade-in !memories !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-`branch == 0 or branch == 3` :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] `branch == 0 or branch == 3` :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2022saros_spotlight.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2022saros_spotlight.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
@@ -189,9 +189,9 @@ extern.preloadResources("[\"/audio/bgm/m_avg_labyrinth.m4a\", \"/audio/bgm/GF_21
 
 `branch == 0 or branch == 3` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...</p>
 
-`branch == 0 or branch == 3` :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] `branch == 0 or branch == 3` :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2022winter_bedroom.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2022winter_bedroom.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
@@ -199,11 +199,11 @@ extern.preloadResources("[\"/audio/bgm/m_avg_labyrinth.m4a\", \"/audio/bgm/GF_21
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...</p>
 
-:audio[] /audio/bgm/GF_EV6_SF_pt1.m4a
+:ctrl_shake[2,1,0.1,8] :cg_effect[spark-start,0] :audio[] /audio/bgm/GF_EV6_SF_pt1.m4a
 
 :se[] /audio/se/Explode.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Kaboom!!!</p>
+:cg_effect[visual:white-out:0:1:1] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Kaboom!!!</p>
 
 :sprites[BossJustice/0/] :remote[] :narrator[Judge] :color[#fff] <p>What?!</p>
 
@@ -219,9 +219,9 @@ extern.preloadResources("[\"/audio/bgm/m_avg_labyrinth.m4a\", \"/audio/bgm/GF_21
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The explosion brings down the walls and the ceiling, and after several more blasts, the room is reduced to rubble.</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The chaos lasts for half a minute before everything slowly dies down.</p>
+:avg_anim[BlackMask2,1,0] :cg_effect[spark-stop,0] :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The chaos lasts for half a minute before everything slowly dies down.</p>
 
 :classes[!fade-in] :sprites[BossJustice/0/] :remote[] :narrator[Judge] :color[#fff] <p>Status report.</p>
 
@@ -229,9 +229,9 @@ extern.preloadResources("[\"/audio/bgm/m_avg_labyrinth.m4a\", \"/audio/bgm/GF_21
 
 :sprites[BOSS-6/0/] :remote[] :narrator[Destroyer] :color[#fff] <p>Look over there! There's a passage over there!</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2022winter_bridge.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/2022winter_bridge.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
@@ -249,4 +249,4 @@ extern.preloadResources("[\"/audio/bgm/m_avg_labyrinth.m4a\", \"/audio/bgm/GF_21
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Hopefully her core is still functional.</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...</p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...</p>

@@ -3,13 +3,13 @@ extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": 
 extern.preloadResources("[\"/images/background/bg-corridor.png\", \"/audio/bgm/BGM_Brain.m4a\", \"/audio/se/Stop_AVG_loop.m4a\", \"/audio/se/AVG_The_Division_Machine_Gun_Tower_Shooting.m4a\", \"/audio/se/AVG_20Winter_Door_Open.m4a\", \"/audio/se/Rope.m4a\", \"/audio/se/AVG_Cut_Watermelon.m4a\", \"/audio/se/AVG_Door_Hit.m4a\", \"/audio/bgm/GF_21winter_battle_3.m4a\", \"/audio/se/AVG_gun_silencer.m4a\", \"/images/background/2021white_safehouse.png\", \"/audio/se/ClothingUp.m4a\", \"/audio/se/AVG_weapon_reload.m4a\", \"/audio/se/AVG_Punch_Hit.m4a\", \"/audio/se/AVG_footsteps_woodfloor.m4a\", \"/audio/se/AVG_Team_Running.m4a\", \"/audio/se/AVG_20Winter_Burnfire_Loop.m4a\", \"/images/background/black.png\", \"/audio/bgm/GF_21winter_avg_nightbar.m4a\", \"/images/background/2021white_bar.png\", \"/audio/se/Select.m4a\", \"/audio/bgm/BGM_Empty.m4a\", \"/images/background/bg-slum.png\"]")
 ```
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask1,10,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2021white_safehouse.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2021white_safehouse.png
 
 :audio[] /audio/bgm/BGM_Brain.m4a
 
@@ -51,17 +51,17 @@ extern.preloadResources("[\"/images/background/bg-corridor.png\", \"/audio/bgm/B
 
 :sprites[NPC_girill/2/] :remote[] :narrator[格列布] :color[#fff] <p><span style="font-size: 1.0em">出发！</span></p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……</p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/bg-slum.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/bg-slum.png
 
 :audio[] /audio/bgm/GF_21winter_avg_nightbar.m4a
 
@@ -71,7 +71,7 @@ extern.preloadResources("[\"/images/background/bg-corridor.png\", \"/audio/bgm/B
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>这是他们迷醉的天堂，却也是格列布如今的狩猎场。</p>
 
-:se[] /audio/se/AVG_footsteps_woodfloor.m4a
+:cg_effect[sfx_drop:AVG_footsteps_cave] :se[] /audio/se/AVG_footsteps_woodfloor.m4a
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>清晨时分，两名黑衣行人漫步至“卢比扬卡”酒吧门口，忽然停下脚步。</p>
 
@@ -79,21 +79,21 @@ extern.preloadResources("[\"/images/background/bg-corridor.png\", \"/audio/bgm/B
 
 :sprites[/0/] :remote[] :narrator[警卫] :color[#fff] <p>请出示一下——</p>
 
-:audio[] /audio/bgm/BGM_Empty.m4a
+:ctrl_shake[2,1,0.1,6] :audio[] /audio/bgm/BGM_Empty.m4a
 
-:se[] /audio/se/AVG_gun_silencer.m4a
+:cg_effect[sfx_drop:AVG_Bullet_Drop] :se[] /audio/se/AVG_gun_silencer.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>砰！</p>
 
-:audio[] /audio/bgm/GF_21winter_battle_3.m4a
+:ctrl_shake[2,1,0.1,6] :audio[] /audio/bgm/GF_21winter_battle_3.m4a
 
-:se[] /audio/se/AVG_gun_silencer.m4a
+:cg_effect[sfx_drop:AVG_Bullet_Drop] :se[] /audio/se/AVG_gun_silencer.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>砰！</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>话音未落，两名警卫便被黑衣人精准地击毙。</p>
 
-:background[] :classes[!night] /images/background/2021white_bar.png
+:new_shake[Shake] :background[] :classes[!night] /images/background/2021white_bar.png
 
 :se[] /audio/se/AVG_Door_Hit.m4a
 
@@ -107,9 +107,9 @@ extern.preloadResources("[\"/images/background/bg-corridor.png\", \"/audio/bgm/B
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>像是事先预演过一般，黑衣人毫不犹豫地朝吧台方向倾泻火力……</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2021white_bar.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/2021white_bar.png
 
 :se[] /audio/se/AVG_Team_Running.m4a
 
@@ -123,19 +123,19 @@ extern.preloadResources("[\"/images/background/bg-corridor.png\", \"/audio/bgm/B
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>格列布狞笑着拍了拍瓦列里娅的肩膀，旋即跨过地板上残破的水晶吊灯，踩过沾满血污的金色圣像画，端着枪朝扶梯走去……</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>“卢比扬卡”酒吧，二楼某包间。</p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :background[] :classes[night] /images/background/bg-corridor.png
 
 :classes[!blank night] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>昏暗跳跃的烛光下，一位政要枕着手臂倒在沙发上。从嘴角的微笑可以看出，宿醉的他似乎还沉浸在温暖惬意的美梦中。</p>
 
-:se[] /audio/se/AVG_Punch_Hit.m4a
+:new_shake[Shake] :se[] /audio/se/AVG_Punch_Hit.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>“咚”的一声，巨大的力量将他踹向地板，半秃的后脑勺结结实实地撞在了地上。</p>
 
@@ -161,7 +161,7 @@ extern.preloadResources("[\"/images/background/bg-corridor.png\", \"/audio/bgm/B
 
 :sprites[NPC_girill/2/] :remote[] :narrator[格列布] :color[#fff] <p>愿您好梦。</p>
 
-:se[] /audio/se/AVG_gun_silencer.m4a
+:ctrl_shake[2,0.5,0.1,8] :cg_effect[sfx_drop:AVG_Bullet_Drop] :se[] /audio/se/AVG_gun_silencer.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>砰！</p>
 
@@ -181,9 +181,9 @@ extern.preloadResources("[\"/images/background/bg-corridor.png\", \"/audio/bgm/B
 
 :classes[!night] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>一记银光在黑暗中闪过，戒指从手指上轻盈地落下。在木地板上滚了两圈后，它终于一动不动地停在了格列布的脚边。</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2021white_bar.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2021white_bar.png
 
 :se[] /audio/se/AVG_footsteps_woodfloor.m4a
 
@@ -193,9 +193,9 @@ extern.preloadResources("[\"/images/background/bg-corridor.png\", \"/audio/bgm/B
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>瓦列里娅朝格列布投来询问的目光，格列布则得意地笑了笑。</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/bg-slum.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/bg-slum.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>遥远的街区外，警笛声隐约响起。</p>
 
@@ -205,10 +205,10 @@ extern.preloadResources("[\"/images/background/bg-corridor.png\", \"/audio/bgm/B
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>在吞云吐雾中，他最后打量了“卢比扬卡”酒吧一眼，如丢垃圾一般将手中的烟头丢进了破碎的玻璃门内</p>
 
-:se[] /audio/se/AVG_20Winter_Burnfire_Loop.m4a
+:cg_effect[spark-start,0;sfx_drop:AVG_The_Division_Flash_Bomb_Explosion] :new_shake[Shake] :se[] /audio/se/AVG_20Winter_Burnfire_Loop.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>嘭——</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>在熊熊燃烧的炽热烈焰中，黑色面包车驶离了街区，再也不曾回头……</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

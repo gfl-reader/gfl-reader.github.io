@@ -3,13 +3,13 @@ extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": 
 extern.preloadResources("[\"/audio/bgm/GF_EV4_Boss1.m4a\", \"/audio/se/Explode.m4a\", \"/audio/se/Rope.m4a\", \"/images/background/2020white-2.png\", \"/audio/se/AVG_Door_Hit.m4a\", \"/audio/se/ClothingUp.m4a\", \"/audio/bgm/GF_EV6_90w_pt3.m4a\", \"/audio/se/AVG_tele_disconnect.m4a\", \"/audio/se/AVG_The_Division_Flash_Bomb.m4a\", \"/audio/se/AVG_tele_connect.m4a\", \"/audio/se/AVG_Punch_Hit.m4a\", \"/audio/se/AVG_Door_Open_Close.m4a\", \"/images/background/2021white_r&a.png\", \"/images/background/black.png\", \"/audio/se/AVG_rifle_finalshot_h.m4a\", \"/audio/se/AVG_Combat_Hits.m4a\", \"/audio/bgm/BGM_Empty.m4a\", \"/images/background/2021white_r&a_door.png\", \"/audio/se/AVG_whitenoise.m4a\", \"/audio/bgm/BGM_Room.m4a\"]")
 ```
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask1,10,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Room.m4a
 
@@ -77,7 +77,7 @@ extern.preloadResources("[\"/audio/bgm/GF_EV4_Boss1.m4a\", \"/audio/se/Explode.m
 
 :sprites[NPC-Light/1/通讯框] :remote[NPC-Light/1] :narrator[莱特] :color[#fff] <p><span style="color: #00CCFF">安洁小姐！请快点撤出来！立刻！</span></p>
 
-:se[] /audio/se/AVG_whitenoise.m4a
+:cg_effect[sfx_drop:Gunfight] :se[] /audio/se/AVG_whitenoise.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>呯呯——！</p>
 
@@ -93,7 +93,7 @@ extern.preloadResources("[\"/audio/bgm/GF_EV4_Boss1.m4a\", \"/audio/se/Explode.m
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>吱呀……</p>
 
-:se[] /audio/se/ClothingUp.m4a
+:cg_effect[sfx_drop:AVG_weapon_reload] :se[] /audio/se/ClothingUp.m4a
 
 :sprites[NPC-Ange/0/] :remote[] :narrator[安洁] :color[#fff] <p>！</p>
 
@@ -101,9 +101,9 @@ extern.preloadResources("[\"/audio/bgm/GF_EV4_Boss1.m4a\", \"/audio/se/Explode.m
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>但看清来人之后，她松了口气。</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2021white_r&a.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2021white_r&a.png
 
 :se[] /audio/se/ClothingUp.m4a
 
@@ -213,9 +213,9 @@ extern.preloadResources("[\"/audio/bgm/GF_EV4_Boss1.m4a\", \"/audio/se/Explode.m
 
 :sprites[NPC-Ange/0/|RPK16/5/] :remote[] :narrator[RPK16] :color[#fff] <p>……他们可以把我放进一具肉体里，就算现在不能，迟早也能。</p>
 
-:sprites[NPC-Ange/3/shake] :remote[] :narrator[安洁] :color[#fff] <p>帕拉蒂斯……是你！</p>
+:sprites[NPC-Ange/3/shake=0.1] :remote[] :narrator[安洁] :color[#fff] <p>帕拉蒂斯……是你！</p>
 
-:sprites[NPC-Ange/3/shake] :remote[] :narrator[安洁] :color[#fff] <p>从一开始，潜伏在我身边的卧底——是你！？</p>
+:sprites[NPC-Ange/3/shake=0.1] :remote[] :narrator[安洁] :color[#fff] <p>从一开始，潜伏在我身边的卧底——是你！？</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>安洁的瞳孔因震惊而一阵收缩。</p>
 
@@ -237,7 +237,7 @@ extern.preloadResources("[\"/audio/bgm/GF_EV4_Boss1.m4a\", \"/audio/se/Explode.m
 
 :sprites[NPC-Ange/0/] :remote[] :narrator[安洁] :color[#fff] <p>去你妈的！</p>
 
-:se[] /audio/se/Explode.m4a
+:new_shake[Shake] :se[] /audio/se/Explode.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>轰！</p>
 
@@ -273,7 +273,7 @@ extern.preloadResources("[\"/audio/bgm/GF_EV4_Boss1.m4a\", \"/audio/se/Explode.m
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>爆炸的烟尘还未消散，铁拳破空而出，RPK本能地出手格挡，转用柔技卸掉了力道，反手将手枪抵在来人的腰腹上。</p>
 
-:se[] /audio/se/AVG_Punch_Hit.m4a
+:new_shake[Shake] :se[] /audio/se/AVG_Punch_Hit.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>嘭！</p>
 
@@ -295,7 +295,7 @@ extern.preloadResources("[\"/audio/bgm/GF_EV4_Boss1.m4a\", \"/audio/se/Explode.m
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>不知何时挂在了AK15腰间的战术手雷碰撞着发出了清脆的响声，在AK15注意到它们的时候——</p>
 
-:se[] /audio/se/Explode.m4a
+:new_shake[Shake] :se[] /audio/se/Explode.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>轰！！</p>
 
@@ -335,4 +335,4 @@ extern.preloadResources("[\"/audio/bgm/GF_EV4_Boss1.m4a\", \"/audio/se/Explode.m
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

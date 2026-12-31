@@ -3,11 +3,11 @@ extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": 
 extern.preloadResources("[\"/images/background/bg-ruinedcity.png\", \"/images/background/white.png\", \"/audio/bgm/bossbattle_loop.m4a\", \"/images/background/black.png\", \"/audio/bgm/BGM_Empty.m4a\", \"/audio/bgm/BGM_Sneak.m4a\", \"/audio/se/Gunfight.m4a\", \"/images/background/17xh-404room.png\"]")
 ```
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask1,10,0] :background[] :classes[!night] /images/background/black.png
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/17xh-404room.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/17xh-404room.png
 
 :audio[] /audio/bgm/BGM_Sneak.m4a
 
@@ -91,11 +91,11 @@ extern.preloadResources("[\"/images/background/bg-ruinedcity.png\", \"/images/ba
 
 :sprites[HK416/0/] :remote[HK416/0] :narrator[HK416] :color[#fff] <p><span style="color: #00CCFF">这次是不行了，我已经背不动你了。</span></p>
 
-:audio[] /audio/bgm/BGM_Empty.m4a
+:avg_anim[BlackMask1,1,0] :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……通讯结束。</p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……通讯结束。</p>
 
-:background[] :classes[!night] /images/background/bg-ruinedcity.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/bg-ruinedcity.png
 
 :audio[] /audio/bgm/bossbattle_loop.m4a
 
@@ -171,13 +171,13 @@ extern.preloadResources("[\"/images/background/bg-ruinedcity.png\", \"/images/ba
 
   `branch = 3`
 
-`branch == 0 or branch == 1` :classes[blank] :sprites[HK416/0/] :remote[] :narrator[HK416] :color[#fff] <p>请再快一点，敌人一旦发现我们已经没几个可用的人形，撤离点就完蛋了！</p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] `branch == 0 or branch == 1` :classes[blank] :sprites[HK416/0/] :remote[] :narrator[HK416] :color[#fff] <p>请再快一点，敌人一旦发现我们已经没几个可用的人形，撤离点就完蛋了！</p>
 
-`branch == 0 or branch == 2` :classes[blank] :sprites[HK416/0/] :remote[] :narrator[HK416] :color[#fff] <p>不管是什么，希望你的准备真的有用！</p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] `branch == 0 or branch == 2` :classes[blank] :sprites[HK416/0/] :remote[] :narrator[HK416] :color[#fff] <p>不管是什么，希望你的准备真的有用！</p>
 
-`branch == 0 or branch == 3` :classes[blank] :sprites[HK416/0/] :remote[] :narrator[HK416] :color[#fff] <p>我可不希望这是我被干掉前听到的最后一个命令！</p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] `branch == 0 or branch == 3` :classes[blank] :sprites[HK416/0/] :remote[] :narrator[HK416] :color[#fff] <p>我可不希望这是我被干掉前听到的最后一个命令！</p>
 
-:background[] :classes[!night] /images/background/white.png
+:avg_anim[BlackPoint2,1,0;BlackPoint1,1,0] :background[] :classes[!night] /images/background/white.png
 
 :classes[fade-in blank !blank] :sprites[HK416/0/通讯框] :remote[HK416/0] :narrator[HK416] :color[#fff] <p><span style="color: #00CCFF">总之，我们会听从你的，拖住进攻的敌人……确保支援单位到达！</span></p>
 
@@ -187,10 +187,10 @@ extern.preloadResources("[\"/images/background/bg-ruinedcity.png\", \"/images/ba
 
 :classes[fade-in blank !blank] :sprites[HK416/0/通讯框] :remote[HK416/0] :narrator[HK416] :color[#fff] <p><span style="color: #00CCFF">……算了，我会专注在任务上的。</span></p>
 
-:classes[fade-in blank !blank] :sprites[HK416/0/通讯框] :remote[HK416/0] :narrator[HK416] :color[#fff] <p><span style="color: #00CCFF">时间紧迫，重复一遍任务，我们必须在限时内巩固好防线，确保支援单位抵达基地！</span></p>
+:cg_effect[box-gone-last] :classes[fade-in blank !blank] :sprites[HK416/0/通讯框] :remote[HK416/0] :narrator[HK416] :color[#fff] <p><span style="color: #00CCFF">时间紧迫，重复一遍任务，我们必须在限时内巩固好防线，确保支援单位抵达基地！</span></p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p><span style="color: #fff775">完成该战役的不同任务目标可进入不同路线，当完成任务目标后，这周目将无法进入其他未通过的路线，只有通过回溯才可以重新选择。</span></p>
+:cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p><span style="color: #fff775">完成该战役的不同任务目标可进入不同路线，当完成任务目标后，这周目将无法进入其他未通过的路线，只有通过回溯才可以重新选择。</span></p>
 
-:background[] :classes[!night] /images/background/white.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/white.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

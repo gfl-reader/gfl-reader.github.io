@@ -3,27 +3,27 @@ extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": 
 extern.preloadResources("[\"/images/background/black.png\", \"/audio/bgm/BGM_Empty.m4a\", \"/audio/bgm/BGM_TK_loading.m4a\", \"/audio/se/AVG_footsteps_cave.m4a\", \"/images/background/2022winter_blackcity.png\", \"/audio/se/Stop_AVG_loop.m4a\", \"/audio/se/ClothingUp.m4a\", \"/audio/se/AVG_XXS_kick.m4a\", \"/audio/se/AVG_weapon_reload.m4a\", \"/images/background/2021white_safehouse.png\", \"/audio/se/Select.m4a\", \"/audio/se/AVG_Door_Open_Close.m4a\", \"/images/background/主界面背景.png\", \"/audio/bgm/GF_EV9_Intermission.m4a\", \"/audio/se/AVG_Team_Running.m4a\", \"/audio/se/Gunfight.m4a\", \"/audio/se/AVG_pistol_finalshot_n.m4a\", \"/audio/se/AVG_Cloak_Whoosh.m4a\", \"/audio/se/Explode.m4a\", \"/audio/se/AVG_Zipper.m4a\", \"/audio/se/AVG_rifle_finalshot_n.m4a\", \"/audio/se/AVG_2022Saros_Gunpast.m4a\", \"/audio/se/RunStep.m4a\", \"/audio/se/Rope.m4a\", \"/images/background/bg-wildbattle.png\", \"/audio/se/AVG_Amb_Rain_0.m4a\", \"/audio/bgm/BGM_Sneak.m4a\", \"/audio/se/AVG_Creep.m4a\", \"/images/background/bg-slum.png\", \"/audio/se/AVG_20Winter_Door_Open.m4a\", \"/images/background/202408_room.png\", \"/audio/bgm/GF_MAP10_BGM.m4a\", \"/audio/se/AVG_20Winter_Door_Close.m4a\", \"/audio/se/AVG_File_Put.m4a\", \"/audio/bgm/GF_22W_BGM_4.m4a\", \"/audio/se/AVG_Punch_Hit.m4a\", \"/images/background/fullwhite.png\", \"/audio/se/AVG_The_Division_Flash_Bomb_Explosion.m4a\", \"/audio/se/AVG_Tinnitus.m4a\", \"/audio/se/AVG_Door_Hit.m4a\", \"/images/background/202407_taskforcedefy_room.png\", \"/audio/se/AVG_Button_Click.m4a\", \"/audio/bgm/GF_EV4_Map2.m4a\", \"/audio/se/AVG_splash_water.m4a\", \"/audio/se/AVG_Fire_Bonfire.m4a\", \"/audio/se/AVG_2022Saros_SCARL3.m4a\", \"/audio/bgm/BGM_TK_face.m4a\", \"/audio/se/AVG_footsteps_woodfloor.m4a\"]")
 ```
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask1,10,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_TK_loading.m4a
 
 :se[] /audio/se/AVG_footsteps_cave.m4a
 
-:classes[!blank fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Dark Zone, Kamona.</p>
+:cg_delay[0.3] :cg_effect[narrator-mode] :classes[!blank fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Dark Zone, Kamona.</p>
 
-:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>It is a world with countless rules, yet ruled by none.</p>
+:cg_effect[narrator-mode] :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>It is a world with countless rules, yet ruled by none.</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.5] :avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2022winter_blackcity.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2022winter_blackcity.png
 
-:classes[!blank fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.5] :classes[!blank fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :se[] /audio/se/Stop_AVG_loop.m4a
 
@@ -43,7 +43,7 @@ extern.preloadResources("[\"/images/background/black.png\", \"/audio/bgm/BGM_Emp
 
 :sprites[/0/] :remote[] :narrator[Woman] :color[#fff] <p>Thank goodness! Please... you have to help me! Please save my son!</p>
 
-:se[] /audio/se/AVG_XXS_kick.m4a
+:new_shake[Shake] :se[] /audio/se/AVG_XXS_kick.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The woman drops to her knees and lunges to throw her arms around the Commander's leg.</p>
 
@@ -57,7 +57,7 @@ extern.preloadResources("[\"/images/background/black.png\", \"/audio/bgm/BGM_Emp
 
 :sprites[/0/] :remote[] :narrator[Woman] :color[#fff] <p>I'm sorry. I heard special operatives take all kinds of requests in the Dark Zone.</p>
 
-:sprites[/0/] :remote[] :narrator[Woman] :color[#fff] <p>I just want you to save my child. His name is Tony...</p>
+:cg_delay[0.5] :sprites[/0/] :remote[] :narrator[Woman] :color[#fff] <p>I just want you to save my child. His name is Tony...</p>
 
 :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Heard from where?</p>
 
@@ -75,15 +75,15 @@ extern.preloadResources("[\"/images/background/black.png\", \"/audio/bgm/BGM_Emp
 
 :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Talk. Maybe I can help.</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :classes[!blank fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[night] /images/background/2021white_safehouse.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[night] /images/background/2021white_safehouse.png
 
 :classes[!blank night fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Late at night. At a makeshift camp in the eastern Dark Zone.</p>
 
@@ -105,17 +105,17 @@ extern.preloadResources("[\"/images/background/black.png\", \"/audio/bgm/BGM_Emp
 
 :sprites[/0/] :remote[] :narrator[Gangster] :color[#fff] <p>Go check it out.</p>
 
-:se[] /audio/se/AVG_Door_Open_Close.m4a
+:avg_anim[BlackPoint1,1,0] :se[] /audio/se/AVG_Door_Open_Close.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :classes[!blank !night fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[night] /images/background/主界面背景.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[night] /images/background/主界面背景.png
 
 :audio[] /audio/bgm/GF_EV9_Intermission.m4a
 
@@ -133,7 +133,7 @@ extern.preloadResources("[\"/images/background/black.png\", \"/audio/bgm/BGM_Emp
 
 :se[] /audio/se/ClothingUp.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Beams of light converge at once. The two fleeing figures are caught in full view.</p>
+:cg_effect[visual:white-out:0:1:1] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Beams of light converge at once. The two fleeing figures are caught in full view.</p>
 
 :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Down!</p>
 
@@ -141,7 +141,7 @@ extern.preloadResources("[\"/images/background/black.png\", \"/audio/bgm/BGM_Emp
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:se[] /audio/se/Gunfight.m4a
+:new_shake[Shake] :se[] /audio/se/Gunfight.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Commander yanks the boy beside them to the ground as a burst of bullets rips overhead.</p>
 
@@ -163,7 +163,7 @@ extern.preloadResources("[\"/images/background/black.png\", \"/audio/bgm/BGM_Emp
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>No answer. The Commander gestures for silence, then edges to the right, using the haystack as cover. Suddenly—</p>
 
-:se[] /audio/se/AVG_pistol_finalshot_n.m4a
+:new_shake[Shake] :se[] /audio/se/AVG_pistol_finalshot_n.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Bang!</p>
 
@@ -171,11 +171,11 @@ extern.preloadResources("[\"/images/background/black.png\", \"/audio/bgm/BGM_Emp
 
 :sprites[/0/] :remote[] :narrator[Gangster] :color[#fff] <p>F*ck! Over there!</p>
 
-:se[] /audio/se/AVG_pistol_finalshot_n.m4a
+:new_shake[Shake] :se[] /audio/se/AVG_pistol_finalshot_n.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Bang!</p>
 
-:se[] /audio/se/AVG_Cloak_Whoosh.m4a
+:ctrl_shake[2,3,0,3] :cg_effect[sfx_drop:Gunfight] :se[] /audio/se/AVG_Cloak_Whoosh.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Commander drops two of them in quick succession, then dives and rolls behind a nearby truck as bullets throw sparks into the night.</p>
 
@@ -185,13 +185,13 @@ extern.preloadResources("[\"/images/background/black.png\", \"/audio/bgm/BGM_Emp
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Their position is completely exposed. Two gangsters are closing in from either side. The Commander is out of options.</p>
 
-:se[] /audio/se/Explode.m4a
+:new_shake[Shake] :se[] /audio/se/Explode.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>BOOM!</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:classes[!blank fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Smoke from the explosion clears to reveal the boy's stunned face. His right arm is still frozen mid-throw.</p>
+:avg_anim[BlackMask2,1,0] :classes[!blank fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Smoke from the explosion clears to reveal the boy's stunned face. His right arm is still frozen mid-throw.</p>
 
 :classes[!fade-in] :sprites[NPC-Tony_AB/0/] :remote[] :narrator[Tony] :color[#fff] <p>It... it worked?!</p>
 
@@ -199,17 +199,17 @@ extern.preloadResources("[\"/images/background/black.png\", \"/audio/bgm/BGM_Emp
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The commander steps out from behind the truck, still holding an unused smoke grenade. They kick one of the fallen gangsters, checking for signs of life. Nothing. They wave at the boy.</p>
 
-:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Where'd you get that grenade? Not bad, kid.</p>
+:cg_delay[0.3] :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Where'd you get that grenade? Not bad, kid.</p>
 
 :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Come on, search the bodies. Let's see what we can use.</p>
 
-:audio[] /audio/bgm/BGM_Empty.m4a
+:avg_anim[BlackPoint1,1,0] :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:se[] /audio/se/AVG_Zipper.m4a
+:avg_anim[BlackPoint2,1,0] :se[] /audio/se/AVG_Zipper.m4a
 
-:classes[!blank fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.5] :classes[!blank fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :se[] /audio/se/ClothingUp.m4a
 
@@ -217,7 +217,7 @@ extern.preloadResources("[\"/images/background/black.png\", \"/audio/bgm/BGM_Emp
 
 :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Here. Catch.</p>
 
-:se[] /audio/se/AVG_rifle_finalshot_n.m4a
+:new_shake[Shake] :cg_effect[sfx_drop:AVG_Bullte_Ricochet] :se[] /audio/se/AVG_rifle_finalshot_n.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Clang.</p>
 
@@ -233,7 +233,7 @@ extern.preloadResources("[\"/images/background/black.png\", \"/audio/bgm/BGM_Emp
 
 :sprites[NPC-Tony_AB/0/] :remote[] :narrator[Tony] :color[#fff] <p>Hurry—</p>
 
-:se[] /audio/se/Explode.m4a
+:new_shake[Shake] :se[] /audio/se/Explode.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>A second explosion drowns out his cry.</p>
 
@@ -261,17 +261,17 @@ extern.preloadResources("[\"/images/background/black.png\", \"/audio/bgm/BGM_Emp
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Seeing the Commander's face, the boy sighs in relief and tosses away the rock sheepishly. It clatters under the truck.</p>
 
-:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Let's move. Grab the pack and stay sharp. Bullets could come at you anytime.</p>
+:cg_delay[0.5] :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Let's move. Grab the pack and stay sharp. Bullets could come at you anytime.</p>
 
-:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Always remember—this is the Dark Zone.</p>
+:cg_delay[0.5] :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Always remember—this is the Dark Zone.</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[night] /images/background/bg-wildbattle.png
+:avg_anim[BlackMask2,1,0] :cg_effect[common_fx:CJ_rain:1] :background[] :classes[night] /images/background/bg-wildbattle.png
 
 :se[] /audio/se/AVG_Amb_Rain_0.m4a
 
-:classes[!blank night fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.7] :classes[!blank night fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :audio[] /audio/bgm/BGM_Sneak.m4a
 
@@ -283,7 +283,7 @@ extern.preloadResources("[\"/images/background/black.png\", \"/audio/bgm/BGM_Emp
 
 :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Didn't expect them to be this tough... This job will probably lose me money.</p>
 
-:se[] /audio/se/ClothingUp.m4a
+:cg_effect[sfx_drop:AVG_Zipper] :se[] /audio/se/ClothingUp.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The boy hands over his own backpack.</p>
 
@@ -319,19 +319,19 @@ extern.preloadResources("[\"/images/background/black.png\", \"/audio/bgm/BGM_Emp
 
 :sprites[NPC-Tony_AB/0/同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>Nothing. Get some sleep. I'll keep watch.</p>
 
-:sprites[NPC-Tony_AB/0/同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>We'll get you home when the sun comes up.</p>
+:cg_delay[0.5] :sprites[NPC-Tony_AB/0/同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>We'll get you home when the sun comes up.</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :classes[!blank !night fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/bg-slum.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/bg-slum.png
 
-:classes[!blank fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.5] :classes[!blank fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
@@ -345,11 +345,11 @@ extern.preloadResources("[\"/images/background/black.png\", \"/audio/bgm/BGM_Emp
 
 :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Wait—</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/202408_room.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/202408_room.png
 
-:classes[!blank fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.5] :classes[!blank fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>A harsh red stains the moldy floor. Inside the room, a middle-aged man and woman lie lifeless in a pool of blood.</p>
 
@@ -359,7 +359,7 @@ extern.preloadResources("[\"/images/background/black.png\", \"/audio/bgm/BGM_Emp
 
 :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Back off!</p>
 
-:se[] /audio/se/RunStep.m4a
+:new_shake[Shake] :se[] /audio/se/RunStep.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Deaf to the world around him, Tony breaks free of the Commander's hand and rushes inside.</p>
 
@@ -377,19 +377,19 @@ extern.preloadResources("[\"/images/background/black.png\", \"/audio/bgm/BGM_Emp
 
 :sprites[/0/] :remote[] :narrator[Gangster] :color[#fff] <p>Leave?</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:new_shake[Shake] :avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :se[] /audio/se/AVG_20Winter_Door_Close.m4a
 
 :classes[!blank fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The door slams shut behind them.</p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/202408_room.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/202408_room.png
 
-:classes[!blank fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>A group of gangsters emerge from the adjoining room, surrounding them.</p>
+:cg_delay[0.5] :classes[!blank fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>A group of gangsters emerge from the adjoining room, surrounding them.</p>
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[Gangster] :color[#fff] <p>Got the guts to scam me out of my money? You're bold, alright.</p>
 
@@ -429,7 +429,7 @@ extern.preloadResources("[\"/images/background/black.png\", \"/audio/bgm/BGM_Emp
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:se[] /audio/se/Rope.m4a
+:cg_effect[sfx_drop:ClothingUp] :se[] /audio/se/Rope.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Commander slowly crouches down and slips off their backpack.</p>
 
@@ -439,7 +439,7 @@ extern.preloadResources("[\"/images/background/black.png\", \"/audio/bgm/BGM_Emp
 
 :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p><span style="font-size: 1.0em">Tony!</span></p>
 
-:audio[] /audio/bgm/GF_22W_BGM_4.m4a
+:new_shake[Shake] :audio[] /audio/bgm/GF_22W_BGM_4.m4a
 
 :se[] /audio/se/AVG_Cloak_Whoosh.m4a
 
@@ -447,7 +447,7 @@ extern.preloadResources("[\"/images/background/black.png\", \"/audio/bgm/BGM_Emp
 
 :sprites[/0/] :remote[] :narrator[Gangster] :color[#fff] <p><span style="font-size: 1.0em">Son of a—! Pull him off me!</span></p>
 
-:se[] /audio/se/AVG_Punch_Hit.m4a
+:new_shake[Shake] :se[] /audio/se/AVG_Punch_Hit.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Not wanting to kill the boy, the leader raises his gunstock to strike.</p>
 
@@ -461,13 +461,13 @@ extern.preloadResources("[\"/images/background/black.png\", \"/audio/bgm/BGM_Emp
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last;visual:white-in:0:1:1] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/202408_room.png
+:ctrl_shake[2,50000,0,2] :background[] :classes[!night] /images/background/202408_room.png
 
 :se[] /audio/se/AVG_Tinnitus.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>SQUEEEEEE—</p>
+:cg_effect[visual:white-out:0:1:1] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>SQUEEEEEE—</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>A piercing sound fills the room.</p>
 
@@ -475,23 +475,23 @@ extern.preloadResources("[\"/images/background/black.png\", \"/audio/bgm/BGM_Emp
 
 :se[] /audio/se/RunStep.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.5] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:se[] /audio/se/AVG_Door_Hit.m4a
+:new_shake[Shake] :se[] /audio/se/AVG_Door_Hit.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Hauling the stunned boy, the Commander shoves the guard aside and barrels through the door.</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
-
-:classes[!blank fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
-
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
-
-:background[] :classes[!night] /images/background/bg-slum.png
+:ctrl_shake[2,1,0,1] :avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :classes[!blank fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/bg-slum.png
+
+:cg_delay[0.5] :classes[!blank fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :se[] /audio/se/RunStep.m4a
 
@@ -499,7 +499,7 @@ extern.preloadResources("[\"/images/background/black.png\", \"/audio/bgm/BGM_Emp
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>After staggering for a bit, Tony slowly regains some orientation despite the lingering effects of the stun grenade. He plants his feet and scans the streets.</p>
 
-:sprites[NPC-Tony_AB/0/] :remote[] :narrator[Tony] :color[#fff] <p></p>
+:cg_delay[0.5] :sprites[NPC-Tony_AB/0/] :remote[] :narrator[Tony] :color[#fff] <p></p>
 
 :sprites[NPC-Tony_AB/0/] :remote[] :narrator[Tony] :color[#fff] <p>...Yeah.</p>
 
@@ -509,7 +509,7 @@ extern.preloadResources("[\"/images/background/black.png\", \"/audio/bgm/BGM_Emp
 
 :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>No time. I'll draw them off—GO!</p>
 
-:se[] /audio/se/AVG_XXS_kick.m4a
+:new_shake[Shake] :se[] /audio/se/AVG_XXS_kick.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>With a firm shove, the Commander sends the boy running. They wait a moment until they see the gangsters coming after them in the distance.</p>
 
@@ -519,17 +519,17 @@ extern.preloadResources("[\"/images/background/black.png\", \"/audio/bgm/BGM_Emp
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Commander turns and sprints the other way.</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :classes[!blank fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[night] /images/background/202407_taskforcedefy_room.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[night] /images/background/202407_taskforcedefy_room.png
 
-:classes[!blank night fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.5] :classes[!blank night fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
@@ -547,7 +547,7 @@ extern.preloadResources("[\"/images/background/black.png\", \"/audio/bgm/BGM_Emp
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Commander steps in and carefully shuts the door.</p>
 
-:se[] /audio/se/AVG_Button_Click.m4a
+:new_shake[Shake] :se[] /audio/se/AVG_Button_Click.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Click.</p>
 
@@ -577,7 +577,7 @@ extern.preloadResources("[\"/images/background/black.png\", \"/audio/bgm/BGM_Emp
 
 :sprites[NPC-Tony_AB/1/shake] :remote[] :narrator[Tony] :color[#fff] <p>Let me out! Let me out!</p>
 
-:se[] /audio/se/AVG_Door_Hit.m4a
+:new_shake[Shake] :se[] /audio/se/AVG_Door_Hit.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Tony pounds the door. The Commander has already moved aside.</p>
 
@@ -585,21 +585,21 @@ extern.preloadResources("[\"/images/background/black.png\", \"/audio/bgm/BGM_Emp
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Shuk—the sound of a match being struck.</p>
 
-:se[] /audio/se/AVG_Fire_Bonfire.m4a
+:cg_effect[common_fx:CJ_fire:2] :se[] /audio/se/AVG_Fire_Bonfire.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Flames rise.</p>
+:cg_effect[visual:white-out:0:1:1] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Flames rise.</p>
 
 :sprites[NPC-Tony_AB/1/] :remote[] :narrator[Tony] :color[#fff] <p>Dammit!</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :classes[!blank !night fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[night] /images/background/202407_taskforcedefy_room.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[night] /images/background/202407_taskforcedefy_room.png
 
 :se[] /audio/se/RunStep.m4a
 
@@ -611,13 +611,13 @@ extern.preloadResources("[\"/images/background/black.png\", \"/audio/bgm/BGM_Emp
 
 :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Save your energy. They're just waiting for us to break the door down. Cover your mouth, wait until they let their guard down—</p>
 
-:se[] /audio/se/Gunfight.m4a
+:new_shake[Shake] :se[] /audio/se/Gunfight.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Before they can finish, gunfire erupts outside.</p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.5] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:se[] /audio/se/AVG_Door_Hit.m4a
+:new_shake[Shake] :se[] /audio/se/AVG_Door_Hit.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Bang! The door bursts open.</p>
 
@@ -625,9 +625,9 @@ extern.preloadResources("[\"/images/background/black.png\", \"/audio/bgm/BGM_Emp
 
 :sprites[AK12/0/] :remote[] :narrator[???] :color[#fff] <p>Focus fire!</p>
 
-:se[] /audio/se/AVG_2022Saros_SCARL3.m4a
+:new_shake[Shake] :se[] /audio/se/AVG_2022Saros_SCARL3.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.7] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :sprites[/0/] :remote[] :narrator[Gangster] :color[#fff] <p>Bunch of busybodies...</p>
 
@@ -637,11 +637,11 @@ extern.preloadResources("[\"/images/background/black.png\", \"/audio/bgm/BGM_Emp
 
 :se[] /audio/se/AVG_rifle_finalshot_n.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.2] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :se[] /audio/se/AVG_rifle_finalshot_n.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.5] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :se[] /audio/se/AVG_rifle_finalshot_n.m4a
 
@@ -651,21 +651,21 @@ extern.preloadResources("[\"/images/background/black.png\", \"/audio/bgm/BGM_Emp
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>She tosses them a UMP9 and joins the fray. Not bothering to check on Tony, who is still huddling in the corner, the Commander follows suit.</p>
 
-:se[] /audio/se/Gunfight.m4a
+:new_shake[Shake] :se[] /audio/se/Gunfight.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.7] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
 :classes[!blank !night fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[night] /images/background/202407_taskforcedefy_room.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[night] /images/background/202407_taskforcedefy_room.png
 
 :audio[] /audio/bgm/BGM_TK_face.m4a
 
@@ -719,7 +719,7 @@ extern.preloadResources("[\"/images/background/black.png\", \"/audio/bgm/BGM_Emp
 
 :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>The Dark Zone's like that, isn't it?</p>
 
-:se[] /audio/se/Rope.m4a
+:cg_effect[sfx_drop:ClothingUp] :se[] /audio/se/Rope.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Commander shrugs. Erwin, who has been silent until now, suddenly plucks Tony off the floor by the collar.</p>
 
@@ -739,7 +739,7 @@ extern.preloadResources("[\"/images/background/black.png\", \"/audio/bgm/BGM_Emp
 
 :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Betrayal, exploitation... might get him killed someday. Or maybe that's how you survive here in the Dark Zone.</p>
 
-:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>I'm in no place to be his judge.</p>
+:cg_delay[0.5] :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>I'm in no place to be his judge.</p>
 
 :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>You can go.</p>
 
@@ -799,19 +799,19 @@ extern.preloadResources("[\"/images/background/black.png\", \"/audio/bgm/BGM_Emp
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>With a wry chuckle, the Commander glances at their watch.</p>
 
-:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Still plenty to do tonight...</p>
+:cg_delay[0.5] :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Still plenty to do tonight...</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :classes[!blank !night fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/bg-slum.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/bg-slum.png
 
-:classes[!blank fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The next day.</p>
+:cg_delay[0.5] :classes[!blank fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The next day.</p>
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[Town Resident] :color[#fff] <p>Did you hear? Someone hit the Sewer Rats's villa by the river—tore the place apart! Serves 'em right!</p>
 
@@ -831,6 +831,6 @@ extern.preloadResources("[\"/images/background/black.png\", \"/audio/bgm/BGM_Emp
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>They adjust the gold pendant around their neck, tucking it deeper into their collar, and smiles wanly as they walk toward the crowd.</p>
 
-:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Excuse me, how do I get to Marulos?</p>
+:cg_delay[0.5] :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Excuse me, how do I get to Marulos?</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

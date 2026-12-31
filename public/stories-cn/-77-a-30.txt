@@ -3,13 +3,13 @@ extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": 
 extern.preloadResources("[\"/audio/se/AVG_Cloak_Whoosh.m4a\", \"/images/background/2022saros_seasurface_b.png\", \"/images/background/202509_factory.png\", \"/audio/se/AVG_20Winter_Knife_Whoosh.m4a\", \"/images/background/202407_computerlab.png\", \"/audio/se/ClothingUp.m4a\", \"/audio/se/AVG_fall_into_water.m4a\", \"/audio/se/AVG_weapon_reload.m4a\", \"/audio/se/AVG_Punch_Hit.m4a\", \"/audio/bgm/GF_22W_SFX_chant.m4a\", \"/audio/se/RunStep.m4a\", \"/audio/se/AVG_Team_Running.m4a\", \"/images/background/black.png\", \"/audio/bgm/GF_22W_BGM_3.m4a\", \"/audio/se/AVG_Sword_Scope.m4a\", \"/audio/se/Select.m4a\", \"/audio/se/AVG_Bubble.m4a\", \"/audio/bgm/BGM_Empty.m4a\", \"/audio/bgm/GF_EV6_90w_pt1.m4a\", \"/images/background/2021white_factory_old.png\"]")
 ```
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask1,10,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[night] /images/background/202407_computerlab.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[night] /images/background/202407_computerlab.png
 
 :audio[] /audio/bgm/GF_EV6_90w_pt1.m4a
 
@@ -21,19 +21,19 @@ extern.preloadResources("[\"/audio/se/AVG_Cloak_Whoosh.m4a\", \"/images/backgrou
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>指挥官与M16告别，朝着基地的更深处前进。</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :se[] /audio/se/AVG_Team_Running.m4a
 
 :classes[fade-in !blank !night] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[night] /images/background/202509_factory.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[night] /images/background/202509_factory.png
 
-:classes[fade-in !blank night] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.5] :classes[fade-in !blank night] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :classes[!fade-in] :sprites[AN94MOD/0/] :remote[] :narrator[AN-94] :color[#fff] <p>这里好像是存放实验器材的房间。</p>
 
@@ -47,19 +47,19 @@ extern.preloadResources("[\"/audio/se/AVG_Cloak_Whoosh.m4a\", \"/images/backgrou
 
 :sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>……</p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>指挥官的目光凝固在那如同湖水一般澄澈的幽蓝色的培养液上。</p>
+:cg_delay[0.5] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>指挥官的目光凝固在那如同湖水一般澄澈的幽蓝色的培养液上。</p>
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.6] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :background[] :classes[!night] /images/background/2021white_factory_old.png
 
 :audio[] /audio/bgm/GF_22W_SFX_chant.m4a
 
-:se[] /audio/se/AVG_fall_into_water.m4a
+:cg_effect[sfx_drop:AVG_Pause] :se[] /audio/se/AVG_fall_into_water.m4a
 
-:classes[!night] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>他的眼前突然闪过一片模糊的幻觉，数不清的苍白手臂突然从水中伸了出来，猛烈地拍打着玻璃内壁。</p>
+:cg_effect[visual:white-out:0:1:1] :classes[!night] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>他的眼前突然闪过一片模糊的幻觉，数不清的苍白手臂突然从水中伸了出来，猛烈地拍打着玻璃内壁。</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>那是曾在影像中见过的“死海”内的帕拉蒂斯基地的景象——无数的白骨堆积在培养液的底部，化作了威廉野心的养分。</p>
 
@@ -67,29 +67,29 @@ extern.preloadResources("[\"/audio/se/AVG_Cloak_Whoosh.m4a\", \"/images/backgrou
 
 :se[] /audio/se/AVG_Bubble.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>成百上千的异构体们在巨大的培养池中挣扎着求生，他们每一个人都在最后化为了一滴水。</p>
+:cg_delay[0.5] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>成百上千的异构体们在巨大的培养池中挣扎着求生，他们每一个人都在最后化为了一滴水。</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2022saros_seasurface_b.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2022saros_seasurface_b.png
 
-:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.5] :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :se[] /audio/se/AVG_Bubble.m4a
 
-:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>水滴最终汇聚在一起，最终构成了那片深不见底的“识底之湖”。</p>
+:cg_delay[0.7] :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>水滴最终汇聚在一起，最终构成了那片深不见底的“识底之湖”。</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
-
-:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
-
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
-
-:background[] :classes[!night] /images/background/202509_factory.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/202509_factory.png
+
+:cg_delay[0.5] :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :se[] /audio/se/ClothingUp.m4a
 
@@ -119,17 +119,17 @@ extern.preloadResources("[\"/audio/se/AVG_Cloak_Whoosh.m4a\", \"/images/backgrou
 
 :se[] /audio/se/AVG_Sword_Scope.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>嗡——</p>
+:cg_effect[visual:white-out:0:1:1] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>嗡——</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>指挥官的视线中闪过一道白光。</p>
 
-:se[] /audio/se/AVG_20Winter_Knife_Whoosh.m4a
+:new_shake[Shake] :se[] /audio/se/AVG_20Winter_Knife_Whoosh.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>他刚想确认那是什么，熟悉的嗡鸣声便已撕裂了空气——</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:audio[] /audio/bgm/GF_22W_BGM_3.m4a
+:avg_anim[BlackPoint2,1,0] :audio[] /audio/bgm/GF_22W_BGM_3.m4a
 
 :se[] /audio/se/AVG_Cloak_Whoosh.m4a
 
@@ -143,7 +143,7 @@ extern.preloadResources("[\"/audio/se/AVG_Cloak_Whoosh.m4a\", \"/images/backgrou
 
 :sprites[AK15MOD/6/shake] :remote[] :narrator[AK-15] :color[#fff] <p>——！</p>
 
-:se[] /audio/se/AVG_Punch_Hit.m4a
+:new_shake[Shake] :se[] /audio/se/AVG_Punch_Hit.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>而下个瞬间，AK-15像炮弹一样撞了过来，把即将克服干扰的缇强行推开。</p>
 
@@ -171,7 +171,7 @@ extern.preloadResources("[\"/audio/se/AVG_Cloak_Whoosh.m4a\", \"/images/backgrou
 
 :sprites[AK15MOD/0/shake] :remote[] :narrator[AK-15] :color[#fff] <p>……！</p>
 
-:se[] /audio/se/AVG_Cloak_Whoosh.m4a
+:new_shake[Shake] :se[] /audio/se/AVG_Cloak_Whoosh.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>AK-15的动作迅猛而凌厉，爆发力绝对算是顶尖。</p>
 
@@ -183,9 +183,9 @@ extern.preloadResources("[\"/audio/se/AVG_Cloak_Whoosh.m4a\", \"/images/backgrou
 
 :sprites[NPC-grig/0/] :remote[] :narrator[缇] :color[#fff] <p>……</p>
 
-:se[] /audio/se/AVG_20Winter_Knife_Whoosh.m4a
+:new_shake[Shake] :se[] /audio/se/AVG_20Winter_Knife_Whoosh.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.3] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :se[] /audio/se/AVG_20Winter_Knife_Whoosh.m4a
 
@@ -193,7 +193,7 @@ extern.preloadResources("[\"/audio/se/AVG_Cloak_Whoosh.m4a\", \"/images/backgrou
 
 :se[] /audio/se/RunStep.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.3] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :se[] /audio/se/AVG_Cloak_Whoosh.m4a
 
@@ -249,7 +249,7 @@ extern.preloadResources("[\"/audio/se/AVG_Cloak_Whoosh.m4a\", \"/images/backgrou
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>缇没有动，只是目光始终看着指挥官的背影。</p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>她没有阻拦。</p>
+:cg_delay[0.5] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>她没有阻拦。</p>
 
 :sprites[NPC-grig/1/] :remote[] :narrator[缇] :color[#fff] <p>……</p>
 
@@ -259,10 +259,10 @@ extern.preloadResources("[\"/audio/se/AVG_Cloak_Whoosh.m4a\", \"/images/backgrou
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>在场的人都听清了她的话。</p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>AN-94在一瞬间想要说点什么，但最终还是没有开口。</p>
+:cg_delay[0.5] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>AN-94在一瞬间想要说点什么，但最终还是没有开口。</p>
 
 :se[] /audio/se/AVG_weapon_reload.m4a
 
 :sprites[AN94MOD/4/] :remote[] :narrator[AN-94] :color[#fff] <p>……来吧。</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

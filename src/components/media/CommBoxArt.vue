@@ -68,13 +68,26 @@ const props = defineProps<{
 }>();
 
 const slot = computed<CommBoxSlot>(() => props.commSlot ?? 'M');
-const src = computed(() => (props.sprite.image.classList.contains('failed')
-  ? '' : props.sprite.image.src));
+/**
+ * The sprite whose normalization geometry and texture are on screen. Holding
+ * the previous sprite until the incoming image has loaded prevents the old
+ * portrait from being drawn under the incoming expression's scale/offset/
+ * rotation for a frame (which visibly nudged comm portraits on swaps).
+ */
+const presentedSprite = ref(props.sprite);
+const src = computed(() => (presentedSprite.value.image.classList.contains('failed')
+  ? '' : presentedSprite.value.image.src));
 
 const portrait = computed(() => {
-  const { naturalWidth, naturalHeight } = props.sprite.image;
-  const prefab = resolvePortraitPrefab(props.sprite.image.src, props.sprite.scale);
-  const scale = effectivePortraitScale(props.sprite.image.src, props.sprite.scale);
+  const { naturalWidth, naturalHeight } = presentedSprite.value.image;
+  const prefab = resolvePortraitPrefab(
+    presentedSprite.value.image.src,
+    presentedSprite.value.scale,
+  );
+  const scale = effectivePortraitScale(
+    presentedSprite.value.image.src,
+    presentedSprite.value.scale,
+  );
   const width = PORTRAIT_UNITS * props.unit * scale;
   const aspect = naturalWidth > 0 && naturalHeight > 0
     ? naturalHeight / naturalWidth : 1;
@@ -445,8 +458,8 @@ function initGl(canvas: HTMLCanvasElement): GlTexture | null {
     loaded: { portrait: false, line: false, scan: false },
     canvas,
     uniforms,
-    sourceWidth: props.sprite.image.naturalWidth || PORTRAIT_UNITS,
-    sourceHeight: props.sprite.image.naturalHeight || PORTRAIT_UNITS,
+    sourceWidth: presentedSprite.value.image.naturalWidth || PORTRAIT_UNITS,
+    sourceHeight: presentedSprite.value.image.naturalHeight || PORTRAIT_UNITS,
   };
 }
 
@@ -513,44 +526,86 @@ function triggerGlitch() {
   };
 }
 
-function loadTexture(state: GlTexture) {
+/**
+ * Load the incoming portrait before committing its normalization geometry.
+ * `state` is null on the <img> fallback path, where the same preload keeps the
+ * old src (and old CSS box) visible until the new image is decoded.
+ */
+function loadTexture(state: GlTexture | null) {
   loadToken += 1;
   const token = loadToken;
+  const incoming = props.sprite;
+  const nextSrc = incoming.image.classList.contains('failed') ? '' : incoming.image.src;
+  const shown = presentedSprite.value;
+  const currentSrc = shown.image.classList.contains('failed') ? '' : shown.image.src;
+  if (!nextSrc) {
+    if (state) {
+      const { loaded } = state;
+      loaded.portrait = false;
+      webglReady.value = false;
+      stopShaderMotion();
+    }
+    presentedSprite.value = incoming;
+    return;
+  }
+  // A scale-only update on the same artwork needs no texture reload.
+  if (nextSrc === currentSrc && (!state || state.loaded.portrait)) {
+    presentedSprite.value = incoming;
+    if (state && webglReady.value) {
+      resizeCanvas();
+      // eslint-disable-next-line @typescript-eslint/no-use-before-define
+      drawFrame(performance.now());
+    }
+    return;
+  }
   const image = new Image();
   image.crossOrigin = 'anonymous';
   image.onload = () => {
-    if (disposed || token !== loadToken || !glTexture) {
+    if (disposed || token !== loadToken || (state && glTexture !== state)) {
       return;
     }
-    const { gl, texture } = state;
-    try {
-      gl.activeTexture(gl.TEXTURE0);
-      gl.bindTexture(gl.TEXTURE_2D, texture);
-      gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, 1);
-      gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, 0);
-      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, image);
-    } catch {
-      // Some browsers reject cross-origin texture uploads even with CORS set.
-      // Show the plain <img> + CSS scanline fallback instead of a blank canvas.
-      webglReady.value = false;
-      stopShaderMotion();
-      return;
+    if (state) {
+      const { gl, texture } = state;
+      try {
+        gl.activeTexture(gl.TEXTURE0);
+        gl.bindTexture(gl.TEXTURE_2D, texture);
+        gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, 1);
+        gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, 0);
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, image);
+      } catch {
+        // Some browsers reject cross-origin texture uploads even with CORS set.
+        // Show the plain <img> + CSS scanline fallback instead of a blank canvas.
+        webglReady.value = false;
+        stopShaderMotion();
+        return;
+      }
+      if (gl.isContextLost()) {
+        webglReady.value = false;
+        stopShaderMotion();
+        presentedSprite.value = props.sprite;
+        return;
+      }
+      const glState = state;
+      glState.sourceWidth = image.naturalWidth || PORTRAIT_UNITS;
+      glState.sourceHeight = image.naturalHeight || PORTRAIT_UNITS;
+      glState.loaded.portrait = true;
     }
-    if (gl.isContextLost()) {
-      webglReady.value = false;
-      stopShaderMotion();
-      return;
-    }
-    const { loaded } = state;
-    loaded.portrait = true;
-    markTextureReady(state);
+    // Commit the new CSS normalization geometry with the new texture/src in
+    // the same tick, so the old portrait never jumps to the incoming pose.
+    presentedSprite.value = props.sprite;
+    if (state) markTextureReady(state);
   };
   image.onerror = () => {
-    const { loaded } = state;
-    loaded.portrait = false;
-    webglReady.value = false;
+    if (disposed || token !== loadToken) return;
+    if (state && glTexture === state) {
+      const { loaded } = state;
+      loaded.portrait = false;
+      webglReady.value = false;
+      stopShaderMotion();
+    }
+    presentedSprite.value = props.sprite;
   };
-  image.src = props.sprite.image.src;
+  image.src = nextSrc;
 }
 
 function loadLineTexture(state: GlTexture) {
@@ -725,10 +780,8 @@ watch(motionReduced, (reduced) => {
   }
 });
 
-watch(src, () => {
-  if (glTexture) {
-    loadTexture(glTexture);
-  }
+watch(() => props.sprite, () => {
+  loadTexture(glTexture);
 });
 watch(() => [props.unit, portrait.value.height], () => {
   resizeCanvas();

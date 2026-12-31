@@ -3,13 +3,13 @@ extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": 
 extern.preloadResources("[\"/audio/se/Stop_AVG_loop.m4a\", \"/images/background/2023slow_towercorridor.png\", \"/images/background/black.png\", \"/audio/bgm/BGM_Empty.m4a\", \"/audio/se/AVG_footsteps_cave.m4a\", \"/images/background/rednet.png\", \"/images/background/2021summer_securitybureau.png\", \"/audio/bgm/BGM_Room.m4a\"]")
 ```
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask1,10,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2023slow_towercorridor.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2023slow_towercorridor.png
 
 :audio[] /audio/bgm/BGM_Room.m4a
 
@@ -19,9 +19,9 @@ extern.preloadResources("[\"/audio/se/Stop_AVG_loop.m4a\", \"/images/background/
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>顺着走廊的东侧移动，梦想家迈过了凄惨的战场，进入了一个战斗痕迹最为浓重的房间……</p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2021summer_securitybureau.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/2021summer_securitybureau.png
 
 :se[] /audio/se/Stop_AVG_loop.m4a
 
@@ -41,7 +41,7 @@ extern.preloadResources("[\"/audio/se/Stop_AVG_loop.m4a\", \"/images/background/
 
 `branch = 0`
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>点击放大镜，进行敏感信息挖掘</p>
+:cg_effect[hide-dialogue;tips:Click%20the%20magnifying%20glass%20to%20perform%20Sensitive%20Intel%20Extraction] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>点击放大镜，进行敏感信息挖掘</p>
 
 `branch == 0 or branch == 1` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……</p>
 
@@ -107,9 +107,9 @@ extern.preloadResources("[\"/audio/se/Stop_AVG_loop.m4a\", \"/images/background/
 
 `branch == 0 or branch == 3` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>其中，某个文件的查阅记录明显高于其他档案。</p>
 
-`branch == 0 or branch == 3` :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] `branch == 0 or branch == 3` :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/rednet.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/rednet.png
 
 `branch == 0 or branch == 3` :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……</p>
 
@@ -127,9 +127,9 @@ extern.preloadResources("[\"/audio/se/Stop_AVG_loop.m4a\", \"/images/background/
 
 `branch == 0 or branch == 3` :sprites[/0/] :remote[] :narrator[系统音] :color[#fff] <p><span style="color: #FFFF00">试验成功。</span></p>
 
-`branch == 0 or branch == 3` :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] `branch == 0 or branch == 3` :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2021summer_securitybureau.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2021summer_securitybureau.png
 
 `branch == 0 or branch == 3` :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
@@ -153,4 +153,4 @@ extern.preloadResources("[\"/audio/se/Stop_AVG_loop.m4a\", \"/images/background/
 
 :sprites[BOSS-11/0/] :remote[] :narrator[梦想家] :color[#fff] <p>她在那干什么？</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……</p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……</p>

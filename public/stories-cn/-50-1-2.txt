@@ -3,13 +3,13 @@ extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": 
 extern.preloadResources("[\"/audio/bgm/m_avg_casual.m4a\", \"/audio/bgm/m_wv_battle.m4a\", \"/audio/se/AVG_footsteps_woodfloor.m4a\", \"/audio/se/Stop_AVG_loop.m4a\", \"/audio/se/AVG_Cloak_Whoosh.m4a\", \"/audio/se/RunStep.m4a\", \"/images/background/工厂背景avg.png\", \"/audio/se/AVG_XXS_kick.m4a\", \"/images/background/black.png\", \"/images/background/作战室avg.png\", \"/audio/bgm/BGM_Empty.m4a\", \"/audio/bgm/m_wv_scenario.m4a\", \"/audio/se/ClothingUp.m4a\", \"/audio/se/AVG_door_elecport.m4a\", \"/audio/se/Rope.m4a\", \"/audio/bgm/GF_MAP1_BGM.m4a\"]")
 ```
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask1,10,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/GF_MAP1_BGM.m4a
 
@@ -17,9 +17,9 @@ extern.preloadResources("[\"/audio/bgm/m_avg_casual.m4a\", \"/audio/bgm/m_wv_bat
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>3月14日 凌晨2点</p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/作战室avg.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/作战室avg.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>格里芬基地 指挥部</p>
 
@@ -93,9 +93,9 @@ extern.preloadResources("[\"/audio/bgm/m_avg_casual.m4a\", \"/audio/bgm/m_wv_bat
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[night] /images/background/工厂背景avg.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[night] /images/background/工厂背景avg.png
 
 :audio[] /audio/bgm/m_avg_casual.m4a
 
@@ -119,13 +119,13 @@ extern.preloadResources("[\"/audio/bgm/m_avg_casual.m4a\", \"/audio/bgm/m_wv_bat
 
 :sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>那她会在哪呢？基地里的其他地方也——</p>
 
-:sprites[/0/] :remote[] :narrator[？？？] :color[#fff] <p><span style="font-size: 1.0em">嗷！！！</span></p>
+:ctrl_shake[2,3,0.1,8] :sprites[/0/] :remote[] :narrator[？？？] :color[#fff] <p><span style="font-size: 1.0em">嗷！！！</span></p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>就在指挥官困惑的时候，挪动的脚却一下踩住了一团柔软的东西。</p>
 
 :sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>帕斯卡！？</p>
 
-:sprites[NPC-Persica/3/shake] :remote[] :narrator[帕斯卡] :color[#fff] <p>痛痛痛……啊，痛死了……！</p>
+:sprites[NPC-Persica/3/shake=0.1] :remote[] :narrator[帕斯卡] :color[#fff] <p>痛痛痛……啊，痛死了……！</p>
 
 :sprites[NPC-Persica/0/同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>为什么你睡在地上！？</p>
 
@@ -135,7 +135,7 @@ extern.preloadResources("[\"/audio/bgm/m_avg_casual.m4a\", \"/audio/bgm/m_wv_bat
 
 :sprites[NPC-Persica/3/] :remote[] :narrator[帕斯卡] :color[#fff] <p>不定报纸不要净水器不接新需求再见。</p>
 
-:se[] /audio/se/AVG_XXS_kick.m4a
+:ctrl_shake[2,1,0.1,5] :se[] /audio/se/AVG_XXS_kick.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>咚。</p>
 
@@ -171,11 +171,11 @@ extern.preloadResources("[\"/audio/bgm/m_avg_casual.m4a\", \"/audio/bgm/m_wv_bat
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>帕斯卡扒拉开LWMMG的手，又躺了回去。</p>
 
-:se[] /audio/se/Rope.m4a
+:ctrl_shake[2,2,0.1,5] :se[] /audio/se/Rope.m4a
 
 :sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>等等！现在只有你能救我了！帕斯卡！</p>
 
-:se[] /audio/se/Rope.m4a
+:ctrl_shake[2,2,0.1,5] :se[] /audio/se/Rope.m4a
 
 :sprites[/0/] :remote[] :narrator[帕斯卡] :color[#fff] <p>别拽……我被子！</p>
 
@@ -195,7 +195,7 @@ extern.preloadResources("[\"/audio/bgm/m_avg_casual.m4a\", \"/audio/bgm/m_wv_bat
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>指挥官惊愕地看着猎手，一时间有些哑然，也不自觉地松开了手。</p>
 
-:se[] /audio/se/AVG_XXS_kick.m4a
+:ctrl_shake[2,1,0.1,5] :se[] /audio/se/AVG_XXS_kick.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>帕斯卡拽回自己的被子，身体自然地倒下去，用毯子蒙住了头。</p>
 
@@ -209,7 +209,7 @@ extern.preloadResources("[\"/audio/bgm/m_avg_casual.m4a\", \"/audio/bgm/m_wv_bat
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>指挥官有些欲言又止，但在继续说话之前，突然——</p>
 
-:se[] /audio/se/AVG_Cloak_Whoosh.m4a
+:ctrl_shake[2,2,0.1,8] :se[] /audio/se/AVG_Cloak_Whoosh.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>哗啦。</p>
 
@@ -227,7 +227,7 @@ extern.preloadResources("[\"/audio/bgm/m_avg_casual.m4a\", \"/audio/bgm/m_wv_bat
 
 :sprites[BOSS-3/0/] :remote[] :narrator[猎手] :color[#fff] <p>我说，这么短的时间里，就算是你也做不到。</p>
 
-:sprites[NPC-Persica/1/] :remote[] :narrator[帕斯卡] :color[#fff] <p>你觉得我不如格里芬基地那群野路子！？我可是帕斯卡！</p>
+:new_shake[Shake] :sprites[NPC-Persica/1/] :remote[] :narrator[帕斯卡] :color[#fff] <p>你觉得我不如格里芬基地那群野路子！？我可是帕斯卡！</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>帕斯卡像一朵烟花一样气到爆炸。</p>
 
@@ -263,4 +263,4 @@ extern.preloadResources("[\"/audio/bgm/m_avg_casual.m4a\", \"/audio/bgm/m_wv_bat
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

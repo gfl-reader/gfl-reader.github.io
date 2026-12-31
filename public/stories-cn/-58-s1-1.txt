@@ -3,13 +3,13 @@ extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": 
 extern.preloadResources("[\"/images/background/2022winter_base.png\", \"/images/background/bg-wildbattle.png\", \"/audio/se/Stop_AVG_loop.m4a\", \"/audio/se/AVG_Cloak_Whoosh.m4a\", \"/audio/bgm/GF_21summer_avg_SecretAgent.m4a\", \"/audio/se/AVG_lifttable.m4a\", \"/images/background/2022winter_blackarea_2.png\", \"/audio/se/ClothingUp.m4a\", \"/images/background/2022winter_base_2.png\", \"/images/background/2022winter_base_3.png\", \"/audio/se/AVG_rifle_finalshot_3h.m4a\", \"/audio/se/AVG_tele_connect.m4a\", \"/audio/se/AVG_Punch_Hit.m4a\", \"/images/background/2022winter_base_1.png\", \"/audio/bgm/BGM_Room.m4a\", \"/audio/se/RunStep.m4a\", \"/images/background/black.png\", \"/audio/se/Select.m4a\", \"/audio/se/AVG_20Winter_Chains_Break.m4a\", \"/audio/bgm/BGM_Empty.m4a\", \"/audio/se/AVG_whitenoise.m4a\", \"/audio/se/AVG_20Winter_Gate_Close.m4a\"]")
 ```
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask1,10,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
@@ -19,11 +19,11 @@ extern.preloadResources("[\"/images/background/2022winter_base.png\", \"/images/
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>镜头剧烈震了震。</p>
 
-:se[] /audio/se/AVG_whitenoise.m4a
+:avg_anim[BlackMask1,1,0] :cg_effect[sfx_drop:AVG_amb_thunderrain] :se[] /audio/se/AVG_whitenoise.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>伴随着微弱的电流运转声，屏幕逐渐变亮，底噪的轰鸣也越来越响。</p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>伴随着微弱的电流运转声，屏幕逐渐变亮，底噪的轰鸣也越来越响。</p>
 
-:background[] :classes[!night] /images/background/2022winter_base.png
+:avg_anim[BlackMask2,1,0] :cg_effect[common_fx:CJ_rain:1] :background[] :classes[!night] /images/background/2022winter_base.png
 
 :audio[] /audio/bgm/BGM_Room.m4a
 
@@ -33,7 +33,7 @@ extern.preloadResources("[\"/images/background/2022winter_base.png\", \"/images/
 
 :classes[fade-in !blank] :sprites[BOSS-11/0/] :remote[] :narrator[梦想家] :color[#fff] <p>能听见我说话吗？ 1234567，格里芬的小垃圾？</p>
 
-:se[] /audio/se/AVG_Punch_Hit.m4a
+:new_shake[Shake] :se[] /audio/se/AVG_Punch_Hit.m4a
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>啪！啪！</p>
 
@@ -73,11 +73,11 @@ extern.preloadResources("[\"/images/background/2022winter_base.png\", \"/images/
 
 `branch = 0`
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>点击放大镜，进行敏感信息挖掘</p>
+:cg_effect[hide-dialogue;tips:Click%20the%20magnifying%20glass%20to%20perform%20Sensitive%20Intel%20Extraction] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>点击放大镜，进行敏感信息挖掘</p>
 
-`branch == 0 or branch == 1` :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] `branch == 0 or branch == 1` :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/bg-wildbattle.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/bg-wildbattle.png
 
 `branch == 0 or branch == 1` :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……</p>
 
@@ -103,9 +103,9 @@ extern.preloadResources("[\"/images/background/2022winter_base.png\", \"/images/
 
 `branch == 0 or branch == 1` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>带有辐射粒子的重雨，即便是人形和铁血这样的机械体，也不能在其中暴露过久。</p>
 
-`branch == 0 or branch == 1` :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>很快，镜头晃了晃，聚焦到更远处。</p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] `branch == 0 or branch == 1` :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>很快，镜头晃了晃，聚焦到更远处。</p>
 
-:background[] :classes[!night] /images/background/2022winter_blackarea_2.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2022winter_blackarea_2.png
 
 :se[] /audio/se/Stop_AVG_loop.m4a
 
@@ -121,15 +121,15 @@ extern.preloadResources("[\"/images/background/2022winter_base.png\", \"/images/
 
 `branch == 0 or branch == 1` :sprites[/0/] :remote[] :narrator[炼金术士的声音] :color[#fff] <p>我们快点去下一处吧。</p>
 
-`branch == 0 or branch == 1` :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] `branch == 0 or branch == 1` :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2022winter_base.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2022winter_base.png
 
 `branch == 0 or branch == 1` :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-`branch == 0 or branch == 2` :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] `branch == 0 or branch == 2` :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2022winter_base_2.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2022winter_base_2.png
 
 `branch == 0 or branch == 2` :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>阿佛那斯平台，边缘位置。</p>
 
@@ -155,15 +155,15 @@ extern.preloadResources("[\"/images/background/2022winter_base.png\", \"/images/
 
 :audio[] /audio/bgm/GF_21summer_avg_SecretAgent.m4a
 
-`branch == 0 or branch == 2` :sprites[BossJustice/0/shake] :remote[] :narrator[法官] :color[#fff] <p>是涅托！隐蔽！！！</p>
+`branch == 0 or branch == 2` :sprites[BossJustice/0/shake=0.1] :remote[] :narrator[法官] :color[#fff] <p>是涅托！隐蔽！！！</p>
 
-:se[] /audio/se/RunStep.m4a
+:ctrl_shake[2,1,0.1,8] :se[] /audio/se/RunStep.m4a
 
 `branch == 0 or branch == 2` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……镜头剧烈摇晃着。</p>
 
 `branch == 0 or branch == 2` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>然而，预想中的枪声并没有响起。</p>
 
-:se[] /audio/se/AVG_lifttable.m4a
+:new_shake[Shake] :se[] /audio/se/AVG_lifttable.m4a
 
 `branch == 0 or branch == 2` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>如同失去平衡的跷跷板，脆弱的飞行器“扑通”一声向前栽倒。</p>
 
@@ -179,9 +179,9 @@ extern.preloadResources("[\"/images/background/2022winter_base.png\", \"/images/
 
 `branch == 0 or branch == 2` :sprites[BOSS-11/0/] :remote[] :narrator[梦想家] :color[#fff] <p>……啊呀，哑火了吗，小可爱？</p>
 
-`branch == 0 or branch == 2` :sprites[Nyto/1/shake] :remote[] :narrator[战损的黑涅托] :color[#fff] <p>虫子必须……被清理……</p>
+`branch == 0 or branch == 2` :sprites[Nyto/1/shake=0.1] :remote[] :narrator[战损的黑涅托] :color[#fff] <p>虫子必须……被清理……</p>
 
-`branch == 0 or branch == 2` :sprites[Nyto/1/shake] :remote[] :narrator[战损的黑涅托] :color[#fff] <p>这是……姐姐大人的命令——！</p>
+`branch == 0 or branch == 2` :sprites[Nyto/1/shake=0.1] :remote[] :narrator[战损的黑涅托] :color[#fff] <p>这是……姐姐大人的命令——！</p>
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
@@ -197,17 +197,17 @@ extern.preloadResources("[\"/images/background/2022winter_base.png\", \"/images/
 
 `branch == 0 or branch == 2` :sprites[BOSS-5/0/] :remote[] :narrator[炼金术士] :color[#fff] <p>还是把平台再检查一遍吧，省得又从什么地方跑出老鼠。</p>
 
-`branch == 0 or branch == 2` :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] `branch == 0 or branch == 2` :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2022winter_base.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2022winter_base.png
 
 :audio[] /audio/bgm/BGM_Room.m4a
 
 `branch == 0 or branch == 2` :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-`branch == 0 or branch == 3` :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] `branch == 0 or branch == 3` :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2022winter_base_1.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2022winter_base_1.png
 
 `branch == 0 or branch == 3` :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>成箱物资排布在平台边，似乎是还没来得及运走。</p>
 
@@ -225,15 +225,15 @@ extern.preloadResources("[\"/images/background/2022winter_base.png\", \"/images/
 
 `branch == 0 or branch == 3` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……</p>
 
-`branch == 0 or branch == 3` :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] `branch == 0 or branch == 3` :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2022winter_base.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2022winter_base.png
 
 `branch == 0 or branch == 3` :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-`branch == 0 or branch == 4` :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] `branch == 0 or branch == 4` :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2022winter_base_3.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2022winter_base_3.png
 
 `branch == 0 or branch == 4` :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>一辆看起来平平无奇的运输车，表面布满弹孔，显然在激战中曾被当作掩体使用。</p>
 
@@ -247,7 +247,7 @@ extern.preloadResources("[\"/images/background/2022winter_base.png\", \"/images/
 
 `branch == 0 or branch == 4` :sprites[BOSS-5/0/] :remote[] :narrator[炼金术士] :color[#fff] <p>辐射粒子浓度很高嘛，车上还有更高的。</p>
 
-:se[] /audio/se/AVG_20Winter_Chains_Break.m4a
+:cg_effect[sfx_drop:AVG_lifttable] :se[] /audio/se/AVG_20Winter_Chains_Break.m4a
 
 `branch == 0 or branch == 4` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>炼金术士扬手划开一排箱子，瞬间一大堆球体哗啦啦掉下来。</p>
 
@@ -265,12 +265,12 @@ extern.preloadResources("[\"/images/background/2022winter_base.png\", \"/images/
 
 `branch == 0 or branch == 4` :sprites[/0/] :remote[] :narrator[破坏者的声音] :color[#fff] <p>一堆废品有什么好看的，快点去下一个地方吧。</p>
 
-`branch == 0 or branch == 4` :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] `branch == 0 or branch == 4` :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2022winter_base.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2022winter_base.png
 
 `branch == 0 or branch == 4` :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

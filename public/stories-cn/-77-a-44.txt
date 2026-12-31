@@ -3,13 +3,13 @@ extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": 
 extern.preloadResources("[\"/audio/se/Stop_AVG_loop.m4a\", \"/audio/se/AVG_Cloak_Whoosh.m4a\", \"/images/background/202509_lunasia.png\", \"/images/background/202509_inside_a.png\", \"/audio/se/Rope.m4a\", \"/audio/se/AVG_Door_Hit.m4a\", \"/audio/se/AVG_20Winter_Knife_Whoosh.m4a\", \"/images/background/202509_lunasia2.png\", \"/audio/se/ClothingUp.m4a\", \"/audio/bgm/BGM_ev2408_DanceWithDeath.m4a\", \"/audio/se/AVG_weapon_reload.m4a\", \"/images/background/cg.2-6.png\", \"/audio/se/AVG_tele_connect.m4a\", \"/audio/se/AVG_Punch_Hit.m4a\", \"/audio/se/AVG_footsteps_woodfloor.m4a\", \"/audio/se/AVG_Bullet_Hit_Body.m4a\", \"/audio/se/AVG_XXS_kick.m4a\", \"/images/background/black.png\", \"/audio/se/AVG_rifle_finalshot_h.m4a\", \"/audio/se/AVG_Lunasia_Born.m4a\", \"/audio/se/AVG_Combat_Hits.m4a\", \"/audio/bgm/BGM_ev2412_tranquility.m4a\", \"/audio/bgm/BGM_Empty.m4a\", \"/audio/se/AVG_Dismember.m4a\", \"/audio/se/AVG_2023Slow_Keyboard_Correct.m4a\"]")
 ```
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask1,10,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/202509_inside_a.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/202509_inside_a.png
 
 :se[] /audio/se/AVG_Lunasia_Born.m4a
 
@@ -45,7 +45,7 @@ extern.preloadResources("[\"/audio/se/Stop_AVG_loop.m4a\", \"/audio/se/AVG_Cloak
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>威廉歇斯底里地尖叫着，用他仅剩的手臂抄起一截断裂的金属管，毫无章法地挥了过来。</p>
 
-:se[] /audio/se/AVG_XXS_kick.m4a
+:ctrl_shake[2,1,0,3] :se[] /audio/se/AVG_XXS_kick.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>嘭！</p>
 
@@ -53,15 +53,15 @@ extern.preloadResources("[\"/audio/se/Stop_AVG_loop.m4a\", \"/audio/se/AVG_Cloak
 
 :se[] /audio/se/Stop_AVG_loop.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.1] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :se[] /audio/se/AVG_Cloak_Whoosh.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>下一秒，指挥官反手便用枪托狠狠砸在威廉的手腕上。</p>
 
-:audio[] /audio/bgm/BGM_ev2408_DanceWithDeath.m4a
+:new_shake[Shake] :audio[] /audio/bgm/BGM_ev2408_DanceWithDeath.m4a
 
-:se[] /audio/se/AVG_Dismember.m4a
+:cg_effect[sfx_drop:AVG_Punch_Hit] :se[] /audio/se/AVG_Dismember.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>咔嚓！</p>
 
@@ -73,7 +73,7 @@ extern.preloadResources("[\"/audio/se/Stop_AVG_loop.m4a\", \"/audio/se/AVG_Cloak
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>指挥官顺势丢开手枪，抓住威廉的衣领，一记凶狠的右勾拳结结实实地打了上去。</p>
 
-:se[] /audio/se/AVG_Punch_Hit.m4a
+:new_shake[Shake] :se[] /audio/se/AVG_Punch_Hit.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>嘭！</p>
 
@@ -81,7 +81,7 @@ extern.preloadResources("[\"/audio/se/Stop_AVG_loop.m4a\", \"/audio/se/AVG_Cloak
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>指挥官没有停手，揪着威廉的头发，把他的脸狠狠地撞向一旁的显示屏幕。</p>
 
-:se[] /audio/se/AVG_Door_Hit.m4a
+:cg_effect[sfx_drop:AVG_bigglassbreak] :new_shake[Shake] :se[] /audio/se/AVG_Door_Hit.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>砰！</p>
 
@@ -103,9 +103,9 @@ extern.preloadResources("[\"/audio/se/Stop_AVG_loop.m4a\", \"/audio/se/AVG_Cloak
 
 :sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>因为那些被玷污的理想和被践踏的心血。</p>
 
-:se[] /audio/se/AVG_Combat_Hits.m4a
+:ctrl_shake[2,4,0,4] :se[] /audio/se/AVG_Combat_Hits.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>血肉模糊的闷响在空旷的实验室里不断回荡，威廉的咒骂逐渐变成了微弱的哀嚎。</p>
+:cg_delay[0.5] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>血肉模糊的闷响在空旷的实验室里不断回荡，威廉的咒骂逐渐变成了微弱的哀嚎。</p>
 
 :se[] /audio/se/ClothingUp.m4a
 
@@ -135,9 +135,9 @@ extern.preloadResources("[\"/audio/se/Stop_AVG_loop.m4a\", \"/audio/se/AVG_Cloak
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>威廉残破的喉咙里发出“嗬嗬”的声音，眼中倒映出指挥官黑洞洞的枪口。</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>——面对空洞，黑暗，深邃的枪口，以及指挥官那决然的面孔，巴拉德真正意识到了。</p>
 
@@ -149,13 +149,13 @@ extern.preloadResources("[\"/audio/se/Stop_AVG_loop.m4a\", \"/audio/se/AVG_Cloak
 
 :classes[!fade-in] :sprites[NPC-William/19/shake] :remote[] :narrator[威廉] :color[#fff] <p>会被你这种小人物！虫子！垃圾！逼到这种地步啊！！</p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[hide-dialogue;shoot-panel:41] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask1,10,0] :background[] :classes[!night] /images/background/black.png
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>——嗅着火油，鲜血，硝烟的气味，看着巴拉德那因痛苦而扭曲的面孔，指挥官想起了很多事情。</p>
 
@@ -181,21 +181,21 @@ extern.preloadResources("[\"/audio/se/Stop_AVG_loop.m4a\", \"/audio/se/AVG_Cloak
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>持枪的手不知何时，手心已浸透了汗水，然而，却从未如此之稳。</p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[hide-dialogue;shoot-panel:53] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask1,10,0] :background[] :classes[!night] /images/background/black.png
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :classes[fade-in !blank] :sprites[NPC-William/20/] :remote[] :narrator[威廉] :color[#fff] <p>混……混账……住……住手……</p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask1,10,0] :background[] :classes[!night] /images/background/black.png
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :classes[fade-in !blank] :sprites[NPC-Kalin/1/] :remote[] :narrator[格琳娜] :color[#fff] <p>您只需要清理小范围的铁血就好了哦！</p>
 
@@ -207,17 +207,17 @@ extern.preloadResources("[\"/audio/se/Stop_AVG_loop.m4a\", \"/audio/se/AVG_Cloak
 
 :sprites[NPC-Griffin/1/] :remote[] :narrator[爵士] :color[#fff] <p>狐狸和刺猬，你想做哪一个？</p>
 
-:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>………………</p>
+:cg_delay[0.5] :sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>………………</p>
 
 :sprites[/0/] :remote[] :narrator[？？？？] :color[#fff] <p>……往前走，别回头。</p>
 
 :sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>………………………………………………………………</p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask1,10,0] :background[] :classes[!night] /images/background/black.png
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :classes[fade-in !blank] :sprites[NPC-William/20/shake] :remote[] :narrator[威廉] :color[#fff] <p>……我…………怎么…………会…………</p>
 
@@ -227,25 +227,25 @@ extern.preloadResources("[\"/audio/se/Stop_AVG_loop.m4a\", \"/audio/se/AVG_Cloak
 
 :sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>“威廉”</p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[hide-dialogue;shoot-panel:69] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/202509_inside_a.png
+:ctrl_shake[2,3,0,3] :background[] :classes[!night] /images/background/202509_inside_a.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
 :se[] /audio/se/AVG_rifle_finalshot_h.m4a
 
-:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.6] :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :se[] /audio/se/AVG_Bullet_Hit_Body.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>最后一发枪声炸响，子弹贯穿了威廉的额头，将他最后残存的意识彻底抹除。</p>
+:cg_delay[0.5] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>最后一发枪声炸响，子弹贯穿了威廉的额头，将他最后残存的意识彻底抹除。</p>
 
 :sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>……</p>
 
@@ -255,13 +255,13 @@ extern.preloadResources("[\"/audio/se/Stop_AVG_loop.m4a\", \"/audio/se/AVG_Cloak
 
 :background[] :classes[!night] /images/background/black.png
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.2] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>威廉，死了。</p>
+:cg_delay[0.4] :cg_effect[narrator-mode] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>威廉，死了。</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/202509_inside_a.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/202509_inside_a.png
 
 :audio[] /audio/bgm/BGM_ev2412_tranquility.m4a
 
@@ -269,11 +269,11 @@ extern.preloadResources("[\"/audio/se/Stop_AVG_loop.m4a\", \"/audio/se/AVG_Cloak
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>清冷而熟悉的声音在身后响起，新生的丹德莱正静静地看着他。</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/202509_lunasia.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/202509_lunasia.png
 
-:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.5] :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>……我追求的，从来不是杀死某一个人的快感。</p>
 
@@ -289,19 +289,19 @@ extern.preloadResources("[\"/audio/se/Stop_AVG_loop.m4a\", \"/audio/se/AVG_Cloak
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>甚至于……</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/cg.2-6.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/cg.2-6.png
 
-:classes[fade-in memories !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.3] :classes[fade-in memories !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:classes[!fade-in] :sprites[/0/] :remote[] :narrator[M4A1] :color[#fff] <p>是你吗？指挥官？</p>
+:cg_delay[0.7] :classes[!fade-in] :sprites[/0/] :remote[] :narrator[M4A1] :color[#fff] <p>是你吗？指挥官？</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/202509_lunasia.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/202509_lunasia.png
 
-:classes[fade-in !blank !memories] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.3] :classes[fade-in !blank !memories] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>……</p>
 
@@ -309,15 +309,15 @@ extern.preloadResources("[\"/audio/se/Stop_AVG_loop.m4a\", \"/audio/se/AVG_Cloak
 
 :se[] /audio/se/ClothingUp.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>下意识地，指挥官抬起了没有握枪的那只手，摸了摸自己没有压住的嘴角。</p>
+:cg_delay[0.5] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>下意识地，指挥官抬起了没有握枪的那只手，摸了摸自己没有压住的嘴角。</p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>真怀念啊。</p>
+:cg_delay[0.4] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>真怀念啊。</p>
 
-:se[] /audio/se/AVG_Lunasia_Born.m4a
+:cg_effect[visual:white-in:0:1:1] :se[] /audio/se/AVG_Lunasia_Born.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/202509_lunasia2.png
+:cg_effect[visual:white-out:0:1:1] :background[] :classes[!night] /images/background/202509_lunasia2.png
 
 :sprites[/0/] :remote[] :narrator[丹德莱] :color[#fff] <p>……</p>
 
@@ -383,7 +383,7 @@ extern.preloadResources("[\"/audio/se/Stop_AVG_loop.m4a\", \"/audio/se/AVG_Cloak
 
 :sprites[/0/] :remote[] :narrator[丹德莱] :color[#fff] <p>被“女神”改变过的世界，是否还曾经存在过？</p>
 
-:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>………………………………………………</p>
+:cg_delay[0.3] :sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>………………………………………………</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>指挥官无法回答任何一个问题。</p>
 
@@ -399,15 +399,15 @@ extern.preloadResources("[\"/audio/se/Stop_AVG_loop.m4a\", \"/audio/se/AVG_Cloak
 
 :sprites[/0/] :remote[] :narrator[丹德莱] :color[#fff] <p>很好。</p>
 
-:sprites[/0/] :remote[] :narrator[丹德莱] :color[#fff] <p>那么……</p>
+:cg_delay[0.5] :sprites[/0/] :remote[] :narrator[丹德莱] :color[#fff] <p>那么……</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>丹德莱向着指挥官行了一个标准的贵族礼，随即，一只手划向一侧，指引向不远处沉默的主控台。</p>
 
 :sprites[/0/] :remote[] :narrator[丹德莱] :color[#fff] <p>敬请踏上下一条道路吧。</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/202509_inside_a.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/202509_inside_a.png
 
 :se[] /audio/se/AVG_tele_connect.m4a
 
@@ -421,7 +421,7 @@ extern.preloadResources("[\"/audio/se/Stop_AVG_loop.m4a\", \"/audio/se/AVG_Cloak
 
 :sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>……</p>
 
-:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>……是我。</p>
+:cg_delay[0.5] :sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>……是我。</p>
 
 :sprites[/0/] :remote[] :narrator[老者的声音] :color[#fff] <p><span style="color: #00CCFF">……祝贺你，指挥官。</span></p>
 
@@ -461,7 +461,7 @@ extern.preloadResources("[\"/audio/se/Stop_AVG_loop.m4a\", \"/audio/se/AVG_Cloak
 
 :sprites[/0/] :remote[] :narrator[老者的声音] :color[#fff] <p><span style="color: #00CCFF">……</span></p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>听完指挥官的话，老者沉默了一会。</p>
+:cg_delay[0.5] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>听完指挥官的话，老者沉默了一会。</p>
 
 :sprites[/0/] :remote[] :narrator[老者的声音] :color[#fff] <p><span style="color: #00CCFF">……这样的事情，还未曾有过前例。</span></p>
 
@@ -469,8 +469,8 @@ extern.preloadResources("[\"/audio/se/Stop_AVG_loop.m4a\", \"/audio/se/AVG_Cloak
 
 :sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>……谢谢。</p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>指挥官深吸了一口气。</p>
+:cg_delay[0.5] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>指挥官深吸了一口气。</p>
 
-:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>……再见。</p>
+:cg_delay[0.5] :sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>……再见。</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

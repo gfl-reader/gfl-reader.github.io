@@ -3,13 +3,13 @@ extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": 
 extern.preloadResources("[\"/images/background/white.png\", \"/audio/bgm/m_va_a_new_frontier.m4a\", \"/audio/bgm/BGM_Empty.m4a\", \"/images/background/black.png\", \"/images/background/va11_bar.png\", \"/images/background/bg7-3.png\", \"/audio/se/Runstep.m4a\", \"/audio/bgm/m_va_those_who_dwell_in_shadows.m4a\", \"/images/background/va11_cg3.png\", \"/audio/bgm/m_va_all_systems_go.m4a\", \"/images/background/va11_cg3_1.png\", \"/images/background/va11_cg3_2.png\", \"/audio/se/AVG_engine_speedup.m4a\", \"/audio/bgm/m_va_digital_drive.m4a\", \"/images/background/sp2.2.4.png\", \"/images/background/desert.png\", \"/images/background/bg-warehouseoff.png\"]")
 ```
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask1,10,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/va11_bar.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/va11_bar.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[Anna] :color[#fff] <p>Shh... </p>
 
@@ -35,9 +35,9 @@ extern.preloadResources("[\"/images/background/white.png\", \"/audio/bgm/m_va_a_
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[Anna] :color[#fff] <p>Good luck, Julianne and Jo.</p>
 
-:classes[blank !fade-in] :sprites[Nyto/0/] :remote[] :narrator[Anna] :color[#fff] <p>...And good luck to this world.</p>
+:avg_anim[BlackMask1,10,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[Nyto/0/] :remote[] :narrator[Anna] :color[#fff] <p>...And good luck to this world.</p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,10,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/m_va_a_new_frontier.m4a
 
@@ -59,11 +59,11 @@ extern.preloadResources("[\"/images/background/white.png\", \"/audio/bgm/m_va_a_
 
 :sprites[MP446/0/shake] :remote[] :narrator[MP-446] :color[#fff] <p>Flashlight... Where's the flashlight...?</p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...MP-446 turns on the flashlight with trembling fingers.</p>
+:cg_effect[box-gone-last;visual:white-in:0:1:1] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...MP-446 turns on the flashlight with trembling fingers.</p>
 
 :background[] :classes[!night] /images/background/bg-warehouseoff.png
 
-:sprites[MP446/0/] :remote[] :narrator[MP-446] :color[#fff] <p>What the heck, you scared the crap out of me. They're just the bones of the natives. I thought it'd be the wreckage of a S.F. Dinergate again.</p>
+:cg_effect[visual:white-out:0:1:1] :sprites[MP446/0/] :remote[] :narrator[MP-446] :color[#fff] <p>What the heck, you scared the crap out of me. They're just the bones of the natives. I thought it'd be the wreckage of a S.F. Dinergate again.</p>
 
 :sprites[MP5/0/|MP446/0/] :remote[] :narrator[Gr MP5] :color[#fff] <p>Viking... </p>
 
@@ -99,11 +99,11 @@ extern.preloadResources("[\"/images/background/white.png\", \"/audio/bgm/m_va_a_
 
 :sprites[Dana/0/] :remote[] :narrator[???] :color[#fff] <p>I think you wouldn't even be able to find them if you wanted to. Alright, you two, hang on a bit, I'm firing up the authentication system.</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...Beep. </p>
+:avg_anim[BlackPoint1,1,0] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...Beep. </p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The electronic door opens.</p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The electronic door opens.</p>
 
-:background[] :classes[!night] /images/background/bg7-3.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/bg7-3.png
 
 :classes[fade-in !blank] :sprites[MP446/0/] :remote[] :narrator[MP-446] :color[#fff] <p>You can actually authenticate without an electronic module?</p>
 
@@ -133,17 +133,17 @@ extern.preloadResources("[\"/images/background/white.png\", \"/audio/bgm/m_va_a_
 
 :sprites[Dana/0/] :remote[] :narrator[???] :color[#fff] <p>Of course not, it's a medal from my wrestling days.</p>
 
-:sprites[MP5/0/] :remote[] :narrator[Gr MP5] :color[#fff] <p>Wait a minute! Are you THE Dana Zane!? </p>
+:avg_anim[Shake,1,0] :sprites[MP5/0/] :remote[] :narrator[Gr MP5] :color[#fff] <p>Wait a minute! Are you THE Dana Zane!? </p>
 
 :sprites[MP5/0/] :remote[] :narrator[Gr MP5] :color[#fff] <p>As in, the Red Comet that defeated Mk48 in the Grand Slam!</p>
 
 :sprites[MP446/0/] :remote[] :narrator[MP-446] :color[#fff] <p>Hehe, I told you, didn't I? She's the coolest native of Griffin City!</p>
 
-:classes[blank] :sprites[Dana/0/] :remote[] :narrator[Dana] :color[#fff] <p>Dana will do. The rest is just my job code. Unlike you guys, I don't make the weapon I wield a part of my name. </p>
+:avg_anim[BlackPoint1,1,0] :classes[blank] :sprites[Dana/0/] :remote[] :narrator[Dana] :color[#fff] <p>Dana will do. The rest is just my job code. Unlike you guys, I don't make the weapon I wield a part of my name. </p>
 
-:classes[blank] :sprites[Dana/0/] :remote[] :narrator[Dana] :color[#fff] <p>Alright, we're almost there!</p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[Dana/0/] :remote[] :narrator[Dana] :color[#fff] <p>Alright, we're almost there!</p>
 
-:background[] :classes[!night] /images/background/sp2.2.4.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/sp2.2.4.png
 
 :classes[fade-in !blank] :sprites[Dana/0/] :remote[] :narrator[Dana] :color[#fff] <p>Look closely, you two! What you're about to see is the final miracle of human civilization- </p>
 
@@ -187,11 +187,11 @@ extern.preloadResources("[\"/images/background/white.png\", \"/audio/bgm/m_va_a_
 
 :sprites[Dana/0/] :remote[] :narrator[Dana] :color[#fff] <p>Have the rumors already become so exaggerated?</p>
 
-:classes[blank] :sprites[MP446/0/] :remote[] :narrator[MP-446] :color[#fff] <p>Shh — By the cables! Over there— </p>
+:avg_anim[BlackMask1,1,0] :classes[blank] :sprites[MP446/0/] :remote[] :narrator[MP-446] :color[#fff] <p>Shh — By the cables! Over there— </p>
 
-:classes[blank] :sprites[MP446/0/] :remote[] :narrator[MP-446] :color[#fff] <p>Is that its shadow?</p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[MP446/0/] :remote[] :narrator[MP-446] :color[#fff] <p>Is that its shadow?</p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :classes[fade-in !blank] :sprites[MP5/0/] :remote[] :narrator[Gr MP5] :color[#fff] <p>I-It's a really big shadow...</p>
 
@@ -205,7 +205,7 @@ extern.preloadResources("[\"/images/background/white.png\", \"/audio/bgm/m_va_a_
 
 :sprites[MP5/0/|MP446/0/shake] :remote[] :narrator[MP-446] :color[#fff] <p>Uwaaaahhhh! Gr MP5, W-Wait for me—!</p>
 
-:sprites[Dana/0/] :remote[] :narrator[Gr MP5 & MP-446] :color[#fff] <p>Ahhhhhhhhhhhhhh!</p>
+:avg_anim[Shake,1,0] :sprites[Dana/0/] :remote[] :narrator[Gr MP5 & MP-446] :color[#fff] <p>Ahhhhhhhhhhhhhh!</p>
 
 :sprites[Dana/0/] :remote[] :narrator[Dana] :color[#fff] <p>The Core Elevator's on the right! It runs directly from the East Asian continent to Venezuela! I'll find you and settle the rest of the bill and tips later!</p>
 
@@ -227,21 +227,21 @@ extern.preloadResources("[\"/images/background/white.png\", \"/audio/bgm/m_va_a_
 
 :sprites[/0/] :remote[] :narrator[Dana] :color[#fff] <p>Huh?</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[Super-Shorty] :color[#fff] <p>Give me... batteries...</p>
+:avg_anim[BlackMask1,10,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[Super-Shorty] :color[#fff] <p>Give me... batteries...</p>
 
-:classes[blank fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...Thump! </p>
+:avg_anim[BlackMask2,10,0;BlackMask1,1,0] :classes[blank fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...Thump! </p>
 
 :classes[blank fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>A frail Doll collapses in front of Dana. </p>
 
 :classes[blank fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>... </p>
 
-:classes[blank fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p> Ten minutes later.</p>
+:cg_effect[box-gone-last] :classes[blank fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p> Ten minutes later.</p>
 
 :background[] :classes[!night] /images/background/bg7-3.png
 
 :audio[] /audio/bgm/m_va_those_who_dwell_in_shadows.m4a
 
-:classes[!fade-in] :sprites[/0/] :remote[] :narrator[Super-Shorty] :color[#fff] <p>Ugh...</p>
+:cg_effect[eye-open] :classes[!fade-in] :sprites[/0/] :remote[] :narrator[Super-Shorty] :color[#fff] <p>Ugh...</p>
 
 :sprites[/0/] :remote[] :narrator[Dana] :color[#fff] <p>Are you awake?</p>
 
@@ -279,9 +279,9 @@ extern.preloadResources("[\"/images/background/white.png\", \"/audio/bgm/m_va_a_
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...Ding!</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[System] :color[#fff] <p><span style="color: #00CCFF">You have reached the surface of the Northern Hemisphere. Please ensure you have all your personal belongings and weapons.</span></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[System] :color[#fff] <p><span style="color: #00CCFF">You have reached the surface of the Northern Hemisphere. Please ensure you have all your personal belongings and weapons.</span></p>
 
-:background[] :classes[!night] /images/background/desert.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/desert.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>... </p>
 
@@ -363,7 +363,7 @@ extern.preloadResources("[\"/images/background/white.png\", \"/audio/bgm/m_va_a_
 
 :sprites[SuperShorty/0/|Dana/0/] :remote[] :narrator[Super-Shorty] :color[#fff] <p>What—</p>
 
-:sprites[SuperShorty/0/] :remote[] :narrator[Super-Shorty] :color[#fff] <p>Eh!?</p>
+:avg_anim[Shake,1,0] :sprites[SuperShorty/0/] :remote[] :narrator[Super-Shorty] :color[#fff] <p>Eh!?</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...Dana scoops up Super-Shorty and dumps her into a nearby car.</p>
 
@@ -373,11 +373,11 @@ extern.preloadResources("[\"/images/background/white.png\", \"/audio/bgm/m_va_a_
 
 :sprites[SuperShorty/0/] :remote[] :narrator[Super-Shorty] :color[#fff] <p>Humanity won't condone a Doll breaking the law, apart from you!</p>
 
-:classes[blank] :sprites[Dana/0/] :remote[] :narrator[Dana] :color[#fff] <p>We're just logically evading the illogical parts of this world. </p>
+:avg_anim[BlackMask1,1,0] :classes[blank] :sprites[Dana/0/] :remote[] :narrator[Dana] :color[#fff] <p>We're just logically evading the illogical parts of this world. </p>
 
-:classes[blank] :sprites[Dana/0/] :remote[] :narrator[Dana] :color[#fff] <p>Not to mention, most of humanity won't mind either, as they're all extinct anyway.</p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[Dana/0/] :remote[] :narrator[Dana] :color[#fff] <p>Not to mention, most of humanity won't mind either, as they're all extinct anyway.</p>
 
-:background[] :classes[!night] /images/background/va11_cg3.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/va11_cg3.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
@@ -507,11 +507,11 @@ extern.preloadResources("[\"/images/background/white.png\", \"/audio/bgm/m_va_a_
 
 :sprites[/0/] :remote[] :narrator[Super-Shorty] :color[#fff] <p>To our 7.</p>
 
-:audio[] /audio/bgm/BGM_Empty.m4a
+:avg_anim[BlackPoint1,1,0] :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[Super-Shorty] :color[#fff] <p>...There's more than one sound, and from different models.</p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[Super-Shorty] :color[#fff] <p>...There's more than one sound, and from different models.</p>
 
-:background[] :classes[!night] /images/background/desert.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/desert.png
 
 :audio[] /audio/bgm/m_va_digital_drive.m4a
 
@@ -563,12 +563,12 @@ extern.preloadResources("[\"/images/background/white.png\", \"/audio/bgm/m_va_a_
 
 :sprites[SuperShorty/0/通讯框] :remote[SuperShorty/0] :narrator[Super-Shorty] :color[#fff] <p><span style="color: #00CCFF">Don't call me short!</span></p>
 
-:classes[blank] :sprites[BOSS-9/0/通讯框] :remote[BOSS-9/0] :narrator[Architect] :color[#fff] <p><span style="color: #00CCFF">Come on, let's do this fair and square! The winner takes their opponent's life!</span></p>
+:avg_anim[BlackPoint1,1,0] :classes[blank] :sprites[BOSS-9/0/通讯框] :remote[BOSS-9/0] :narrator[Architect] :color[#fff] <p><span style="color: #00CCFF">Come on, let's do this fair and square! The winner takes their opponent's life!</span></p>
 
 :classes[blank] :sprites[BOSS-9/0/通讯框] :remote[BOSS-9/0] :narrator[Architect] :color[#fff] <p><span style="color: #00CCFF">I should remind you that natives only live once, so please drive safely, okay?</span></p>
 
-:classes[blank] :sprites[BOSS-9/0/通讯框] :remote[BOSS-9/0] :narrator[Architect] :color[#fff] <p><span style="color: #00CCFF">Let the games begin! Come on, come on! Ahahahahahaha—!</span></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[BOSS-9/0/通讯框] :remote[BOSS-9/0] :narrator[Architect] :color[#fff] <p><span style="color: #00CCFF">Let the games begin! Come on, come on! Ahahahahahaha—!</span></p>
 
-:background[] :classes[!night] /images/background/white.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/white.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

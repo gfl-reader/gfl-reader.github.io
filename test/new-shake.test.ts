@@ -21,10 +21,13 @@ import {
   getCnNewShakeStory,
   getNewShakeCues,
   getNewShakeCuesAtLine,
-  injectNewShakeTags,
-  injectNewShakeTagsCn,
   parseNewShakeDirective,
 } from '../src/story/newShake';
+
+function bakedNewShakeDirective(line: string): string | undefined {
+  const prefix = /^(?::(?:cg_delay|avg_anim|cg_effect|bg_move|ctrl_shake|new_shake)\[[^\]]*\]\s?)+/.exec(line);
+  return /:new_shake\[[^\]]*\]/.exec(prefix?.[0] ?? '')?.[0];
+}
 
 describe('native 震屏3 NewShake inventory and EN mapping', () => {
   it('pins the native tag metadata and raw/mapping counts', () => {
@@ -93,33 +96,31 @@ describe('native 震屏3 NewShake inventory and EN mapping', () => {
     expect(getNewShakeCues('no-such-story.txt')).toEqual([]);
   });
 
-  it('injects every mapped EN cue on its real physical compiled line, idempotently', () => {
+  it('bakes every mapped EN cue on its real physical compiled line', () => {
     const stories = [...new Set(NEW_SHAKE_CUES.map((cue) => cue.story))];
     expect(stories).toHaveLength(433);
     stories.forEach((story) => {
-      const original = readFileSync(resolve(process.cwd(), 'public/stories', story), 'utf8');
-      const originalLines = original.split('\n');
-      const injected = injectNewShakeTags(original, story);
-      expect(injected).toBe(injectNewShakeTags(injected, story));
-      const lines = injected.split('\n');
-      expect(lines).toHaveLength(originalLines.length);
+      const lines = readFileSync(resolve(process.cwd(), 'public/stories', story), 'utf8').split('\n');
       const expected = new Map<number, number>();
       getNewShakeCues(story).forEach((cue) => {
         expected.set(cue.firstCompiledLine, (expected.get(cue.firstCompiledLine) ?? 0) + 1);
       });
-      expected.forEach((count, line) => {
-        expect(lines[line - 1].startsWith(':new_shake[')).toBe(true);
-        expect(lines[line - 1].split(']')[0]).toBe(`:new_shake[${Array.from({ length: count }, () => 'Shake').join(';')}`);
-        expect(lines[line - 1].endsWith(originalLines[line - 1])).toBe(true);
-      });
       lines.forEach((line, index) => {
-        if (!expected.has(index + 1)) expect(line).toBe(originalLines[index]);
+        const count = (line.match(/:new_shake\[/g) ?? []).length;
+        expect(count, `${story}:${index + 1}`).toBe(expected.has(index + 1) ? 1 : 0);
+        expect(bakedNewShakeDirective(line), `${story}:${index + 1}`)
+          .toBe(expected.has(index + 1)
+            ? `:new_shake[${Array.from({ length: expected.get(index + 1) ?? 0 }, () => 'Shake').join(';')}]`
+            : undefined);
       });
-      // The original raw line count/order is preserved.
-      expect(lines.map((line) => line.replace(/^:new_shake\[[^\]]*\]\s?/, ''))).toEqual(originalLines);
+      expected.forEach((count, line) => {
+        expect(line, story).toBeGreaterThanOrEqual(1);
+        expect(line, story).toBeLessThanOrEqual(lines.length);
+        const directive = bakedNewShakeDirective(lines[line - 1]);
+        expect(parseNewShakeDirective(directive?.slice(':new_shake['.length, -1)))
+          .toHaveLength(count);
+      });
     });
-    const plain = 'hello\nworld';
-    expect(injectNewShakeTags(plain, 'no-such-story.txt')).toBe(plain);
     expect(getNewShakeCuesAtLine('-51-4-11.txt', getNewShakeCues('-51-4-11.txt')[0].firstCompiledLine)).toHaveLength(1);
   });
 });
@@ -145,43 +146,37 @@ describe('CN relocated 震屏3 cues', () => {
     expect(CN_NEW_SHAKE_DATA.stories['no-such-story.txt']).toBeUndefined();
   });
 
-  it('injects every relocated CN cue on its aligned physical line, idempotently', () => {
+  it('pins every relocated CN cue on its aligned physical line', () => {
     let mappedLines = 0;
     Object.entries(CN_NEW_SHAKE_STORIES).forEach(([story, entry]) => {
       expect(entry.lines).toBeDefined();
       const csPath = resolve(process.cwd(), 'public/stories-cn', story);
-      let original: string;
+      let lines: string[];
       try {
-        original = readFileSync(csPath, 'utf8');
+        lines = readFileSync(csPath, 'utf8').split('\n');
       } catch {
         // A story without CN lines must have no mapped lines.
         expect(Object.keys(entry.lines)).toHaveLength(0);
         return;
       }
-      const originalLines = original.split('\n');
-      const injected = injectNewShakeTagsCn(original, story);
-      expect(injected).toBe(injectNewShakeTagsCn(injected, story));
-      const lines = injected.split('\n');
-      expect(lines).toHaveLength(originalLines.length);
-      Object.entries(entry.lines).forEach(([lineNumber, body]) => {
-        mappedLines += 1;
-        const index = Number(lineNumber) - 1;
-        expect(lines[index].startsWith(`:new_shake[${body}]`)).toBe(true);
-        expect(lines[index].endsWith(originalLines[index])).toBe(true);
-        expect(parseNewShakeDirective(body).length).toBeGreaterThan(0);
-      });
+      const targetLines = new Set(Object.keys(entry.lines).map(Number));
       lines.forEach((line, index) => {
-        if (!(index + 1 in entry.lineMap) && !Object.values(entry.lines).includes('')) {
-          // Unmapped lines must be untouched by our directive.
-          const cnLine = String(index + 1);
-          if (!(cnLine in entry.lines)) expect(line).toBe(originalLines[index]);
-        }
+        const count = (line.match(/:new_shake\[/g) ?? []).length;
+        expect(count, `${story}:${index + 1}`).toBe(targetLines.has(index + 1) ? 1 : 0);
+        expect(bakedNewShakeDirective(line), `${story}:${index + 1}`)
+          .toBe(entry.lines[String(index + 1)]
+            ? `:new_shake[${entry.lines[String(index + 1)]}]`
+            : undefined);
+      });
+      Object.entries(entry.lines).forEach(([lineNumber, body]) => {
+        expect(Number(lineNumber), `${story}:${lineNumber}`).toBeGreaterThanOrEqual(1);
+        expect(Number(lineNumber), `${story}:${lineNumber}`).toBeLessThanOrEqual(lines.length);
+        mappedLines += 1;
+        expect(parseNewShakeDirective(body).length).toBeGreaterThan(0);
       });
       expect(getCnNewShakeStory(story)).toBe(entry);
     });
     expect(mappedLines).toBe(1401);
-    const plain = 'hello\nworld';
-    expect(injectNewShakeTagsCn(plain, 'no-such-story.txt')).toBe(plain);
   });
 });
 
@@ -196,15 +191,21 @@ describe('new shake directive and runtime wiring', () => {
     expect(() => parseNewShakeDirective(':new_shake[Shake]')).not.toThrow();
   });
 
-  it('wires EN/CN injection and reuses the native Shake fx clip path', () => {
+  it('compiles baked EN/CN markdown directly and reuses the native Shake fx clip path', () => {
     const simulator = readFileSync(resolve(process.cwd(), 'src/components/simulator/StorySimulator.vue'), 'utf8');
-    // NewShake loads lazily with the other annotation modules when a story opens.
-    const annotate = readFileSync(resolve(process.cwd(), 'src/story/annotateStory.ts'), 'utf8');
-    expect(simulator).toContain("import('../../story/annotateStory')");
-    expect(annotate).toContain("import('./newShake')");
-    expect(annotate).toContain('{ injectNewShakeTags, injectNewShakeTagsCn }');
-    expect(annotate).toContain('injectNewShakeTags(injectGlobalAvgEffectTags(cgAnnotated, key), key)');
-    expect(annotate).toContain('injectNewShakeTagsCn(scaled, key)');
+    const offline = readFileSync(resolve(process.cwd(), 'src/story/offline.ts'), 'utf8');
+    expect(simulator).not.toContain('annotateStory');
+    expect(simulator).not.toContain('injectNewShakeTags');
+    expect(simulator).not.toContain('injectCnEffectTags');
+    expect(simulator).toContain('chunk.value = await compileMarkdown(readableMarkdown);');
+    expect(offline).not.toContain('annotateStory');
+    expect(offline).not.toContain('injectNewShakeTags');
+    expect(offline).toContain('const manifest = collectNodeAssetManifest(text);');
+    expect(bakedNewShakeDirective(readFileSync(resolve(process.cwd(), 'public/stories/-51-4-11.txt'), 'utf8')
+      .split('\n')[getNewShakeCues('-51-4-11.txt')[0].firstCompiledLine - 1]))
+      .toBe(':new_shake[Shake]');
+    expect(readFileSync(resolve(process.cwd(), 'public/stories-cn/-38-2-2first.txt'), 'utf8')
+      .split('\n')[51].startsWith(':new_shake[Shake] ')).toBe(true);
     const teller = readFileSync(resolve(process.cwd(), 'src/components/viewer/StoryTeller.vue'), 'utf8');
     expect(teller).toContain("import { parseNewShakeDirective } from '../../story/newShake';");
     expect(teller).toContain("queueFxClip('Shake', 1, 0)");

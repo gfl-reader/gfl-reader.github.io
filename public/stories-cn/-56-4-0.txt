@@ -3,13 +3,13 @@ extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": 
 extern.preloadResources("[\"/audio/se/AVG_AMB_Street.m4a\", \"/audio/se/Explode.m4a\", \"/audio/se/AVG_2022Saros_SCARL2.m4a\", \"/audio/se/Stop_AVG_loop.m4a\", \"/images/background/2022saros_beforefatedreunion_a.png\", \"/audio/bgm/BGM_Scar_Morichongfeng.m4a\", \"/images/background/2022winter_blackcity.png\", \"/audio/se/Rope.m4a\", \"/audio/bgm/GF_21winter_battle_3.m4a\", \"/images/background/2021white_berlin.png\", \"/images/background/bg-sewer.png\", \"/audio/se/ClothingUp.m4a\", \"/audio/bgm/BGM_Scar_Battle.m4a\", \"/audio/se/AVG_21Winter_Error.m4a\", \"/images/background/2022saros_cybercitysquare.png\", \"/audio/se/AVG_tele_connect.m4a\", \"/audio/bgm/GF_21winter_battle_1.m4a\", \"/audio/se/AVG_Creep.m4a\", \"/images/background/2022saros_beforefatedreunion_b.png\", \"/audio/se/AVG_Bullet_Drop.m4a\", \"/audio/se/RunStep.m4a\", \"/audio/se/AVG_XXS_kick.m4a\", \"/images/background/black.png\", \"/images/background/bg_street.png\", \"/audio/bgm/GF_21winter_battle_2.m4a\", \"/images/background/2022saros_beforefatedreunion_c.png\", \"/images/background/2019summer_7.png\", \"/audio/bgm/BGM_Empty.m4a\", \"/audio/se/AVG_footsteps_cave.m4a\"]")
 ```
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask1,10,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/bg-sewer.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/bg-sewer.png
 
 :audio[] /audio/bgm/GF_21winter_battle_3.m4a
 
@@ -73,7 +73,7 @@ extern.preloadResources("[\"/audio/se/AVG_AMB_Street.m4a\", \"/audio/se/Explode.
 
 :sprites[NPC-SCR/2/] :remote[] :narrator[SCR] :color[#fff] <p>……好，好的！</p>
 
-:audio[] /audio/bgm/BGM_Empty.m4a
+:cg_effect[spark-start,0] :new_shake[Shake] :audio[] /audio/bgm/BGM_Empty.m4a
 
 :se[] /audio/se/Explode.m4a
 
@@ -93,7 +93,7 @@ extern.preloadResources("[\"/audio/se/AVG_AMB_Street.m4a\", \"/audio/se/Explode.
 
 :sprites[/0/] :remote[] :narrator[警察] :color[#fff] <p>——袭击！寻找掩体！</p>
 
-:se[] /audio/se/AVG_Creep.m4a
+:cg_effect[spark-stop,0] :se[] /audio/se/AVG_Creep.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>唰唰唰——</p>
 
@@ -183,7 +183,7 @@ extern.preloadResources("[\"/audio/se/AVG_AMB_Street.m4a\", \"/audio/se/Explode.
 
 :sprites[NPC-SCR/5/] :remote[] :narrator[SCR] :color[#fff] <p>队长？……等等！！？</p>
 
-:se[] /audio/se/ClothingUp.m4a
+:cg_effect[sfx_drop:RunStep] :se[] /audio/se/ClothingUp.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>无视SCR的惊呼，艾莉安娜从地上站起，直接跃出车厢，朝着人群奔去。</p>
 
@@ -203,7 +203,7 @@ extern.preloadResources("[\"/audio/se/AVG_AMB_Street.m4a\", \"/audio/se/Explode.
 
 :sprites[/0/] :remote[] :narrator[“曙光”系统] :color[#fff] <p><span style="color: #99CC33">检测范围为200m。</span></p>
 
-:se[] /audio/se/AVG_2022Saros_SCARL2.m4a
+:cg_effect[sfx_drop:AVG_Crowd_Run] :se[] /audio/se/AVG_2022Saros_SCARL2.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>原本已经平复下来的人群，因为突然响起的枪声，又一次变回了混乱的状态。</p>
 
@@ -215,11 +215,11 @@ extern.preloadResources("[\"/audio/se/AVG_AMB_Street.m4a\", \"/audio/se/Explode.
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……</p>
 
-:audio[] /audio/bgm/BGM_Empty.m4a
+:avg_anim[BlackMask1,1,0] :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2021white_berlin.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2021white_berlin.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>柏林中央车站外。</p>
 
@@ -235,37 +235,37 @@ extern.preloadResources("[\"/audio/se/AVG_AMB_Street.m4a\", \"/audio/se/Explode.
 
 :audio[] /audio/bgm/GF_21winter_battle_2.m4a
 
-:sprites[NPC-Cheryl/0/position] :remote[] :narrator[谢丽尔] :color[#fff] <p>我……我在等人……</p>
+:sprites[NPC-Cheryl/0/position=0:-100] :remote[] :narrator[谢丽尔] :color[#fff] <p>我……我在等人……</p>
 
-:sprites[NPC-Cheryl/0/position] :remote[] :narrator[谢丽尔] :color[#fff] <p>她去找落下的东西了！</p>
+:sprites[NPC-Cheryl/0/position=0:-100] :remote[] :narrator[谢丽尔] :color[#fff] <p>她去找落下的东西了！</p>
 
 :sprites[/0/] :remote[] :narrator[警察] :color[#fff] <p>里面的人已经全部疏散了！去外面等！</p>
 
-:sprites[NPC-Cheryl/0/position] :remote[] :narrator[谢丽尔] :color[#fff] <p>……</p>
+:sprites[NPC-Cheryl/0/position=0:-100] :remote[] :narrator[谢丽尔] :color[#fff] <p>……</p>
 
 :se[] /audio/se/ClothingUp.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>容不得谢丽尔解释，她已经被拉入了疏散通道，离开了和萨摩约定的地方。</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/bg_street.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/bg_street.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:classes[!fade-in] :sprites[NPC-Cheryl/0/position] :remote[] :narrator[谢丽尔] :color[#fff] <p><span style="color: #A9A9A9">怎么还不回来？已经过了约定的时间了……</span></p>
+:classes[!fade-in] :sprites[NPC-Cheryl/0/position=0:-100] :remote[] :narrator[谢丽尔] :color[#fff] <p><span style="color: #A9A9A9">怎么还不回来？已经过了约定的时间了……</span></p>
 
 :se[] /audio/se/AVG_21Winter_Error.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>谢丽尔焦急地拨打着萨摩的通讯，但迟迟没有人接通。</p>
 
-:sprites[NPC-Cheryl/0/position] :remote[] :narrator[谢丽尔] :color[#fff] <p><span style="color: #A9A9A9">快接通讯！跑哪里去了，别是出什么事了……</span></p>
+:sprites[NPC-Cheryl/0/position=0:-100] :remote[] :narrator[谢丽尔] :color[#fff] <p><span style="color: #A9A9A9">快接通讯！跑哪里去了，别是出什么事了……</span></p>
 
 :se[] /audio/se/AVG_footsteps_cave.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>谢丽尔着急地在原地转圈，担心萨摩是不是跑到原来约定的地方寻找自己，又担心萨摩是否受伤了无法行动……</p>
 
-:sprites[NPC-Cheryl/0/position] :remote[] :narrator[谢丽尔] :color[#fff] <p>不然还是去问问工作人员好了。</p>
+:sprites[NPC-Cheryl/0/position=0:-100] :remote[] :narrator[谢丽尔] :color[#fff] <p>不然还是去问问工作人员好了。</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>谢丽尔下定决心，转身走向车站的方向。</p>
 
@@ -273,13 +273,13 @@ extern.preloadResources("[\"/audio/se/AVG_AMB_Street.m4a\", \"/audio/se/Explode.
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>忽然，一个黑色的高大身影故意似的，逆着人流停在自己面前。</p>
 
-:sprites[NPC-Cheryl/0/position] :remote[] :narrator[谢丽尔] :color[#fff] <p>……萨摩！你跑哪里去了？我找了你好半天！</p>
+:sprites[NPC-Cheryl/0/position=0:-100] :remote[] :narrator[谢丽尔] :color[#fff] <p>……萨摩！你跑哪里去了？我找了你好半天！</p>
 
-:sprites[NPC-SCAR-H/2/|NPC-Cheryl/0/position] :remote[] :narrator[萨摩] :color[#fff] <p>快，把所有充好电的充电宝给我。</p>
+:sprites[NPC-SCAR-H/2/|NPC-Cheryl/0/position=0:-100] :remote[] :narrator[萨摩] :color[#fff] <p>快，把所有充好电的充电宝给我。</p>
 
-:sprites[NPC-SCAR-H/2/|NPC-Cheryl/0/position] :remote[] :narrator[谢丽尔] :color[#fff] <p>……</p>
+:sprites[NPC-SCAR-H/2/|NPC-Cheryl/0/position=0:-100] :remote[] :narrator[谢丽尔] :color[#fff] <p>……</p>
 
-:sprites[NPC-SCAR-H/2/|NPC-Cheryl/0/position] :remote[] :narrator[谢丽尔] :color[#fff] <p>你要干什么？</p>
+:sprites[NPC-SCAR-H/2/|NPC-Cheryl/0/position=0:-100] :remote[] :narrator[谢丽尔] :color[#fff] <p>你要干什么？</p>
 
 :sprites[NPC-SCAR-H/2/] :remote[] :narrator[萨摩] :color[#fff] <p>喏，拿着——</p>
 
@@ -287,29 +287,29 @@ extern.preloadResources("[\"/audio/se/AVG_AMB_Street.m4a\", \"/audio/se/Explode.
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>谢丽尔手里被塞入一样东西。</p>
 
-:sprites[NPC-Cheryl/0/position] :remote[] :narrator[谢丽尔] :color[#fff] <p>嗯？</p>
+:sprites[NPC-Cheryl/0/position=0:-100] :remote[] :narrator[谢丽尔] :color[#fff] <p>嗯？</p>
 
-:sprites[NPC-SCAR-H/2/|NPC-Cheryl/0/position] :remote[] :narrator[萨摩] :color[#fff] <p>我刚刚看到了我的死对头，她对我妒恨交加，一个零件都要眼馋的类型。</p>
+:sprites[NPC-SCAR-H/2/|NPC-Cheryl/0/position=0:-100] :remote[] :narrator[萨摩] :color[#fff] <p>我刚刚看到了我的死对头，她对我妒恨交加，一个零件都要眼馋的类型。</p>
 
-:sprites[NPC-SCAR-H/2/|NPC-Cheryl/2/position] :remote[] :narrator[谢丽尔] :color[#fff] <p>？！</p>
+:sprites[NPC-SCAR-H/2/|NPC-Cheryl/2/position=0:-100] :remote[] :narrator[谢丽尔] :color[#fff] <p>？！</p>
 
-:sprites[NPC-SCAR-H/2/|NPC-Cheryl/2/position] :remote[] :narrator[谢丽尔] :color[#fff] <p>你能有什么值钱的东西？？</p>
+:sprites[NPC-SCAR-H/2/|NPC-Cheryl/2/position=0:-100] :remote[] :narrator[谢丽尔] :color[#fff] <p>你能有什么值钱的东西？？</p>
 
-:sprites[NPC-SCAR-H/2/|NPC-Cheryl/2/position] :remote[] :narrator[萨摩] :color[#fff] <p>咳咳，说了我过去很贵的。</p>
+:sprites[NPC-SCAR-H/2/|NPC-Cheryl/2/position=0:-100] :remote[] :narrator[萨摩] :color[#fff] <p>咳咳，说了我过去很贵的。</p>
 
-:sprites[NPC-SCAR-H/2/|NPC-Cheryl/2/position] :remote[] :narrator[萨摩] :color[#fff] <p>当然，现在也很贵。</p>
+:sprites[NPC-SCAR-H/2/|NPC-Cheryl/2/position=0:-100] :remote[] :narrator[萨摩] :color[#fff] <p>当然，现在也很贵。</p>
 
-:sprites[NPC-SCAR-H/2/|NPC-Cheryl/2/position] :remote[] :narrator[萨摩] :color[#fff] <p>哎呀别打岔，总之她马上要过来抓我了。所以你赶紧帮我带着这东西，在附近溜达几圈。</p>
+:sprites[NPC-SCAR-H/2/|NPC-Cheryl/2/position=0:-100] :remote[] :narrator[萨摩] :color[#fff] <p>哎呀别打岔，总之她马上要过来抓我了。所以你赶紧帮我带着这东西，在附近溜达几圈。</p>
 
-:sprites[NPC-SCAR-H/2/|NPC-Cheryl/0/position] :remote[] :narrator[谢丽尔] :color[#fff] <p>等一下，你还什么都没回答我！先给我解释清楚！</p>
+:sprites[NPC-SCAR-H/2/|NPC-Cheryl/0/position=0:-100] :remote[] :narrator[谢丽尔] :color[#fff] <p>等一下，你还什么都没回答我！先给我解释清楚！</p>
 
-:sprites[NPC-SCAR-H/2/|NPC-Cheryl/0/position] :remote[] :narrator[萨摩] :color[#fff] <p>不行，她已经追过来了。你必须立刻马上帮我遛弯！</p>
+:sprites[NPC-SCAR-H/2/|NPC-Cheryl/0/position=0:-100] :remote[] :narrator[萨摩] :color[#fff] <p>不行，她已经追过来了。你必须立刻马上帮我遛弯！</p>
 
-:sprites[NPC-SCAR-H/2/|NPC-Cheryl/2/position] :remote[] :narrator[谢丽尔] :color[#fff] <p>……</p>
+:sprites[NPC-SCAR-H/2/|NPC-Cheryl/2/position=0:-100] :remote[] :narrator[谢丽尔] :color[#fff] <p>……</p>
 
 :sprites[NPC-SCAR-H/2/] :remote[] :narrator[萨摩] :color[#fff] <p>我晚点回家。</p>
 
-:sprites[NPC-Cheryl/0/position] :remote[] :narrator[谢丽尔] :color[#fff] <p>……等等！</p>
+:sprites[NPC-Cheryl/0/position=0:-100] :remote[] :narrator[谢丽尔] :color[#fff] <p>……等等！</p>
 
 :se[] /audio/se/ClothingUp.m4a
 
@@ -319,29 +319,29 @@ extern.preloadResources("[\"/audio/se/AVG_AMB_Street.m4a\", \"/audio/se/Explode.
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>在看清弹壳的型号和样子后，谢丽尔的瞳孔不由放大了。</p>
 
-:sprites[NPC-Cheryl/0/position] :remote[] :narrator[谢丽尔] :color[#fff] <p>这是……</p>
+:sprites[NPC-Cheryl/0/position=0:-100] :remote[] :narrator[谢丽尔] :color[#fff] <p>这是……</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>谢丽尔艰难地从人潮中探出头，但萨摩已经不见了踪影。</p>
 
-:audio[] /audio/bgm/BGM_Empty.m4a
+:avg_anim[BlackMask1,1,0] :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2019summer_7.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2019summer_7.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>运输车内。</p>
 
-:classes[!fade-in] :sprites[M26MASS/0/position] :remote[] :narrator[M26MASS] :color[#fff] <p>喂喂喂！怎么回事啊！我们现在就直接拿这些箱子走人吗？！</p>
+:classes[!fade-in] :sprites[M26MASS/0/position=-200:80] :remote[] :narrator[M26MASS] :color[#fff] <p>喂喂喂！怎么回事啊！我们现在就直接拿这些箱子走人吗？！</p>
 
 :se[] /audio/se/ClothingUp.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>慌慌张张的M26窜进了运输车内，却只见到呆呆的SCR。</p>
 
-:sprites[M26MASS/0/position] :remote[] :narrator[M26MASS] :color[#fff] <p>……队长呢？</p>
+:sprites[M26MASS/0/position=-200:80] :remote[] :narrator[M26MASS] :color[#fff] <p>……队长呢？</p>
 
 :sprites[NPC-SCR/2/] :remote[] :narrator[SCR] :color[#fff] <p>“交给你了”……</p>
 
-:sprites[M26MASS/0/position] :remote[] :narrator[M26MASS] :color[#fff] <p>什么？</p>
+:sprites[M26MASS/0/position=-200:80] :remote[] :narrator[M26MASS] :color[#fff] <p>什么？</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>看着不仅发呆还在喃喃自语的SCR，M26不禁一愣。</p>
 
@@ -349,17 +349,17 @@ extern.preloadResources("[\"/audio/se/AVG_AMB_Street.m4a\", \"/audio/se/Explode.
 
 :sprites[NPC-SCR/2/] :remote[] :narrator[SCR] :color[#fff] <p>……队长去追人了。</p>
 
-:sprites[NPC-SCR/2/|M26MASS/0/position] :remote[] :narrator[M26MASS] :color[#fff] <p>哈啊！？开什么玩笑！她不知道自己是什么身份吗！</p>
+:sprites[NPC-SCR/2/|M26MASS/0/position=-200:80] :remote[] :narrator[M26MASS] :color[#fff] <p>哈啊！？开什么玩笑！她不知道自己是什么身份吗！</p>
 
-:sprites[NPC-SCR/2/|M26MASS/0/position] :remote[] :narrator[M26MASS] :color[#fff] <p>哪有指挥官丢下指挥本部跑出去追人的！？</p>
+:sprites[NPC-SCR/2/|M26MASS/0/position=-200:80] :remote[] :narrator[M26MASS] :color[#fff] <p>哪有指挥官丢下指挥本部跑出去追人的！？</p>
 
-:sprites[NPC-SCR/2/|M26MASS/0/position] :remote[] :narrator[SCR] :color[#fff] <p>艾莉安娜小姐有她的想法。</p>
+:sprites[NPC-SCR/2/|M26MASS/0/position=-200:80] :remote[] :narrator[SCR] :color[#fff] <p>艾莉安娜小姐有她的想法。</p>
 
-:sprites[NPC-SCR/2/|M26MASS/0/position] :remote[] :narrator[SCR] :color[#fff] <p>总之我们先把这些交代的东西运回格里芬。</p>
+:sprites[NPC-SCR/2/|M26MASS/0/position=-200:80] :remote[] :narrator[SCR] :color[#fff] <p>总之我们先把这些交代的东西运回格里芬。</p>
 
-:sprites[NPC-SCR/2/|M26MASS/0/position] :remote[] :narrator[M26MASS] :color[#fff] <p>行……我先联络指挥官吧。</p>
+:sprites[NPC-SCR/2/|M26MASS/0/position=-200:80] :remote[] :narrator[M26MASS] :color[#fff] <p>行……我先联络指挥官吧。</p>
 
-:sprites[NPC-SCR/2/|M26MASS/0/position] :remote[] :narrator[M26MASS] :color[#fff] <p>SCR你继续打艾莉安娜通讯。</p>
+:sprites[NPC-SCR/2/|M26MASS/0/position=-200:80] :remote[] :narrator[M26MASS] :color[#fff] <p>SCR你继续打艾莉安娜通讯。</p>
 
 :sprites[NPC-SCR/2/] :remote[] :narrator[SCR] :color[#fff] <p>……好。</p>
 
@@ -367,9 +367,9 @@ extern.preloadResources("[\"/audio/se/AVG_AMB_Street.m4a\", \"/audio/se/Explode.
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>SCR点了点头。</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2022saros_cybercitysquare.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2022saros_cybercitysquare.png
 
 :se[] /audio/se/AVG_tele_connect.m4a
 
@@ -397,11 +397,11 @@ extern.preloadResources("[\"/audio/se/AVG_AMB_Street.m4a\", \"/audio/se/Explode.
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>原本，就不需要做选择。</p>
 
-:se[] /audio/se/Stop_AVG_loop.m4a
+:avg_anim[BlackMask1,1,0] :se[] /audio/se/Stop_AVG_loop.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2022winter_blackcity.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2022winter_blackcity.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>柏林中央车站，站外广场。</p>
 
@@ -435,9 +435,9 @@ extern.preloadResources("[\"/audio/se/AVG_AMB_Street.m4a\", \"/audio/se/Explode.
 
 :sprites[NPC-SCAR-H/2/] :remote[] :narrator[萨摩] :color[#fff] <p>也许能拖延到十五分钟……不，也许只有五分钟。</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2022saros_beforefatedreunion_c.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/2022saros_beforefatedreunion_c.png
 
 :se[] /audio/se/AVG_footsteps_cave.m4a
 
@@ -467,33 +467,33 @@ extern.preloadResources("[\"/audio/se/AVG_AMB_Street.m4a\", \"/audio/se/Explode.
 
 :se[] /audio/se/AVG_footsteps_cave.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>没落于黄昏的余烬之中，来往人影的轮廓犹如蒙上了一层纱衣。</p>
+:cg_effect[narrator-mode] :bg_move[1] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>没落于黄昏的余烬之中，来往人影的轮廓犹如蒙上了一层纱衣。</p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>模模糊糊，彼此擦肩而过，如同群鸟掠过天空。</p>
+:cg_effect[narrator-mode] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>模模糊糊，彼此擦肩而过，如同群鸟掠过天空。</p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>他们是生命长河中不断偶遇的孤独灵魂，也许曾经交汇同行。</p>
+:cg_effect[narrator-mode] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>他们是生命长河中不断偶遇的孤独灵魂，也许曾经交汇同行。</p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>可最后又终会回归个体。</p>
+:cg_effect[narrator-mode] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>可最后又终会回归个体。</p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>萨摩凝视着光的来向。</p>
+:cg_effect[narrator-mode] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>萨摩凝视着光的来向。</p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>天边最闪耀的恒星，即便是终结之前，也依然绚烂夺目。</p>
+:cg_effect[narrator-mode] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>天边最闪耀的恒星，即便是终结之前，也依然绚烂夺目。</p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>她忍不住稍微眯缝起了眼睛——</p>
+:cg_effect[narrator-mode] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>她忍不住稍微眯缝起了眼睛——</p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>不会太亮，也不会太暗。</p>
+:cg_effect[narrator-mode] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>不会太亮，也不会太暗。</p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>仿佛是一盏盛满琥珀色酒液的彩虹高杯，摇晃着熠熠生辉。</p>
+:cg_effect[narrator-mode] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>仿佛是一盏盛满琥珀色酒液的彩虹高杯，摇晃着熠熠生辉。</p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>抓到你了。</p>
+:cg_effect[narrator-mode] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>抓到你了。</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>昏黄的暮色中，不过两三步的距离。</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>就像命运和她开了一个微小却致命的玩笑。</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[艾莉安娜] :color[#fff] <p>……抓到你了。</p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[艾莉安娜] :color[#fff] <p>……抓到你了。</p>
 
-:background[] :classes[!night] /images/background/2022saros_beforefatedreunion_a.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/2022saros_beforefatedreunion_a.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>熟悉的声音在耳边倏忽响起。</p>
 
@@ -557,7 +557,7 @@ extern.preloadResources("[\"/audio/se/AVG_AMB_Street.m4a\", \"/audio/se/Explode.
 
 :se[] /audio/se/AVG_footsteps_cave.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>艾莉安娜走近了几步。</p>
+:bg_move[2] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>艾莉安娜走近了几步。</p>
 
 :sprites[/0/] :remote[] :narrator[艾莉安娜] :color[#fff] <p>我们十三年前没有结束的任务，总算要重新做个了断了。</p>
 
@@ -575,9 +575,9 @@ extern.preloadResources("[\"/audio/se/AVG_AMB_Street.m4a\", \"/audio/se/Explode.
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>夕阳终于落下，最后的一丝余晖被月亮替代。</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[艾莉安娜] :color[#fff] <p>你还有五分钟的时间逃命，我要是你的话，会立刻转身。</p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[艾莉安娜] :color[#fff] <p>你还有五分钟的时间逃命，我要是你的话，会立刻转身。</p>
 
-:background[] :classes[!night] /images/background/2022saros_beforefatedreunion_b.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/2022saros_beforefatedreunion_b.png
 
 :se[] /audio/se/Rope.m4a
 
@@ -593,6 +593,6 @@ extern.preloadResources("[\"/audio/se/AVG_AMB_Street.m4a\", \"/audio/se/Explode.
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……</p>
 
-:audio[] /audio/bgm/BGM_Empty.m4a
+:avg_anim[BlackPoint1,1,0] :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

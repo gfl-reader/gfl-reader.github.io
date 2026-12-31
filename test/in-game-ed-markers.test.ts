@@ -98,12 +98,13 @@ describe('local markers for missing in-game ending films', () => {
     expect(runtime.blocksNextLine).toBe(false);
   });
 
-  test('reader injects markers in both languages and renders the local status card', () => {
-    const annotate = read('src/story/annotateStory.ts');
-    expect(simulator).toContain("import('../../story/annotateStory')");
-    expect(simulator).toContain('compileMarkdown(annotated)');
-    expect(annotate).toContain("import('./inGameEdMarkers')");
-    expect(annotate).toContain('injectInGameEdMarkerTags(creditsAnnotated, key)');
+  test('reader compiles baked scripts in both languages and renders the local status card', () => {
+    expect(simulator).toContain("const { compileMarkdown } = await import('../../story/compiler');");
+    expect(simulator).toContain('chunk.value = await compileMarkdown(readableMarkdown);');
+    expect(simulator).not.toContain('annotateStory');
+    ['public/stories/-48-6-12.txt', 'public/stories-cn/-48-6-12.txt'].forEach((script) => {
+      expect(read(script)).not.toContain('ed-marker:');
+    });
     expect(teller).toContain("kind.startsWith('ed-marker:')");
     expect(teller).toContain('videoRuntime.startEndingMarker(marker)');
     expect(teller).toContain('videoRuntime.endingMarker !== null');

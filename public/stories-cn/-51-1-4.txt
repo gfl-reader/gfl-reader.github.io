@@ -3,23 +3,23 @@ extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": 
 extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/audio/se/Stop_AVG_loop.m4a\", \"/audio/se/AVG_Cloak_Whoosh.m4a\", \"/audio/se/AVG_21Winter_FT_Heel.m4a\", \"/audio/bgm/GF_22W_BGM_1.m4a\", \"/audio/bgm/GF_EV5_BattleL1.m4a\", \"/audio/bgm/GF_EV6_G&K_pt1.m4a\", \"/images/background/2021white_griffinspawar.png\", \"/audio/se/ClothingUp.m4a\", \"/images/background/2021white_bernvillage.png\", \"/audio/se/AVG_tele_disconnect.m4a\", \"/audio/se/AVG_tele_connect.m4a\", \"/audio/bgm/GF_21winter_battle_1.m4a\", \"/audio/se/AVG_Punch_Hit.m4a\", \"/audio/se/Battlefield.m4a\", \"/audio/se/AVG_20Winter_Book.m4a\", \"/audio/se/AVG_Team_Running.m4a\", \"/audio/se/AVG_XXS_kick.m4a\", \"/images/background/black.png\", \"/images/background/2022winter_beeneedle_4.png\", \"/audio/se/AVG_door_elecport.m4a\", \"/audio/se/AVG_BaseDoor_Open.m4a\", \"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/se/AVG_wind_grass.m4a\", \"/audio/bgm/GF_21summer_avg_Demon.m4a\", \"/images/background/2019summer_7.png\", \"/audio/bgm/BGM_Empty.m4a\", \"/audio/se/AVG_HeavyVehicle_Stop.m4a\", \"/images/background/desert.png\", \"/audio/bgm/BGM_Room.m4a\"]")
 ```
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask1,10,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/desert.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/desert.png
 
 :audio[] /audio/bgm/GF_21summer_avg_Demon.m4a
 
-:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……德国边境地带。</p>
+:cg_effect[narrator-mode] :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……德国边境地带。</p>
 
-:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>满载格里芬人形的基地车正向着即将融化在地平线的夕阳缓缓驶去。</p>
+:cg_effect[narrator-mode] :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>满载格里芬人形的基地车正向着即将融化在地平线的夕阳缓缓驶去。</p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2019summer_7.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/2019summer_7.png
 
 :se[] /audio/se/AVG_door_elecport.m4a
 
@@ -41,7 +41,7 @@ extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/audio/se/Stop_AVG_loop.m
 
 :sprites[NPC-Helian/0/] :remote[] :narrator[赫丽安] :color[#fff] <p>不知道指挥官那边是否顺利……</p>
 
-:se[] /audio/se/AVG_HeavyVehicle_Stop.m4a
+:ctrl_shake[2,3,0.1,7] :se[] /audio/se/AVG_HeavyVehicle_Stop.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>轰隆——</p>
 
@@ -51,11 +51,11 @@ extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/audio/se/Stop_AVG_loop.m
 
 :sprites[NPC-Helian/0/] :remote[] :narrator[赫丽安] :color[#fff] <p>我去确认一下，英格拉姆，跟我来一下。</p>
 
-:audio[] /audio/bgm/BGM_Empty.m4a
+:avg_anim[BlackPoint1,1,0] :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/desert.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/desert.png
 
 :audio[] /audio/bgm/GF_21winter_battle_1.m4a
 
@@ -87,13 +87,13 @@ extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/audio/se/Stop_AVG_loop.m
 
 :sprites[/0/] :remote[] :narrator[边境检察官] :color[#fff] <p>现在对你们进行逮捕，请不要做无谓的挣扎。</p>
 
-:se[] /audio/se/AVG_XXS_kick.m4a
+:new_shake[Shake] :se[] /audio/se/AVG_XXS_kick.m4a
 
 :sprites[MAC10/0/] :remote[] :narrator[MAC10] :color[#fff] <p>把你的手拿开！</p>
 
 :sprites[NPC-Helian/0/] :remote[] :narrator[赫丽安] :color[#fff] <p>等等！</p>
 
-:se[] /audio/se/AVG_Team_Running.m4a
+:cg_effect[sfx_drop:Select] :se[] /audio/se/AVG_Team_Running.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>更多的边境检察官从检查站中涌出，抬起枪瞄准了赫丽安。</p>
 
@@ -111,11 +111,11 @@ extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/audio/se/Stop_AVG_loop.m
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>赫丽安轻叹了一口气，对着无数黑洞洞的枪口举起了双手。</p>
 
-:audio[] /audio/bgm/BGM_Empty.m4a
+:avg_anim[BlackMask1,1,0] :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2021white_griffinspawar.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2021white_griffinspawar.png
 
 :audio[] /audio/bgm/BGM_Room.m4a
 
@@ -135,7 +135,7 @@ extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/audio/se/Stop_AVG_loop.m
 
 :sprites[NPC-Persica/3/通讯框,同时置暗] :remote[NPC-Persica/3] :narrator[指挥官] :color[#fff] <p>人形恢复的进度怎么样了？</p>
 
-:sprites[NPC-Persica/1/通讯框] :remote[NPC-Persica/1] :narrator[帕斯卡] :color[#fff] <p><span style="color: #00CCFF">哈啊——！？你这是在催我！？</span></p>
+:new_shake[Shake] :sprites[NPC-Persica/1/通讯框] :remote[NPC-Persica/1] :narrator[帕斯卡] :color[#fff] <p><span style="color: #00CCFF">哈啊——！？你这是在催我！？</span></p>
 
 :sprites[NPC-Persica/1/通讯框] :remote[NPC-Persica/1] :narrator[帕斯卡] :color[#fff] <p><span style="color: #00CCFF">我可是来你们基地度假……接受保护的！</span></p>
 
@@ -183,17 +183,17 @@ extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/audio/se/Stop_AVG_loop.m
 
 :sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>嗯……稍等，我把反馈的数据发给你……</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>柏林郊外 伯恩村附近</p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2021white_bernvillage.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2021white_bernvillage.png
 
 :audio[] /audio/bgm/GF_EV6_G&K_pt1.m4a
 
@@ -209,9 +209,9 @@ extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/audio/se/Stop_AVG_loop.m
 
 :classes[!fade-in] :sprites[Nyto/1/] :remote[] :narrator[黑涅托] :color[#fff] <p>尸体损毁程度不一，能提取的血液凝块十分有限。</p>
 
-:sprites[NytoWhite/0/position] :remote[] :narrator[奥尔加] :color[#fff] <p>所有能采集的样本都做好记录。</p>
+:sprites[NytoWhite/0/position=0:50] :remote[] :narrator[奥尔加] :color[#fff] <p>所有能采集的样本都做好记录。</p>
 
-:sprites[NytoWhite/0/position] :remote[] :narrator[奥尔加] :color[#fff] <p>10876的尸体还是没有发现吗？</p>
+:sprites[NytoWhite/0/position=0:50] :remote[] :narrator[奥尔加] :color[#fff] <p>10876的尸体还是没有发现吗？</p>
 
 :sprites[Nyto/1/] :remote[] :narrator[黑涅托] :color[#fff] <p>是，目前检查过这片区域的血液样本，没有数据匹配的尸体。</p>
 
@@ -219,13 +219,13 @@ extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/audio/se/Stop_AVG_loop.m
 
 :se[] /audio/se/AVG_tele_connect.m4a
 
-:sprites[NytoWhite/0/position] :remote[] :narrator[奥尔加] :color[#fff] <p>仪器那边排查得如何了？</p>
+:sprites[NytoWhite/0/position=0:50] :remote[] :narrator[奥尔加] :color[#fff] <p>仪器那边排查得如何了？</p>
 
 :sprites[/0/] :remote[] :narrator[白涅托] :color[#fff] <p><span style="color: #00CCFF">奥尔加姐姐，这边的生产线全部无法使用，仅从部分设备里找到了10876的血液样本。</span></p>
 
-:sprites[NytoWhite/0/position] :remote[] :narrator[奥尔加] :color[#fff] <p>够了，她的价值就体现在这一点了。</p>
+:sprites[NytoWhite/0/position=0:50] :remote[] :narrator[奥尔加] :color[#fff] <p>够了，她的价值就体现在这一点了。</p>
 
-:sprites[NytoWhite/0/position] :remote[] :narrator[奥尔加] :color[#fff] <p>虽然这一批实验失败了，但我们还能回收部分成果。</p>
+:sprites[NytoWhite/0/position=0:50] :remote[] :narrator[奥尔加] :color[#fff] <p>虽然这一批实验失败了，但我们还能回收部分成果。</p>
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
@@ -239,9 +239,9 @@ extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/audio/se/Stop_AVG_loop.m
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>凛冽的风卷起她的披风和头发，尽管背对着光，手里的枪却显得那么夺目和刺眼。</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2022winter_beeneedle_4.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2022winter_beeneedle_4.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>面部检索……</p>
 
@@ -249,17 +249,17 @@ extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/audio/se/Stop_AVG_loop.m
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>■档案■ UO7483726405670987解码中……</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2021white_bernvillage.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2021white_bernvillage.png
 
-:classes[fade-in !blank] :sprites[NytoWhite/0/position] :remote[] :narrator[奥尔加] :color[#fff] <p>……立刻传讯尼梅兰姐姐……</p>
+:classes[fade-in !blank] :sprites[NytoWhite/0/position=0:50] :remote[] :narrator[奥尔加] :color[#fff] <p>……立刻传讯尼梅兰姐姐……</p>
 
-:classes[fade-in !blank] :sprites[NytoWhite/0/position] :remote[] :narrator[奥尔加] :color[#fff] <p>发现格里芬人形M16。</p>
+:classes[fade-in !blank] :sprites[NytoWhite/0/position=0:50] :remote[] :narrator[奥尔加] :color[#fff] <p>发现格里芬人形M16。</p>
 
 :classes[!fade-in] :sprites[M16A1BOSS/4/] :remote[] :narrator[M16A1] :color[#fff] <p>……</p>
 
-:audio[] /audio/bgm/GF_EV5_BattleL1.m4a
+:new_shake[Shake] :audio[] /audio/bgm/GF_EV5_BattleL1.m4a
 
 :se[] /audio/se/AVG_Punch_Hit.m4a
 
@@ -269,15 +269,15 @@ extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/audio/se/Stop_AVG_loop.m
 
 :se[] /audio/se/AVG_21Winter_FT_Heel.m4a
 
-:sprites[NPC-Nemhran/0/position] :remote[] :narrator[尼梅兰] :color[#fff] <p>……</p>
+:sprites[NPC-Nemhran/0/position=0:100] :remote[] :narrator[尼梅兰] :color[#fff] <p>……</p>
 
 :se[] /audio/se/Stop_AVG_loop.m4a
 
-:sprites[NPC-Nemhran/0/position] :remote[] :narrator[尼梅兰] :color[#fff] <p>M16A1……久仰大名。</p>
+:sprites[NPC-Nemhran/0/position=0:100] :remote[] :narrator[尼梅兰] :color[#fff] <p>M16A1……久仰大名。</p>
 
 :sprites[M16A1BOSS/4/] :remote[] :narrator[M16A1] :color[#fff] <p>……</p>
 
-:sprites[NPC-Nemhran/0/position] :remote[] :narrator[尼梅兰] :color[#fff] <p>AR小队的M16？铁血工造的M16？</p>
+:sprites[NPC-Nemhran/0/position=0:100] :remote[] :narrator[尼梅兰] :color[#fff] <p>AR小队的M16？铁血工造的M16？</p>
 
 :sprites[M16A1BOSS/4/] :remote[] :narrator[M16A1] :color[#fff] <p>送你上路的M16。</p>
 
@@ -285,7 +285,7 @@ extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/audio/se/Stop_AVG_loop.m
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>带着恬淡的微笑，尼梅兰关闭了防御模块。</p>
 
-:se[] /audio/se/Battlefield.m4a
+:ctrl_shake[2,1,0.1,8] :cg_effect[sfx_drop:Gunfight] :se[] /audio/se/Battlefield.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>下一秒——电光火石间，再无对话的必要，枪声与爆裂齐响共奏。</p>
 
@@ -301,4 +301,4 @@ extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/audio/se/Stop_AVG_loop.m
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……最优秀的猎手，正在捕获最美味的猎物。</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

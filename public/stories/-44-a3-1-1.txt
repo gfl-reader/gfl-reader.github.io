@@ -3,13 +3,13 @@ extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": 
 extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/se/AVG_door_storehouse.m4a\", \"/images/background/2021white_institute_g&a.png\", \"/audio/se/AVG_21Winter_Wash_Hands.m4a\", \"/images/background/white.png\", \"/audio/bgm/BGM_Room.m4a\", \"/images/background/black.png\", \"/audio/se/AVG_21Winter_OperatingDisc_Drop.m4a\", \"/audio/se/AVG_weapon_reload.m4a\", \"/audio/se/Rope.m4a\", \"/audio/bgm/BGM_Empty.m4a\", \"/images/background/2021white_institute.png\", \"/audio/se/AVG_door_elecport.m4a\", \"/audio/se/AVG_rifle_finalshot_h.m4a\", \"/audio/bgm/BGM_Brain.m4a\", \"/audio/se/ClothingUp.m4a\", \"/audio/bgm/GF_EV6_SF_pt1.m4a\", \"/audio/se/AVG_21Winter_Fire_Alarm.m4a\", \"/audio/se/Explode.m4a\", \"/audio/se/AVG_20Winter_Knife_Whoosh.m4a\", \"/audio/se/AVG_21Winter_Phone_Crash.m4a\"]")
 ```
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask1,10,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2021white_institute.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2021white_institute.png
 
 :audio[] /audio/bgm/BGM_Room.m4a
 
@@ -19,7 +19,7 @@ extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/se/AV
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Gray Institute of Biotechnology.</p>
 
-:se[] /audio/se/AVG_21Winter_Wash_Hands.m4a
+:cg_effect[sfx_drop:ClothingUp] :se[] /audio/se/AVG_21Winter_Wash_Hands.m4a
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Mrs. Gray peels off her plastic gloves and washes her hands at the washing basin.</p>
 
@@ -147,7 +147,7 @@ extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/se/AV
 
 :sprites[NPC-MrsGray/1/] :remote[] :narrator[Gray] :color[#fff] <p>But a doctor can nevertheless be tactful about it. It's merely the compassionate thing to do.</p>
 
-:se[] /audio/se/Rope.m4a
+:cg_effect[sfx_drop:AVG_Walk] :se[] /audio/se/Rope.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Gray fiddles a little with the elastic edge of her glove and turns around. She gestures at the operating table in the center of the room.</p>
 
@@ -243,9 +243,9 @@ extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/se/AV
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Gray puts on a loupe and picks out several tools that Ange has never seen from her shelf.</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2021white_institute_g&a.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2021white_institute_g&a.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[Gray] :color[#fff] <p>What's your plan, Angelia?</p>
 
@@ -379,9 +379,9 @@ extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/se/AV
 
 :sprites[/0/] :remote[] :narrator[Ange] :color[#fff] <p>Your so-called "strong medicine" is without a doubt strong poison.</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2021white_institute.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2021white_institute.png
 
 :se[] /audio/se/AVG_weapon_reload.m4a
 
@@ -437,7 +437,7 @@ extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/se/AV
 
 :sprites[NPC-MrsGray/4/] :remote[] :narrator[Gray] :color[#fff] <p>I have never met anyone else with such a profound understanding of botany.</p>
 
-:sprites[NPC-Ange/4/shake] :remote[] :narrator[Ange] :color[#fff] <p>Ugh...!</p>
+:sprites[NPC-Ange/4/shake=0.1] :remote[] :narrator[Ange] :color[#fff] <p>Ugh...!</p>
 
 :se[] /audio/se/AVG_21Winter_OperatingDisc_Drop.m4a
 
@@ -511,7 +511,7 @@ extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/se/AV
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Gray's face blanches instantly—</p>
 
-:se[] /audio/se/Explode.m4a
+:new_shake[Shake] :se[] /audio/se/Explode.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Boom! </p>
 
@@ -557,7 +557,7 @@ extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/se/AV
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>She shoots one last threatening look at Ange before finally turning away.</p>
 
-:se[] /audio/se/AVG_21Winter_Fire_Alarm.m4a
+:cg_effect[sfx_drop:AVG_Broken_Glass] :se[] /audio/se/AVG_21Winter_Fire_Alarm.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Then her powerful tail smashes the glass over an emergency button. Before AK-15 can stop her, the wall behind Gray suddenly swivels, and Gray disappears without a trace.</p>
 
@@ -591,6 +591,6 @@ extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/se/AV
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...</p>
 
-:background[] :classes[!night] /images/background/white.png
+:avg_anim[BlackPoint1,1,0] :background[] :classes[!night] /images/background/white.png
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

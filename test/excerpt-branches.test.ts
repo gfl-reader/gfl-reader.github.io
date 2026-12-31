@@ -4,7 +4,6 @@ import { assert, describe, test } from 'vitest';
 import { navigation } from '../src/story/navigation';
 import {
   EXCERPT_GROUPS, excerptAdvisoryTarget, isExcerptAdvisoryLine,
-  stripExcerptAdvisoryText,
 } from '../src/story/excerpts';
 import { sequentialCheckpointPlan } from '../src/story/readingCheckpoint';
 
@@ -21,57 +20,26 @@ const DELTA_ATTACK = {
 const DUALS = [SWEET_DREAMS, DELTA_ATTACK] as const;
 
 describe('excerpt advisory detection (EN/CN mirrors)', () => {
-  test('corpus has exactly the eight EN and eight CN advisories on line 14', () => {
-    ['public/stories', 'public/stories-cn'].forEach((dir) => {
-      const hits: { key: string; line: number; target: string }[] = [];
-      EXCERPT_GROUPS.forEach((group) => {
-        group.excerptKeys.forEach((key) => {
-          const lines = fs.readFileSync(`${dir}/${key}`, 'utf8').split(/\r?\n/);
-          lines.forEach((text, index) => {
-            if (isExcerptAdvisoryLine(text)) {
-              hits.push({ key, line: index + 1, target: excerptAdvisoryTarget(text) ?? '' });
-            }
-          });
-        });
-      });
-      assert.equal(hits.length, 8, `${dir}: advisory count`);
-      const groupOf = new Map<string, typeof EXCERPT_GROUPS[number]>();
-      EXCERPT_GROUPS.forEach((group) => {
-        group.excerptKeys.forEach((key) => groupOf.set(key, group));
-      });
-      hits.forEach((hit) => {
-        const group = groupOf.get(hit.key);
-        if (!group) throw new Error(`missing group for ${hit.key}`);
-        assert.equal(hit.line, group.advisoryLine, `${dir}/${hit.key}: advisory line`);
-        const titles = [group.targetTitle, ...(group.targetAliases ?? [])];
-        assert.ok(titles.includes(hit.target), `${dir}/${hit.key}: unexpected target ${hit.target}`);
-      });
-    });
-  });
-
-  test('filter empties only the advisory paragraph and preserves line/cue layout', () => {
+  test('all 16 EN and CN excerpt advisories are baked as blanked <p></p> lines', () => {
+    let count = 0;
     ['public/stories', 'public/stories-cn'].forEach((dir) => {
       EXCERPT_GROUPS.forEach((group) => {
         group.excerptKeys.forEach((key) => {
           const source = fs.readFileSync(`${dir}/${key}`, 'utf8');
-          const filtered = stripExcerptAdvisoryText(source);
-          const sourceLines = source.split('\n');
-          const filteredLines = filtered.split('\n');
-          assert.equal(filteredLines.length, sourceLines.length);
-          assert.equal(filtered, stripExcerptAdvisoryText(filtered), 'idempotent');
-          filteredLines.forEach((line, index) => {
-            assert.ok(!isExcerptAdvisoryLine(line), `${dir}/${key} line ${index + 1}`);
-          });
-          const advisory = filteredLines[group.advisoryLine - 1];
-          assert.ok(advisory.trim().endsWith('<p></p>'), `${key}: paragraph emptied`);
-          assert.ok(advisory.includes(':sprites[/0/]'), `${key}: directives preserved`);
-          assert.ok(!filtered.includes('please read this excerpt'));
-          assert.ok(!filtered.includes('阅读本碎片'));
+          const lines = source.split(/\r?\n/);
+          const advisory = lines[group.advisoryLine - 1];
+          assert.ok(advisory, `${dir}/${key}: missing advisory line`);
+          assert.ok(advisory.trim().endsWith('<p></p>'), `${dir}/${key}: paragraph blanked`);
+          assert.ok(advisory.includes(':sprites[/0/]'), `${dir}/${key}: directives preserved`);
+          assert.equal(isExcerptAdvisoryLine(advisory), false, `${dir}/${key}: no advisory prose`);
+          assert.equal(excerptAdvisoryTarget(advisory), undefined, `${dir}/${key}: no advisory target text`);
+          assert.ok(!source.includes('please read this excerpt'), `${dir}/${key}: EN advisory removed`);
+          assert.ok(!source.includes('阅读本碎片'), `${dir}/${key}: CN advisory removed`);
+          count += 1;
         });
       });
     });
-    const untouched = fs.readFileSync('public/stories/-41-3-12.txt', 'utf8');
-    assert.equal(stripExcerptAdvisoryText(untouched), untouched);
+    assert.equal(count, 16);
   });
 
   test('native mission/advisory metadata is retained as evidence only', () => {

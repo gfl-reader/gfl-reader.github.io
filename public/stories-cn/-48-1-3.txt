@@ -3,13 +3,13 @@ extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": 
 extern.preloadResources("[\"/audio/se/AVG_20Winter_Door_Car_Close.m4a\", \"/audio/bgm/BGM_Room.m4a\", \"/images/background/2021white_galatea.png\", \"/audio/se/RunStep.m4a\", \"/audio/se/AVG_20Winter_Book.m4a\", \"/audio/se/Select.m4a\", \"/audio/bgm/BGM_Danger.m4a\", \"/images/background/black.png\", \"/audio/se/AVG_21Winter_Open_Light.m4a\", \"/audio/bgm/BGM_Empty.m4a\", \"/images/background/fullwhite.png\", \"/audio/se/ClothingUp.m4a\", \"/audio/bgm/BGM_Sneak.m4a\", \"/audio/se/AVG_door_elecport.m4a\", \"/audio/se/AVG_21Winter_Medicine_Bottle.m4a\", \"/audio/se/AVG_tele_connect.m4a\", \"/images/background/2020white-2.png\", \"/images/background/2020white-1.png\"]")
 ```
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask1,10,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[night] /images/background/2020white-2.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[night] /images/background/2020white-2.png
 
 :audio[] /audio/bgm/BGM_Sneak.m4a
 
@@ -97,9 +97,9 @@ extern.preloadResources("[\"/audio/se/AVG_20Winter_Door_Car_Close.m4a\", \"/audi
 
 :sprites[NPC-Keven/4/] :remote[] :narrator[J] :color[#fff] <p>啧……烦死人了！</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[night] /images/background/2020white-1.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[night] /images/background/2020white-1.png
 
 :audio[] /audio/bgm/BGM_Sneak.m4a
 
@@ -143,11 +143,11 @@ extern.preloadResources("[\"/audio/se/AVG_20Winter_Door_Car_Close.m4a\", \"/audi
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>J转过身，用手遮掩着过强的光，面目惨白地看着站在那里的一排人马。</p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last;visual:white-in:0:1:1] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :background[] :classes[night] /images/background/2020white-1.png
 
-:classes[night] :sprites[NPC-Keven/4/] :remote[] :narrator[J] :color[#fff] <p>施瓦本……你这个混蛋。</p>
+:cg_effect[visual:white-out:0:1:1] :classes[night] :sprites[NPC-Keven/4/] :remote[] :narrator[J] :color[#fff] <p>施瓦本……你这个混蛋。</p>
 
 :sprites[NPC-Jason/2/] :remote[] :narrator[K] :color[#fff] <p>……</p>
 
@@ -163,17 +163,17 @@ extern.preloadResources("[\"/audio/se/AVG_20Winter_Door_Car_Close.m4a\", \"/audi
 
 :sprites[NPC-Romy/0/] :remote[] :narrator[？？？] :color[#fff] <p>带走。</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Room.m4a
 
 :classes[fade-in !blank !night] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>德国 柏林 帕拉蒂斯的某处基地内……</p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[night] /images/background/2021white_galatea.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[night] /images/background/2021white_galatea.png
 
 :classes[fade-in !blank night] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>清净的房间内，白色涅托战战兢兢地拿着手中的报告书。</p>
 
@@ -207,7 +207,7 @@ extern.preloadResources("[\"/audio/se/AVG_20Winter_Door_Car_Close.m4a\", \"/audi
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>敲击桌面的声音停止了。</p>
 
-:sprites[NytoWhite/0/shake] :remote[] :narrator[白涅托] :color[#fff] <p>咿……</p>
+:sprites[NytoWhite/0/shake=0.1] :remote[] :narrator[白涅托] :color[#fff] <p>咿……</p>
 
 :sprites[NPC-MrsGray/5/] :remote[] :narrator[格雷女士] :color[#fff] <p>以我的名义把消息传回集团。</p>
 
@@ -245,4 +245,4 @@ extern.preloadResources("[\"/audio/se/AVG_20Winter_Door_Car_Close.m4a\", \"/audi
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>仅仅只是这一声招呼，便让她的怒火烟消云散。</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

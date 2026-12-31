@@ -3,13 +3,13 @@ extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": 
 extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/bgm/GF_21summer_avg_Demon.m4a\", \"/audio/se/AVG_Cut_Watermelon.m4a\", \"/audio/se/AVG_Gray_Hand_Mech.m4a\", \"/audio/se/AVG_Water_Drip.m4a\", \"/audio/se/AVG_Cloak_Whoosh.m4a\", \"/images/background/black.png\", \"/audio/se/AVG_weapon_reload.m4a\", \"/audio/se/AVG_Sword_Scope.m4a\", \"/audio/se/Heartbeat.m4a\", \"/audio/se/Rope.m4a\", \"/audio/se/AVG_lifttable.m4a\", \"/images/background/2022winter_town.png\", \"/audio/se/AVG_XXS_kick.m4a\", \"/audio/se/AVG_tele_connect.m4a\", \"/audio/bgm/BGM_Empty.m4a\", \"/audio/se/AVG_door_elecport.m4a\", \"/audio/bgm/GF_22W_SFX_chant.m4a\", \"/audio/se/AVG_tele_disconnect.m4a\", \"/audio/se/Gunfight.m4a\", \"/audio/se/AVG_Team_Running.m4a\", \"/audio/se/AVG_Combat_Hits.m4a\", \"/images/background/2022winter_tower_nyto.png\", \"/audio/bgm/GF_EV5_BattleL3.m4a\", \"/audio/se/ClothingUp.m4a\", \"/audio/se/RunStep.m4a\", \"/audio/se/AVG_Bullte_Ricochet.m4a\", \"/audio/bgm/GF_EV6_G&K_pt2.m4a\", \"/audio/bgm/GF_MAP1_BGM.m4a\", \"/audio/bgm/BGM_Sneak.m4a\", \"/audio/se/Explode.m4a\", \"/audio/se/AVG_20Winter_Knife_Whoosh.m4a\", \"/images/background/2022winter_confinementroom.png\"]")
 ```
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask1,10,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2022winter_town.png
+:new_shake[Shake] :background[] :classes[!night] /images/background/2022winter_town.png
 
 :audio[] /audio/bgm/GF_EV6_G&K_pt2.m4a
 
@@ -29,11 +29,11 @@ extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/bgm/G
 
 :sprites[M4 SOPMOD IIMod/3/] :remote[] :narrator[M4 SOPMOD II] :color[#fff] <p>Take this!</p>
 
-:se[] /audio/se/AVG_Combat_Hits.m4a
+:new_shake[Shake] :se[] /audio/se/AVG_Combat_Hits.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>SOP-II sticks close to Gray and locks her movements down while delivering one savage attack after another.</p>
 
-:se[] /audio/se/AVG_20Winter_Knife_Whoosh.m4a
+:ctrl_shake[2,1,0.1,8] :se[] /audio/se/AVG_20Winter_Knife_Whoosh.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Gray doesn't skimp on the application of her blades either, but she always ends up cutting nothing but air.</p>
 
@@ -47,7 +47,7 @@ extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/bgm/G
 
 :sprites[RO635Mod/4/] :remote[] :narrator[RO635] :color[#fff] <p>SOP-II!</p>
 
-:sprites[M4 SOPMOD IIMod/3/shake] :remote[] :narrator[M4 SOPMOD II] :color[#fff] <p><span style="font-size: 1.0em">GRAWR—!</span></p>
+:sprites[M4 SOPMOD IIMod/3/shake=0.1] :remote[] :narrator[M4 SOPMOD II] :color[#fff] <p><span style="font-size: 1.0em">GRAWR—!</span></p>
 
 :se[] /audio/se/AVG_Cloak_Whoosh.m4a
 
@@ -55,7 +55,7 @@ extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/bgm/G
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>SOP-II immediately leaps at her and ferociously rips and tears at Gray's arm.</p>
 
-:se[] /audio/se/AVG_Cut_Watermelon.m4a
+:new_shake[Shake] :se[] /audio/se/AVG_Cut_Watermelon.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Clang—</p>
 
@@ -85,17 +85,17 @@ extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/bgm/G
 
 :sprites[NPC-MrsGray/9/] :remote[] :narrator[Gray] :color[#fff] <p>See you later, cute little doggy.</p>
 
-:se[] /audio/se/RunStep.m4a
+:new_shake[Shake] :se[] /audio/se/RunStep.m4a
 
 :sprites[M4 SOPMOD IIMod/3/] :remote[] :narrator[M4 SOPMOD II] :color[#fff] <p><span style="font-size: 1.0em">Get back here! I'll kill you!!!</span></p>
 
-:se[] /audio/se/AVG_20Winter_Knife_Whoosh.m4a
+:cg_effect[sfx_drop:AVG_Cloak_Whoosh] :se[] /audio/se/AVG_20Winter_Knife_Whoosh.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Gray suddenly darts aside, evading SOP-II's fierce attack while somersaulting to the upper level of the ruins.</p>
 
 :sprites[RO635Mod/4/] :remote[] :narrator[RO635] :color[#fff] <p>SOP-II! Don't be rash!</p>
 
-:audio[] /audio/bgm/BGM_Empty.m4a
+:ctrl_shake[2,3,0.1,10] :audio[] /audio/bgm/BGM_Empty.m4a
 
 :se[] /audio/se/Explode.m4a
 
@@ -107,7 +107,7 @@ extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/bgm/G
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>SOP-II is lost amidst the rubble.</p>
 
-:se[] /audio/se/RunStep.m4a
+:cg_effect[sfx_drop:AVG_tele_connect] :se[] /audio/se/RunStep.m4a
 
 :sprites[RO635Mod/4/] :remote[] :narrator[RO635] :color[#fff] <p>Unicorn! We need backup!</p>
 
@@ -129,9 +129,9 @@ extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/bgm/G
 
 :se[] /audio/se/AVG_XXS_kick.m4a
 
-:sprites[M4 SOPMOD IIMod/3/shake] :remote[] :narrator[M4 SOPMOD II] :color[#fff] <p><span style="font-size: 1.0em">Peh— Pehpehpeh—</span> </p>
+:sprites[M4 SOPMOD IIMod/3/shake=0.1] :remote[] :narrator[M4 SOPMOD II] :color[#fff] <p><span style="font-size: 1.0em">Peh— Pehpehpeh—</span> </p>
 
-:sprites[M4 SOPMOD IIMod/3/shake] :remote[] :narrator[M4 SOPMOD II] :color[#fff] <p>That dirty shameless bitch! I got a mouthful of mud!</p>
+:sprites[M4 SOPMOD IIMod/3/shake=0.1] :remote[] :narrator[M4 SOPMOD II] :color[#fff] <p>That dirty shameless bitch! I got a mouthful of mud!</p>
 
 :sprites[UMP9Mod/0/] :remote[] :narrator[UMP9] :color[#fff] <p>Well, at least you looked really cool when you pounced on her!</p>
 
@@ -175,9 +175,9 @@ extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/bgm/G
 
 :sprites[RO635Mod/0/] :remote[] :narrator[RO635] :color[#fff] <p><span style="color: #A9A9A9">I won't let you down, Commander.</span></p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
@@ -251,11 +251,11 @@ extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/bgm/G
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Her nerves hurt like they've been stabbed by a needle. Amidst her groaning, Ange uses all her strength to focus on her eyelids.</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :background[] :classes[!night] /images/background/2022winter_confinementroom.png
 
-:classes[!blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...The long-awaited light floods into her eyes, and she sees a familiar transparent wall— </p>
+:cg_effect[eye-open] :classes[!blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...The long-awaited light floods into her eyes, and she sees a familiar transparent wall— </p>
 
 :classes[!blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>A Nyto dressed in tatters, like one of those abandoned Isomers, stands quietly beyond it, watching her. </p>
 
@@ -331,21 +331,21 @@ extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/bgm/G
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Through the heavy, reinforced glass, Ange sees her shocked face reflected in Koleda's clear eyes.</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...</p>
 
-:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last;visual:white-in:0:1:1] :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2022winter_tower_nyto.png
+:cg_effect[common_fx:CJ_WC_piaofu:1] :background[] :classes[!night] /images/background/2022winter_tower_nyto.png
 
 :audio[] /audio/bgm/GF_22W_SFX_chant.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...The Nytos sitting on the pews intone their verse with reverence, and their voices seem to leap toward the light in the direction where the statue's hands are pointing. </p>
+:cg_effect[visual:white-out:0:1:1] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...The Nytos sitting on the pews intone their verse with reverence, and their voices seem to leap toward the light in the direction where the statue's hands are pointing. </p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Between the Nytos and the statue stands a woman in a white dress.</p>
 
@@ -359,49 +359,49 @@ extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/bgm/G
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The woman glances at a Nyto beside her as she sings, and the latter obediently vacates this picturesquely pristine scene and walks up to RPK-16.</p>
 
-:sprites[NytoWhite/0/position] :remote[] :narrator[Ashley] :color[#fff] <p>I am Ashley. Please come with me.</p>
+:sprites[NytoWhite/0/position=0:50] :remote[] :narrator[Ashley] :color[#fff] <p>I am Ashley. Please come with me.</p>
 
 :sprites[RPK16/0/] :remote[] :narrator[RPK-16] :color[#fff] <p>Alright.</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>RPK-16 smiles and follows the Nyto out of the hall. Soon, the two of them are alone.</p>
 
-:sprites[NytoWhite/0/position] :remote[] :narrator[Ashley] :color[#fff] <p>Has Angelia been settled in?</p>
+:sprites[NytoWhite/0/position=0:50] :remote[] :narrator[Ashley] :color[#fff] <p>Has Angelia been settled in?</p>
 
-:sprites[NytoWhite/0/position|RPK16/5/] :remote[] :narrator[RPK-16] :color[#fff] <p>Yes.</p>
+:sprites[NytoWhite/0/position=0:50|RPK16/5/] :remote[] :narrator[RPK-16] :color[#fff] <p>Yes.</p>
 
-:sprites[NytoWhite/0/position|RPK16/5/] :remote[] :narrator[Ashley] :color[#fff] <p>Big Sister Nemhran thinks very highly of you. </p>
+:sprites[NytoWhite/0/position=0:50|RPK16/5/] :remote[] :narrator[Ashley] :color[#fff] <p>Big Sister Nemhran thinks very highly of you. </p>
 
-:sprites[NytoWhite/0/position|RPK16/5/] :remote[] :narrator[Ashley] :color[#fff] <p>She says you're more efficient than Big Sister Gray.</p>
+:sprites[NytoWhite/0/position=0:50|RPK16/5/] :remote[] :narrator[Ashley] :color[#fff] <p>She says you're more efficient than Big Sister Gray.</p>
 
-:sprites[NytoWhite/0/position|RPK16/5/] :remote[] :narrator[RPK-16] :color[#fff] <p>That would be going too far. I'm just doing my duty.</p>
+:sprites[NytoWhite/0/position=0:50|RPK16/5/] :remote[] :narrator[RPK-16] :color[#fff] <p>That would be going too far. I'm just doing my duty.</p>
 
-:sprites[NytoWhite/0/position|RPK16/5/] :remote[] :narrator[Ashley] :color[#fff] <p>We reward capable individuals appropriately... </p>
+:sprites[NytoWhite/0/position=0:50|RPK16/5/] :remote[] :narrator[Ashley] :color[#fff] <p>We reward capable individuals appropriately... </p>
 
-:sprites[NytoWhite/0/position|RPK16/5/] :remote[] :narrator[Ashley] :color[#fff] <p>Paradeus will make your dream come true.</p>
+:sprites[NytoWhite/0/position=0:50|RPK16/5/] :remote[] :narrator[Ashley] :color[#fff] <p>Paradeus will make your dream come true.</p>
 
-:sprites[NytoWhite/0/position|RPK16/6/] :remote[] :narrator[RPK-16] :color[#fff] <p>And I am very grateful for that.</p>
+:sprites[NytoWhite/0/position=0:50|RPK16/6/] :remote[] :narrator[RPK-16] :color[#fff] <p>And I am very grateful for that.</p>
 
-:sprites[NytoWhite/0/position] :remote[] :narrator[Ashley] :color[#fff] <p>Come with me.</p>
+:sprites[NytoWhite/0/position=0:50] :remote[] :narrator[Ashley] :color[#fff] <p>Come with me.</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>RPK-16 follows the Nyto with a smile.</p>
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>There seems to be a deeper meaning to her smile, and her gaze is fixed on the Nyto's back.</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...</p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2022winter_town.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2022winter_town.png
 
 :audio[] /audio/bgm/BGM_Sneak.m4a
 
@@ -453,17 +453,17 @@ extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/bgm/G
 
 :sprites[SP9/0/] :remote[] :narrator[Mona] :color[#fff] <p><span style="color: #00CCFF">...</span></p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Under the trio's watchful gaze, the white-clad Grig helps support Morridow to a ruined building ahead of them, with several Paradeus units as escorts. </p>
+:avg_anim[BlackMask2,1,0] :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Under the trio's watchful gaze, the white-clad Grig helps support Morridow to a ruined building ahead of them, with several Paradeus units as escorts. </p>
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>They're just about to leave their range of vision... </p>
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>When Mona gestures again, indicating that they should follow.</p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:se[] /audio/se/AVG_Team_Running.m4a
+:avg_anim[BlackPoint2,1,0] :se[] /audio/se/AVG_Team_Running.m4a
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>They close the gap between them once again, and then they see what was originally hidden in their blind spot—</p>
 
@@ -509,13 +509,13 @@ extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/bgm/G
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Whum—</p>
 
-:audio[] /audio/bgm/GF_EV5_BattleL3.m4a
+:cg_effect[common_fx:CJ_zidan:2] :audio[] /audio/bgm/GF_EV5_BattleL3.m4a
 
 :se[] /audio/se/AVG_20Winter_Knife_Whoosh.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The humming sabre gleams coldly as it vibrates, and its piercing white radiance is already before them in an instant—</p>
 
-:se[] /audio/se/AVG_Cut_Watermelon.m4a
+:new_shake[Shake] :se[] /audio/se/AVG_Cut_Watermelon.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p><span style="font-size: 1.0em">Shing—!</span> </p>
 
@@ -533,4 +533,4 @@ extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/bgm/G
 
 :sprites[SP9/3/] :remote[] :narrator[Mona] :color[#fff] <p>Squad Nitrogen, prepare for battle!</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

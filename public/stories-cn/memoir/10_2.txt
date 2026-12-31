@@ -3,13 +3,13 @@ extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": 
 extern.preloadResources("[\"/audio/se/Stop_AVG_loop.m4a\", \"/images/background/2022winter_town.png\", \"/audio/bgm/GF_EV9_Story.m4a\", \"/audio/se/AVG_Piano_Ambience.m4a\", \"/audio/se/Rope.m4a\", \"/audio/se/GF_Halloween_Wind_loop.m4a\", \"/images/background/工厂背景avg.png\", \"/audio/se/AVG_Explo_Close.m4a\", \"/audio/se/ClothingUp.m4a\", \"/audio/se/AVG_21Winter_Error.m4a\", \"/audio/se/AVG_21Winter_Click_Keyboard.m4a\", \"/audio/se/AVG_tele_disconnect.m4a\", \"/audio/se/AVG_tele_connect.m4a\", \"/audio/se/RunStep.m4a\", \"/images/background/black.png\", \"/images/background/2022winter_ruins.png\", \"/audio/se/AVG_Explo_Distance.m4a\", \"/audio/bgm/m_avg_labyrinth.m4a\", \"/audio/se/AVG_Punch.m4a\", \"/audio/bgm/2022_white_valentine_BGM2.m4a\", \"/audio/se/AVG_Broken_Glass.m4a\", \"/audio/bgm/BGM_Empty.m4a\", \"/audio/se/AVG_whitenoise.m4a\", \"/images/background/whitenet.png\"]")
 ```
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask1,10,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/工厂背景avg.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/工厂背景avg.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……工厂，心智升级车间。</p>
 
@@ -29,9 +29,9 @@ extern.preloadResources("[\"/audio/se/Stop_AVG_loop.m4a\", \"/images/background/
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>指挥官蹙起眉沉默了半晌，连在换气孔间欢快穿梭的空气也沉滞了。</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>果然……还是只能找她帮忙了。</p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>果然……还是只能找她帮忙了。</p>
 
-:background[] :classes[!night] /images/background/2022winter_ruins.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2022winter_ruins.png
 
 :audio[] /audio/bgm/GF_EV9_Story.m4a
 
@@ -123,15 +123,15 @@ extern.preloadResources("[\"/audio/se/Stop_AVG_loop.m4a\", \"/images/background/
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>滚烫粘稠的温度紧贴着她的皮肤，让她莫名感觉心酸得喉头发紧……</p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask1,1,0] :background[] :classes[!night] /images/background/black.png
 
 :se[] /audio/se/AVG_Explo_Distance.m4a
 
 :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>砰——沉重的黑暗轰然压下，PPK的意识再一次坠落。</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>朝着看不清的目的地，无尽坠落。</p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>朝着看不清的目的地，无尽坠落。</p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……未知空间。</p>
 
@@ -251,13 +251,13 @@ extern.preloadResources("[\"/audio/se/Stop_AVG_loop.m4a\", \"/images/background/
 
 :se[] /audio/se/AVG_Broken_Glass.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>那一霎，她的意识落入了万花筒，光怪陆离的画面涌来……</p>
+:cg_effect[box-gone-last;visual:white-in:0:1:1] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>那一霎，她的意识落入了万花筒，光怪陆离的画面涌来……</p>
 
 :background[] :classes[!night] /images/background/whitenet.png
 
 :se[] /audio/se/AVG_whitenoise.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>在一阵眩晕后，她终于走进了玻璃中的世界。</p>
+:cg_effect[visual:white-out:0:1:1] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>在一阵眩晕后，她终于走进了玻璃中的世界。</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>躲藏在玻璃后的两个身影正站在自己面前，但具体的容貌都被模糊的色块遮掩，依然无法确定两人的真实身份。</p>
 
@@ -283,11 +283,11 @@ extern.preloadResources("[\"/audio/se/Stop_AVG_loop.m4a\", \"/images/background/
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>滚烫粘稠的温度紧贴着她的皮肤，让她莫名感觉心酸得喉头发紧……</p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask1,1,0] :background[] :classes[!night] /images/background/black.png
 
 :se[] /audio/se/AVG_Explo_Distance.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>轰——PPK再次跌入黑暗，被烈风般裹挟着奔向地心。</p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>轰——PPK再次跌入黑暗，被烈风般裹挟着奔向地心。</p>
 
 :background[] :classes[!night] /images/background/black.png
 
@@ -303,15 +303,15 @@ extern.preloadResources("[\"/audio/se/Stop_AVG_loop.m4a\", \"/images/background/
 
 :sprites[PPKMod/0/] :remote[] :narrator[PPK] :color[#fff] <p>艾丽卡……</p>
 
-:se[] /audio/se/Stop_AVG_loop.m4a
+:avg_anim[BlackMask1,1,0] :se[] /audio/se/Stop_AVG_loop.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[？？？] :color[#fff] <p>艾丽卡！！！</p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[？？？] :color[#fff] <p>艾丽卡！！！</p>
 
-:background[] :classes[!night] /images/background/2022winter_town.png
+:cg_effect[frame-start] :background[] :classes[!night] /images/background/2022winter_town.png
 
 :audio[] /audio/bgm/m_avg_labyrinth.m4a
 
-:classes[!blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>PPK睁开双眼，身边多了些原本不属于这里的东西——</p>
+:cg_effect[eye-open] :classes[!blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>PPK睁开双眼，身边多了些原本不属于这里的东西——</p>
 
 :sprites[NPC-Sanaya/0/] :remote[] :narrator[？？？] :color[#fff] <p>你终于醒了！</p>
 
@@ -369,7 +369,7 @@ extern.preloadResources("[\"/audio/se/Stop_AVG_loop.m4a\", \"/images/background/
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>小女孩仰起头对她灿然一笑——</p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask1,1,0] :cg_effect[spark-start,0;frame-stop] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
@@ -377,8 +377,8 @@ extern.preloadResources("[\"/audio/se/Stop_AVG_loop.m4a\", \"/images/background/
 
 :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>轰——</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>分不清是热浪还是巨响先到来，PPK裹着怀里的小女孩被身后突然的爆炸狠狠推向黑暗……</p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>分不清是热浪还是巨响先到来，PPK裹着怀里的小女孩被身后突然的爆炸狠狠推向黑暗……</p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0;BlackMask1,1,0] :background[] :classes[!night] /images/background/black.png
 
-:classes[fade-in blank !blank] :sprites[/0/] :remote[] :narrator[珊娜雅] :color[#fff] <p>艾丽卡……</p>
+:cg_effect[box-gone-last] :classes[fade-in blank !blank] :sprites[/0/] :remote[] :narrator[珊娜雅] :color[#fff] <p>艾丽卡……</p>

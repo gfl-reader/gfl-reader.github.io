@@ -3,11 +3,11 @@ extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": 
 extern.preloadResources("[\"/images/background/bg-corridor.png\", \"/audio/bgm/GF_Daily_01_loop.m4a\", \"/audio/bgm/BGM_Brain.m4a\", \"/audio/bgm/GF_Daily02_loop.m4a\", \"/audio/bgm/BGM_Danger.m4a\", \"/images/background/black.png\", \"/images/background/bg-warehouseoff.png\", \"/audio/bgm/BGM_Empty.m4a\", \"/images/background/bg-theatre.png\", \"/images/background/17xh-networld.png\", \"/audio/bgm/BGM_Room.m4a\"]")
 ```
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask1,10,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :audio[] /audio/bgm/BGM_Danger.m4a
 
@@ -15,9 +15,9 @@ extern.preloadResources("[\"/images/background/bg-corridor.png\", \"/audio/bgm/G
 
 :sprites[SAT8/4/shake] :remote[] :narrator[SAT8] :color[#fff] <p>呜，呜哇啊啊啊！！</p>
 
-:classes[blank] :sprites[BrenMK/2/] :remote[] :narrator[布伦] :color[#fff] <p><span style="color: #A9A9A9">（SAT8的反应太夸张了，至于吗……）</span></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[BrenMK/2/] :remote[] :narrator[布伦] :color[#fff] <p><span style="color: #A9A9A9">（SAT8的反应太夸张了，至于吗……）</span></p>
 
-:background[] :classes[!night] /images/background/bg-warehouseoff.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/bg-warehouseoff.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
@@ -115,7 +115,7 @@ extern.preloadResources("[\"/images/background/bg-corridor.png\", \"/audio/bgm/G
 
 :sprites[BrenMK/2/] :remote[] :narrator[布伦] :color[#fff] <p>这是一个发生在<span style="color: #FFFF00">剧院</span>的故事……</p>
 
-:sprites[BrenMK/2/] :remote[] :narrator[布伦] :color[#fff] <p>……</p>
+:cg_effect[visual:flicker:50:15:0:1] :sprites[BrenMK/2/] :remote[] :narrator[布伦] :color[#fff] <p>……</p>
 
 :sprites[BrenMK/2/] :remote[] :narrator[布伦] :color[#fff] <p>刚才是怎么回事？</p>
 
@@ -129,9 +129,9 @@ extern.preloadResources("[\"/images/background/bg-corridor.png\", \"/audio/bgm/G
 
 :sprites[BrenMK/2/] :remote[] :narrator[布伦] :color[#fff] <p>直到有一天<span style="color: #FFFF00">剧院</span>翻修的时候，大家凿开了墙壁……</p>
 
-:sprites[BrenMK/2/] :remote[] :narrator[布伦] :color[#fff] <p>在<span style="color: #FFFF00">剧院</span>老旧的墙壁中，人们发现了——</p>
+:cg_effect[box-gone-last;visual:white-in:0:1:1] :sprites[BrenMK/2/] :remote[] :narrator[布伦] :color[#fff] <p>在<span style="color: #FFFF00">剧院</span>老旧的墙壁中，人们发现了——</p>
 
-:background[] :classes[!night] /images/background/black.png
+:cg_effect[visual:white-out:0:1:1] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
@@ -141,13 +141,13 @@ extern.preloadResources("[\"/images/background/bg-corridor.png\", \"/audio/bgm/G
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>然后……</p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>这里是……</p>
+:cg_effect[box-gone-last;visual:white-in:0:1:1] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>这里是……</p>
 
 :background[] :classes[!night] /images/background/bg-theatre.png
 
 :audio[] /audio/bgm/BGM_Brain.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>先前的仓库已经不见了。呈现在布伦面前的，是一间华丽的大剧院。</p>
+:cg_effect[visual:white-out:0:1:1] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>先前的仓库已经不见了。呈现在布伦面前的，是一间华丽的大剧院。</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>在空荡荡的剧场里，没有任何人，除了……</p>
 
@@ -165,11 +165,11 @@ extern.preloadResources("[\"/images/background/bg-corridor.png\", \"/audio/bgm/G
 
 :sprites[BrenMK/2/] :remote[] :narrator[布伦] :color[#fff] <p>我是布伦，我现在就在你旁边！</p>
 
-:classes[blank] :sprites[SAT8/4/] :remote[] :narrator[SAT8] :color[#fff] <p>是布伦啊……太好了……</p>
+:avg_anim[BlackPoint1,1,0] :classes[blank] :sprites[SAT8/4/] :remote[] :narrator[SAT8] :color[#fff] <p>是布伦啊……太好了……</p>
 
-:classes[blank] :sprites[SAT8/4/] :remote[] :narrator[SAT8] :color[#fff] <p>抱歉，我现在云图好乱，让我先整理一下状况……</p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[SAT8/4/] :remote[] :narrator[SAT8] :color[#fff] <p>抱歉，我现在云图好乱，让我先整理一下状况……</p>
 
-:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……数分钟后。</p>
+:avg_anim[BlackPoint2,1,0] :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……数分钟后。</p>
 
 :classes[!fade-in] :sprites[BrenMK/2/] :remote[] :narrator[布伦] :color[#fff] <p>所以我们现在其实身处二级平层，徘徊在一个未知的数据库中？</p>
 
@@ -215,9 +215,9 @@ extern.preloadResources("[\"/images/background/bg-corridor.png\", \"/audio/bgm/G
 
 :sprites[BrenMK/2/|SAT8/4/] :remote[] :narrator[布伦] :color[#fff] <p>专注寻找出口吧。如果遇到你说的“电子幽灵”，也许免不了一场战斗。</p>
 
-:classes[blank] :sprites[BrenMK/2/|SAT8/4/] :remote[] :narrator[SAT8] :color[#fff] <p>嗯，我明白……我们这就走吧。</p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[BrenMK/2/|SAT8/4/] :remote[] :narrator[SAT8] :color[#fff] <p>嗯，我明白……我们这就走吧。</p>
 
-:background[] :classes[night] /images/background/bg-corridor.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[night] /images/background/bg-corridor.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
@@ -231,7 +231,7 @@ extern.preloadResources("[\"/images/background/bg-corridor.png\", \"/audio/bgm/G
 
 :sprites[BrenMK/2/|SAT8/4/] :remote[] :narrator[布伦] :color[#fff] <p><span style="color: #A9A9A9">（不过，为什么会是剧院呢……）</span></p>
 
-:sprites[BrenMK/2/|SAT8/4/] :remote[] :narrator[SAT8] :color[#fff] <p>……啊！</p>
+:avg_anim[Shake,1,0] :sprites[BrenMK/2/|SAT8/4/] :remote[] :narrator[SAT8] :color[#fff] <p>……啊！</p>
 
 :sprites[BrenMK/2/|SAT8/4/] :remote[] :narrator[] :color[#fff] <p>布伦一把搀住了快要摔倒的SAT8。</p>
 
@@ -247,9 +247,9 @@ extern.preloadResources("[\"/images/background/bg-corridor.png\", \"/audio/bgm/G
 
 :sprites[BrenMK/2/|SAT8/4/] :remote[] :narrator[布伦] :color[#fff] <p>格里芬的精英人形，面对这种情况应该要再冷静一些吧。</p>
 
-:classes[blank] :sprites[BrenMK/2/|SAT8/4/] :remote[] :narrator[SAT8] :color[#fff] <p>抱歉，给你添麻烦了……我会努力冷静下来的。</p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[BrenMK/2/|SAT8/4/] :remote[] :narrator[SAT8] :color[#fff] <p>抱歉，给你添麻烦了……我会努力冷静下来的。</p>
 
-:classes[fade-in !blank] :sprites[SAT8/4/] :remote[] :narrator[SAT8] :color[#fff] <p>这条走廊也好长呢……</p>
+:avg_anim[BlackPoint2,1,0] :classes[fade-in !blank] :sprites[SAT8/4/] :remote[] :narrator[SAT8] :color[#fff] <p>这条走廊也好长呢……</p>
 
 :classes[!fade-in] :sprites[BrenMK/2/|SAT8/4/] :remote[] :narrator[布伦] :color[#fff] <p><span style="color: #A9A9A9">（剧院啊……）</span></p>
 
@@ -271,9 +271,9 @@ extern.preloadResources("[\"/images/background/bg-corridor.png\", \"/audio/bgm/G
 
 :sprites[BrenMK/2/|SAT8/4/] :remote[] :narrator[布伦] :color[#fff] <p>也许我们会在这里的原因和我有关……</p>
 
-:classes[blank] :sprites[BrenMK/2/|SAT8/4/] :remote[] :narrator[SAT8] :color[#fff] <p>什么？</p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[BrenMK/2/|SAT8/4/] :remote[] :narrator[SAT8] :color[#fff] <p>什么？</p>
 
-:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……布伦向SAT8说明了自己的想法。</p>
+:avg_anim[BlackPoint2,1,0] :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……布伦向SAT8说明了自己的想法。</p>
 
 :classes[!fade-in] :sprites[SAT8/4/] :remote[] :narrator[SAT8] :color[#fff] <p>你这么说的话的确有可能。</p>
 
@@ -293,9 +293,9 @@ extern.preloadResources("[\"/images/background/bg-corridor.png\", \"/audio/bgm/G
 
 :sprites[BrenMK/2/|SAT8/4/] :remote[] :narrator[布伦] :color[#fff] <p>SAT8？</p>
 
-:classes[blank] :sprites[BrenMK/2/|SAT8/4/] :remote[] :narrator[SAT8] :color[#fff] <p>责任的话稍后再谈吧，那些相当不妙的东西已经出现了！</p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[BrenMK/2/|SAT8/4/] :remote[] :narrator[SAT8] :color[#fff] <p>责任的话稍后再谈吧，那些相当不妙的东西已经出现了！</p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask1,1,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
@@ -303,9 +303,9 @@ extern.preloadResources("[\"/images/background/bg-corridor.png\", \"/audio/bgm/G
 
 :classes[blank !blank !night] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>在SAT8的南瓜攻势下，包围二人的电子幽灵被驱散了。</p>
 
-:classes[blank !blank !night] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>之后，在安定下来的电子空间内，两人找到了出口。</p>
+:cg_effect[box-gone-last] :classes[blank !blank !night] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>之后，在安定下来的电子空间内，两人找到了出口。</p>
 
-:background[] :classes[!night] /images/background/17xh-networld.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/17xh-networld.png
 
 :classes[fade-in !blank] :sprites[SAT8/4/] :remote[] :narrator[SAT8] :color[#fff] <p>好啦，我们很快就能出去了！</p>
 
@@ -361,7 +361,7 @@ extern.preloadResources("[\"/images/background/bg-corridor.png\", \"/audio/bgm/G
 
 :sprites[BrenMK/2/|SAT8/4/] :remote[] :narrator[布伦] :color[#fff] <p>那现在我们就应该折返回去好好探险一番了。</p>
 
-:sprites[BrenMK/2/|SAT8/4/] :remote[] :narrator[SAT8] :color[#fff] <p>什么？！</p>
+:avg_anim[Shake,1,0] :sprites[BrenMK/2/|SAT8/4/] :remote[] :narrator[SAT8] :color[#fff] <p>什么？！</p>
 
 :sprites[BrenMK/2/|SAT8/4/] :remote[] :narrator[布伦] :color[#fff] <p>……等下次吧。</p>
 
@@ -371,9 +371,9 @@ extern.preloadResources("[\"/images/background/bg-corridor.png\", \"/audio/bgm/G
 
 :sprites[BrenMK/2/|SAT8/4/] :remote[] :narrator[布伦] :color[#fff] <p>好了，我们出去吧……要不然会错过其他没讲完的故事了。</p>
 
-:sprites[BrenMK/2/|SAT8/4/] :remote[] :narrator[SAT8] :color[#fff] <p>嗯！那么我们出发——</p>
+:cg_effect[box-gone-last;visual:white-in:0:0.5:2] :sprites[BrenMK/2/|SAT8/4/] :remote[] :narrator[SAT8] :color[#fff] <p>嗯！那么我们出发——</p>
 
-:background[] :classes[!night] /images/background/black.png
+:cg_effect[visual:white-out:0:1:1] :background[] :classes[!night] /images/background/black.png
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……</p>
 
@@ -385,4 +385,4 @@ extern.preloadResources("[\"/images/background/bg-corridor.png\", \"/audio/bgm/G
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>格里芬今天也充满了吵吵闹闹又没危机感的家伙……不过这样也不错。</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>至少，今晚我知道了能变得更强的新途径……也算有所收获吧。</p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>至少，今晚我知道了能变得更强的新途径……也算有所收获吧。</p>

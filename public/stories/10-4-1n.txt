@@ -3,13 +3,13 @@ extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": 
 extern.preloadResources("[\"/images/background/雪地.png\", \"/images/background/white.png\", \"/audio/bgm/BGM_Empty.m4a\", \"/audio/se/AVG_rifle_finalshot_3h.m4a\", \"/images/background/black.png\", \"/audio/bgm/GF_MAP11_BGM.m4a\", \"/audio/se/AVG_Rifle.m4a\", \"/audio/bgm/GUN_CineTense_loop.m4a\", \"/audio/bgm/GF_EV6_G&K_pt2.m4a\", \"/audio/se/Gunfight.m4a\", \"/audio/se/AVG_weapon_reload.m4a\", \"/images/background/机场.png\", \"/audio/se/AVG_rifle_finalshot_h.m4a\", \"/audio/se/AVG_rifle_finalshot_n.m4a\", \"/audio/bgm/BGM_War.m4a\", \"/audio/se/AVG_tele_connect.m4a\"]")
 ```
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask1,10,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[night] /images/background/机场.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[night] /images/background/机场.png
 
 :audio[] /audio/bgm/GF_EV6_G&K_pt2.m4a
 
@@ -71,9 +71,9 @@ extern.preloadResources("[\"/images/background/雪地.png\", \"/images/backgroun
 
 :sprites[BOSS-7/0/] :remote[] :narrator[Gager] :color[#fff] <p>Long-range shooting? Is there another elite Doll?!</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The second before Gager lands on the ground, she sees...</p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The second before Gager lands on the ground, she sees...</p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
@@ -81,9 +81,9 @@ extern.preloadResources("[\"/images/background/雪地.png\", \"/images/backgroun
 
 :classes[!night fade-in !blank] :sprites[98k/0/] :remote[] :narrator[] :color[#fff] <p>Kar98k's rifle pointing straight at her.</p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>A few minutes ago...</p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>A few minutes ago...</p>
 
-:background[] :classes[night] /images/background/雪地.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[night] /images/background/雪地.png
 
 :se[] /audio/se/AVG_tele_connect.m4a
 
@@ -215,15 +215,15 @@ extern.preloadResources("[\"/images/background/雪地.png\", \"/images/backgroun
 
 :sprites[STG44Mod/0/|98k/0/通讯框] :remote[98k/0] :narrator[Kar98k] :color[#fff] <p><span style="color: #00CCFF">Right, I trust you.</span></p>
 
-:classes[blank] :sprites[98k/0/通讯框] :remote[98k/0] :narrator[Kar98k] :color[#fff] <p><span style="color: #00CCFF">Then I'm breaking cover now. Good luck to us all.</span></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[98k/0/通讯框] :remote[98k/0] :narrator[Kar98k] :color[#fff] <p><span style="color: #00CCFF">Then I'm breaking cover now. Good luck to us all.</span></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0;BlackMask1,1,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[!night fade-in blank !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Back to the present...</p>
+:cg_effect[box-gone-last] :classes[!night fade-in blank !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Back to the present...</p>
 
-:background[] :classes[night] /images/background/机场.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[night] /images/background/机场.png
 
 :se[] /audio/se/AVG_rifle_finalshot_h.m4a
 
@@ -233,7 +233,7 @@ extern.preloadResources("[\"/images/background/雪地.png\", \"/images/backgroun
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Making straight for her Sangvis core.</p>
 
-:sprites[BOSS-7/0/] :remote[] :narrator[Gager] :color[#fff] <p>—!</p>
+:avg_anim[Shake,1,0] :sprites[BOSS-7/0/] :remote[] :narrator[Gager] :color[#fff] <p>—!</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Gager lands in a heap and moves no more.</p>
 
@@ -315,9 +315,9 @@ extern.preloadResources("[\"/images/background/雪地.png\", \"/images/backgroun
 
 :sprites[MP41/0/通讯框|98k/1/] :remote[MP41/0] :narrator[MP41] :color[#fff] <p><span style="color: #00CCFF">I'm...the kind of Doll who seizes every victory.</span></p>
 
-:classes[blank] :sprites[MP41/0/通讯框|98k/1/] :remote[MP41/0] :narrator[MP41] :color[#fff] <p><span style="color: #00CCFF">Please find a suitable shooting position and wait for my signal!</span></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[MP41/0/通讯框|98k/1/] :remote[MP41/0] :narrator[MP41] :color[#fff] <p><span style="color: #00CCFF">Please find a suitable shooting position and wait for my signal!</span></p>
 
-:background[] :classes[night] /images/background/雪地.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[night] /images/background/雪地.png
 
 :classes[fade-in night !blank] :sprites[MP41/0/] :remote[MP41/0] :narrator[MP41] :color[#fff] <p>I know a small path that can take me to Gager very quickly, please help me out!</p>
 
@@ -329,12 +329,12 @@ extern.preloadResources("[\"/images/background/雪地.png\", \"/images/backgroun
 
 :sprites[g43/0/] :remote[] :narrator[G43] :color[#fff] <p>Okay, I'll do my best!</p>
 
-:classes[blank] :sprites[MP41/0/] :remote[] :narrator[MP41] :color[#fff] <p>We'll definitely succeed this time...</p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[MP41/0/] :remote[] :narrator[MP41] :color[#fff] <p>We'll definitely succeed this time...</p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0;BlackMask1,1,0] :background[] :classes[!night] /images/background/black.png
 
-:classes[!night fade-in blank !blank] :sprites[/0/] :remote[] :narrator[MP41] :color[#fff] <p>And I WILL be recognized for this!</p>
+:cg_effect[box-gone-last] :classes[!night fade-in blank !blank] :sprites[/0/] :remote[] :narrator[MP41] :color[#fff] <p>And I WILL be recognized for this!</p>
 
-:background[] :classes[!night] /images/background/white.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/white.png
 
 :classes[fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

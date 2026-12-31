@@ -3,13 +3,13 @@ extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": 
 extern.preloadResources("[\"/images/background/2022winter_nitrogenteam.png\", \"/images/background/2022winter_confinementroom.png\", \"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/bgm/BGM_23S_Crossroads_Warrior.m4a\", \"/audio/bgm/GF_22W_BGM_3.m4a\", \"/images/background/black.png\", \"/audio/bgm/GF_22W_BGM_2.m4a\", \"/audio/bgm/BGM_23S_Winter_Night.m4a\", \"/audio/bgm/BGM_Empty.m4a\", \"/audio/se/ClothingUp.m4a\", \"/audio/se/AVG_21Winter_Error.m4a\", \"/images/background/2023slow_record.png\", \"/audio/se/AVG_tele_disconnect.m4a\", \"/audio/se/Rope.m4a\", \"/audio/bgm/GF_2022_Summer_AVG_2.m4a\", \"/audio/se/AVG_tele_connect.m4a\", \"/images/background/2022saros_seasurface_b.png\", \"/audio/se/AVG_splash_water.m4a\"]")
 ```
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask1,10,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2022saros_seasurface_b.png
+:avg_anim[BlackMask2,1,0] :cg_effect[common_fx:AVG_qipao:1] :background[] :classes[!night] /images/background/2022saros_seasurface_b.png
 
 :audio[] /audio/bgm/BGM_23S_Crossroads_Warrior.m4a
 
@@ -23,9 +23,9 @@ extern.preloadResources("[\"/images/background/2022winter_nitrogenteam.png\", \"
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>梦里搭上了不该前往的天堂遨游船只。</p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:classes[fade-in !blank] :sprites[NPC-Ange/8/] :remote[] :narrator[安洁] :color[#fff] <p>这种奇观……是什么？</p>
+:avg_anim[BlackMask2,1,0] :classes[fade-in !blank] :sprites[NPC-Ange/8/] :remote[] :narrator[安洁] :color[#fff] <p>这种奇观……是什么？</p>
 
 :classes[!fade-in] :sprites[NPC-MrsGray/6/] :remote[] :narrator[格雷] :color[#fff] <p>你知道“希岸”吗？</p>
 
@@ -47,13 +47,13 @@ extern.preloadResources("[\"/images/background/2022winter_nitrogenteam.png\", \"
 
 :sprites[NPC-MrsGray/6/] :remote[] :narrator[格雷] :color[#fff] <p>这里……就是所有涅托的意识最深处，识底深湖。</p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last;visual:white-in:0:1:1] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :background[] :classes[!night] /images/background/2022winter_nitrogenteam.png
 
 :se[] /audio/se/ClothingUp.m4a
 
-:sprites[/0/] :remote[] :narrator[安洁] :color[#fff] <p>那上面的冰山是什么？</p>
+:cg_effect[visual:white-out:0:1:1] :sprites[/0/] :remote[] :narrator[安洁] :color[#fff] <p>那上面的冰山是什么？</p>
 
 :sprites[/0/] :remote[] :narrator[格雷] :color[#fff] <p>……因为玛莎学姐进展不顺利，之前的三层之间是可以自由行动的。</p>
 
@@ -83,11 +83,11 @@ extern.preloadResources("[\"/images/background/2022winter_nitrogenteam.png\", \"
 
 :sprites[/0/] :remote[] :narrator[格雷] :color[#fff] <p>现在——它成了一座冰山。</p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last;visual:white-in:0:1:1] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :background[] :classes[!night] /images/background/2022saros_seasurface_b.png
 
-:sprites[NPC-Ange/8/] :remote[] :narrator[安洁] :color[#fff] <p>……你为什么在这里？</p>
+:cg_effect[visual:white-out:0:1:1] :sprites[NPC-Ange/8/] :remote[] :narrator[安洁] :color[#fff] <p>……你为什么在这里？</p>
 
 :sprites[NPC-MrsGray/6/] :remote[] :narrator[格雷] :color[#fff] <p>……姑且算是实验者的恶趣味吧。</p>
 
@@ -193,7 +193,7 @@ extern.preloadResources("[\"/images/background/2022winter_nitrogenteam.png\", \"
 
 :se[] /audio/se/Rope.m4a
 
-:sprites[NPC-Ange/8/shake] :remote[] :narrator[安洁] :color[#fff] <p>……你居然设计出了如此血腥的东西！</p>
+:sprites[NPC-Ange/8/shake=0.1] :remote[] :narrator[安洁] :color[#fff] <p>……你居然设计出了如此血腥的东西！</p>
 
 :sprites[NPC-MrsGray/6/] :remote[] :narrator[格雷] :color[#fff] <p>……我说了，泽尔蒂纳分离吗啡的实验是想应用于阵痛，谁知道打开了潘多拉的魔盒。</p>
 
@@ -265,41 +265,41 @@ extern.preloadResources("[\"/images/background/2022winter_nitrogenteam.png\", \"
 
 :sprites[NPC-Ange/8/] :remote[] :narrator[安洁] :color[#fff] <p>……</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2023slow_record.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2023slow_record.png
 
-:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>亲爱的布莱克薇尔，我们已经很久没通信了。</p>
+:cg_effect[narrator-mode] :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>亲爱的布莱克薇尔，我们已经很久没通信了。</p>
 
-:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>不知道为什么，在科技如此发达的现在，我依旧希望使用更传统的方式来维持我们的关系。</p>
+:cg_effect[narrator-mode] :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>不知道为什么，在科技如此发达的现在，我依旧希望使用更传统的方式来维持我们的关系。</p>
 
-:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>你也许不想听这些，但我必须要跟你分享此刻我的心情。</p>
+:cg_effect[narrator-mode] :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>你也许不想听这些，但我必须要跟你分享此刻我的心情。</p>
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>也许，是过去的我太过懦弱，明明技术上已经具备可实施性，只是我一直胆怯。</p>
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>我曾想过等待一切准备完毕，但是……现况并不容许。</p>
 
-:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>是时候放弃一些东西了，放弃不会让我们失去，反而能够得到更多，这就是我全新的体悟。</p>
+:cg_effect[narrator-mode] :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>是时候放弃一些东西了，放弃不会让我们失去，反而能够得到更多，这就是我全新的体悟。</p>
 
-:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>当所有的人性，包括善恶都丧失殆尽时，还需要捍卫什么人类的价值。</p>
+:cg_effect[narrator-mode] :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>当所有的人性，包括善恶都丧失殆尽时，还需要捍卫什么人类的价值。</p>
 
-:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>玛莎学姐……</p>
+:cg_effect[narrator-mode] :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>玛莎学姐……</p>
 
-:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>这是对理想的背叛。</p>
+:cg_effect[narrator-mode] :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>这是对理想的背叛。</p>
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>我们不再是同路人，抱歉。</p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……</p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2022winter_confinementroom.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2022winter_confinementroom.png
 
 :audio[] /audio/bgm/GF_22W_BGM_3.m4a
 
@@ -429,9 +429,9 @@ extern.preloadResources("[\"/images/background/2022winter_nitrogenteam.png\", \"
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>埃涅阿斯会议室再次陷入沉默，但RO635却在这暗沉的静谧中找回了平静。</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2022saros_seasurface_b.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2022saros_seasurface_b.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
@@ -535,4 +535,4 @@ extern.preloadResources("[\"/images/background/2022winter_nitrogenteam.png\", \"
 
 :sprites[NPC-MrsGray/6/] :remote[] :narrator[格雷] :color[#fff] <p>抓紧我的手——不要放开。</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

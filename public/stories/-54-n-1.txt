@@ -3,13 +3,13 @@ extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": 
 extern.preloadResources("[\"/audio/se/AVG_AMB_Restaurant.m4a\", \"/audio/se/AVG_Door_Hit.m4a\", \"/audio/se/AVG_engine_speedup.m4a\", \"/audio/se/DealCards.m4a\", \"/audio/se/AVG_footsteps_woodfloor.m4a\", \"/audio/se/AVG_Cloak_Whoosh.m4a\", \"/images/background/black.png\", \"/images/background/bg-corridor.png\", \"/audio/se/AVG_Broken_Glass.m4a\", \"/audio/se/AVG_Door_Open_Close.m4a\", \"/audio/bgm/BGM_Empty.m4a\", \"/audio/se/AVG_Wheelchair.m4a\", \"/audio/bgm/GF_Swim_Marnie.m4a\", \"/audio/se/AVG_HeavyVehicle_Stop.m4a\", \"/audio/bgm/GF_21winter_avg_pathfinder.m4a\", \"/audio/se/AVG_20Winter_Drink_Tea.m4a\", \"/images/background/2021white_bar.png\", \"/audio/se/Stop_AVG_loop.m4a\", \"/audio/se/AVG_footsteps_cave.m4a\", \"/audio/se/ClothingUp.m4a\", \"/audio/se/RunStep.m4a\", \"/audio/se/AVG_20Winter_Gate_Close.m4a\", \"/images/background/bg-slum.png\"]")
 ```
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask1,10,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2021white_bar.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2021white_bar.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...In a bar in the Sakharov Administrative Region.</p>
 
@@ -101,17 +101,17 @@ extern.preloadResources("[\"/audio/se/AVG_AMB_Restaurant.m4a\", \"/audio/se/AVG_
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Nikolai Vasilyevich.</p>
 
-:audio[] /audio/bgm/BGM_Empty.m4a
+:avg_anim[BlackMask1,1,0] :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[NPC-Bodyguard1/0/shake] :remote[] :narrator[Danil] :color[#fff] <p>... </p>
+:classes[blank] :sprites[NPC-Bodyguard1/0/shake=0.1] :remote[] :narrator[Danil] :color[#fff] <p>... </p>
 
-:classes[blank] :sprites[NPC-Bodyguard1/0/shake] :remote[] :narrator[Danil] :color[#fff] <p>Dear Lord, isn't he the legendary Mr. Sakharov's adopted son...?</p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[NPC-Bodyguard1/0/shake=0.1] :remote[] :narrator[Danil] :color[#fff] <p>Dear Lord, isn't he the legendary Mr. Sakharov's adopted son...?</p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask1,1,0] :background[] :classes[!night] /images/background/black.png
 
-:classes[blank !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Danil is giddy with joy, but little does he know, this will the most regrettable decision he has ever made in his life.</p>
+:cg_effect[box-gone-last] :classes[blank !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Danil is giddy with joy, but little does he know, this will the most regrettable decision he has ever made in his life.</p>
 
-:background[] :classes[!night] /images/background/bg-slum.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/bg-slum.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...One morning three months later. </p>
 
@@ -173,11 +173,11 @@ extern.preloadResources("[\"/audio/se/AVG_AMB_Restaurant.m4a\", \"/audio/se/AVG_
 
 :sprites[NPC-Bodyguard1/0/] :remote[] :narrator[Danil] :color[#fff] <p><span style="color: #A9A9A9">I've got to think ahead for my own future...</span></p>
 
-:se[] /audio/se/AVG_engine_speedup.m4a
+:avg_anim[BlackMask1,1,0] :se[] /audio/se/AVG_engine_speedup.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>After loading the final crate, Danil starts the truck's engine with a heavy heart.</p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>After loading the final crate, Danil starts the truck's engine with a heavy heart.</p>
 
-:background[] :classes[!night] /images/background/bg-corridor.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/bg-corridor.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...The next day. </p>
 
@@ -191,7 +191,7 @@ extern.preloadResources("[\"/audio/se/AVG_AMB_Restaurant.m4a\", \"/audio/se/AVG_
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Danil sighs again.</p>
 
-:se[] /audio/se/AVG_Door_Hit.m4a
+:new_shake[Shake] :se[] /audio/se/AVG_Door_Hit.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Bam! </p>
 
@@ -203,9 +203,9 @@ extern.preloadResources("[\"/audio/se/AVG_AMB_Restaurant.m4a\", \"/audio/se/AVG_
 
 :sprites[NPC-NervousMan/3/] :remote[] :narrator[Nikolai] :color[#fff] <p>I could do great things if I were just given some good men!</p>
 
-:sprites[NPC-OldLady/0/position] :remote[] :narrator[Baba Lyuba] :color[#fff] <p>...</p>
+:sprites[NPC-OldLady/0/position=0:180] :remote[] :narrator[Baba Lyuba] :color[#fff] <p>...</p>
 
-:sprites[NPC-NervousMan/3/shake] :remote[] :narrator[Nikolai] :color[#fff] <p>Stop looking at me like I'm dirt! I've had enough!</p>
+:sprites[NPC-NervousMan/3/shake=0.1] :remote[] :narrator[Nikolai] :color[#fff] <p>Stop looking at me like I'm dirt! I've had enough!</p>
 
 :se[] /audio/se/AVG_Broken_Glass.m4a
 
@@ -215,7 +215,7 @@ extern.preloadResources("[\"/audio/se/AVG_AMB_Restaurant.m4a\", \"/audio/se/AVG_
 
 :sprites[NPC-Bodyguard1/0/] :remote[] :narrator[Danil] :color[#fff] <p>Mr. Nikolai...</p>
 
-:sprites[NPC-OldLady/0/position] :remote[] :narrator[Baba Lyuba] :color[#fff] <p>Don't stop him. Let him have his tantrum.</p>
+:sprites[NPC-OldLady/0/position=0:180] :remote[] :narrator[Baba Lyuba] :color[#fff] <p>Don't stop him. Let him have his tantrum.</p>
 
 :sprites[NPC-NervousMan/3/] :remote[] :narrator[Nikolai] :color[#fff] <p>I'm f*cking done! I'm walking out right now! </p>
 
@@ -233,13 +233,13 @@ extern.preloadResources("[\"/audio/se/AVG_AMB_Restaurant.m4a\", \"/audio/se/AVG_
 
 :sprites[NPC-Bodyguard1/0/] :remote[] :narrator[Danil] :color[#fff] <p>Apologies, Baba Lyuba. There's something that I'd like to report.</p>
 
-:sprites[NPC-OldLady/0/position|NPC-Bodyguard1/0/] :remote[] :narrator[Baba Lyuba] :color[#fff] <p>Go on.</p>
+:sprites[NPC-OldLady/0/position=0:180|NPC-Bodyguard1/0/] :remote[] :narrator[Baba Lyuba] :color[#fff] <p>Go on.</p>
 
-:sprites[NPC-OldLady/0/position|NPC-Bodyguard1/0/] :remote[] :narrator[Danil] :color[#fff] <p>About that consignment... </p>
+:sprites[NPC-OldLady/0/position=0:180|NPC-Bodyguard1/0/] :remote[] :narrator[Danil] :color[#fff] <p>About that consignment... </p>
 
-:sprites[NPC-OldLady/0/position|NPC-Bodyguard1/0/] :remote[] :narrator[Danil] :color[#fff] <p>I didn't follow Mr. Nikolai's instructions to deliver them to the new buyer.</p>
+:sprites[NPC-OldLady/0/position=0:180|NPC-Bodyguard1/0/] :remote[] :narrator[Danil] :color[#fff] <p>I didn't follow Mr. Nikolai's instructions to deliver them to the new buyer.</p>
 
-:sprites[NPC-OldLady/0/position] :remote[] :narrator[Baba Lyuba] :color[#fff] <p>...</p>
+:sprites[NPC-OldLady/0/position=0:180] :remote[] :narrator[Baba Lyuba] :color[#fff] <p>...</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Baba Lyuba looks up at Danil.</p>
 
@@ -247,19 +247,19 @@ extern.preloadResources("[\"/audio/se/AVG_AMB_Restaurant.m4a\", \"/audio/se/AVG_
 
 :sprites[NPC-Bodyguard1/0/] :remote[] :narrator[Danil] :color[#fff] <p>So I took the initiative and extended the consignment period. The goods are currently still in Warehouse 13.</p>
 
-:sprites[NPC-OldLady/0/position] :remote[] :narrator[Baba Lyuba] :color[#fff] <p>Very well.</p>
+:sprites[NPC-OldLady/0/position=0:180] :remote[] :narrator[Baba Lyuba] :color[#fff] <p>Very well.</p>
 
 :sprites[NPC-Bodyguard1/0/] :remote[] :narrator[Danil] :color[#fff] <p>Thank you for your understanding. </p>
 
 :sprites[NPC-Bodyguard1/0/] :remote[] :narrator[Danil] :color[#fff] <p>I will transport the goods back to the original warehouse shortly. I will also explain the situation to the new buyer.</p>
 
-:se[] /audio/se/AVG_Wheelchair.m4a
+:avg_anim[BlackMask1,1,0] :se[] /audio/se/AVG_Wheelchair.m4a
 
 :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>With a nod, Baba Lyuba also leaves the hallway. </p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Her response may seem indifferent, but Danil knows that he has made a pretty good impression.</p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Her response may seem indifferent, but Danil knows that he has made a pretty good impression.</p>
 
-:background[] :classes[!night] /images/background/2021white_bar.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2021white_bar.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
@@ -281,7 +281,7 @@ extern.preloadResources("[\"/audio/se/AVG_AMB_Restaurant.m4a\", \"/audio/se/AVG_
 
 :sprites[NPC-Bodyguard1/0/] :remote[] :narrator[Danil] :color[#fff] <p><span style="color: #A9A9A9">A king of smuggling or not, no one has ever dared to show up late for an appointment on Baba Lyuba's turf...</span></p>
 
-:se[] /audio/se/AVG_Door_Open_Close.m4a
+:ctrl_shake[2,1,0.1,8] :se[] /audio/se/AVG_Door_Open_Close.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Creak... </p>
 
@@ -307,7 +307,7 @@ extern.preloadResources("[\"/audio/se/AVG_AMB_Restaurant.m4a\", \"/audio/se/AVG_
 
 :se[] /audio/se/Stop_AVG_loop.m4a
 
-:sprites[NPC-OldLady/0/position] :remote[] :narrator[Baba Lyuba] :color[#fff] <p>...</p>
+:sprites[NPC-OldLady/0/position=0:180] :remote[] :narrator[Baba Lyuba] :color[#fff] <p>...</p>
 
 :sprites[NPC-NervousMan/1/] :remote[] :narrator[Nikolai] :color[#fff] <p>It's been a while, Baba Lyuba.</p>
 
@@ -317,4 +317,4 @@ extern.preloadResources("[\"/audio/se/AVG_AMB_Restaurant.m4a\", \"/audio/se/AVG_
 
 :sprites[NPC-NervousMan/1/] :remote[] :narrator[Nikolai] :color[#fff] <p>I'm the one you've been waiting for.</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

@@ -3,13 +3,13 @@ extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": 
 extern.preloadResources("[\"/audio/bgm/BGM_Empty.m4a\", \"/audio/se/RunStep.m4a\", \"/images/background/black.png\", \"/audio/bgm/BGM_Sneak.m4a\", \"/images/background/bg_city.png\", \"/images/background/bg_street.png\", \"/audio/se/Rope.m4a\", \"/audio/bgm/BGM_Danger.m4a\", \"/images/background/17xh-networld.png\"]")
 ```
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask1,10,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/17xh-networld.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/17xh-networld.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
@@ -33,9 +33,9 @@ extern.preloadResources("[\"/audio/bgm/BGM_Empty.m4a\", \"/audio/se/RunStep.m4a\
 
 :sprites[M4 SOPMOD IIMod-Noarmor/0/通讯框] :remote[M4 SOPMOD IIMod-Noarmor/0] :narrator[M4 SOPMOD II] :color[#fff] <p><span style="color: #00CCFF">RO, are you done?! Wake up, the maid is running away!</span></p>
 
-:classes[blank] :sprites[RO635-NoArmor/0/] :remote[] :narrator[RO635] :color[#fff] <p>What?</p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[RO635-NoArmor/0/] :remote[] :narrator[RO635] :color[#fff] <p>What?</p>
 
-:background[] :classes[night] /images/background/bg_city.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[night] /images/background/bg_city.png
 
 :classes[fade-in night !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...RO635 returns to reality right away.</p>
 
@@ -47,9 +47,9 @@ extern.preloadResources("[\"/audio/bgm/BGM_Empty.m4a\", \"/audio/se/RunStep.m4a\
 
 :sprites[RO635-NoArmor/4/] :remote[] :narrator[RO635] :color[#fff] <p>Dammit, I didn't expect her to be that fast! Can you catch up?</p>
 
-:classes[blank] :sprites[M4 SOPMOD IIMod-Noarmor/0/通讯框] :remote[M4 SOPMOD IIMod-Noarmor/0] :narrator[M4 SOPMOD II] :color[#fff] <p><span style="color: #00CCFF">I can handle that, but you'd better make your way here quickly. I'm no good at talking.</span></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[M4 SOPMOD IIMod-Noarmor/0/通讯框] :remote[M4 SOPMOD IIMod-Noarmor/0] :narrator[M4 SOPMOD II] :color[#fff] <p><span style="color: #00CCFF">I can handle that, but you'd better make your way here quickly. I'm no good at talking.</span></p>
 
-:background[] :classes[night] /images/background/bg_street.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[night] /images/background/bg_street.png
 
 :classes[fade-in night !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...Meanwhile.</p>
 
@@ -111,11 +111,11 @@ extern.preloadResources("[\"/audio/bgm/BGM_Empty.m4a\", \"/audio/se/RunStep.m4a\
 
 :sprites[M4 SOPMOD IIMod-Noarmor/0/] :remote[] :narrator[M4 SOPMOD II] :color[#fff] <p>!!</p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[visual:flicker:0:5:0:1] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>A sharp blade comes shooting out of the maid's arm, making a beeline for RO's head. Having expected this to happen, SOP-II grabs the maid by the arms and pins her face against the wall.</p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[Shake,1,0] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :sprites[NPC-Maid/0/] :remote[] :narrator[Maid Doll] :color[#fff] <p>Argh!</p>
 
@@ -183,7 +183,7 @@ extern.preloadResources("[\"/audio/bgm/BGM_Empty.m4a\", \"/audio/se/RunStep.m4a\
 
 :sprites[NPC-Maid/0/] :remote[] :narrator[Maid Doll] :color[#fff] <p>!!</p>
 
-:audio[] /audio/bgm/BGM_Danger.m4a
+:avg_anim[Shake,1,0] :audio[] /audio/bgm/BGM_Danger.m4a
 
 :sprites[M4 SOPMOD IIMod-Noarmor/0/] :remote[] :narrator[M4 SOPMOD II] :color[#fff] <p>Huh?!</p>
 
@@ -213,4 +213,4 @@ extern.preloadResources("[\"/audio/bgm/BGM_Empty.m4a\", \"/audio/se/RunStep.m4a\
 
 :sprites[M4 SOPMOD IIMod-Noarmor/0/] :remote[] :narrator[M4 SOPMOD II] :color[#fff] <p>Holy...what...</p>
 
-:classes[blank] :sprites[RO635-NoArmor/0/|M4 SOPMOD IIMod-Noarmor/0/] :remote[] :narrator[RO635] :color[#fff] <p>This isn't looking good... I have a bad feeling about this...</p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[RO635-NoArmor/0/|M4 SOPMOD IIMod-Noarmor/0/] :remote[] :narrator[RO635] :color[#fff] <p>This isn't looking good... I have a bad feeling about this...</p>

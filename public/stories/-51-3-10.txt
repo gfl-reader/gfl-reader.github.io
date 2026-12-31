@@ -3,27 +3,27 @@ extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": 
 extern.preloadResources("[\"/audio/bgm/GF_EV6_90w_pt3.m4a\", \"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/se/AVG_whitenoise.m4a\", \"/audio/se/AVG_Cloak_Whoosh.m4a\", \"/audio/bgm/GF_22W_BGM_2.m4a\", \"/audio/se/AVG_Moto_Run.m4a\", \"/images/background/black.png\", \"/audio/se/Select.m4a\", \"/audio/se/AVG_weapon_reload.m4a\", \"/audio/se/AVG_Camera_Focus.m4a\", \"/audio/se/AVG_Sword_Scope.m4a\", \"/audio/se/AVG_The_Division_Baggage_bomb_Activation.m4a\", \"/audio/se/AVG_Geiger_Counter.m4a\", \"/audio/se/AVG_Jet_Passby.m4a\", \"/audio/se/AVG_lifttable.m4a\", \"/audio/se/AVG_tele_connect.m4a\", \"/audio/se/AVG_tinnitus_0.m4a\", \"/audio/bgm/BGM_Empty.m4a\", \"/audio/se/AVG_tele_disconnect.m4a\", \"/audio/se/Gunfight.m4a\", \"/audio/se/AVG_Team_Running.m4a\", \"/images/background/2022winter_blackarea_2.png\", \"/audio/bgm/GF_21summer_intro_DemonVariation.m4a\", \"/audio/se/ClothingUp.m4a\", \"/audio/se/RunStep.m4a\", \"/audio/se/AVG_Bullte_Ricochet.m4a\", \"/audio/bgm/GF_EV6_SF_pt1.m4a\", \"/audio/se/AVG_Gatling_gun.m4a\", \"/images/background/2022winter_blackarea_1.png\", \"/audio/se/Explode.m4a\", \"/audio/se/AVG_20Winter_Knife_Whoosh.m4a\"]")
 ```
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask1,10,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2022winter_blackarea_1.png
+:new_shake[Shake] :avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/2022winter_blackarea_1.png
 
 :audio[] /audio/bgm/GF_21summer_intro_DemonVariation.m4a
 
-:se[] /audio/se/AVG_Cloak_Whoosh.m4a
+:cg_effect[sfx_drop:Gunfight] :se[] /audio/se/AVG_Cloak_Whoosh.m4a
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Bullets, cannonfire, close-range assaults... Grig skillfully handles all these attacks.</p>
 
-:se[] /audio/se/AVG_Bullte_Ricochet.m4a
+:cg_effect[sfx_drop:AVG_20Winter_Knife_Whoosh] :se[] /audio/se/AVG_Bullte_Ricochet.m4a
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The sabre in her hand is almost like a natural extension of her body, nimbly executing attacks and parries. </p>
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>She seems to be taking it in stride, but however flawless her swordsmanship is, it's hard-pressed to stop an endless stream of concentrated attacks...</p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :se[] /audio/se/Explode.m4a
 
@@ -35,7 +35,7 @@ extern.preloadResources("[\"/audio/bgm/GF_EV6_90w_pt3.m4a\", \"/audio/se/AVG_key
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The shrill ringing in her ear turns murky and indistinct, like she's sinking into deep water, while bright and dark spots begin dancing through her vision...</p>
 
-:sprites[NPC-grig/3/shake] :remote[] :narrator[Grig] :color[#fff] <p>...</p>
+:sprites[NPC-grig/3/shake=0.1] :remote[] :narrator[Grig] :color[#fff] <p>...</p>
 
 :se[] /audio/se/AVG_whitenoise.m4a
 
@@ -67,9 +67,9 @@ extern.preloadResources("[\"/audio/bgm/GF_EV6_90w_pt3.m4a\", \"/audio/se/AVG_key
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Grig raises her weapon with her remaining arm, its edge reflects her keen, indomitable gaze.</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2022winter_blackarea_1.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2022winter_blackarea_1.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
@@ -153,9 +153,9 @@ extern.preloadResources("[\"/audio/bgm/GF_EV6_90w_pt3.m4a\", \"/audio/se/AVG_key
 
 :sprites[M4 SOPMOD IIMod/0/] :remote[] :narrator[M4 SOPMOD II] :color[#fff] <p>I just scouted the nearby terrain. I'll lead the way!</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:se[] /audio/se/AVG_Team_Running.m4a
+:avg_anim[BlackPoint2,1,0] :se[] /audio/se/AVG_Team_Running.m4a
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The heavy greenish fog obscures their vision, and the uneven terrain beneath their feet tries to trip them up. </p>
 
@@ -213,9 +213,9 @@ extern.preloadResources("[\"/audio/bgm/GF_EV6_90w_pt3.m4a\", \"/audio/se/AVG_key
 
 :sprites[XM8MOD/0/] :remote[] :narrator[XM8] :color[#fff] <p><span style="color: #00CCFF">Leader, over there!</span></p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2022winter_blackarea_2.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2022winter_blackarea_2.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>XM8's finger is trembling in excitement as she points toward the direction where she first spotted the truck. </p>
 
@@ -239,29 +239,29 @@ extern.preloadResources("[\"/audio/bgm/GF_EV6_90w_pt3.m4a\", \"/audio/se/AVG_key
 
 :sprites[/0/] :remote[] :narrator[The Squad] :color[#fff] <p><span style="color: #00CCFF">Roger!</span></p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :se[] /audio/se/AVG_Team_Running.m4a
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Moving under the cover of the gloomy sky, the five-man team feels their way toward the sentry post...</p>
 
-:audio[] /audio/bgm/BGM_Empty.m4a
+:avg_anim[BlackMask1,1,0] :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2022winter_blackarea_1.png
+:new_shake[Shake] :avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/2022winter_blackarea_1.png
 
 :audio[] /audio/bgm/GF_EV6_SF_pt1.m4a
 
-:se[] /audio/se/Explode.m4a
+:cg_effect[sfx_drop:AVG_Gunfire] :se[] /audio/se/Explode.m4a
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Boom!!! </p>
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Under the fire support of Gager and Architect, the already-suppressed Paradeus forces are promptly decimated. Meanwhile, Rhino and Mona's coordinated fire clears them up swiftly.</p>
 
-:classes[!fade-in] :sprites[NPC-grig/3/shake] :remote[] :narrator[Grig] :color[#fff] <p><span style="font-size: 1.0em">...Urgh!</span></p>
+:classes[!fade-in] :sprites[NPC-grig/3/shake=0.1] :remote[] :narrator[Grig] :color[#fff] <p><span style="font-size: 1.0em">...Urgh!</span></p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Grig is already struggling to fully utilize her abilities on the uneven terrain, but under Architect's wild bombardment, her speed is greatly hindered as she stumbles and staggers. </p>
 
@@ -271,13 +271,13 @@ extern.preloadResources("[\"/audio/bgm/GF_EV6_90w_pt3.m4a\", \"/audio/se/AVG_key
 
 :sprites[QBZ191/0/] :remote[] :narrator[No. 9] :color[#fff] <p>This is our chance!</p>
 
-:se[] /audio/se/AVG_Gatling_gun.m4a
+:ctrl_shake[2,3,0.1,8] :se[] /audio/se/AVG_Gatling_gun.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>And just as she reveals an opening, No. 9—who has had her eyes on Grig all this time—seizes the opportunity to empty her magazine into her.</p>
 
-:sprites[NPC-grig/3/shake] :remote[] :narrator[Grig] :color[#fff] <p>—?!</p>
+:sprites[NPC-grig/3/shake=0.1] :remote[] :narrator[Grig] :color[#fff] <p>—?!</p>
 
-:se[] /audio/se/AVG_20Winter_Knife_Whoosh.m4a
+:cg_effect[sfx_drop:AVG_Bullte_Ricochet] :se[] /audio/se/AVG_20Winter_Knife_Whoosh.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Grig is unable to evade in time, so she raises her sabre, trying to swat the bullets away with brute force. </p>
 
@@ -293,7 +293,7 @@ extern.preloadResources("[\"/audio/bgm/GF_EV6_90w_pt3.m4a\", \"/audio/se/AVG_key
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>And in this moment of hesitation, cannon fire hits Grig accurately on her body.</p>
 
-:se[] /audio/se/Explode.m4a
+:new_shake[Shake] :se[] /audio/se/Explode.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>BOOM!!!</p>
 
@@ -301,7 +301,7 @@ extern.preloadResources("[\"/audio/bgm/GF_EV6_90w_pt3.m4a\", \"/audio/se/AVG_key
 
 :sprites[Rhino/0/] :remote[] :narrator[Rhino] :color[#fff] <p>Got it!</p>
 
-:se[] /audio/se/AVG_Cloak_Whoosh.m4a
+:cg_effect[sfx_drop:AVG_Gray_Hand_Mech] :se[] /audio/se/AVG_Cloak_Whoosh.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Rhino immediately darts forward, securing Grig with Mona's help, and together they remove Grig's remaining arm.</p>
 
@@ -335,7 +335,7 @@ extern.preloadResources("[\"/audio/bgm/GF_EV6_90w_pt3.m4a\", \"/audio/se/AVG_key
 
 :sprites[BOSS-9/0/] :remote[] :narrator[Architect] :color[#fff] <p>Are we killing her here or are we bringing her back?</p>
 
-:sprites[BOSS-7/0/position] :remote[] :narrator[Gager] :color[#fff] <p>Didn't we say we were going to remove her limbs?</p>
+:sprites[BOSS-7/0/position=0:120] :remote[] :narrator[Gager] :color[#fff] <p>Didn't we say we were going to remove her limbs?</p>
 
 :se[] /audio/se/ClothingUp.m4a
 
@@ -345,7 +345,7 @@ extern.preloadResources("[\"/audio/bgm/GF_EV6_90w_pt3.m4a\", \"/audio/se/AVG_key
 
 :sprites[SP9/3/] :remote[] :narrator[Mona] :color[#fff] <p><span style="font-size: 1.0em">—Stop! Look out!</span></p>
 
-:sprites[Rhino/0/shake] :remote[] :narrator[Rhino] :color[#fff] <p>—?!</p>
+:sprites[Rhino/0/shake=0.1] :remote[] :narrator[Rhino] :color[#fff] <p>—?!</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Just as everyone is discussing what to do with Grig, Mona senses something wrong and calls out to them.</p>
 
@@ -361,7 +361,7 @@ extern.preloadResources("[\"/audio/bgm/GF_EV6_90w_pt3.m4a\", \"/audio/se/AVG_key
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>In the next moment—</p>
 
-:se[] /audio/se/Explode.m4a
+:new_shake[Shake] :se[] /audio/se/Explode.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p><span style="font-size: 1.0em">BOOM!!!!</span> </p>
 
@@ -371,19 +371,19 @@ extern.preloadResources("[\"/audio/bgm/GF_EV6_90w_pt3.m4a\", \"/audio/se/AVG_key
 
 :sprites[QBZ191/0/] :remote[] :narrator[No. 9] :color[#fff] <p>Get down!</p>
 
-:se[] /audio/se/Explode.m4a
+:new_shake[Shake] :se[] /audio/se/Explode.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p><span style="font-size: 1.0em">BOOM!!!</span></p>
 
-:se[] /audio/se/Explode.m4a
+:new_shake[Shake] :se[] /audio/se/Explode.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p><span style="font-size: 1.0em">BOOM!!!!</span></p>
 
-:se[] /audio/se/Explode.m4a
+:new_shake[Shake] :se[] /audio/se/Explode.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p><span style="font-size: 1.0em">BOOM!!!!!!</span></p>
 
-:audio[] /audio/bgm/GF_EV6_90w_pt3.m4a
+:new_shake[Shake] :audio[] /audio/bgm/GF_EV6_90w_pt3.m4a
 
 :se[] /audio/se/AVG_Jet_Passby.m4a
 
@@ -401,13 +401,13 @@ extern.preloadResources("[\"/audio/bgm/GF_EV6_90w_pt3.m4a\", \"/audio/se/AVG_key
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>A white figure descends from the sky. Behind her, a pilotless aircraft sails past her like a headless fly before crashing...</p>
 
-:se[] /audio/se/Explode.m4a
+:new_shake[Shake] :se[] /audio/se/Explode.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Boom!!!</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The white aircraft crashes into a pile of smashed rocks and explodes in a blinding fireball, while the figure also plummets heavily to the ground. </p>
+:avg_anim[BlackPoint2,1,0] :cg_effect[spark-start,0] :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The white aircraft crashes into a pile of smashed rocks and explodes in a blinding fireball, while the figure also plummets heavily to the ground. </p>
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The very earth trembles, and before this petite girl, it seems as though even the air has frozen over.</p>
 
@@ -431,9 +431,9 @@ extern.preloadResources("[\"/audio/bgm/GF_EV6_90w_pt3.m4a\", \"/audio/se/AVG_key
 
 :sprites[QBZ191/2/] :remote[] :narrator[No. 9] :color[#fff] <p>What's with her... Is she ignoring us?!</p>
 
-:se[] /audio/se/RunStep.m4a
+:ctrl_shake[2,2,0.1,8] :cg_effect[sfx_drop:AVG_XXS_kick] :se[] /audio/se/RunStep.m4a
 
-:sprites[SP9/3/shake] :remote[] :narrator[Mona] :color[#fff] <p>Wait! No. 9!</p>
+:sprites[SP9/3/shake=0.1] :remote[] :narrator[Mona] :color[#fff] <p>Wait! No. 9!</p>
 
 :se[] /audio/se/AVG_20Winter_Knife_Whoosh.m4a
 
@@ -441,7 +441,7 @@ extern.preloadResources("[\"/audio/bgm/GF_EV6_90w_pt3.m4a\", \"/audio/se/AVG_key
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Narciss assembles her floating blades.</p>
 
-:se[] /audio/se/AVG_lifttable.m4a
+:new_shake[Shake] :se[] /audio/se/AVG_lifttable.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>A line gleams across the rock behind the place where No. 9 was standing before Mona tackles her to the ground. The entire top half of the rock slides off, crumbling into rubble.</p>
 
@@ -457,7 +457,7 @@ extern.preloadResources("[\"/audio/bgm/GF_EV6_90w_pt3.m4a\", \"/audio/se/AVG_key
 
 :sprites[Narciss/1/] :remote[] :narrator[Narciss] :color[#fff] <p>...Twice the praise sounds twice as good—</p>
 
-:sprites[Narciss/2/] :remote[] :narrator[Narciss] :color[#fff] <p><span style="font-size: 1.0em">Now then, behave yourselves and just go to hell!!</span></p>
+:new_shake[Shake] :sprites[Narciss/2/] :remote[] :narrator[Narciss] :color[#fff] <p><span style="font-size: 1.0em">Now then, behave yourselves and just go to hell!!</span></p>
 
 :background[] :classes[!night] /images/background/black.png
 
@@ -465,4 +465,4 @@ extern.preloadResources("[\"/audio/bgm/GF_EV6_90w_pt3.m4a\", \"/audio/se/AVG_key
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Boom!!!</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

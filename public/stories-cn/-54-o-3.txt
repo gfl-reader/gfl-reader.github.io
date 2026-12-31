@@ -3,19 +3,19 @@ extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": 
 extern.preloadResources("[\"/audio/se/AVG_Eurocity.m4a\", \"/audio/se/Stop_AVG_loop.m4a\", \"/audio/se/AVG_Chimes.m4a\", \"/audio/bgm/GF_EV9_Story.m4a\", \"/audio/se/ClothingUp.m4a\", \"/audio/se/AVG_Wheelchair.m4a\", \"/audio/se/AVG_20Winter_Book.m4a\", \"/audio/se/AVG_20Winter_Cheers.m4a\", \"/audio/bgm/GF_2022_Summer_AVG_4.m4a\", \"/images/background/black.png\", \"/audio/se/AVG_Jukebox.m4a\", \"/images/background/2022summer_colttrain.png\", \"/audio/se/AVG_door_elecport.m4a\", \"/images/background/2022summer_diningcar.png\", \"/audio/se/AVG_Power_Down.m4a\", \"/audio/se/AVG_va_addingredient.m4a\", \"/images/background/2022summer_firstclass.png\", \"/audio/bgm/BGM_Empty.m4a\", \"/audio/se/AVG_20Winter_Doorbell.m4a\", \"/audio/se/AVG_whitenoise.m4a\"]")
 ```
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask1,10,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2022summer_firstclass.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2022summer_firstclass.png
 
 :audio[] /audio/bgm/GF_EV9_Story.m4a
 
 :se[] /audio/se/AVG_door_elecport.m4a
 
-:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>“未来号”洲际列车 F02车厢</p>
+:cg_effect[narrator-mode] :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>“未来号”洲际列车 F02车厢</p>
 
 :se[] /audio/se/AVG_Wheelchair.m4a
 
@@ -29,7 +29,7 @@ extern.preloadResources("[\"/audio/se/AVG_Eurocity.m4a\", \"/audio/se/Stop_AVG_l
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>柳德米拉教官抬手看了看表，便立刻站起了身体。</p>
 
-:sprites[AR18/2/position] :remote[] :narrator[柳德米拉] :color[#fff] <p>F09是什么车厢？</p>
+:sprites[AR18/2/position=0:70] :remote[] :narrator[柳德米拉] :color[#fff] <p>F09是什么车厢？</p>
 
 :sprites[NPC-TD_Porter/1/] :remote[] :narrator[苏珊娜] :color[#fff] <p>F09车厢是本列列车的餐车，也有吧台服务。</p>
 
@@ -39,7 +39,7 @@ extern.preloadResources("[\"/audio/se/AVG_Eurocity.m4a\", \"/audio/se/Stop_AVG_l
 
 :sprites[NPC-TD_Porter/1/] :remote[] :narrator[苏珊娜] :color[#fff] <p>如果还有什么特殊需要，不如把名单给我，由我来为您准备。</p>
 
-:sprites[AR18/2/position] :remote[] :narrator[柳德米拉] :color[#fff] <p>……不必了。</p>
+:sprites[AR18/2/position=0:70] :remote[] :narrator[柳德米拉] :color[#fff] <p>……不必了。</p>
 
 :se[] /audio/se/ClothingUp.m4a
 
@@ -59,21 +59,21 @@ extern.preloadResources("[\"/audio/se/AVG_Eurocity.m4a\", \"/audio/se/Stop_AVG_l
 
 :sprites[NPC-TD_Porter/1/] :remote[] :narrator[苏珊娜] :color[#fff] <p>瓦列里娅夫人，这是您要的贵腐。</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2022summer_diningcar.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/2022summer_diningcar.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
 :se[] /audio/se/AVG_door_elecport.m4a
 
-:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>“未来号”洲际列车 F09车厢</p>
+:cg_effect[narrator-mode] :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>“未来号”洲际列车 F09车厢</p>
 
 :se[] /audio/se/AVG_Jukebox.m4a
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>柳德米拉踏入了餐车，淡漠的目光迅速扫视了一圈。</p>
 
-:sprites[AR18/2/position] :remote[] :narrator[柳德米拉] :color[#fff] <p>……</p>
+:sprites[AR18/2/position=0:70] :remote[] :narrator[柳德米拉] :color[#fff] <p>……</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>顿了大约两秒的时间，她径直走到一张空桌面前坐下。</p>
 
@@ -85,15 +85,15 @@ extern.preloadResources("[\"/audio/se/AVG_Eurocity.m4a\", \"/audio/se/Stop_AVG_l
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>柳德米拉看了下自己的手表，默默地数着时间。</p>
 
-:sprites[AR18/2/position] :remote[] :narrator[柳德米拉] :color[#fff] <p>……还有五秒钟。</p>
+:sprites[AR18/2/position=0:70] :remote[] :narrator[柳德米拉] :color[#fff] <p>……还有五秒钟。</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>柳德米拉看向正坐在吧台前的人形。</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>就像察觉到她的目光，对方也看了过来。</p>
 
-:sprites[AR18/2/position] :remote[] :narrator[柳德米拉] :color[#fff] <p>四。</p>
+:sprites[AR18/2/position=0:70] :remote[] :narrator[柳德米拉] :color[#fff] <p>四。</p>
 
-:sprites[AR18/2/position] :remote[] :narrator[柳德米拉] :color[#fff] <p>三。</p>
+:sprites[AR18/2/position=0:70] :remote[] :narrator[柳德米拉] :color[#fff] <p>三。</p>
 
 :se[] /audio/se/AVG_20Winter_Cheers.m4a
 
@@ -101,7 +101,7 @@ extern.preloadResources("[\"/audio/se/AVG_Eurocity.m4a\", \"/audio/se/Stop_AVG_l
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>显得璀璨而耀眼。</p>
 
-:sprites[AR18/2/position] :remote[] :narrator[柳德米拉] :color[#fff] <p>二。</p>
+:sprites[AR18/2/position=0:70] :remote[] :narrator[柳德米拉] :color[#fff] <p>二。</p>
 
 :sprites[ColtWalker/1/] :remote[] :narrator[？？] :color[#fff] <p>今夜的龙舌兰，我请了。</p>
 
@@ -109,7 +109,7 @@ extern.preloadResources("[\"/audio/se/AVG_Eurocity.m4a\", \"/audio/se/Stop_AVG_l
 
 :se[] /audio/se/Stop_AVG_loop.m4a
 
-:sprites[AR18/2/position] :remote[] :narrator[柳德米拉] :color[#fff] <p>一。</p>
+:sprites[AR18/2/position=0:70] :remote[] :narrator[柳德米拉] :color[#fff] <p>一。</p>
 
 :background[] :classes[!night] /images/background/black.png
 
@@ -137,43 +137,43 @@ extern.preloadResources("[\"/audio/se/AVG_Eurocity.m4a\", \"/audio/se/Stop_AVG_l
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>奔驰的列车仍旧在隧道内穿行着，窗外的黑夜仍旧持续。</p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>白雾，一片片的白雾从四面八方弥散开来，自柳德米拉的座位下缓缓升腾。</p>
+:cg_effect[common_fx:AVG_chuxian_yan:1] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>白雾，一片片的白雾从四面八方弥散开来，自柳德米拉的座位下缓缓升腾。</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>与之同时，被雾气裹挟着的，还有一阵诡异的……童谣声。</p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/GF_2022_Summer_AVG_4.m4a
 
-:classes[fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>远望天堂 地狱在上</p>
+:cg_effect[narrator-mode] :classes[fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>远望天堂 地狱在上</p>
 
-:classes[fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>水晶酒杯里盛满龙舌兰</p>
+:cg_effect[narrator-mode] :classes[fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>水晶酒杯里盛满龙舌兰</p>
 
-:classes[fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>倒映出灵魂原本的模样</p>
+:cg_effect[narrator-mode] :classes[fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>倒映出灵魂原本的模样</p>
 
-:classes[fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>福克斯端起了这杯龙舌兰</p>
+:cg_effect[narrator-mode] :classes[fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>福克斯端起了这杯龙舌兰</p>
 
-:classes[fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>心肺似被烈火点燃</p>
+:cg_effect[narrator-mode] :classes[fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>心肺似被烈火点燃</p>
 
-:classes[fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>谎言与欲望交响</p>
+:cg_effect[narrator-mode] :classes[fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>谎言与欲望交响</p>
 
-:classes[fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>恶魔现出天使般的伪善</p>
+:cg_effect[narrator-mode] :classes[fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>恶魔现出天使般的伪善</p>
 
-:classes[fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>晶莹的液体将血管洗涤</p>
+:cg_effect[narrator-mode] :classes[fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>晶莹的液体将血管洗涤</p>
 
-:classes[fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>这里有两杯龙舌兰</p>
+:cg_effect[narrator-mode] :classes[fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>这里有两杯龙舌兰</p>
 
-:classes[fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>一杯赠与撒旦 一杯献祭自己</p>
+:cg_effect[narrator-mode] :classes[fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>一杯赠与撒旦 一杯献祭自己</p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……声音渐渐喑哑，浓雾也随之消散。</p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2022summer_colttrain.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2022summer_colttrain.png
 
 :se[] /audio/se/ClothingUp.m4a
 
@@ -183,11 +183,11 @@ extern.preloadResources("[\"/audio/se/AVG_Eurocity.m4a\", \"/audio/se/Stop_AVG_l
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>火光摇曳着，照亮了周围小小一方空间。</p>
 
-:classes[!fade-in] :sprites[AR18/5/position] :remote[] :narrator[柳德米拉] :color[#fff] <p>……</p>
+:classes[!fade-in] :sprites[AR18/5/position=0:70] :remote[] :narrator[柳德米拉] :color[#fff] <p>……</p>
 
-:sprites[AR18/2/position] :remote[] :narrator[柳德米拉] :color[#fff] <p>原来如此……</p>
+:sprites[AR18/2/position=0:70] :remote[] :narrator[柳德米拉] :color[#fff] <p>原来如此……</p>
 
-:sprites[AR18/2/position] :remote[] :narrator[柳德米拉] :color[#fff] <p>这就是“柯尔特快车”——伪装成蒸汽列车的二级平层。</p>
+:sprites[AR18/2/position=0:70] :remote[] :narrator[柳德米拉] :color[#fff] <p>这就是“柯尔特快车”——伪装成蒸汽列车的二级平层。</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>“未来号”9号车厢里，洲际列车刚刚驶出隧道。</p>
 
@@ -201,23 +201,23 @@ extern.preloadResources("[\"/audio/se/AVG_Eurocity.m4a\", \"/audio/se/Stop_AVG_l
 
 :sprites[Erma/8/] :remote[] :narrator[？？？] :color[#fff] <p>……这里就是“柯尔特快车”？</p>
 
-:sprites[AR18/2/position|Erma/8/] :remote[] :narrator[柳德米拉] :color[#fff] <p>……</p>
+:sprites[AR18/2/position=0:70|Erma/8/] :remote[] :narrator[柳德米拉] :color[#fff] <p>……</p>
 
 :sprites[AR18/2/position|Erma/8/] :remote[] :narrator[柳德米拉] :color[#fff] <p><span style="color: #A9A9A9">这种问题……这不是主理人！</span></p>
 
 :sprites[AR18/2/|Erma/8/] :remote[] :narrator[？？？] :color[#fff] <p>对面的人形，出于礼貌，你应该回复我。</p>
 
-:sprites[AR18/2/position|Erma/8/] :remote[] :narrator[柳德米拉] :color[#fff] <p>是。</p>
+:sprites[AR18/2/position=0:70|Erma/8/] :remote[] :narrator[柳德米拉] :color[#fff] <p>是。</p>
 
 :sprites[AR18/2/|Erma/8/] :remote[] :narrator[？？？] :color[#fff] <p>……</p>
 
 :sprites[AR18/2/|Erma/8/] :remote[] :narrator[？？？] :color[#fff] <p>作为主理人，你不应该稍微热情一点吗？</p>
 
-:sprites[AR18/2/position|Erma/8/] :remote[] :narrator[柳德米拉] :color[#fff] <p>首先你需要确认我是不是，其次才能问我为什么，最后，不是所有老板的性格都很客气。</p>
+:sprites[AR18/2/position=0:70|Erma/8/] :remote[] :narrator[柳德米拉] :color[#fff] <p>首先你需要确认我是不是，其次才能问我为什么，最后，不是所有老板的性格都很客气。</p>
 
 :sprites[AR18/2/|Erma/8/] :remote[] :narrator[？？？] :color[#fff] <p>……那为什么？</p>
 
-:sprites[AR18/2/position|Erma/8/] :remote[] :narrator[柳德米拉] :color[#fff] <p>……我不想重复一遍。</p>
+:sprites[AR18/2/position=0:70|Erma/8/] :remote[] :narrator[柳德米拉] :color[#fff] <p>……我不想重复一遍。</p>
 
 :sprites[AR18/2/|Erma/8/] :remote[] :narrator[？？？] :color[#fff] <p>那你更加应该好好解释。</p>
 
@@ -225,13 +225,13 @@ extern.preloadResources("[\"/audio/se/AVG_Eurocity.m4a\", \"/audio/se/Stop_AVG_l
 
 :sprites[AR18/2/|Erma/8/] :remote[] :narrator[？？？] :color[#fff] <p>你这样说话，很容易丢掉生意。</p>
 
-:sprites[AR18/2/position|Erma/8/] :remote[] :narrator[柳德米拉] :color[#fff] <p>……</p>
+:sprites[AR18/2/position=0:70|Erma/8/] :remote[] :narrator[柳德米拉] :color[#fff] <p>……</p>
 
 :sprites[Erma/8/] :remote[] :narrator[？？？] :color[#fff] <p>……你应该庆幸，我现在脾气很好。</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>柳德米拉深吸了一口气。</p>
 
-:sprites[AR18/2/position] :remote[] :narrator[柳德米拉] :color[#fff] <p>这是你应该庆幸的事情。</p>
+:sprites[AR18/2/position=0:70] :remote[] :narrator[柳德米拉] :color[#fff] <p>这是你应该庆幸的事情。</p>
 
 :se[] /audio/se/AVG_Chimes.m4a
 
@@ -243,13 +243,13 @@ extern.preloadResources("[\"/audio/se/AVG_Eurocity.m4a\", \"/audio/se/Stop_AVG_l
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>一位人形黑影凭空出现，柳德米拉皱了皱眉。</p>
 
-:sprites[AR18/5/position] :remote[] :narrator[柳德米拉] :color[#fff] <p>两位客人？</p>
+:sprites[AR18/5/position=0:70] :remote[] :narrator[柳德米拉] :color[#fff] <p>两位客人？</p>
 
 :sprites[ColtWalker/5/] :remote[] :narrator[？？？] :color[#fff] <p>让你们久等了，容我自我介绍一下。</p>
 
 :sprites[ColtWalker/5/] :remote[] :narrator[？？？] :color[#fff] <p>我是“柯尔特快车”的主理人，你们可以称呼我为……红桃Q。</p>
 
-:sprites[AR18/5/position] :remote[] :narrator[柳德米拉] :color[#fff] <p>……“红桃Q”。</p>
+:sprites[AR18/5/position=0:70] :remote[] :narrator[柳德米拉] :color[#fff] <p>……“红桃Q”。</p>
 
 :sprites[ColtWalker/5/] :remote[] :narrator[红桃Q] :color[#fff] <p>没错，这位客人。</p>
 
@@ -293,7 +293,7 @@ extern.preloadResources("[\"/audio/se/AVG_Eurocity.m4a\", \"/audio/se/Stop_AVG_l
 
 :sprites[ColtWalker/5/] :remote[] :narrator[红桃Q] :color[#fff] <p>我想，我们可以开始交易了，两位觉得呢？</p>
 
-:sprites[AR18/2/position] :remote[] :narrator[柳德米拉] :color[#fff] <p>……</p>
+:sprites[AR18/2/position=0:70] :remote[] :narrator[柳德米拉] :color[#fff] <p>……</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>柳德米拉正要说话，就被对面的人形抢了先。</p>
 
@@ -305,4 +305,4 @@ extern.preloadResources("[\"/audio/se/AVG_Eurocity.m4a\", \"/audio/se/Stop_AVG_l
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

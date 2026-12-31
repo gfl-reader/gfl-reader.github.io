@@ -3,13 +3,13 @@ extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": 
 extern.preloadResources("[\"/audio/se/AVG_lifttable.m4a\", \"/audio/se/AVG_20Winter_Knife_Whoosh.m4a\", \"/audio/se/AVG_20Winter_Book.m4a\", \"/audio/se/AVG_Cloak_Whoosh.m4a\", \"/images/background/2021white_safehouse.png\", \"/audio/se/AVG_20Winter_Chains_Break.m4a\", \"/images/background/black.png\", \"/audio/bgm/GF_Emotional_Without_Chorus_loop.m4a\", \"/audio/se/AVG_Zipper.m4a\", \"/audio/bgm/BGM_Empty.m4a\", \"/audio/se/AVG_Train_Crash.m4a\", \"/audio/se/ClothingUp.m4a\", \"/images/background/bg-slum.png\", \"/audio/bgm/BGM_Sad.m4a\", \"/audio/se/AVG_whitenoise.m4a\", \"/images/background/2022summer_secondclass.png\", \"/audio/bgm/GF_21winter_avg_mahaline.m4a\"]")
 ```
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask1,10,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/bg-slum.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/bg-slum.png
 
 :audio[] /audio/bgm/GF_Emotional_Without_Chorus_loop.m4a
 
@@ -35,15 +35,15 @@ extern.preloadResources("[\"/audio/se/AVG_lifttable.m4a\", \"/audio/se/AVG_20Win
 
 :sprites[NPC-TD_Worker/1/] :remote[] :narrator[保尔] :color[#fff] <p>ELID，广域性低辐射感染症。</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>保尔想起了在西伯利亚荒原时，从那些人类监工口中听过的话。</p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>保尔想起了在西伯利亚荒原时，从那些人类监工口中听过的话。</p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :classes[fade-in memories !blank] :sprites[/0/] :remote[] :narrator[人类监工] :color[#fff] <p>……我才不下去，这地方只有你们这些铁疙瘩能待，人类要是出去的话，分分钟就变成ELID了！</p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[人类监工] :color[#fff] <p>到时候别说回家了，连列车都不让上！</p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[人类监工] :color[#fff] <p>到时候别说回家了，连列车都不让上！</p>
 
-:background[] :classes[!night] /images/background/bg-slum.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/bg-slum.png
 
 :classes[fade-in !blank !memories] :sprites[NPC-TD_Worker/1/] :remote[] :narrator[保尔] :color[#fff] <p>……</p>
 
@@ -93,9 +93,9 @@ extern.preloadResources("[\"/audio/se/AVG_lifttable.m4a\", \"/audio/se/AVG_20Win
 
 :sprites[NPC-TD_Worker/1/] :remote[] :narrator[保尔] :color[#fff] <p>我在列车上认识了一个黄牛，我去问问她该如何买票。</p>
 
-:classes[blank] :sprites[NPC-SickGirl/0/] :remote[] :narrator[萝希塔] :color[#fff] <p>嗯！我听你的。</p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[NPC-SickGirl/0/] :remote[] :narrator[萝希塔] :color[#fff] <p>嗯！我听你的。</p>
 
-:background[] :classes[!night] /images/background/2021white_safehouse.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2021white_safehouse.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
@@ -125,7 +125,7 @@ extern.preloadResources("[\"/audio/se/AVG_lifttable.m4a\", \"/audio/se/AVG_20Win
 
 :sprites[NPC-TD_Worker/1/] :remote[] :narrator[保尔] :color[#fff] <p>……嗯，来试试看大小吧。</p>
 
-:se[] /audio/se/AVG_Zipper.m4a
+:cg_effect[sfx_drop:ClothingUp] :se[] /audio/se/AVG_Zipper.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>保尔将行李箱拉开，放在地上，然后小心地将萝希塔放进行李箱中。</p>
 
@@ -191,25 +191,25 @@ extern.preloadResources("[\"/audio/se/AVG_lifttable.m4a\", \"/audio/se/AVG_20Win
 
 :sprites[NPC-TD_Worker/1/] :remote[] :narrator[保尔] :color[#fff] <p>等那个时候，我去回收站接受报销，一定能在夜空中看见漫天的玫瑰了吧……</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>保尔静静看着萝希塔的睡颜，想象着星空中绽放玫瑰的样子。</p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>保尔静静看着萝希塔的睡颜，想象着星空中绽放玫瑰的样子。</p>
 
-:background[] :classes[night] /images/background/2022summer_secondclass.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[night] /images/background/2022summer_secondclass.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
 :classes[fade-in !blank night] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……数天后，“未来号”，二等车厢。</p>
 
-:se[] /audio/se/AVG_Train_Crash.m4a
+:new_shake[Shake] :se[] /audio/se/AVG_Train_Crash.m4a
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>轰——</p>
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>在巨大的冲击之下，行李箱从架上翻落，将萝希塔重重地甩了出来。</p>
 
-:sprites[NPC-TD_Worker/2/shake] :remote[] :narrator[保尔] :color[#fff] <p><span style="font-size: 1.0em">萝希塔！</span></p>
+:sprites[NPC-TD_Worker/2/shake=0.1] :remote[] :narrator[保尔] :color[#fff] <p><span style="font-size: 1.0em">萝希塔！</span></p>
 
 :sprites[NPC-SickGirl/2/] :remote[] :narrator[萝希塔] :color[#fff] <p>保尔……</p>
 
-:audio[] /audio/bgm/BGM_Sad.m4a
+:ctrl_shake[2,1,0.1,8] :audio[] /audio/bgm/BGM_Sad.m4a
 
 :se[] /audio/se/AVG_lifttable.m4a
 
@@ -217,7 +217,7 @@ extern.preloadResources("[\"/audio/se/AVG_lifttable.m4a\", \"/audio/se/AVG_20Win
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>她又一次跌出了玻璃罩，在这个危险的世界中翻滚……</p>
 
-:se[] /audio/se/AVG_20Winter_Chains_Break.m4a
+:cg_effect[sfx_drop:RunStep] :se[] /audio/se/AVG_20Winter_Chains_Break.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>当车厢再一次稳定下来时，保尔迫不及待冲到她的身边。</p>
 
@@ -227,9 +227,9 @@ extern.preloadResources("[\"/audio/se/AVG_lifttable.m4a\", \"/audio/se/AVG_20Win
 
 :sprites[/0/] :remote[] :narrator[人形B] :color[#fff] <p>难怪净化装置一直在报警……我们得把她赶下去！</p>
 
-:sprites[NPC-TD_Worker/2/shake] :remote[] :narrator[保尔] :color[#fff] <p><span style="font-size: 1.0em">不许动她！</span></p>
+:sprites[NPC-TD_Worker/2/shake=0.1] :remote[] :narrator[保尔] :color[#fff] <p><span style="font-size: 1.0em">不许动她！</span></p>
 
-:se[] /audio/se/AVG_20Winter_Knife_Whoosh.m4a
+:new_shake[Shake] :se[] /audio/se/AVG_20Winter_Knife_Whoosh.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>哗啦——</p>
 
@@ -237,13 +237,13 @@ extern.preloadResources("[\"/audio/se/AVG_lifttable.m4a\", \"/audio/se/AVG_20Win
 
 :sprites[/0/] :remote[] :narrator[人形C] :color[#fff] <p>他是不是疯了？！</p>
 
-:sprites[NPC-TD_Worker/2/shake] :remote[] :narrator[保尔] :color[#fff] <p><span style="font-size: 1.0em">谁都不准伤害她！</span></p>
+:sprites[NPC-TD_Worker/2/shake=0.1] :remote[] :narrator[保尔] :color[#fff] <p><span style="font-size: 1.0em">谁都不准伤害她！</span></p>
 
-:se[] /audio/se/AVG_20Winter_Knife_Whoosh.m4a
+:avg_anim[BlackMask1,1,0] :new_shake[Shake] :se[] /audio/se/AVG_20Winter_Knife_Whoosh.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>一向温驯的保尔向着围拢来的人形和人类怒吼，他手中的扳手不再只是修理轨道的工具，而是屠龙的宝剑……</p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>一向温驯的保尔向着围拢来的人形和人类怒吼，他手中的扳手不再只是修理轨道的工具，而是屠龙的宝剑……</p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :classes[fade-in !blank !night] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>“一朵玫瑰，即是所有的玫瑰——不可替代的完美”</p>
 
@@ -253,4 +253,4 @@ extern.preloadResources("[\"/audio/se/AVG_lifttable.m4a\", \"/audio/se/AVG_20Win
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>他要为萝希塔，战斗下去。</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

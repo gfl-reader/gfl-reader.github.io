@@ -3,13 +3,13 @@ extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": 
 extern.preloadResources("[\"/audio/se/AVG_whitenoise.m4a\", \"/audio/se/AVG_The_Division_Flash_Bomb.m4a\", \"/audio/se/AVG_The_Division_Machine_Gun_Tower_Shooting.m4a\", \"/images/background/2020tctddarkarea.png\", \"/audio/se/AVG_The_Division_Grenade.m4a\", \"/audio/bgm/GF_xDivision_Battle1.m4a\", \"/audio/se/AVG_The_Division_Flash_Bomb_Explosion.m4a\", \"/images/background/black.png\", \"/audio/se/AVG_weapon_reload.m4a\", \"/audio/se/Select.m4a\", \"/audio/bgm/BGM_Empty.m4a\", \"/audio/se/AVG_The_Division_Flare_Gun.m4a\", \"/audio/se/AVG_The_Division_ISAC_On.m4a\", \"/audio/se/Gunfight.m4a\", \"/audio/se/AVG_The_Division_ISAC_Off.m4a\", \"/audio/se/AVG_rifle_finalshot_h.m4a\", \"/audio/se/AVG_rifle_finalshot_n.m4a\", \"/audio/se/ClothingUp.m4a\", \"/images/background/2020tctddarkarea1.png\", \"/audio/bgm/GF_The_Division_Ola_Strandh_Dark Zone.m4a\", \"/audio/se/AVG_The_Division_Machine_Gun_Tower.m4a\"]")
 ```
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask1,10,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2020tctddarkarea1.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2020tctddarkarea1.png
 
 :audio[] /audio/bgm/GF_The_Division_Ola_Strandh_Dark Zone.m4a
 
@@ -17,7 +17,7 @@ extern.preloadResources("[\"/audio/se/AVG_whitenoise.m4a\", \"/audio/se/AVG_The_
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>After being taken over by the Last Man Battalion, this place, which once safeguarded peace, was converted into a military stronghold.</p>
 
-:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The defenders here were cleared out not long ago. UMP45 spots the human agent who's been guiding them over the radio all this time on the plaza...<下雪></下雪></p>
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The defenders here were cleared out not long ago. UMP45 spots the human agent who's been guiding them over the radio all this time on the plaza...</p>
 
 :classes[!fade-in] :sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>...Yo, have you been waiting here the whole time?</p>
 
@@ -87,9 +87,9 @@ extern.preloadResources("[\"/audio/se/AVG_whitenoise.m4a\", \"/audio/se/AVG_The_
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>UMP45 snatches the flare gun and points it into the sky.</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2020tctddarkarea.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2020tctddarkarea.png
 
 :se[] /audio/se/AVG_The_Division_Flare_Gun.m4a
 
@@ -121,7 +121,7 @@ extern.preloadResources("[\"/audio/se/AVG_whitenoise.m4a\", \"/audio/se/AVG_The_
 
 :sprites[UMP45Mod/0/|NPC-Dima/1/] :remote[] :narrator[UMP45] :color[#fff] <p> Would you mind shutting the hell up?</p>
 
-:sprites[NPC-Dima/1/shake] :remote[] :narrator[Dima] :color[#fff] <p>I will not shut... Uwahhhh!</p>
+:sprites[NPC-Dima/1/shake=0.1] :remote[] :narrator[Dima] :color[#fff] <p>I will not shut... Uwahhhh!</p>
 
 :se[] /audio/se/Gunfight.m4a
 
@@ -391,31 +391,31 @@ extern.preloadResources("[\"/audio/se/AVG_whitenoise.m4a\", \"/audio/se/AVG_The_
 
 :sprites[NPC-Dima/3/] :remote[] :narrator[Dima] :color[#fff] <p>L-listen to me!</p>
 
-:se[] /audio/se/Gunfight.m4a
+:new_shake[Shake] :se[] /audio/se/Gunfight.m4a
 
 :sprites[Vector/0/] :remote[] :narrator[Vector] :color[#fff] <p>Tsk! Now quit struggling and die, Hellfire!</p>
 
 :sprites[HK416Mod/0/] :remote[] :narrator[416] :color[#fff] <p>That emo name has nothing to do with me!</p>
 
-:sprites[NPC-Dima/3/shake] :remote[] :narrator[Dima] :color[#fff] <p>Seriously, just listen to me!</p>
+:sprites[NPC-Dima/3/shake=0.1] :remote[] :narrator[Dima] :color[#fff] <p>Seriously, just listen to me!</p>
 
 :se[] /audio/se/AVG_whitenoise.m4a
 
 :sprites[/0/] :remote[] :narrator[Helicopter Pilot] :color[#fff] <p>...Evac Chopper...Now...approaching.</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
-:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[???] :color[#fff] <p>Are you...ready?<火焰销毁></火焰销毁></p>
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[???] :color[#fff] <p>Are you...ready?</p>
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[???] :color[#fff] <p>The last...battle...</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2020tctddarkarea1.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2020tctddarkarea1.png
 
-:classes[fade-in !blank] :sprites[HK416Mod/0/] :remote[] :narrator[416] :color[#fff] <p>What are those voices?<下雪></下雪></p>
+:classes[fade-in !blank] :sprites[HK416Mod/0/] :remote[] :narrator[416] :color[#fff] <p>What are those voices?</p>
 
 :classes[!fade-in] :sprites[Vector/0/] :remote[] :narrator[Vector] :color[#fff] <p>They're back...</p>
 
@@ -433,4 +433,4 @@ extern.preloadResources("[\"/audio/se/AVG_whitenoise.m4a\", \"/audio/se/AVG_The_
 
 :sprites[NPC-Dima/3/] :remote[] :narrator[Dima] :color[#fff] <p>"Hellfire" and "Fang."</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

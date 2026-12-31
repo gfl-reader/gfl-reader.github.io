@@ -3,13 +3,13 @@ extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": 
 extern.preloadResources("[\"/images/background/202408_room_c.png\", \"/images/background/black.png\", \"/audio/se/AVG_2023Slow_Heart_Monitor1.m4a\", \"/audio/bgm/BGM_Empty.m4a\", \"/audio/se/AVG_20Winter_Door_Open.m4a\", \"/audio/bgm/GF_EV9_Story.m4a\", \"/audio/se/AVG_Wheelchair.m4a\", \"/audio/se/ClothingUp.m4a\", \"/audio/se/AVG_20Winter_Doorbell.m4a\", \"/audio/se/AVG_tele_disconnect.m4a\", \"/audio/se/AVG_2023Slow_Keyboard_Enter.m4a\", \"/audio/bgm/GF_EV9_Intermission.m4a\", \"/audio/se/AVG_tele_connect.m4a\", \"/audio/se/AVG_20Winter_Door_Close.m4a\"]")
 ```
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask1,10,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/202408_room_c.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/202408_room_c.png
 
 :audio[] /audio/bgm/GF_EV9_Story.m4a
 
@@ -59,7 +59,7 @@ extern.preloadResources("[\"/images/background/202408_room_c.png\", \"/images/ba
 
 :se[] /audio/se/AVG_20Winter_Door_Close.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>在确认所有区域都没异样后，特工为指挥官关上了房门。</p>
+:cg_delay[0.5] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>在确认所有区域都没异样后，特工为指挥官关上了房门。</p>
 
 :sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>……呼。</p>
 
@@ -105,9 +105,9 @@ extern.preloadResources("[\"/images/background/202408_room_c.png\", \"/images/ba
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>指挥官走到门前，打开了通讯器。</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[？？？] :color[#fff] <p><span style="color: #00CCFF">开门吧，指挥官，我是专程来看你的。</span></p>
 
@@ -117,9 +117,9 @@ extern.preloadResources("[\"/images/background/202408_room_c.png\", \"/images/ba
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>指挥官打开门，让哈维尔走进房间。</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/202408_room_c.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/202408_room_c.png
 
 :audio[] /audio/bgm/GF_EV9_Intermission.m4a
 
@@ -201,15 +201,15 @@ extern.preloadResources("[\"/images/background/202408_room_c.png\", \"/images/ba
 
 :sprites[NPC-Havel/0/] :remote[] :narrator[哈维尔] :color[#fff] <p>不管是聊什么。</p>
 
-:sprites[NPC-Havel/0/同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>……我也希望。</p>
+:cg_delay[0.5] :sprites[NPC-Havel/0/同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>……我也希望。</p>
 
-:se[] /audio/se/AVG_20Winter_Door_Open.m4a
+:avg_anim[BlackPoint1,1,0] :se[] /audio/se/AVG_20Winter_Door_Open.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.7] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:se[] /audio/se/AVG_20Winter_Door_Close.m4a
+:avg_anim[BlackPoint2,1,0] :se[] /audio/se/AVG_20Winter_Door_Close.m4a
 
-:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.5] :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>在哈维尔离开后，指挥官陷入了良久的沉默。</p>
 
@@ -229,4 +229,4 @@ extern.preloadResources("[\"/images/background/202408_room_c.png\", \"/images/ba
 
 :sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>……丹德莱，告诉我“入侵”的进度。</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

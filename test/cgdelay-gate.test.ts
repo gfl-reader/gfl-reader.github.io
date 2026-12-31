@@ -22,7 +22,6 @@ import {
   cgDelayGateSecondsForDelays,
   getCgDelayCues,
   getCgDelayCuesAtLine,
-  injectCgDelayTags,
   parseCgDelayDirective,
   parseCgDelayEffect,
 } from '../src/story/cgDelayCues';
@@ -218,21 +217,25 @@ describe('native <CGDelay> inventory and mapping', () => {
 
   it('prefixes every mapped cue on an existing compiled line of its mirrored story', () => {
     Object.entries(CG_DELAY_CUES_BY_STORY).forEach(([story, cues]) => {
-      const original = linesOf(`${story}.txt`);
-      const lines = injectCgDelayTags(original.join('\n'), story).split('\n');
-      expect(lines, story).toHaveLength(original.length);
+      const lines = linesOf(`${story}.txt`);
       const byLine = new Map<number, number[]>();
       cues.forEach((cue) => {
         expect(cue.line, `${story}:${cue.rawLine}`).toBeGreaterThanOrEqual(1);
-        expect(cue.line, `${story}:${cue.rawLine}`).toBeLessThanOrEqual(original.length);
+        expect(cue.line, `${story}:${cue.rawLine}`).toBeLessThanOrEqual(lines.length);
         const list = byLine.get(cue.line) ?? [];
         list.push(cue.delaySeconds);
         byLine.set(cue.line, list);
       });
+      const targetLines = new Set(byLine.keys());
+      lines.forEach((line, index) => {
+        const count = (line.match(/:cg_delay\[/g) ?? []).length;
+        expect(count, `${story}:${index + 1}`).toBeLessThanOrEqual(1);
+        if (!targetLines.has(index + 1)) expect(count, `${story}:${index + 1}`).toBe(0);
+      });
       byLine.forEach((delays, line) => {
         const prefix = `:cg_delay[${delays.join(';')}] `;
         expect(lines[line - 1].startsWith(prefix), `${story}:${line}`).toBe(true);
-        expect(lines[line - 1].slice(prefix.length), `${story}:${line}`).toBe(original[line - 1]);
+        expect(lines[line - 1].slice(prefix.length), `${story}:${line}`).not.toContain(':cg_delay[');
       });
     });
   });
@@ -344,49 +347,42 @@ describe('<CGDelay> gate arithmetic', () => {
   });
 });
 
-describe('reader directive injection', () => {
+describe('baked :cg_delay directives', () => {
   it('prefixes :cg_delay on mapped compiled lines without changing line count', () => {
     const story = '-76-a-4.txt';
-    const original = linesOf(story);
-    const injected = injectCgDelayTags(original.join('\n'), `public/stories/${story}`);
-    const lines = injected.split('\n');
-    expect(lines).toHaveLength(original.length);
-    expect(lines[545]).toBe(`:cg_delay[0.5] ${original[545]}`);
-    expect(lines[543]).toBe(original[543]);
+    const lines = linesOf(story);
+    expect(lines[545].startsWith(':cg_delay[0.5] ')).toBe(true);
+    expect(lines[543]).not.toContain(':cg_delay[');
     const targets = new Set(getCgDelayCues(story).map((cue) => cue.line));
-    const changed = lines.flatMap((line, index) => (line !== original[index] ? [index + 1] : []));
-    expect(changed).toEqual([...targets].sort((a, b) => a - b));
-    changed.forEach((line) => {
+    const annotated = lines.flatMap((line, index) => (line.includes(':cg_delay[') ? [index + 1] : []));
+    expect(annotated).toEqual([...targets].sort((a, b) => a - b));
+    annotated.forEach((line) => {
       expect(lines[line - 1]).toMatch(/^:cg_delay\[[0-9.;]+\] :/);
+      expect(lines[line - 1].match(/:cg_delay\[/g)).toHaveLength(1);
     });
-    expect(lines.filter((line, index) => index !== 545 && line !== original[index]))
-      .toHaveLength(targets.size - 1);
   });
 
   it('keeps every same-line CGDelay entry in native append order', () => {
     const story = '-77-a-20.txt';
-    const original = linesOf(story);
-    const injected = injectCgDelayTags(original.join('\n'), story);
-    const lines = injected.split('\n');
-    expect(lines).toHaveLength(original.length);
-    expect(lines[247]).toBe(`:cg_delay[0.3;0.5] ${original[247]}`);
+    const lines = linesOf(story);
+    expect(lines[247].startsWith(':cg_delay[0.3;0.5] ')).toBe(true);
+    expect(lines[247].match(/:cg_delay\[/g)).toHaveLength(1);
     expect(getCgDelayCuesAtLine(story, 248).map((cue) => cue.delaySeconds)).toEqual([0.3, 0.5]);
     const gateMs = cgDelayGateMsFromDirective('0.3;0.5');
     expect(gateMs).toBeCloseTo(1000, 9);
     expect(gateMs).toBeLessThan(1400);
   });
 
-  it('is idempotent and leaves stories without mapped cues untouched', () => {
+  it('has no duplicate prefixes and leaves stories without mapped cues untouched', () => {
     const story = '-75-a-24.txt';
-    const original = linesOf(story).join('\n');
-    const once = injectCgDelayTags(original, story);
-    expect(once).not.toBe(original);
-    expect(injectCgDelayTags(once, story)).toBe(once);
-    expect(injectCgDelayTags(once, `stories/${story}`)).toBe(once);
-    expect(injectCgDelayTags(once, story).split('\n')).toHaveLength(original.split('\n').length);
-    const plain = 'plain line\nsecond line';
-    expect(injectCgDelayTags(plain, 'no-such-story.txt')).toBe(plain);
-    expect(injectCgDelayTags(plain, '-1-1-1.txt')).toBe(plain);
+    const lines = linesOf(story);
+    const targets = new Set(getCgDelayCues(story).map((cue) => cue.line));
+    expect(targets.size).toBeGreaterThan(0);
+    lines.forEach((line, index) => {
+      const count = (line.match(/:cg_delay\[/g) ?? []).length;
+      expect(count, `${story}:${index + 1}`).toBe(targets.has(index + 1) ? 1 : 0);
+    });
+    expect(linesOf('-1-1-1.txt').some((line) => line.includes(':cg_delay['))).toBe(false);
     expect(getCgDelayCues('-1-1-1.txt')).toEqual([]);
   });
 });
@@ -462,20 +458,20 @@ describe('StoryTeller native CGDelay runtime wiring', () => {
   });
 });
 
-describe('StorySimulator native CGDelay directive injection wiring', () => {
-  it('injects :cg_delay into EN and relocated CN markdown before compileMarkdown', () => {
-    // Injection modules load lazily when a story opens, keeping the home bundle
-    // small; the directive is still wired into the annotation pipeline.
-    const annotate = readFileSync(resolve(process.cwd(), 'src/story/annotateStory.ts'), 'utf8');
-    expect(simulatorSource).toContain("import('../../story/annotateStory')");
-    expect(annotate).toContain("import('./cgDelayCues')");
-    expect(annotate).toContain('{ injectCgDelayTags }');
-    expect(annotate).toContain('injectControllerShakeTags(injectCgDelayTags(annotated, key), key)');
-    expect(annotate).toContain("import('./cnEffectInjection')");
-    expect(annotate).toContain('{ injectCnEffectTags }');
-    expect(annotate).not.toContain('injectCnEffectTags(scaled, key)');
-    expect(annotate).toContain('injectStoryCreditsTags(cgDelayAnnotated, key, language)');
-    expect(annotate).not.toContain('injectCgDelayTags(scaled, key)');
+describe('StorySimulator baked CGDelay directive wiring', () => {
+  it('compiles baked EN/CN markdown directly without runtime injection', () => {
+    const offlineSource = readFileSync(new URL('../src/story/offline.ts', import.meta.url), 'utf8');
+    expect(simulatorSource).not.toContain('annotateStory');
+    expect(simulatorSource).not.toContain('injectCgDelayTags');
+    expect(simulatorSource).not.toContain('injectCnEffectTags');
+    expect(simulatorSource).toContain('chunk.value = await compileMarkdown(readableMarkdown);');
+    expect(offlineSource).not.toContain('annotateStory');
+    expect(offlineSource).not.toContain('injectCgDelayTags');
+    expect(offlineSource).toContain('const manifest = collectNodeAssetManifest(text);');
+    expect(linesOf('-76-a-4.txt')[545].startsWith(':cg_delay[0.5] ')).toBe(true);
+    const cnPath = resolve(process.cwd(), 'public/stories-cn/-24-1-2first.txt');
+    const cnLine = readFileSync(cnPath, 'utf8').split('\n')[61];
+    expect(cnLine.startsWith(':cg_delay[0.8] ')).toBe(true);
   });
 });
 

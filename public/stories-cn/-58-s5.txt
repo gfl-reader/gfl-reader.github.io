@@ -3,13 +3,13 @@ extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": 
 extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/images/background/2023slow_operation_a.png\", \"/audio/bgm/m_avg_labyrinth.m4a\", \"/images/background/black.png\", \"/audio/bgm/BGM_Empty.m4a\", \"/audio/se/ClothingUp.m4a\", \"/audio/se/AVG_21Winter_Error.m4a\", \"/images/background/2023slow_laboratory.png\", \"/audio/se/AVG_whitenoise.m4a\", \"/audio/bgm/BGM_Room.m4a\", \"/audio/se/AVG_tele_connect.m4a\", \"/images/background/2022winter_elevator_red.png\"]")
 ```
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask1,10,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2022winter_elevator_red.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2022winter_elevator_red.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……</p>
 
@@ -27,7 +27,7 @@ extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/images/background/2023sl
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……</p>
 
-:background[] :classes[!night] /images/background/2022winter_elevator_red.png
+:ctrl_shake[2,1,0.1,8] :avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2022winter_elevator_red.png
 
 :se[] /audio/se/Explode.m4a
 
@@ -49,9 +49,9 @@ extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/images/background/2023sl
 
 :sprites[BOSS-11/0/] :remote[] :narrator[梦想家] :color[#fff] <p>这是——你们快来看！</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2023slow_laboratory.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2023slow_laboratory.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……</p>
 
@@ -69,7 +69,7 @@ extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/images/background/2023sl
 
 `branch = 0`
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>点击放大镜，进行敏感信息挖掘</p>
+:cg_effect[hide-dialogue;tips:Click%20the%20magnifying%20glass%20to%20perform%20Sensitive%20Intel%20Extraction] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>点击放大镜，进行敏感信息挖掘</p>
 
 `branch == 0 or branch == 1` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>冰冷的手术台，被擦拭得明净锃亮。</p>
 
@@ -123,11 +123,11 @@ extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/images/background/2023sl
 
 `branch == 0 or branch == 3` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>LOADING……</p>
 
-:audio[] /audio/bgm/BGM_Empty.m4a
+:avg_anim[BlackMask1,1,0] :audio[] /audio/bgm/BGM_Empty.m4a
 
-`branch == 0 or branch == 3` :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] `branch == 0 or branch == 3` :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2023slow_operation_a.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2023slow_operation_a.png
 
 :audio[] /audio/bgm/m_avg_labyrinth.m4a
 
@@ -169,11 +169,11 @@ extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/images/background/2023sl
 
 `branch == 0 or branch == 3` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……</p>
 
-:audio[] /audio/bgm/BGM_Empty.m4a
+:avg_anim[BlackMask1,1,0] :audio[] /audio/bgm/BGM_Empty.m4a
 
-`branch == 0 or branch == 3` :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] `branch == 0 or branch == 3` :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2023slow_laboratory.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2023slow_laboratory.png
 
 :audio[] /audio/bgm/BGM_Room.m4a
 
@@ -199,4 +199,4 @@ extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/images/background/2023sl
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

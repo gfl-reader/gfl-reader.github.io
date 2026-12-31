@@ -3,13 +3,13 @@ extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": 
 extern.preloadResources("[\"/audio/bgm/BGM_Empty.m4a\", \"/audio/se/RunStep.m4a\", \"/images/background/black.png\", \"/audio/bgm/BGM_Room.m4a\", \"/audio/se/AVG_tele_disconnect.m4a\", \"/audio/se/Gunfight.m4a\", \"/audio/se/AVG_pistol_finalshot_n.m4a\", \"/audio/se/Select.m4a\", \"/images/background/19winter_aurora.png\", \"/audio/se/Explode.m4a\", \"/images/background/19winter_ sea.png\", \"/audio/bgm/BGM_Danger.m4a\", \"/audio/se/AVG_tele_connect.m4a\", \"/images/background/19winter_inbg_2.png\", \"/audio/bgm/BGM_Brain.m4a\"]")
 ```
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask1,10,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Several minutes ago.</p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Several minutes ago.</p>
 
-:background[] :classes[!night] /images/background/19winter_inbg_2.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/19winter_inbg_2.png
 
 :audio[] /audio/bgm/BGM_Danger.m4a
 
@@ -69,11 +69,11 @@ extern.preloadResources("[\"/audio/bgm/BGM_Empty.m4a\", \"/audio/se/RunStep.m4a\
 
 :sprites[RO635/0/通讯框] :remote[RO635/0] :narrator[RO635] :color[#fff] <p><span style="color: #00CCFF">RO hailing 404, we're approaching from your flank. Check your fire.</span></p>
 
-:se[] /audio/se/AVG_pistol_finalshot_n.m4a
+:cg_effect[sfx_drop:AVG_tele_disconnect] :se[] /audio/se/AVG_pistol_finalshot_n.m4a
 
 :sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>You're late.</p>
 
-:se[] /audio/se/Explode.m4a
+:cg_effect[sfx_drop:Gunfight] :se[] /audio/se/Explode.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The AR Team's firepower rips through the Military squad's flank. Between the two grenades going off amidst the soldiers and the Dolls' accurate shooting, the enemy squad is swiftly eliminated.</p>
 
@@ -87,9 +87,9 @@ extern.preloadResources("[\"/audio/bgm/BGM_Empty.m4a\", \"/audio/se/RunStep.m4a\
 
 :sprites[SL8/1/] :remote[] :narrator[Gr SL8] :color[#fff] <p>Oh, don't over-exert yourself, Commander. Come, it'll be faster if I carry you!</p>
 
-:classes[blank] :sprites[SL8/1/] :remote[] :narrator[Commander] :color[#fff] <p>Wait, I'm not... Never mind. Then if you'd please.</p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[SL8/1/] :remote[] :narrator[Commander] :color[#fff] <p>Wait, I'm not... Never mind. Then if you'd please.</p>
 
-:background[] :classes[!night] /images/background/19winter_ sea.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/19winter_ sea.png
 
 :se[] /audio/se/Explode.m4a
 
@@ -171,7 +171,7 @@ extern.preloadResources("[\"/audio/bgm/BGM_Empty.m4a\", \"/audio/se/RunStep.m4a\
 
 :sprites[UMP45Mod/0/] :remote[] :narrator[Commander] :color[#fff] <p>This is just too strange. What on earth is Paradeus trying to make?</p>
 
-:se[] /audio/se/Explode.m4a
+:avg_anim[Shake,1,0] :cg_effect[sfx_drop:Alarm] :se[] /audio/se/Explode.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Boom! Boom!! Boom!!! </p>
 
@@ -181,8 +181,8 @@ extern.preloadResources("[\"/audio/bgm/BGM_Empty.m4a\", \"/audio/se/RunStep.m4a\
 
 :sprites[NPC-Kalin/2/] :remote[] :narrator[Kalina] :color[#fff] <p>Are they still fighting down there?</p>
 
-:classes[blank] :sprites[NPC-Kalin/2/] :remote[] :narrator[Commander] :color[#fff] <p>It means someone is still alive, at least.</p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[NPC-Kalin/2/] :remote[] :narrator[Commander] :color[#fff] <p>It means someone is still alive, at least.</p>
 
-:background[] :classes[!night] /images/background/19winter_aurora.png
+:avg_anim[BlackMask2,1,0;BlackMask1,1,0] :background[] :classes[!night] /images/background/19winter_aurora.png
 
-:classes[blank fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>A brilliant blue light flares up from the submarine base in the distance, stretching all the way to the utmost limits of the sky, brighter than ever before.</p>
+:cg_effect[box-gone-last] :classes[blank fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>A brilliant blue light flares up from the submarine base in the distance, stretching all the way to the utmost limits of the sky, brighter than ever before.</p>

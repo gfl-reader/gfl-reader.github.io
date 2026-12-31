@@ -3,17 +3,17 @@ extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": 
 extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/audio/se/AVG_2022Saros_SCARH1.m4a\", \"/audio/se/Stop_AVG_loop.m4a\", \"/audio/se/AVG_Cloak_Whoosh.m4a\", \"/audio/se/AVG_Rain_Heavy.m4a\", \"/audio/bgm/BGM_Hume_FourAdventures.m4a\", \"/audio/se/Rope.m4a\", \"/audio/se/AVG_engine_speedup.m4a\", \"/audio/se/AVG_Door_Hit.m4a\", \"/audio/se/AVG_20Winter_Door_Car_Close.m4a\", \"/audio/se/AVG_lifttable.m4a\", \"/images/background/202408_whitezone_street.png\", \"/audio/se/AVG_brake.m4a\", \"/audio/se/ClothingUp.m4a\", \"/audio/se/AVG_2022Saros_SCARL1.m4a\", \"/audio/bgm/GF_EV5_BattleL2.m4a\", \"/audio/se/AVG_weapon_reload.m4a\", \"/audio/se/AVG_Punch_Hit.m4a\", \"/audio/bgm/BGM_23SF_zonghe_1.m4a\", \"/audio/se/AVG_20Winter_Door_Car_Open.m4a\", \"/audio/se/AVG_footsteps_woodfloor.m4a\", \"/audio/se/AVG_Team_Running.m4a\", \"/audio/se/AVG_XXS_kick.m4a\", \"/images/background/black.png\", \"/audio/se/AVG_ElecSpace.m4a\", \"/audio/se/Select.m4a\", \"/audio/bgm/BGM_Empty.m4a\", \"/audio/se/AVG_2023Slow_Keyboard_Correct.m4a\", \"/audio/se/AVG_21Winter_Fire_Alarm.m4a\", \"/audio/se/Gunfight.m4a\"]")
 ```
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask1,10,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/202408_whitezone_street.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/202408_whitezone_street.png
 
 :audio[] /audio/bgm/BGM_Hume_FourAdventures.m4a
 
-:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.5] :bg_move[1] :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>法兰克福-白区。</p>
 
@@ -27,13 +27,13 @@ extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/audio/se/AVG_2022Saros_S
 
 :sprites[NPC-Nele/2/] :remote[] :narrator[奈乐] :color[#fff] <p><span style="color: #A9A9A9">那么刚才走过的距离大概是1188米……</span></p>
 
-:se[] /audio/se/Stop_AVG_loop.m4a
+:cg_effect[visual:white-in:0:1:1] :se[] /audio/se/Stop_AVG_loop.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.5] :cg_effect[box-gone-last] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :se[] /audio/se/ClothingUp.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>面向正午的阳光，奈乐确定了自己正一路从北向南前进。</p>
+:cg_effect[visual:white-out:0:1:1] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>面向正午的阳光，奈乐确定了自己正一路从北向南前进。</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>远处的人造山树木葱茏，只有山顶净化设施和军用雷达像一朵朵突兀的蘑菇，开在绿野中。</p>
 
@@ -117,11 +117,11 @@ extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/audio/se/AVG_2022Saros_S
 
 :se[] /audio/se/ClothingUp.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.7] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :se[] /audio/se/ClothingUp.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>默默记住路口的位置，奈乐开始了新一轮的距离和方向测算。</p>
+:cg_delay[0.7] :bg_move[2] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>默默记住路口的位置，奈乐开始了新一轮的距离和方向测算。</p>
 
 :sprites[NPC-Nele/0/] :remote[] :narrator[奈乐] :color[#fff] <p>你平常上班都是按照这个路线走吗？</p>
 
@@ -135,7 +135,7 @@ extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/audio/se/AVG_2022Saros_S
 
 :se[] /audio/se/ClothingUp.m4a
 
-:sprites[NPC-Keven/7/|NPC-Nele/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.5] :sprites[NPC-Keven/7/|NPC-Nele/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
@@ -153,7 +153,7 @@ extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/audio/se/AVG_2022Saros_S
 
 :sprites[NPC-Keven/7/] :remote[] :narrator[J] :color[#fff] <p>虽然我们关系不坏，但等下你还是跟我走一趟……</p>
 
-:se[] /audio/se/Explode.m4a
+:ctrl_shake[2,6,0,5] :se[] /audio/se/Explode.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>砰！！！</p>
 
@@ -163,21 +163,21 @@ extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/audio/se/AVG_2022Saros_S
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>大地震颤，剧烈的爆炸后，四溅的碎石与烟尘滚滚而来！</p>
 
-:se[] /audio/se/AVG_Cloak_Whoosh.m4a
+:avg_anim[BlackPoint1,1,0] :se[] /audio/se/AVG_Cloak_Whoosh.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :se[] /audio/se/AVG_XXS_kick.m4a
 
-:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>J一把拉过奈乐，扑倒在路面上。</p>
+:bg_move[3] :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>J一把拉过奈乐，扑倒在路面上。</p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/202408_whitezone_street.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/202408_whitezone_street.png
 
-:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.5] :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :se[] /audio/se/ClothingUp.m4a
 
@@ -185,11 +185,11 @@ extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/audio/se/AVG_2022Saros_S
 
 :se[] /audio/se/AVG_21Winter_Fire_Alarm.m4a
 
-:sprites[NPC-Keven/7/] :remote[] :narrator[J] :color[#fff] <p>——！</p>
+:cg_effect[visual:white-out:0:1:1] :sprites[NPC-Keven/7/] :remote[] :narrator[J] :color[#fff] <p>——！</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>一瞬，警报四起。</p>
 
-:audio[] /audio/bgm/GF_EV5_BattleL2.m4a
+:cg_effect[common_fx:CJ_rain:1] :new_shake[Shake] :audio[] /audio/bgm/GF_EV5_BattleL2.m4a
 
 :se[] /audio/se/AVG_Rain_Heavy.m4a
 
@@ -223,15 +223,15 @@ extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/audio/se/AVG_2022Saros_S
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:se[] /audio/se/AVG_Door_Hit.m4a
+:avg_anim[BlackPoint1,1,0] :se[] /audio/se/AVG_Door_Hit.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>嘭——</p>
+:ctrl_shake[2,1,0,3] :avg_anim[BlackPoint2,1,0] :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>嘭——</p>
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>一扇造型别致的花园木门被一脚踹开，出现在后面的是——</p>
 
-:sprites[NPC-Keven/9/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.5] :sprites[NPC-Keven/9/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :sprites[NPC-Keven/9/] :remote[] :narrator[J] :color[#fff] <p>指挥官？！你为什么在这里？</p>
 
@@ -241,7 +241,7 @@ extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/audio/se/AVG_2022Saros_S
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>在奈乐惊诧的视线中，被称作“指挥官”的人风尘仆仆地站在面前，怀里还抱着一个不明物体。</p>
 
-:se[] /audio/se/AVG_weapon_reload.m4a
+:new_shake[Shake] :se[] /audio/se/AVG_weapon_reload.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>咔哒——J拔出手枪，对准指挥官。</p>
 
@@ -255,7 +255,7 @@ extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/audio/se/AVG_2022Saros_S
 
 :se[] /audio/se/ClothingUp.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.3] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :se[] /audio/se/ClothingUp.m4a
 
@@ -269,15 +269,15 @@ extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/audio/se/AVG_2022Saros_S
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:se[] /audio/se/AVG_Cloak_Whoosh.m4a
+:avg_anim[BlackPoint1,1,0] :se[] /audio/se/AVG_Cloak_Whoosh.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>尽管已经有过心理预设，但是掀开毛毯的瞬间，J还是震惊在了原地——</p>
+:avg_anim[BlackPoint2,1,0] :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>尽管已经有过心理预设，但是掀开毛毯的瞬间，J还是震惊在了原地——</p>
 
 :classes[!fade-in] :sprites[NPC-Keven/9/shake] :remote[] :narrator[J] :color[#fff] <p>她、她是——</p>
 
-:audio[] /audio/bgm/BGM_Empty.m4a
+:new_shake[Shake] :audio[] /audio/bgm/BGM_Empty.m4a
 
 :se[] /audio/se/AVG_Punch_Hit.m4a
 
@@ -299,7 +299,7 @@ extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/audio/se/AVG_2022Saros_S
 
 :sprites[NPC-Nele/2/] :remote[] :narrator[奈乐] :color[#fff] <p></p>
 
-:sprites[NPC-Nele/3/] :remote[] :narrator[奈乐] :color[#fff] <p>……教官小姐居然是个骗子吗？？？我兢兢业业帮她刺探白区的情报……</p>
+:new_shake[Shake] :sprites[NPC-Nele/3/] :remote[] :narrator[奈乐] :color[#fff] <p>……教官小姐居然是个骗子吗？？？我兢兢业业帮她刺探白区的情报……</p>
 
 :sprites[NPC-Nele/3/] :remote[] :narrator[奈乐] :color[#fff] <p>还差点要被斯塔西带走……</p>
 
@@ -341,9 +341,9 @@ extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/audio/se/AVG_2022Saros_S
 
 :se[] /audio/se/AVG_engine_speedup.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.5] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:se[] /audio/se/AVG_brake.m4a
+:ctrl_shake[2,3,0,3] :se[] /audio/se/AVG_brake.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>嘎吱——</p>
 
@@ -369,7 +369,7 @@ extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/audio/se/AVG_2022Saros_S
 
 :sprites[M16A1BOSS/5/] :remote[] :narrator[M16A1] :color[#fff] <p>那你就当是我从苏联安全局得到的情报吧。</p>
 
-:sprites[M16A1BOSS/5/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.5] :sprites[M16A1BOSS/5/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :sprites[M16A1BOSS/5/同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>你还是格里芬的M16吗？</p>
 
@@ -377,7 +377,7 @@ extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/audio/se/AVG_2022Saros_S
 
 :sprites[M16A1BOSS/5/] :remote[] :narrator[M16A1] :color[#fff] <p>指挥官……16永远站在你前面。</p>
 
-:se[] /audio/se/Gunfight.m4a
+:new_shake[Shake] :se[] /audio/se/Gunfight.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>呯呯呯——</p>
 
@@ -391,7 +391,7 @@ extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/audio/se/AVG_2022Saros_S
 
 :se[] /audio/se/ClothingUp.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.3] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :se[] /audio/se/ClothingUp.m4a
 
@@ -403,15 +403,15 @@ extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/audio/se/AVG_2022Saros_S
 
 :sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>一起带走！</p>
 
-:se[] /audio/se/ClothingUp.m4a
+:avg_anim[BlackPoint1,1,0] :se[] /audio/se/ClothingUp.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:se[] /audio/se/AVG_20Winter_Door_Car_Close.m4a
+:avg_anim[BlackPoint2,1,0] :new_shake[Shake] :se[] /audio/se/AVG_20Winter_Door_Car_Close.m4a
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>嘭。</p>
 
-:se[] /audio/se/AVG_engine_speedup.m4a
+:ctrl_shake[2,5,0,3] :se[] /audio/se/AVG_engine_speedup.m4a
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>车门关闭，引擎发动的轰鸣响起。</p>
 
@@ -425,7 +425,7 @@ extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/audio/se/AVG_2022Saros_S
 
 :se[] /audio/se/AVG_2022Saros_SCARL1.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.3] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :se[] /audio/se/AVG_2022Saros_SCARH1.m4a
 
@@ -433,6 +433,6 @@ extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/audio/se/AVG_2022Saros_S
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>人形们已经做好战斗的准备。</p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.5] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

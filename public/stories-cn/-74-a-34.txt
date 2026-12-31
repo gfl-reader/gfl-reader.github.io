@@ -3,15 +3,15 @@ extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": 
 extern.preloadResources("[\"/images/background/2021summer_factory.png\", \"/audio/se/AVG_2022Saros_SCARH1.m4a\", \"/audio/bgm/GF_21summer_avg_SecretAgent.m4a\", \"/images/background/2022winter_blackcity.png\", \"/audio/se/Rope.m4a\", \"/images/background/2021summer_j&nele1.png\", \"/audio/se/AVG_2022Saros_Gunpast.m4a\", \"/audio/se/AVG_Door_Hit.m4a\", \"/audio/se/AVG_Alarm_Distance.m4a\", \"/audio/se/AVG_pistol_finalshot_n.m4a\", \"/audio/se/ClothingUp.m4a\", \"/audio/se/AVG_tele_disconnect.m4a\", \"/audio/se/AVG_weapon_reload.m4a\", \"/audio/se/AVG_tele_connect.m4a\", \"/audio/bgm/BGM_ev2408_BeeCatcher.m4a\", \"/audio/se/AVG_20Winter_Book.m4a\", \"/audio/se/RunStep.m4a\", \"/audio/se/AVG_Team_Running.m4a\", \"/images/background/202408_whitezone_workplace.png\", \"/images/background/black.png\", \"/audio/se/AVG_rifle_finalshot_h.m4a\", \"/images/background/2021summer_j&nele3.png\", \"/audio/se/AVG_BaseDoor_Open.m4a\", \"/audio/bgm/BGM_ev2412_GoTime.m4a\", \"/images/background/202407_stasibuilding.png\", \"/images/background/202407_taskforcedefy_room.png\", \"/audio/bgm/BGM_Empty.m4a\", \"/audio/se/Gunfight.m4a\", \"/audio/se/AVG_2022Saros_SCARL3.m4a\"]")
 ```
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask1,10,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/202408_whitezone_workplace.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/202408_whitezone_workplace.png
 
-:se[] /audio/se/AVG_BaseDoor_Open.m4a
+:cg_effect[sfx_drop:AVG_AMB_Wind] :se[] /audio/se/AVG_BaseDoor_Open.m4a
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……白区。</p>
 
@@ -35,9 +35,9 @@ extern.preloadResources("[\"/images/background/2021summer_factory.png\", \"/audi
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>这份悲伤，他甚至不知道该跟谁分享。</p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>也不知道该摆出何种表情，毕竟……这不是第一次，也不会是最后一次。</p>
+:cg_delay[0.5] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>也不知道该摆出何种表情，毕竟……这不是第一次，也不会是最后一次。</p>
 
-:se[] /audio/se/AVG_tele_connect.m4a
+:cg_effect[sfx_drop:Stop_AVG_loop] :se[] /audio/se/AVG_tele_connect.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>滴滴……</p>
 
@@ -55,21 +55,21 @@ extern.preloadResources("[\"/images/background/2021summer_factory.png\", \"/audi
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2022winter_blackcity.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/2022winter_blackcity.png
 
 :audio[] /audio/bgm/BGM_ev2412_GoTime.m4a
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:se[] /audio/se/Gunfight.m4a
+:new_shake[Shake] :se[] /audio/se/Gunfight.m4a
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>呯呯呯——</p>
 
@@ -93,7 +93,7 @@ extern.preloadResources("[\"/images/background/2021summer_factory.png\", \"/audi
 
 :sprites[NPC-Nele/6/] :remote[] :narrator[奈乐] :color[#fff] <p>……好。</p>
 
-:se[] /audio/se/AVG_2022Saros_SCARL3.m4a
+:ctrl_shake[2,5,0,3] :se[] /audio/se/AVG_2022Saros_SCARL3.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>阿玛瑞丝让奈乐先进去，自己在后面断后。</p>
 
@@ -101,15 +101,15 @@ extern.preloadResources("[\"/images/background/2021summer_factory.png\", \"/audi
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>掂量了下仅剩的几个弹匣，阿玛瑞丝眉头紧皱着冲进了大楼。</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2021summer_factory.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/2021summer_factory.png
 
 :se[] /audio/se/RunStep.m4a
 
@@ -153,9 +153,9 @@ extern.preloadResources("[\"/images/background/2021summer_factory.png\", \"/audi
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>下完最后一级台阶，来者出现在了她们面前。</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint2,1,0] :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :classes[!fade-in] :sprites[NPC-Nele/6/] :remote[] :narrator[奈乐] :color[#fff] <p>J！？你怎么在这里！</p>
 
@@ -213,21 +213,21 @@ extern.preloadResources("[\"/images/background/2021summer_factory.png\", \"/audi
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>这让J想起了那场大火，几乎吞没整栋大楼的熊熊烈火。</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2021summer_j&nele3.png
+:avg_anim[BlackMask2,1,0] :cg_effect[frame-start] :background[] :classes[!night] /images/background/2021summer_j&nele3.png
 
-:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.5] :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>他站在楼前因为愧疚、痛苦、悲愤而恸哭到呕吐。</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2021summer_j&nele1.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2021summer_j&nele1.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>当他回头的那一刻，奈乐的眼睛就和现在一样明亮。</p>
 
-:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>当时他只以为这是火光的映照，现在他才明白，奈乐一直用这双明亮的眼睛看着世界。</p>
+:cg_delay[0.7] :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>当时他只以为这是火光的映照，现在他才明白，奈乐一直用这双明亮的眼睛看着世界。</p>
 
 :background[] :classes[!night] /images/background/black.png
 
@@ -237,11 +237,11 @@ extern.preloadResources("[\"/images/background/2021summer_factory.png\", \"/audi
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>咔哒。J打开手枪的保险。</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[frame-stop;box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2021summer_factory.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/2021summer_factory.png
 
-:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.5] :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :classes[!fade-in] :sprites[NPC-Keven/7/] :remote[] :narrator[J] :color[#fff] <p>阿玛瑞丝，你站在哪边？</p>
 
@@ -267,11 +267,11 @@ extern.preloadResources("[\"/images/background/2021summer_factory.png\", \"/audi
 
 :sprites[NPC-SCAR-H/0/] :remote[] :narrator[阿玛瑞丝] :color[#fff] <p>现在是时候给你展现一下我的技术……</p>
 
-:se[] /audio/se/AVG_pistol_finalshot_n.m4a
+:new_shake[Shake] :se[] /audio/se/AVG_pistol_finalshot_n.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>呯——</p>
 
-:se[] /audio/se/AVG_2022Saros_SCARL3.m4a
+:ctrl_shake[2,5,0,3] :se[] /audio/se/AVG_2022Saros_SCARL3.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>呯呯呯——</p>
 
@@ -291,27 +291,27 @@ extern.preloadResources("[\"/images/background/2021summer_factory.png\", \"/audi
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>像几年前按下大学录取通知查询的那一声鼠标的咔哒声，像第一次抢救成功病危患者听见的心电图恢复声，像对着拉普拉斯扣下扳机的那一声枪响……</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>奈乐闭上了双眼，等待命运裁决敲下法槌的瞬间——</p>
 
 :audio[] /audio/bgm/GF_21summer_avg_SecretAgent.m4a
 
-:se[] /audio/se/AVG_2022Saros_Gunpast.m4a
+:cg_effect[sfx_drop:AVG_XXS_kick] :se[] /audio/se/AVG_2022Saros_Gunpast.m4a
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……嘭！</p>
 
-:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>奈乐感觉身体被猛地按倒在地。</p>
+:cg_delay[0.5] :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>奈乐感觉身体被猛地按倒在地。</p>
 
 :sprites[NPC-Keven/12/] :remote[] :narrator[J] :color[#fff] <p>……你真是一个喜欢找死的人……</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :background[] :classes[!night] /images/background/2021summer_factory.png
 
-:classes[!blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[eye-open] :classes[!blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :sprites[NPC-Nele/6/] :remote[] :narrator[奈乐] :color[#fff] <p>J？！</p>
 
@@ -327,21 +327,21 @@ extern.preloadResources("[\"/images/background/2021summer_factory.png\", \"/audi
 
 :sprites[NPC-Nele/6/] :remote[] :narrator[奈乐] :color[#fff] <p>好！</p>
 
-:se[] /audio/se/Rope.m4a
+:cg_effect[sfx_drop:AVG_2022Saros_SCARL3] :new_shake[Shake] :se[] /audio/se/Rope.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>J一把拽起奈乐，在阿玛瑞丝的掩护下，跌跌撞撞冲进了拐角的房间。</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :se[] /audio/se/AVG_Door_Hit.m4a
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[night] /images/background/202407_taskforcedefy_room.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[night] /images/background/202407_taskforcedefy_room.png
 
 :classes[fade-in !blank night] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
@@ -419,7 +419,7 @@ extern.preloadResources("[\"/images/background/2021summer_factory.png\", \"/audi
 
 :sprites[NPC-Nele/7/] :remote[] :narrator[奈乐] :color[#fff] <p>这全然是出于我自己的理念。</p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>奈乐听见通讯的另一端传来一声叹气。</p>
+:cg_delay[0.5] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>奈乐听见通讯的另一端传来一声叹气。</p>
 
 :sprites[/0/] :remote[] :narrator[弗伊格特] :color[#fff] <p><span style="color: #00CCFF">你的妈妈为了家庭和我决裂。</span></p>
 
@@ -429,7 +429,7 @@ extern.preloadResources("[\"/images/background/2021summer_factory.png\", \"/audi
 
 :sprites[NPC-Nele/5/] :remote[] :narrator[奈乐] :color[#fff] <p>你可以直接告诉他们，我早就和你断绝关系了。</p>
 
-:sprites[NPC-Nele/5/同时置暗] :remote[] :narrator[弗伊格特] :color[#fff] <p><span style="color: #00CCFF">……混账东西！我这么说别人这么信吗？</span></p>
+:cg_delay[0.5] :sprites[NPC-Nele/5/同时置暗] :remote[] :narrator[弗伊格特] :color[#fff] <p><span style="color: #00CCFF">……混账东西！我这么说别人这么信吗？</span></p>
 
 :sprites[/0/] :remote[] :narrator[弗伊格特] :color[#fff] <p><span style="color: #00CCFF">算了，我会为你做最后一件事。</span></p>
 
@@ -437,7 +437,7 @@ extern.preloadResources("[\"/images/background/2021summer_factory.png\", \"/audi
 
 :se[] /audio/se/AVG_tele_disconnect.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>外祖父挂断了通讯。</p>
+:cg_delay[0.5] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>外祖父挂断了通讯。</p>
 
 :sprites[NPC-Nele/6/] :remote[] :narrator[奈乐] :color[#fff] <p>……</p>
 
@@ -495,15 +495,15 @@ extern.preloadResources("[\"/images/background/2021summer_factory.png\", \"/audi
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>滴——通讯被挂断。</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :classes[fade-in !blank !night] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/202407_stasibuilding.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/202407_stasibuilding.png
 
 :se[] /audio/se/AVG_Alarm_Distance.m4a
 
@@ -527,6 +527,6 @@ extern.preloadResources("[\"/images/background/2021summer_factory.png\", \"/audi
 
 :sprites[NPC-Nele/5/] :remote[] :narrator[奈乐] :color[#fff] <p>好的。</p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……</p>
+:cg_delay[0.5] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

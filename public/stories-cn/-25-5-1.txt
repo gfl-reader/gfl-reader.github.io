@@ -3,11 +3,11 @@ extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": 
 extern.preloadResources("[\"/images/background/bg-ruinedcity.png\", \"/audio/se/Explode.m4a\", \"/images/background/white.png\", \"/audio/bgm/BGM_Battle.m4a\", \"/audio/se/RunStep.m4a\", \"/audio/se/MachineGunBurst.m4a\", \"/images/background/black.png\", \"/audio/bgm/BGM_Empty.m4a\", \"/audio/bgm/BGM_Sneak.m4a\", \"/audio/bgm/GF_EV4_Map2.m4a\", \"/audio/se/Gunfight.m4a\", \"/images/background/bg-temporarybase.png\", \"/audio/bgm/BGM_Room.m4a\", \"/images/background/bg_inner.png\"]")
 ```
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask1,10,0] :background[] :classes[!night] /images/background/black.png
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/bg-ruinedcity.png
+:avg_anim[BlackMask2,1,0] :cg_effect[spark-start,0] :background[] :classes[!night] /images/background/bg-ruinedcity.png
 
 :audio[] /audio/bgm/BGM_Battle.m4a
 
@@ -31,7 +31,7 @@ extern.preloadResources("[\"/images/background/bg-ruinedcity.png\", \"/audio/se/
 
 :sprites[Mk12/0/] :remote[] :narrator[Mk12] :color[#fff] <p></p>
 
-:sprites[Mk12/0/] :remote[] :narrator[] :color[#fff] <p>……轰！</p>
+:avg_anim[Shake,1,0] :cg_effect[visual:flicker:0:5:0:1] :sprites[Mk12/0/] :remote[] :narrator[] :color[#fff] <p>……轰！</p>
 
 :sprites[Mk12/0/] :remote[] :narrator[Mk12] :color[#fff] <p>哇——！</p>
 
@@ -47,9 +47,9 @@ extern.preloadResources("[\"/images/background/bg-ruinedcity.png\", \"/audio/se/
 
 :sprites[AK74U/0/] :remote[] :narrator[AK74U] :color[#fff] <p><span style="color: #A9A9A9">（9A91……）</span></p>
 
-:classes[blank] :sprites[AK74U/0/] :remote[] :narrator[AK74U] :color[#fff] <p>……该死！我去追她，你们快跟上！</p>
+:avg_anim[BlackMask1,1,0] :cg_effect[spark-stop,0;box-gone-last] :classes[blank] :sprites[AK74U/0/] :remote[] :narrator[AK74U] :color[#fff] <p>……该死！我去追她，你们快跟上！</p>
 
-:background[] :classes[!night] /images/background/bg_inner.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/bg_inner.png
 
 :se[] /audio/se/RunStep.m4a
 
@@ -61,9 +61,9 @@ extern.preloadResources("[\"/images/background/bg-ruinedcity.png\", \"/audio/se/
 
 :sprites[HK416/3/] :remote[] :narrator[HK416] :color[#fff] <p>格里芬的营救者，别磨蹭，除了武器弹药，别的全部丢掉，快点！</p>
 
-:classes[blank] :sprites[9A91/0/] :remote[] :narrator[9A91] :color[#fff] <p>是！所有人快起来，跟着我离开这里！</p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[9A91/0/] :remote[] :narrator[9A91] :color[#fff] <p>是！所有人快起来，跟着我离开这里！</p>
 
-:background[] :classes[!night] /images/background/bg-ruinedcity.png
+:avg_anim[BlackMask2,1,0] :cg_effect[spark-start,0] :background[] :classes[!night] /images/background/bg-ruinedcity.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……HK416带着受困梯队离开据点。</p>
 
@@ -77,11 +77,11 @@ extern.preloadResources("[\"/images/background/bg-ruinedcity.png\", \"/audio/se/
 
 :sprites[HK416/3/] :remote[] :narrator[HK416] :color[#fff] <p>有一个小队……可恶，她们在哪儿？</p>
 
-:se[] /audio/se/Gunfight.m4a
+:cg_effect[sfx_drop:MachineGunBurst] :se[] /audio/se/Gunfight.m4a
 
 :sprites[HK416/3/] :remote[] :narrator[] :color[#fff] <p>……砰砰！密集的火力向小队打来。</p>
 
-:sprites[9A91/0/shake] :remote[] :narrator[9A91] :color[#fff] <p>啊——！</p>
+:cg_effect[visual:flicker:0:5:0:1] :sprites[9A91/0/shake] :remote[] :narrator[9A91] :color[#fff] <p>啊——！</p>
 
 :sprites[AK74U/0/] :remote[] :narrator[AK74U] :color[#fff] <p>9A91！</p>
 
@@ -113,9 +113,9 @@ extern.preloadResources("[\"/images/background/bg-ruinedcity.png\", \"/audio/se/
 
 :sprites[Python/0/] :remote[] :narrator[蟒蛇] :color[#fff] <p>我来吧，我力气大一点，而且火力派不上——</p>
 
-:classes[blank] :sprites[HK416/3/] :remote[] :narrator[HK416] :color[#fff] <p>听我的，别让我再重复了，快点！压制射击！我们交替撤退！</p>
+:avg_anim[BlackMask1,1,0] :cg_effect[spark-stop,0;box-gone-last] :classes[blank] :sprites[HK416/3/] :remote[] :narrator[HK416] :color[#fff] <p>听我的，别让我再重复了，快点！压制射击！我们交替撤退！</p>
 
-:background[] :classes[!night] /images/background/bg-temporarybase.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/bg-temporarybase.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
@@ -255,13 +255,13 @@ extern.preloadResources("[\"/images/background/bg-ruinedcity.png\", \"/audio/se/
 
 :sprites[A91/0/] :remote[] :narrator[A91] :color[#fff] <p>下次，你就算要我们去挡炮弹，我们也会照做哦。</p>
 
-:classes[blank] :sprites[HK416/0/] :remote[] :narrator[HK416] :color[#fff] <p>不仅是照做……</p>
+:avg_anim[BlackMask1,1,0] :classes[blank] :sprites[HK416/0/] :remote[] :narrator[HK416] :color[#fff] <p>不仅是照做……</p>
 
 :classes[blank] :sprites[HK416/0/] :remote[] :narrator[HK416] :color[#fff] <p>而且必须立刻执行。</p>
 
-:classes[blank] :sprites[HK416/0/] :remote[] :narrator[HK416] :color[#fff] <p>时间差不多了，大家准备一下，去下一个地点吧。</p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[HK416/0/] :remote[] :narrator[HK416] :color[#fff] <p>时间差不多了，大家准备一下，去下一个地点吧。</p>
 
-:background[] :classes[!night] /images/background/bg-temporarybase.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/bg-temporarybase.png
 
 :audio[] /audio/bgm/BGM_Sneak.m4a
 
@@ -349,9 +349,9 @@ extern.preloadResources("[\"/images/background/bg-ruinedcity.png\", \"/audio/se/
 
 :sprites[HK416/0/] :remote[] :narrator[HK416] :color[#fff] <p>另外我们注意到在前进路线上有军方的废弃部队把守，硬闯很难通过，但如果占领附近的通讯站可以使该废弃部队离线，指挥官，这就看你的选择了。</p>
 
-:classes[blank] :sprites[HK416/0/] :remote[] :narrator[HK416] :color[#fff] <p>现在时间不多了，我们必须尽快行动！</p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[HK416/0/] :remote[] :narrator[HK416] :color[#fff] <p>现在时间不多了，我们必须尽快行动！</p>
 
-:background[] :classes[!night] /images/background/bg_inner.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/bg_inner.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
@@ -373,9 +373,9 @@ extern.preloadResources("[\"/images/background/bg-ruinedcity.png\", \"/audio/se/
 
 :sprites[M1928A1/0/] :remote[] :narrator[汤姆森] :color[#fff] <p>也许指挥官会来营救我们，但就算是最理想的情况，我不保证所有人都能等到那一刻。</p>
 
-:classes[blank] :sprites[M1928A1/0/] :remote[] :narrator[汤姆森] :color[#fff] <p>我能保证的是，我一定不会抛弃大家。</p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[M1928A1/0/] :remote[] :narrator[汤姆森] :color[#fff] <p>我能保证的是，我一定不会抛弃大家。</p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[汤姆森] :color[#fff] <p>我能保证的是，我会战斗到最后一刻。</p>
 
@@ -387,8 +387,8 @@ extern.preloadResources("[\"/images/background/bg-ruinedcity.png\", \"/audio/se/
 
 :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p><span style="color: #fff775">不同的选择将影响故事的推进，请谨慎选择</span></p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p><span style="color: #fff775">完成该战役的不同任务目标可进入不同路线，当完成任务目标后，这周目将无法进入其他未通过的路线，只有通过回溯才可以重新选择。</span></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p><span style="color: #fff775">完成该战役的不同任务目标可进入不同路线，当完成任务目标后，这周目将无法进入其他未通过的路线，只有通过回溯才可以重新选择。</span></p>
 
-:background[] :classes[!night] /images/background/white.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/white.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

@@ -3,21 +3,21 @@ extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": 
 extern.preloadResources("[\"/images/background/white.png\", \"/images/background/bg-contaminatedzone.png\", \"/images/background/black.png\", \"/audio/bgm/BGM_Empty.m4a\", \"/audio/bgm/BGM_Sneak.m4a\", \"/images/background/bg-slum.png\", \"/audio/bgm/BGM_Room.m4a\", \"/images/background/bg_inner.png\"]")
 ```
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask1,10,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Room.m4a
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>20点50分……</p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……最终，RO635和SOP2根据从女仆心智中获得的线索，来到了目标的位置——</p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……最终，RO635和SOP2根据从女仆心智中获得的线索，来到了目标的位置——</p>
 
-:background[] :classes[!night] /images/background/bg-slum.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/bg-slum.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>一个位于贫民区的小屋。</p>
 
@@ -33,9 +33,9 @@ extern.preloadResources("[\"/images/background/white.png\", \"/images/background
 
 :sprites[RO635-NoArmor/0/] :remote[] :narrator[RO635] :color[#fff] <p>……门是半开的。</p>
 
-:classes[blank] :sprites[RO635-NoArmor/0/] :remote[] :narrator[RO635] :color[#fff] <p>糟了！快进去！</p>
+:avg_anim[Shake,1,0;BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[RO635-NoArmor/0/] :remote[] :narrator[RO635] :color[#fff] <p>糟了！快进去！</p>
 
-:background[] :classes[night] /images/background/bg_inner.png
+:avg_anim[BlackMask2,1,0] :cg_effect[visual:flicker:0:5:0:1] :background[] :classes[night] /images/background/bg_inner.png
 
 :classes[fade-in !blank night] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……砰！</p>
 
@@ -43,7 +43,7 @@ extern.preloadResources("[\"/images/background/white.png\", \"/images/background
 
 :classes[fade-in !blank night] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>这个小小的房间被改装成了信息设备库，但是设备已经被破坏殆尽。</p>
 
-:classes[!fade-in] :sprites[M4 SOPMOD IIMod-Noarmor/0/] :remote[] :narrator[M4 SOPMOD II] :color[#fff] <p>……！</p>
+:new_shake[Shake] :classes[!fade-in] :sprites[M4 SOPMOD IIMod-Noarmor/0/] :remote[] :narrator[M4 SOPMOD II] :color[#fff] <p>……！</p>
 
 :classes[!fade-in] :sprites[M4 SOPMOD IIMod-Noarmor/0/] :remote[] :narrator[M4 SOPMOD II] :color[#fff] <p>RO，有尸体！</p>
 
@@ -161,13 +161,13 @@ extern.preloadResources("[\"/images/background/white.png\", \"/images/background
 
 :sprites[M4 SOPMOD IIMod-Noarmor/0/] :remote[] :narrator[M4 SOPMOD II] :color[#fff] <p>等等……开始闪光了……RO趴下！！</p>
 
-:audio[] /audio/bgm/BGM_Empty.m4a
+:avg_anim[Shake,1,0] :audio[] /audio/bgm/BGM_Empty.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>！！！</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>SOP2猛地把RO扑倒在地上，一个猛冲把她拖出了房间。</p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>SOP2猛地把RO扑倒在地上，一个猛冲把她拖出了房间。</p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :classes[fade-in !blank !night] :sprites[RO635-NoArmor/0/] :remote[] :narrator[RO635] :color[#fff] <p>啊痛痛痛痛……下次能麻烦手脚稍微轻一些么……</p>
 
@@ -181,9 +181,9 @@ extern.preloadResources("[\"/images/background/white.png\", \"/images/background
 
 :sprites[RO635-NoArmor/0/] :remote[] :narrator[RO635] :color[#fff] <p>竟然还设了陷阱，果然不能大意。</p>
 
-:classes[blank] :sprites[M4 SOPMOD IIMod-Noarmor/0/] :remote[] :narrator[M4 SOPMOD II] :color[#fff] <p>肯定是，差一点就被炸……什么，没有爆炸？</p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[M4 SOPMOD IIMod-Noarmor/0/] :remote[] :narrator[M4 SOPMOD II] :color[#fff] <p>肯定是，差一点就被炸……什么，没有爆炸？</p>
 
-:background[] :classes[!night] /images/background/bg_inner.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/bg_inner.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>SOP2一脸疑惑地偷偷朝房里里望了望。</p>
 
@@ -225,17 +225,17 @@ extern.preloadResources("[\"/images/background/white.png\", \"/images/background
 
 :sprites[RO635-NoArmor/0/] :remote[] :narrator[RO635] :color[#fff] <p>没…没关系的啦，以我的能力不会那么轻易被干掉的，那我去去就来！</p>
 
-:classes[blank] :sprites[M4 SOPMOD IIMod-Noarmor/0/] :remote[] :narrator[M4 SOPMOD II] :color[#fff] <p>呜哇！你怎么就那么不听劝呢！</p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[M4 SOPMOD IIMod-Noarmor/0/] :remote[] :narrator[M4 SOPMOD II] :color[#fff] <p>呜哇！你怎么就那么不听劝呢！</p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……</p>
 
-:audio[] /audio/bgm/BGM_Empty.m4a
+:avg_anim[BlackMask1,1,0] :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>趁SOP2还来不及反应，RO闭上眼睛，连接到储存器中。</p>
+:cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>趁SOP2还来不及反应，RO闭上眼睛，连接到储存器中。</p>
 
-:background[] :classes[!night] /images/background/bg-contaminatedzone.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/bg-contaminatedzone.png
 
 :audio[] /audio/bgm/BGM_Sneak.m4a
 
@@ -245,18 +245,18 @@ extern.preloadResources("[\"/images/background/white.png\", \"/images/background
 
 :classes[fade-in !blank] :sprites[RO635-NoArmor/0/] :remote[] :narrator[RO635] :color[#fff] <p>唔……算了不管了，得赶紧看看有没有需要的线索。</p>
 
-:classes[!fade-in] :sprites[M1903/4/position|RO635-NoArmor/4/position] :remote[] :narrator[？？] :color[#fff] <p>呃啊啊啊啊——！</p>
+:avg_anim[Shake,1,0] :classes[!fade-in] :sprites[M1903/4/position=0:8000|RO635-NoArmor/4/position=-450:0] :remote[] :narrator[？？] :color[#fff] <p>呃啊啊啊啊——！</p>
 
 :sprites[M1903/4/|RO635-NoArmor/4/] :remote[] :narrator[RO635] :color[#fff] <p>好吧，我能想到……怎么可能会这么大大方方放我进去呢。</p>
 
 :sprites[M1903/4/|RO635-NoArmor/4/] :remote[] :narrator[RO635] :color[#fff] <p>自动增殖性病毒，就用这种病毒就想锁死我的信号权限，未免也太看不起人了吧。</p>
 
-:sprites[M1903/4/|RO635-NoArmor/4/grey] :remote[] :narrator[？？] :color[#fff] <p>啊啊啊啊啊——！！</p>
+:avg_anim[Shake,1,0] :sprites[M1903/4/|RO635-NoArmor/4/grey] :remote[] :narrator[？？] :color[#fff] <p>啊啊啊啊啊——！！</p>
 
-:classes[blank] :sprites[M1903/4/|RO635-NoArmor/5/] :remote[] :narrator[RO635] :color[#fff] <p>不过首先，我得小心不能闹得太过火把储存器给烧了。</p>
+:avg_anim[BlackMask1,1,0] :classes[blank] :sprites[M1903/4/|RO635-NoArmor/5/] :remote[] :narrator[RO635] :color[#fff] <p>不过首先，我得小心不能闹得太过火把储存器给烧了。</p>
 
-:classes[blank] :sprites[M1903/4/|RO635-NoArmor/5/] :remote[] :narrator[RO635] :color[#fff] <p>所以说……各位，请让一下路，格里芬的垃圾清理专家来了！</p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[M1903/4/|RO635-NoArmor/5/] :remote[] :narrator[RO635] :color[#fff] <p>所以说……各位，请让一下路，格里芬的垃圾清理专家来了！</p>
 
-:background[] :classes[!night] /images/background/white.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/white.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

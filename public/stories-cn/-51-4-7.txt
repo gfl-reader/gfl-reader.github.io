@@ -3,17 +3,17 @@ extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": 
 extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/audio/se/Stop_AVG_loop.m4a\", \"/images/background/2022winter_tower_inside_e.png\", \"/audio/se/AVG_21Winter_FT_Heel.m4a\", \"/audio/se/AVG_door_storehouse.m4a\", \"/audio/se/Rope.m4a\", \"/audio/se/AVG_Cut_Watermelon.m4a\", \"/audio/se/AVG_20Winter_Knife_Whoosh.m4a\", \"/images/background/2022winter_bridge.png\", \"/audio/se/ClothingUp.m4a\", \"/audio/se/AVG_tele_disconnect.m4a\", \"/audio/se/AVG_tele_connect.m4a\", \"/audio/se/AVG_NightVision_Start.m4a\", \"/audio/se/AVG_footsteps_woodfloor.m4a\", \"/audio/bgm/GF_22W_BGM_4.m4a\", \"/images/background/2022winter_tower.png\", \"/images/background/black.png\", \"/audio/se/AVG_rifle_finalshot_h.m4a\", \"/audio/se/AVG_door_elecport.m4a\", \"/audio/bgm/GF_22W_BGM_3.m4a\", \"/audio/se/AVG_Camera_Focus.m4a\", \"/audio/bgm/GF_EV6_90w_pt2.m4a\", \"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/se/Select.m4a\", \"/audio/bgm/GF_EV5_Boss.m4a\", \"/audio/se/AVG_Jet_Passby.m4a\", \"/audio/bgm/BGM_Empty.m4a\", \"/audio/se/AVG_Grey_Hand_Mech.m4a\", \"/audio/se/AVG_20Winter_Gate_Close.m4a\"]")
 ```
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask1,10,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :background[] :classes[!night] /images/background/2022winter_tower_inside_e.png
 
 :classes[!blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>阿佛那斯，底层地区</p>
 
-:se[] /audio/se/AVG_Cut_Watermelon.m4a
+:new_shake[Shake] :se[] /audio/se/AVG_Cut_Watermelon.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>噗呲。</p>
 
@@ -23,7 +23,7 @@ extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/audio/se/Stop_AVG_loop.m
 
 :se[] /audio/se/ClothingUp.m4a
 
-:sprites[AK15MOD/0/gradientshow] :remote[] :narrator[？？？] :color[#fff] <p>……</p>
+:sprites[AK15MOD/0/gradientshow=3] :remote[] :narrator[？？？] :color[#fff] <p>……</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>仿佛对此毫无知觉，伫立于道口的山峰仰起了头，猩红色的眼眸绕过回旋的阶梯，穿透封闭的入口，看向了高处。</p>
 
@@ -109,7 +109,7 @@ extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/audio/se/Stop_AVG_loop.m
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>AK15压低了重心，微微扭动下盘，宛若蓄势待发的弹簧。</p>
 
-:se[] /audio/se/AVG_20Winter_Knife_Whoosh.m4a
+:ctrl_shake[2,1,0.1,8] :cg_effect[sfx_drop:AVG_Cloak_Whoosh] :se[] /audio/se/AVG_20Winter_Knife_Whoosh.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>唰——！</p>
 
@@ -121,9 +121,9 @@ extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/audio/se/Stop_AVG_loop.m
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>呯！</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>埃涅阿斯计划。</p>
+:avg_anim[BlackMask2,1,0] :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>埃涅阿斯计划。</p>
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>第一阶段……进度100%</p>
 
@@ -135,7 +135,7 @@ extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/audio/se/Stop_AVG_loop.m
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>第五阶段: 进度0%</p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :background[] :classes[!night] /images/background/2022winter_tower.png
 
@@ -143,33 +143,33 @@ extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/audio/se/Stop_AVG_loop.m
 
 :classes[!blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>阿佛那斯，大厅。</p>
 
-:sprites[NPC-Nemhran/0/position] :remote[] :narrator[尼梅兰] :color[#fff] <p>……新出现的入侵者？</p>
+:sprites[NPC-Nemhran/0/position=0:100] :remote[] :narrator[尼梅兰] :color[#fff] <p>……新出现的入侵者？</p>
 
-:sprites[NytoWhite/0/position] :remote[] :narrator[艾希礼] :color[#fff] <p>是的……格雷姐姐被缠住了。</p>
+:sprites[NytoWhite/0/position=0:50] :remote[] :narrator[艾希礼] :color[#fff] <p>是的……格雷姐姐被缠住了。</p>
 
-:sprites[NPC-Nemhran/0/position] :remote[] :narrator[尼梅兰] :color[#fff] <p>……</p>
+:sprites[NPC-Nemhran/0/position=0:100] :remote[] :narrator[尼梅兰] :color[#fff] <p>……</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>尼梅兰微微皱了皱眉，回身看了看那座雕塑。</p>
 
-:sprites[NPC-Nemhran/0/position] :remote[] :narrator[尼梅兰] :color[#fff] <p>……还有几个下落不明，也不知道身份？</p>
+:sprites[NPC-Nemhran/0/position=0:100] :remote[] :narrator[尼梅兰] :color[#fff] <p>……还有几个下落不明，也不知道身份？</p>
 
-:sprites[NPC-Nemhran/0/position] :remote[] :narrator[尼梅兰] :color[#fff] <p>……哼。</p>
+:sprites[NPC-Nemhran/0/position=0:100] :remote[] :narrator[尼梅兰] :color[#fff] <p>……哼。</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>尼梅兰不悦地轻哼了一声。</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>听到她这声冷哼，艾希礼的身子都忍不住哆嗦了一下。</p>
 
-:sprites[NPC-Nemhran/0/position] :remote[] :narrator[尼梅兰] :color[#fff] <p>将搜索范围扩大到周围的哨所。</p>
+:sprites[NPC-Nemhran/0/position=0:100] :remote[] :narrator[尼梅兰] :color[#fff] <p>将搜索范围扩大到周围的哨所。</p>
 
-:sprites[NytoWhite/0/position,shake] :remote[] :narrator[艾希礼] :color[#fff] <p>是……！</p>
+:sprites[NytoWhite/0/position=0:50,shake=0.1] :remote[] :narrator[艾希礼] :color[#fff] <p>是……！</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>接到命令后，艾希礼连忙低头应声。</p>
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:sprites[NytoWhite/0/position] :remote[] :narrator[艾希礼] :color[#fff] <p>……</p>
+:sprites[NytoWhite/0/position=0:50] :remote[] :narrator[艾希礼] :color[#fff] <p>……</p>
 
-:sprites[NytoWhite/0/position] :remote[] :narrator[艾希礼] :color[#fff] <p>……尼梅兰姐姐？</p>
+:sprites[NytoWhite/0/position=0:50] :remote[] :narrator[艾希礼] :color[#fff] <p>……尼梅兰姐姐？</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>在艾希礼应声之后，周遭就忽然陷入了一阵怪异的静谧之中。</p>
 
@@ -177,13 +177,13 @@ extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/audio/se/Stop_AVG_loop.m
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>带着些许困惑，艾希礼紧张不安地抬起了头。</p>
 
-:sprites[NytoWhite/0/position] :remote[] :narrator[艾希礼] :color[#fff] <p>……？</p>
+:sprites[NytoWhite/0/position=0:50] :remote[] :narrator[艾希礼] :color[#fff] <p>……？</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>大厅内空空荡荡，除了站在原地的艾希礼以外，已经不剩下半个身影。</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2022winter_bridge.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2022winter_bridge.png
 
 :audio[] /audio/bgm/GF_EV6_90w_pt2.m4a
 
@@ -191,7 +191,7 @@ extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/audio/se/Stop_AVG_loop.m
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>“裁决之桥”。</p>
 
-:se[] /audio/se/Explode.m4a
+:new_shake[Shake] :se[] /audio/se/Explode.m4a
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>轰隆——</p>
 
@@ -201,11 +201,11 @@ extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/audio/se/Stop_AVG_loop.m
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>前一架飞行器中一人，紧随其后的两人，总共三名人形落在桥上，借着飞行器自身作为掩护，端着手里的枪，紧贴在一起，各自看着不同的方向。</p>
 
-:se[] /audio/se/AVG_tele_connect.m4a
+:cg_effect[sfx_drop:ClothingUp] :se[] /audio/se/AVG_tele_connect.m4a
 
 :sprites[QBZ191/0/] :remote[] :narrator[九号] :color[#fff] <p><span style="color: #00CCFF">九号进入，西侧视野开阔，没有发现敌方单位。</span></p>
 
-:se[] /audio/se/AVG_tele_connect.m4a
+:cg_effect[sfx_drop:ClothingUp] :se[] /audio/se/AVG_tele_connect.m4a
 
 :sprites[Rhino/0/] :remote[] :narrator[芮诺] :color[#fff] <p><span style="color: #00CCFF">二号进入，东侧有一扇关闭的门，没有发现敌方单位。</span></p>
 
@@ -251,9 +251,9 @@ extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/audio/se/Stop_AVG_loop.m
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p><span style="color: #00CCFF">九号点点头，将枪收到身后，随即取出了窥镜枪。</span></p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :se[] /audio/se/AVG_NightVision_Start.m4a
 
@@ -269,9 +269,9 @@ extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/audio/se/Stop_AVG_loop.m
 
 :classes[!fade-in] :sprites[QBZ191/0/] :remote[] :narrator[九号] :color[#fff] <p><span style="color: #00CCFF">没有陷阱，没有敌方单位。</span></p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2022winter_bridge.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2022winter_bridge.png
 
 :classes[fade-in !blank] :sprites[QBZ191/0/] :remote[] :narrator[九号] :color[#fff] <p><span style="color: #00CCFF">破门建议是，朝左侧前进。</span></p>
 
@@ -331,8 +331,8 @@ extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/audio/se/Stop_AVG_loop.m
 
 :sprites[SP9/0/] :remote[] :narrator[莫娜] :color[#fff] <p>报告雨伞……会合取消，我们转为C计划。</p>
 
-:sprites[NPC-Nemhran/0/position] :remote[] :narrator[尼梅兰] :color[#fff] <p>三个都在……很好。</p>
+:sprites[NPC-Nemhran/0/position=0:100] :remote[] :narrator[尼梅兰] :color[#fff] <p>三个都在……很好。</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>尼梅兰冷冷地看着眼前的这三人，微微颔首。</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

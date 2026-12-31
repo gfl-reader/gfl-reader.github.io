@@ -3,15 +3,15 @@ extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": 
 extern.preloadResources("[\"/audio/bgm/BGM_Brain.m4a\", \"/images/background/2022winter_tunnel.png\", \"/audio/se/Stop_AVG_loop.m4a\", \"/audio/bgm/GF_EV9_Story.m4a\", \"/audio/se/AVG_Button_Click.m4a\", \"/audio/se/AVG_Steam_Train.m4a\", \"/audio/se/AVG_Jet_Speedup.m4a\", \"/audio/se/AVG_Eurocity_Stop.m4a\", \"/images/background/bg-sewer.png\", \"/audio/se/AVG_fall_into_water.m4a\", \"/audio/se/AVG_BaseDoor_Close.m4a\", \"/images/background/19winter_lab.png\", \"/images/background/black.png\", \"/audio/se/AVG_21Winter_Ink_Drop.m4a\", \"/audio/se/AVG_Camera_Focus.m4a\", \"/audio/se/AVG_BaseDoor_Open.m4a\", \"/audio/bgm/m_avg_labyrinth.m4a\", \"/images/background/2022saros_spotlight.png\", \"/audio/bgm/BGM_Empty.m4a\", \"/audio/se/AVG_footsteps_cave.m4a\", \"/audio/se/AVG_whitenoise.m4a\", \"/audio/se/AVG_20Winter_Gate_Close.m4a\"]")
 ```
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask1,10,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:audio[] /audio/bgm/BGM_Brain.m4a
+:avg_anim[BlackMask2,1,0] :audio[] /audio/bgm/BGM_Brain.m4a
 
-:se[] /audio/se/AVG_21Winter_Ink_Drop.m4a
+:cg_effect[sfx_drop:AVG_footsteps_cave] :se[] /audio/se/AVG_21Winter_Ink_Drop.m4a
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>滴答……滴答……</p>
 
@@ -19,11 +19,11 @@ extern.preloadResources("[\"/audio/bgm/BGM_Brain.m4a\", \"/images/background/202
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>潮湿的雾气在头顶的管道表面凝结成水，不停滴落在地面上。</p>
 
-:se[] /audio/se/Stop_AVG_loop.m4a
+:avg_anim[BlackMask1,1,0] :se[] /audio/se/Stop_AVG_loop.m4a
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……</p>
+:cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……</p>
 
-:background[] :classes[!night] /images/background/2022saros_spotlight.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2022saros_spotlight.png
 
 :se[] /audio/se/AVG_Jet_Speedup.m4a
 
@@ -65,9 +65,9 @@ extern.preloadResources("[\"/audio/bgm/BGM_Brain.m4a\", \"/images/background/202
 
 `branch = 0`
 
-`branch == 0 or branch == 1` :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] `branch == 0 or branch == 1` :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/m_avg_labyrinth.m4a
 
@@ -83,15 +83,15 @@ extern.preloadResources("[\"/audio/bgm/BGM_Brain.m4a\", \"/images/background/202
 
 `branch == 0 or branch == 1` :sprites[BOSS-6/0/] :remote[] :narrator[破坏者] :color[#fff] <p>……</p>
 
-`branch == 0 or branch == 1` :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>请输入密码</p>
+:avg_anim[BlackMask1,1,0] :cg_effect[hide-dialogue;box-gone-last] `branch == 0 or branch == 1` :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>请输入密码</p>
 
-:se[] /audio/se/AVG_BaseDoor_Open.m4a
+:avg_anim[BlackMask2,1,0] :se[] /audio/se/AVG_BaseDoor_Open.m4a
 
 `branch == 0 or branch == 1` :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>咔哒——门开了。</p>
 
-`branch == 0 or branch == 1` :classes[blank !fade-in] :sprites[BOSS-11/0/] :remote[] :narrator[梦想家] :color[#fff] <p>真的假的？！喂，涅托的门禁这么随意吗？！</p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] `branch == 0 or branch == 1` :classes[blank !fade-in] :sprites[BOSS-11/0/] :remote[] :narrator[梦想家] :color[#fff] <p>真的假的？！喂，涅托的门禁这么随意吗？！</p>
 
-:background[] :classes[!night] /images/background/2022winter_tunnel.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/2022winter_tunnel.png
 
 `branch == 0 or branch == 1` :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……</p>
 
@@ -133,27 +133,27 @@ extern.preloadResources("[\"/audio/bgm/BGM_Brain.m4a\", \"/images/background/202
 
 `branch == 0 or branch == 1` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>然而，什么也没有发生。</p>
 
-`branch == 0 or branch == 1` :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] `branch == 0 or branch == 1` :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2022saros_spotlight.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2022saros_spotlight.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
 `branch == 0 or branch == 1` :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-`branch == 0 or branch == 2` :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] `branch == 0 or branch == 2` :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :se[] /audio/se/AVG_footsteps_cave.m4a
 
 `branch == 0 or branch == 2` :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……</p>
 
-:audio[] /audio/bgm/GF_EV9_Story.m4a
+:avg_anim[BlackMask1,1,0] :audio[] /audio/bgm/GF_EV9_Story.m4a
 
-`branch == 0 or branch == 2` :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>潮湿的凉气越来越浓，地面上指示线也随着灯光的渐强而渐渐清晰起来。</p>
+:cg_effect[box-gone-last] `branch == 0 or branch == 2` :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>潮湿的凉气越来越浓，地面上指示线也随着灯光的渐强而渐渐清晰起来。</p>
 
-:background[] :classes[!night] /images/background/bg-sewer.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/bg-sewer.png
 
 :se[] /audio/se/Stop_AVG_loop.m4a
 
@@ -175,7 +175,7 @@ extern.preloadResources("[\"/audio/bgm/BGM_Brain.m4a\", \"/images/background/202
 
 `branch == 0 or branch == 2` :sprites[/0/] :remote[] :narrator[法官的声音] :color[#fff] <p>后来，三战爆发，遗迹热消退，这里成为了倾倒战争废料的地方，便彻底荒废了。</p>
 
-:se[] /audio/se/AVG_Camera_Focus.m4a
+:ctrl_shake[2,1,0.1,8] :se[] /audio/se/AVG_Camera_Focus.m4a
 
 `branch == 0 or branch == 2` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>镜头转动了角度，画面随着录制者的前进而轻微摇晃。</p>
 
@@ -213,17 +213,17 @@ extern.preloadResources("[\"/audio/bgm/BGM_Brain.m4a\", \"/images/background/202
 
 `branch == 0 or branch == 2` :sprites[BossJustice/0/] :remote[] :narrator[法官] :color[#fff] <p>我们的任务是调查阿佛那斯，先离开这儿吧。</p>
 
-`branch == 0 or branch == 2` :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] `branch == 0 or branch == 2` :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2022saros_spotlight.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2022saros_spotlight.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
 `branch == 0 or branch == 2` :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-`branch == 0 or branch == 3` :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] `branch == 0 or branch == 3` :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/m_avg_labyrinth.m4a
 
@@ -233,9 +233,9 @@ extern.preloadResources("[\"/audio/bgm/BGM_Brain.m4a\", \"/images/background/202
 
 `branch == 0 or branch == 3` :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>不费多少力气，虚掩的门便被推开了。</p>
 
-`branch == 0 or branch == 3` :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] `branch == 0 or branch == 3` :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/19winter_lab.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/19winter_lab.png
 
 :se[] /audio/se/AVG_fall_into_water.m4a
 
@@ -249,9 +249,9 @@ extern.preloadResources("[\"/audio/bgm/BGM_Brain.m4a\", \"/images/background/202
 
 `branch == 0 or branch == 3` :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>无法在这里回收的部分，顺着履带进入管道，被丢入地底更深处的裂谷。</p>
 
-`branch == 0 or branch == 3` :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] `branch == 0 or branch == 3` :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2022saros_spotlight.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2022saros_spotlight.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
@@ -259,4 +259,4 @@ extern.preloadResources("[\"/audio/bgm/BGM_Brain.m4a\", \"/images/background/202
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>现场信息搜集完毕。</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

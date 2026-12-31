@@ -3,17 +3,17 @@ extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": 
 extern.preloadResources("[\"/audio/se/AVG_engine_speedup.m4a\", \"/audio/se/AVG_20Winter_Burnfire_Loop.m4a\", \"/images/background/2021summer_militaryairport.png\", \"/images/background/black.png\", \"/images/background/2020white-2.png\", \"/audio/se/AVG_BaseDoor_Open.m4a\", \"/images/background/2020white-1.png\", \"/audio/se/Select.m4a\", \"/audio/se/AVG_AMB_Wind.m4a\", \"/audio/se/AVG_Sword_Scope.m4a\", \"/audio/se/AVG_brake.m4a\", \"/audio/bgm/GF_21winter_avg_mahaline.m4a\", \"/audio/bgm/BGM_Empty.m4a\", \"/audio/se/Gunfight.m4a\", \"/audio/se/Stop_AVG_loop.m4a\", \"/audio/bgm/m_avg_labyrinth.m4a\", \"/audio/bgm/GF_MAP11_BGM.m4a\", \"/audio/se/AVG_20Winter_Door_Car_Close.m4a\", \"/audio/se/AVG_21Winter_Open_Light.m4a\", \"/audio/se/Explode.m4a\", \"/audio/se/AVG_20Winter_People_Panic.m4a\"]")
 ```
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask1,10,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:audio[] /audio/bgm/m_avg_labyrinth.m4a
+:avg_anim[BlackMask2,1,0] :audio[] /audio/bgm/m_avg_labyrinth.m4a
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Alchemist goes down a different route from her friends and boards the standalone elevator.</p>
 
-:se[] /audio/se/AVG_BaseDoor_Open.m4a
+:cg_effect[sfx_drop:AVG_footsteps_cave] :se[] /audio/se/AVG_BaseDoor_Open.m4a
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>After exiting the elevator, Alchemist finds herself one level above, but everything before her eyes is pitch-black. </p>
 
@@ -43,13 +43,13 @@ extern.preloadResources("[\"/audio/se/AVG_engine_speedup.m4a\", \"/audio/se/AVG_
 
 `branch = 0`
 
-:se[] /audio/se/AVG_AMB_Wind.m4a
+:avg_anim[BlackPoint1,1,0] :se[] /audio/se/AVG_AMB_Wind.m4a
 
 `branch == 0 or branch == 1` :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Reduced to groping around blindly in the darkness, Alchemist decides to trust in her sense of hearing. </p>
 
-`branch == 0 or branch == 1` :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>She slowly heads toward the sound of howling wind... when all of a sudden, a brilliant light banishes the darkness before her eyes.</p>
+:cg_effect[box-gone-last] `branch == 0 or branch == 1` :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>She slowly heads toward the sound of howling wind... when all of a sudden, a brilliant light banishes the darkness before her eyes.</p>
 
-:background[] :classes[!night] /images/background/2021summer_militaryairport.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/2021summer_militaryairport.png
 
 :audio[] /audio/bgm/GF_MAP11_BGM.m4a
 
@@ -93,9 +93,9 @@ extern.preloadResources("[\"/audio/se/AVG_engine_speedup.m4a\", \"/audio/se/AVG_
 
 `branch == 0 or branch == 1` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Just as he is about to leave...</p>
 
-`branch == 0 or branch == 1` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[visual:white-out:0:1:1] `branch == 0 or branch == 1` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:se[] /audio/se/Explode.m4a
+:cg_effect[common_fx:CJ_fire:1] :se[] /audio/se/Explode.m4a
 
 `branch == 0 or branch == 1` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Kaboom!!</p>
 
@@ -109,7 +109,7 @@ extern.preloadResources("[\"/audio/se/AVG_engine_speedup.m4a\", \"/audio/se/AVG_
 
 `branch == 0 or branch == 1` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Whoosh...</p>
 
-`branch == 0 or branch == 1` :sprites[BOSS-5/0/shake] :remote[] :narrator[Alchemist] :color[#fff] <p>...!!</p>
+`branch == 0 or branch == 1` :sprites[BOSS-5/0/shake=0.1] :remote[] :narrator[Alchemist] :color[#fff] <p>...!!</p>
 
 :se[] /audio/se/AVG_20Winter_People_Panic.m4a
 
@@ -145,9 +145,9 @@ extern.preloadResources("[\"/audio/se/AVG_engine_speedup.m4a\", \"/audio/se/AVG_
 
 `branch == 0 or branch == 2` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>She slowly heads toward the sweet scent of flowers... when all of a sudden, a brilliant light banishes the darkness before her eyes.</p>
 
-`branch == 0 or branch == 2` :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] `branch == 0 or branch == 2` :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2020white-1.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2020white-1.png
 
 :audio[] /audio/bgm/GF_21winter_avg_mahaline.m4a
 
@@ -181,7 +181,7 @@ extern.preloadResources("[\"/audio/se/AVG_engine_speedup.m4a\", \"/audio/se/AVG_
 
 `branch == 0 or branch == 2` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The man waves, and the bodyguards shove the girl into the car.</p>
 
-`branch == 0 or branch == 2` :sprites[/0/] :remote[] :narrator[??] :color[#fff] <p>Father... Rudolf! You can't!</p>
+:new_shake[Shake] `branch == 0 or branch == 2` :sprites[/0/] :remote[] :narrator[??] :color[#fff] <p>Father... Rudolf! You can't!</p>
 
 :se[] /audio/se/AVG_engine_speedup.m4a
 
@@ -205,9 +205,9 @@ extern.preloadResources("[\"/audio/se/AVG_engine_speedup.m4a\", \"/audio/se/AVG_
 
 `branch == 0 or branch == 3` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>She slowly heads toward the rolling waves of heat... when all of a sudden, a brilliant light banishes the darkness before her eyes.</p>
 
-`branch == 0 or branch == 3` :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] `branch == 0 or branch == 3` :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2020white-2.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/2020white-2.png
 
 :audio[] /audio/bgm/m_avg_labyrinth.m4a
 
@@ -223,25 +223,25 @@ extern.preloadResources("[\"/audio/se/AVG_engine_speedup.m4a\", \"/audio/se/AVG_
 
 `branch == 0 or branch == 3` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Alchemist approaches the table and tries to pick up one of the few letters that remain on it, but her hand passes right through. She has no choice but to only read the parts that aren't covered up.</p>
 
-`branch == 0 or branch == 3` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...The Holy Grail Project aims to explore the influence of the Relics civilization on humanity itself, **** in particular. </p>
+:cg_effect[narrator-mode] `branch == 0 or branch == 3` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...The Holy Grail Project aims to explore the influence of the Relics civilization on humanity itself, **** in particular. </p>
 
-`branch == 0 or branch == 3` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Its director and lead researcher, Professor ** from Johns Hopkins University in Baltimore, was investigated and expelled from the US Relics Agency for academic misconduct. </p>
+:cg_effect[narrator-mode] `branch == 0 or branch == 3` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Its director and lead researcher, Professor ** from Johns Hopkins University in Baltimore, was investigated and expelled from the US Relics Agency for academic misconduct. </p>
 
-`branch == 0 or branch == 3` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>I believe she will be of great help to us.</p>
-
-`branch == 0 or branch == 3` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...</p>
-
-`branch == 0 or branch == 3` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>***** is a top-class specialist in Relics scientific research, and she will doubtlessly have an extraordinary effect on pushing our plan forward. We should spare no effort in attempting to recruit her. </p>
-
-`branch == 0 or branch == 3` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>She is currently still in the Neo-Soviet Union, but will return to Germany soon. That will be our chance.</p>
+:cg_effect[narrator-mode] `branch == 0 or branch == 3` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>I believe she will be of great help to us.</p>
 
 `branch == 0 or branch == 3` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...</p>
 
-`branch == 0 or branch == 3` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>"The Hela research program is going very poorly. To date, there have been no successful cases. Perhaps I thought too highly of her."</p>
+:cg_effect[narrator-mode] `branch == 0 or branch == 3` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>***** is a top-class specialist in Relics scientific research, and she will doubtlessly have an extraordinary effect on pushing our plan forward. We should spare no effort in attempting to recruit her. </p>
+
+:cg_effect[narrator-mode] `branch == 0 or branch == 3` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>She is currently still in the Neo-Soviet Union, but will return to Germany soon. That will be our chance.</p>
 
 `branch == 0 or branch == 3` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...</p>
 
-`branch == 0 or branch == 3` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>"She is a lunatic."</p>
+:cg_effect[narrator-mode] `branch == 0 or branch == 3` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>"The Hela research program is going very poorly. To date, there have been no successful cases. Perhaps I thought too highly of her."</p>
+
+`branch == 0 or branch == 3` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...</p>
+
+:cg_effect[narrator-mode] `branch == 0 or branch == 3` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>"She is a lunatic."</p>
 
 `branch == 0 or branch == 3` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>... </p>
 
@@ -277,4 +277,4 @@ extern.preloadResources("[\"/audio/se/AVG_engine_speedup.m4a\", \"/audio/se/AVG_
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

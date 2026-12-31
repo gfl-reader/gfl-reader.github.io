@@ -18,6 +18,10 @@ import {
   sampleNativeClip,
   sampleNativeCurve,
 } from '../src/story/prologueEffects';
+import {
+  PROLOGUE_EFFECT_CUES,
+  PROLOGUE_SECONDARY_SE_CUES,
+} from '../src/story/cgEffects';
 
 const hasLocalAudio = existsSync(resolve(process.cwd(), 'public/audio/se/AVG_Tinnitus.m4a'));
 const hasLocalImages = existsSync(resolve(process.cwd(), 'public/images/background/black.png'));
@@ -288,18 +292,23 @@ describe('installed raw prologue cues', () => {
     });
   });
 
-  it('matches what the mirrored compiled script exposes and drops', () => {
+  it('matches what the baked compiled script exposes and drops', () => {
     const mirrored = readFileSync(resolve(process.cwd(), 'public/stories/startavg/start0.txt'), 'utf8');
     const lines = mirrored.split('\n');
     PROLOGUE_AUDIO_CUES.forEach((cue) => {
-      const expected = `:se[] ${cue.url}`;
-      const expectedBgm = `:audio[] ${cue.url}`;
+      const tag = `:${cue.channel === 'BGM' ? 'audio' : 'se'}[] ${cue.url}`;
       if (cue.mirrored) {
-        const tag = cue.channel === 'BGM' ? expectedBgm : expected;
-        expect(lines[cue.compiledLine - 1]).toBe(tag);
+        expect(lines[cue.compiledLine - 1]).toContain(tag);
       } else {
-        expect(mirrored).not.toContain(cue.name);
+        expect(lines[cue.compiledLine - 1]).not.toContain(tag);
       }
+    });
+    // SE2 triggers dropped from :se[] are baked as :cg_effect[se:...] layers.
+    PROLOGUE_SECONDARY_SE_CUES['startavg/start0.txt'].forEach((cue) => {
+      expect(lines[cue.compiledLine - 1]).toContain(`se:${cue.file}`);
+    });
+    PROLOGUE_EFFECT_CUES.forEach((cue) => {
+      expect(lines[cue.compiledLine - 1]).toContain(`${cue.kind},${cue.delaySeconds}`);
     });
   });
 

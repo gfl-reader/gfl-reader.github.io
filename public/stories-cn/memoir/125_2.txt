@@ -3,13 +3,13 @@ extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": 
 extern.preloadResources("[\"/audio/se/Stop_AVG_loop.m4a\", \"/audio/se/GF_Halloween_Wind_loop.m4a\", \"/audio/bgm/GF_20HW_Scene_BPM82_loop.m4a\", \"/images/background/black.png\", \"/images/background/cemetery2.png\", \"/audio/se/AVG_door_storehouse.m4a\", \"/audio/bgm/BGM_Empty.m4a\", \"/audio/se/GF_Halloween_Femal_Cry_loop.m4a\", \"/images/background/cemetery1.png\"]")
 ```
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask1,10,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/cemetery1.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/cemetery1.png
 
 :audio[] /audio/bgm/GF_20HW_Scene_BPM82_loop.m4a
 
@@ -19,7 +19,7 @@ extern.preloadResources("[\"/audio/se/Stop_AVG_loop.m4a\", \"/audio/se/GF_Hallow
 
 :classes[!fade-in] :sprites[MG4/0/] :remote[] :narrator[MG4] :color[#fff] <p>光是想到那个场景——</p>
 
-:sprites[MG4/0/shake] :remote[] :narrator[MG4] :color[#fff] <p>宕机算了！</p>
+:sprites[MG4/0/shake=1] :remote[] :narrator[MG4] :color[#fff] <p>宕机算了！</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>门口排队的人围绕鬼屋蔓延了整整两圈，轮到MG4的时候往后数居然还有四圈。</p>
 
@@ -33,39 +33,39 @@ extern.preloadResources("[\"/audio/se/Stop_AVG_loop.m4a\", \"/audio/se/GF_Hallow
 
 :sprites[NPC-Arla/0/] :remote[] :narrator[鬼屋老板] :color[#fff] <p>接下来，就请您放心体验这场癫狂的万鬼之旅吧！</p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask1,10,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
 :se[] /audio/se/AVG_door_storehouse.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>踏入木门的那一刻，灯突然全灭了。</p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>踏入木门的那一刻，灯突然全灭了。</p>
 
-:se[] /audio/se/GF_Halloween_Wind_loop.m4a
+:cg_effect[sfx_drop:GF_Halloween_Femal_Laugh;sfx_drop:AVG_Crowd] :se[] /audio/se/GF_Halloween_Wind_loop.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>人群里引发不小的轰动声……</p>
 
-:background[] :classes[!night] /images/background/cemetery2.png
+:avg_anim[BlackMask2,1,0] :new_shake[Shake] :background[] :classes[!night] /images/background/cemetery2.png
 
 :se[] /audio/se/GF_Halloween_Femal_Cry_loop.m4a
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[突如其来的惨叫] :color[#fff] <p>哇啊啊——鬼啊！！！</p>
 
-:classes[fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>人群猛然往前冲，留下一个长舌头的姑娘和MG4面面相觑。</p>
+:avg_anim[BlackMask2,1,0] :classes[fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>人群猛然往前冲，留下一个长舌头的姑娘和MG4面面相觑。</p>
 
 :classes[fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>她将鲜红的手挥向MG4的脸……</p>
 
 :classes[!fade-in] :sprites[MG4/0/] :remote[] :narrator[MG4] :color[#fff] <p>……居然过来跟我打招呼，还挺可爱的。</p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>听了这句话，长舌头的小姑娘默默地按住MG4往人群里推。</p>
+:new_shake[Shake] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>听了这句话，长舌头的小姑娘默默地按住MG4往人群里推。</p>
 
-:classes[fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>还没走几步，振聋发聩的声音回荡在耳边。</p>
+:avg_anim[BlackMask2,1,0] :classes[fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>还没走几步，振聋发聩的声音回荡在耳边。</p>
 
 :se[] /audio/se/GF_Halloween_Femal_Cry_loop.m4a
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[突如其来的惨叫] :color[#fff] <p>快跑啊！不要追我！</p>
 
-:sprites[/0/] :remote[] :narrator[突如其来的惨叫] :color[#fff] <p>不要过来！我会拳击！再靠近我就动手了！</p>
+:cg_effect[visual:flicker:1:1:5:1] :sprites[/0/] :remote[] :narrator[突如其来的惨叫] :color[#fff] <p>不要过来！我会拳击！再靠近我就动手了！</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>一个没有头的影子朝着人多的地方移动。</p>
 
@@ -75,9 +75,9 @@ extern.preloadResources("[\"/audio/se/Stop_AVG_loop.m4a\", \"/audio/se/GF_Hallow
 
 :sprites[MG4/0/] :remote[] :narrator[MG4] :color[#fff] <p><span style="color: #A9A9A9">总有人不断靠近的感觉很棒诶！</span></p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[突如其来的惨叫] :color[#fff] <p>谁踩了我一脚！</p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :new_shake[Shake] :classes[blank] :sprites[/0/] :remote[] :narrator[突如其来的惨叫] :color[#fff] <p>谁踩了我一脚！</p>
 
-:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>旁边的人突然大叫，引起MG4好奇的转头。</p>
+:avg_anim[BlackMask2,1,0] :new_shake[Shake] :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>旁边的人突然大叫，引起MG4好奇的转头。</p>
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[瘦长鬼影] :color[#fff] <p>……我是来索命的……</p>
 
@@ -89,9 +89,9 @@ extern.preloadResources("[\"/audio/se/Stop_AVG_loop.m4a\", \"/audio/se/GF_Hallow
 
 :sprites[MG4/0/] :remote[] :narrator[MG4] :color[#fff] <p>今天晚上吗？那我等你。</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[瘦长鬼影] :color[#fff] <p>……</p>
+:avg_anim[BlackMask1,10,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[瘦长鬼影] :color[#fff] <p>……</p>
 
-:background[] :classes[!night] /images/background/cemetery1.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/cemetery1.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
@@ -135,9 +135,9 @@ extern.preloadResources("[\"/audio/se/Stop_AVG_loop.m4a\", \"/audio/se/GF_Hallow
 
 :sprites[MG4/0/|NPC-Arla/0/] :remote[] :narrator[MG4] :color[#fff] <p>那，那我试试，明天来上班可以吗？</p>
 
-:classes[blank] :sprites[NPC-Arla/0/] :remote[] :narrator[鬼屋老板] :color[#fff] <p>今天都可以！</p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[NPC-Arla/0/] :remote[] :narrator[鬼屋老板] :color[#fff] <p>今天都可以！</p>
 
-:background[] :classes[!night] /images/background/cemetery1.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/cemetery1.png
 
 :audio[] /audio/bgm/GF_20HW_Scene_BPM82_loop.m4a
 
@@ -161,11 +161,11 @@ extern.preloadResources("[\"/audio/se/Stop_AVG_loop.m4a\", \"/audio/se/GF_Hallow
 
 :sprites[P38/0/] :remote[] :narrator[P38] :color[#fff] <p>我已经想好如何给里面的鬼怪表演了！</p>
 
-:classes[blank] :sprites[PPK/0/] :remote[] :narrator[PPK] :color[#fff] <p>很好，我开始兴奋了！</p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[PPK/0/] :remote[] :narrator[PPK] :color[#fff] <p>很好，我开始兴奋了！</p>
 
-:background[] :classes[!night] /images/background/cemetery2.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/cemetery2.png
 
-:classes[fade-in !blank] :sprites[MG4/2/gradienthide] :remote[] :narrator[MG4] :color[#fff] <p>看看这样可以吗？</p>
+:classes[fade-in !blank] :sprites[MG4/2/gradienthide=3] :remote[] :narrator[MG4] :color[#fff] <p>看看这样可以吗？</p>
 
 :classes[!fade-in] :sprites[MG4/0/|NPC-Arla/0/] :remote[] :narrator[鬼屋老板] :color[#fff] <p>很好很好，效果非常好！</p>
 
@@ -173,10 +173,10 @@ extern.preloadResources("[\"/audio/se/Stop_AVG_loop.m4a\", \"/audio/se/GF_Hallow
 
 :se[] /audio/se/Stop_AVG_loop.m4a
 
-:sprites[MG4/3/gradientshow] :remote[] :narrator[MG4] :color[#fff] <p>请放心吧！</p>
+:sprites[MG4/3/gradientshow=3] :remote[] :narrator[MG4] :color[#fff] <p>请放心吧！</p>
 
-:sprites[MG4/3/gradientshow] :remote[] :narrator[MG4] :color[#fff] <p><span style="color: #A9A9A9">嘿嘿……看来我还是有用的。</span></p>
+:sprites[MG4/3/gradientshow=3] :remote[] :narrator[MG4] :color[#fff] <p><span style="color: #A9A9A9">嘿嘿……看来我还是有用的。</span></p>
 
-:audio[] /audio/bgm/BGM_Empty.m4a
+:avg_anim[BlackMask1,1,0] :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

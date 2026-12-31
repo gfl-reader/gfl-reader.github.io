@@ -3,29 +3,29 @@ extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": 
 extern.preloadResources("[\"/audio/se/AVG_Combat_Hits.m4a\", \"/audio/se/ClothingUp.m4a\", \"/audio/bgm/m_19christmas_theme.m4a\", \"/audio/bgm/BGM_Empty.m4a\", \"/images/background/black.png\", \"/audio/se/RunStep.m4a\", \"/images/background/17xh-shootingrange.png\", \"/audio/se/AVG_Punch_Hit.m4a\", \"/audio/se/AVG_Heart_boom.m4a\", \"/audio/bgm/m_19christmas_avg.m4a\", \"/audio/se/Select.m4a\", \"/audio/bgm/m_wv_title.m4a\", \"/audio/se/AVG_rifle_finalshot_h.m4a\", \"/audio/se/Rope.m4a\", \"/images/background/bg-dorm.png\", \"/audio/bgm/GF_Daily_01_loop.m4a\", \"/images/background/bg-wildbattle.png\", \"/audio/se/AVG_tele_connect.m4a\"]")
 ```
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask1,10,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/m_19christmas_theme.m4a
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>In the days following Falcon's expression of her true feelings to CZ2000 and Skorpion, the three of them became much closer.</p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/bg-wildbattle.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/bg-wildbattle.png
 
-:se[] /audio/se/AVG_tele_connect.m4a
+:cg_effect[sfx_drop:Gunfight] :se[] /audio/se/AVG_tele_connect.m4a
 
 :classes[fade-in !blank] :sprites[CZ2000/0/] :remote[] :narrator[CZ2000] :color[#fff] <p>Falcon, we need backup!</p>
 
 :classes[!fade-in] :sprites[Falcon/0/通讯框] :remote[Falcon/0] :narrator[Falcon] :color[#fff] <p><span style="color: #00CCFF">Help is on its way~! </span></p>
 
-:se[] /audio/se/AVG_rifle_finalshot_h.m4a
+:new_shake[Shake] :se[] /audio/se/AVG_rifle_finalshot_h.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Bang!</p>
 
@@ -39,15 +39,15 @@ extern.preloadResources("[\"/audio/se/AVG_Combat_Hits.m4a\", \"/audio/se/Clothin
 
 :sprites[VZ61/0/] :remote[] :narrator[Skorpion] :color[#fff] <p><span style="font-size: 1.0em">It's a grand opportunity, let's push!</span></p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>As comrades, the more they trust each other, the braver they become in battle.</p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/17xh-shootingrange.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/17xh-shootingrange.png
 
 :classes[fade-in !blank] :sprites[VZ61/0/] :remote[] :narrator[Skorpion] :color[#fff] <p>Admit it, I destroyed more enemies in today's simulation!</p>
 
@@ -57,27 +57,27 @@ extern.preloadResources("[\"/audio/se/AVG_Combat_Hits.m4a\", \"/audio/se/Clothin
 
 :sprites[VZ61/0/] :remote[] :narrator[Skorpion] :color[#fff] <p>Don't be delusional. Falcon's on my side!</p>
 
-:se[] /audio/se/ClothingUp.m4a
+:new_shake[Shake] :cg_effect[sfx_drop:AVG_Punch] :se[] /audio/se/ClothingUp.m4a
 
 :sprites[CZ2000/0/] :remote[] :narrator[CZ2000] :color[#fff] <p>Hmph! Falcon is on the side of justice. Come here!</p>
 
-:se[] /audio/se/AVG_Punch_Hit.m4a
+:new_shake[Shake] :se[] /audio/se/AVG_Punch_Hit.m4a
 
 :sprites[VZ61/0/] :remote[] :narrator[Skorpion] :color[#fff] <p>Don't take her from me!</p>
 
 :sprites[Falcon/0/] :remote[] :narrator[Falcon] :color[#fff] <p>Squabble time again...?</p>
 
-:se[] /audio/se/Rope.m4a
+:ctrl_shake[2,3,0.1,5] :se[] /audio/se/Rope.m4a
 
-:sprites[Falcon/0/shake] :remote[] :narrator[Falcon] :color[#fff] <p><span style="font-size: 1.0em">Wait, wait, wait! Stop tugging on my arms! </span></p>
+:sprites[Falcon/0/shake=0.1] :remote[] :narrator[Falcon] :color[#fff] <p><span style="font-size: 1.0em">Wait, wait, wait! Stop tugging on my arms! </span></p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Of course, they still argue and bicker from time to time...</p>
 
-:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>But living like this is also full of joy for Falcon~!</p>
+:cg_delay[1] :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>But living like this is also full of joy for Falcon~!</p>
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Later on, the day of the Neural Upgrade finally arrives—</p>
 
@@ -89,7 +89,7 @@ extern.preloadResources("[\"/audio/se/AVG_Combat_Hits.m4a\", \"/audio/se/Clothin
 
 :sprites[EVO3/0/] :remote[] :narrator[] :color[#fff] <p>Let's welcome our protagonist to the stage~!</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :background[] :classes[!night] /images/background/bg-dorm.png
 
@@ -103,7 +103,7 @@ extern.preloadResources("[\"/audio/se/AVG_Combat_Hits.m4a\", \"/audio/se/Clothin
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Amidst a sea of applause, Falcon walks coyly through the door with her Neural Upgrade completed.</p>
 
-:sprites[NPC-Falcon/0/position] :remote[] :narrator[Falcon] :color[#fff] <p>Heheh~ Thank you all~!</p>
+:sprites[NPC-Falcon/0/position=110:150] :remote[] :narrator[Falcon] :color[#fff] <p>Heheh~ Thank you all~!</p>
 
 :sprites[VZ61/0/] :remote[] :narrator[Skorpion] :color[#fff] <p>Looking good, Falcon! </p>
 
@@ -121,9 +121,9 @@ extern.preloadResources("[\"/audio/se/AVG_Combat_Hits.m4a\", \"/audio/se/Clothin
 
 :sprites[EVO3/0/] :remote[] :narrator[EVO3] :color[#fff] <p>Falcon, now that you've completed your Neural Upgrade, how's that thing been going?</p>
 
-:sprites[NPC-Falcon/0/position] :remote[] :narrator[Falcon] :color[#fff] <p>That thing...? Ah, you mean the song right? </p>
+:sprites[NPC-Falcon/0/position=110:150] :remote[] :narrator[Falcon] :color[#fff] <p>That thing...? Ah, you mean the song right? </p>
 
-:sprites[NPC-Falcon/0/position] :remote[] :narrator[Falcon] :color[#fff] <p>I've finished composing it~!</p>
+:sprites[NPC-Falcon/0/position=110:150] :remote[] :narrator[Falcon] :color[#fff] <p>I've finished composing it~!</p>
 
 :sprites[VZ61/0/] :remote[] :narrator[Skorpion] :color[#fff] <p>Oh true, that was a thing too!</p>
 
@@ -139,17 +139,17 @@ extern.preloadResources("[\"/audio/se/AVG_Combat_Hits.m4a\", \"/audio/se/Clothin
 
 :sprites[CZ2000/0/] :remote[] :narrator[CZ2000] :color[#fff] <p>Right, Falcon~?</p>
 
-:sprites[NPC-Falcon/0/position] :remote[] :narrator[Falcon] :color[#fff] <p>Yep~!</p>
+:sprites[NPC-Falcon/0/position=110:150] :remote[] :narrator[Falcon] :color[#fff] <p>Yep~!</p>
 
 :sprites[EVO3/0/] :remote[] :narrator[EVO3] :color[#fff] <p>Well, if that's the case, since it's a rare occasion, would you mind performing it for us?</p>
 
-:sprites[NPC-Falcon/0/position] :remote[] :narrator[Falcon] :color[#fff] <p>Eh? You want to hear it now?</p>
+:sprites[NPC-Falcon/0/position=110:150] :remote[] :narrator[Falcon] :color[#fff] <p>Eh? You want to hear it now?</p>
 
 :sprites[CZ2000/0/] :remote[] :narrator[CZ2000] :color[#fff] <p>That's great! It's like a celebration of your upgrade!</p>
 
 :sprites[VZ61/0/] :remote[] :narrator[Skorpion] :color[#fff] <p>Come on Falcon, let's hear your music~!</p>
 
-:sprites[NPC-Falcon/0/position] :remote[] :narrator[Falcon] :color[#fff] <p>Well...</p>
+:sprites[NPC-Falcon/0/position=110:150] :remote[] :narrator[Falcon] :color[#fff] <p>Well...</p>
 
 :se[] /audio/se/ClothingUp.m4a
 
@@ -157,19 +157,19 @@ extern.preloadResources("[\"/audio/se/AVG_Combat_Hits.m4a\", \"/audio/se/Clothin
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:sprites[NPC-Falcon/0/position] :remote[] :narrator[Falcon] :color[#fff] <p>It may not be amazing but... Ahem!</p>
+:sprites[NPC-Falcon/0/position=110:150] :remote[] :narrator[Falcon] :color[#fff] <p>It may not be amazing but... Ahem!</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Falcon strums the strings, beautiful tones begin to twirl around her fingertips.</p>
 
 :audio[] /audio/bgm/m_19christmas_avg.m4a
 
-:classes[!fade-in] :sprites[NPC-Falcon/0/position] :remote[] :narrator[Falcon] :color[#fff] <p>"After many long years. Will we still remember, the day we  fought side by side~" </p>
+:classes[!fade-in] :sprites[NPC-Falcon/0/position=110:150] :remote[] :narrator[Falcon] :color[#fff] <p>"After many long years. Will we still remember, the day we  fought side by side~" </p>
 
-:classes[!fade-in] :sprites[NPC-Falcon/0/position] :remote[] :narrator[Falcon] :color[#fff] <p> "CZ2000's daring stance, Skorpion's valiant gallantry..."</p>
+:classes[!fade-in] :sprites[NPC-Falcon/0/position=110:150] :remote[] :narrator[Falcon] :color[#fff] <p> "CZ2000's daring stance, Skorpion's valiant gallantry..."</p>
 
 :sprites[CZ2000/0/] :remote[] :narrator[CZ2000] :color[#fff] <p>Hey, Falcon still ended up putting us into the song, huh?</p>
 
@@ -177,9 +177,9 @@ extern.preloadResources("[\"/audio/se/AVG_Combat_Hits.m4a\", \"/audio/se/Clothin
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The two of them happily close their eyes and quietly enjoy the song...</p>
 
-:sprites[NPC-Falcon/0/position] :remote[] :narrator[Falcon] :color[#fff] <p>"But there is another. One who guides us like the sun~"</p>
+:sprites[NPC-Falcon/0/position=110:150] :remote[] :narrator[Falcon] :color[#fff] <p>"But there is another. One who guides us like the sun~"</p>
 
-:sprites[NPC-Falcon/0/position] :remote[] :narrator[Falcon] :color[#fff] <p>"Her long blazing red hair shining in the flames. Her steps calm and firm!"</p>
+:sprites[NPC-Falcon/0/position=110:150] :remote[] :narrator[Falcon] :color[#fff] <p>"Her long blazing red hair shining in the flames. Her steps calm and firm!"</p>
 
 :background[] :classes[!night] /images/background/bg-dorm.png
 
@@ -189,15 +189,15 @@ extern.preloadResources("[\"/audio/se/AVG_Combat_Hits.m4a\", \"/audio/se/Clothin
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>As for Falcon, her singing continues—</p>
 
-:sprites[NPC-Falcon/0/position] :remote[] :narrator[Falcon] :color[#fff] <p><span style="font-size: 1.0em">"EVO3! Our eternal Captain! Our pride~"</span></p>
+:sprites[NPC-Falcon/0/position=110:150] :remote[] :narrator[Falcon] :color[#fff] <p><span style="font-size: 1.0em">"EVO3! Our eternal Captain! Our pride~"</span></p>
 
-:sprites[NPC-Falcon/0/position] :remote[] :narrator[Falcon] :color[#fff] <p><span style="font-size: 1.0em">"Even bullets raining down can't stop her determination to win!" </span></p>
+:sprites[NPC-Falcon/0/position=110:150] :remote[] :narrator[Falcon] :color[#fff] <p><span style="font-size: 1.0em">"Even bullets raining down can't stop her determination to win!" </span></p>
 
-:sprites[NPC-Falcon/0/position] :remote[] :narrator[Falcon] :color[#fff] <p><span style="font-size: 1.0em">"She who blows our horn of victory!" </span></p>
+:sprites[NPC-Falcon/0/position=110:150] :remote[] :narrator[Falcon] :color[#fff] <p><span style="font-size: 1.0em">"She who blows our horn of victory!" </span></p>
 
-:sprites[NPC-Falcon/0/position] :remote[] :narrator[Falcon] :color[#fff] <p><span style="font-size: 1.0em">"Where she exists, Griffin will be invincible…"</span></p>
+:sprites[NPC-Falcon/0/position=110:150] :remote[] :narrator[Falcon] :color[#fff] <p><span style="font-size: 1.0em">"Where she exists, Griffin will be invincible…"</span></p>
 
-:audio[] /audio/bgm/BGM_Empty.m4a
+:new_shake[Shake] :audio[] /audio/bgm/BGM_Empty.m4a
 
 :se[] /audio/se/AVG_Punch_Hit.m4a
 
@@ -205,7 +205,7 @@ extern.preloadResources("[\"/audio/se/AVG_Combat_Hits.m4a\", \"/audio/se/Clothin
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:sprites[NPC-Falcon/0/position] :remote[] :narrator[Falcon] :color[#fff] <p>Eh? What about it?</p>
+:sprites[NPC-Falcon/0/position=110:150] :remote[] :narrator[Falcon] :color[#fff] <p>Eh? What about it?</p>
 
 :audio[] /audio/bgm/m_wv_title.m4a
 
@@ -227,27 +227,27 @@ extern.preloadResources("[\"/audio/se/AVG_Combat_Hits.m4a\", \"/audio/se/Clothin
 
 :sprites[EVO3/0/] :remote[] :narrator[EVO3] :color[#fff] <p>Falcon, haven't I helped you grow in many ways?</p>
 
-:sprites[NPC-Falcon/0/position] :remote[] :narrator[Falcon] :color[#fff] <p>Ah, I mean...</p>
+:sprites[NPC-Falcon/0/position=110:150] :remote[] :narrator[Falcon] :color[#fff] <p>Ah, I mean...</p>
 
 :sprites[VZ61/0/] :remote[] :narrator[Skorpion] :color[#fff] <p>We did that too! </p>
 
 :sprites[VZ61/0/] :remote[] :narrator[Skorpion] :color[#fff] <p>Our great memories from the past few days would've fit nicely into the song too, right?! Falcon!?</p>
 
-:sprites[NPC-Falcon/0/position] :remote[] :narrator[Falcon] :color[#fff] <p>Yeah, that of course.</p>
+:sprites[NPC-Falcon/0/position=110:150] :remote[] :narrator[Falcon] :color[#fff] <p>Yeah, that of course.</p>
 
 :sprites[CZ2000/0/] :remote[] :narrator[CZ2000] :color[#fff] <p>So, we demanded that the lyrics be changed!</p>
 
-:sprites[NPC-Falcon/0/position] :remote[] :narrator[Falcon] :color[#fff] <p>Well, if that's what you wish for, then I'll...</p>
+:sprites[NPC-Falcon/0/position=110:150] :remote[] :narrator[Falcon] :color[#fff] <p>Well, if that's what you wish for, then I'll...</p>
 
 :sprites[EVO3/0/] :remote[] :narrator[EVO3] :color[#fff] <p>Sigh, how can you repeatedly revise a song that's already been completed? </p>
 
 :sprites[EVO3/0/] :remote[] :narrator[EVO3] :color[#fff] <p>Falcon, ignore them.</p>
 
-:sprites[NPC-Falcon/0/position] :remote[] :narrator[Falcon] :color[#fff] <p>B-but... I think CZ2000 and Skorpion have a point as well.</p>
+:sprites[NPC-Falcon/0/position=110:150] :remote[] :narrator[Falcon] :color[#fff] <p>B-but... I think CZ2000 and Skorpion have a point as well.</p>
 
 :sprites[EVO3/0/] :remote[] :narrator[EVO3] :color[#fff] <p>No, no, no. It's actually childish behavior to dwell on a small thing just because of a grudge.</p>
 
-:sprites[CZ2000/0/] :remote[] :narrator[CZ2000] :color[#fff] <p><span style="font-size: 1.0em">You're the child here! </span></p>
+:new_shake[Shake] :sprites[CZ2000/0/] :remote[] :narrator[CZ2000] :color[#fff] <p><span style="font-size: 1.0em">You're the child here! </span></p>
 
 :sprites[VZ61/0/] :remote[] :narrator[Skorpion] :color[#fff] <p>That's right! Even Falcon thinks we've got a point. Don't try to weasel your way out of this!</p>
 
@@ -265,13 +265,13 @@ extern.preloadResources("[\"/audio/se/AVG_Combat_Hits.m4a\", \"/audio/se/Clothin
 
 :sprites[VZ61/0/] :remote[] :narrator[Skorpion] :color[#fff] <p>A battle over Falcon's new song, let's have a showdown!</p>
 
-:sprites[NPC-Falcon/0/position] :remote[] :narrator[Falcon] :color[#fff] <p>...Oh my, a three-way fight today huh?</p>
+:sprites[NPC-Falcon/0/position=110:150] :remote[] :narrator[Falcon] :color[#fff] <p>...Oh my, a three-way fight today huh?</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Falcon as usual picks up her guitar and goes to hide in the corner, watching as CZ2000 and Skorpion challenge EVO3 to the fate of the song.</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :se[] /audio/se/AVG_Combat_Hits.m4a
 
@@ -279,4 +279,4 @@ extern.preloadResources("[\"/audio/se/AVG_Combat_Hits.m4a\", \"/audio/se/Clothin
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>As for what the lyrics ended up being, that will forever remain a secret to the rest of us...</p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

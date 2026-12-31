@@ -3,13 +3,13 @@ extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": 
 extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/images/background/2022winter_chesskingteam.png\", \"/audio/se/Stop_AVG_loop.m4a\", \"/audio/se/AVG_Cloak_Whoosh.m4a\", \"/audio/se/AVG_door_storehouse.m4a\", \"/audio/se/AVG_20Winter_Door_Open.m4a\", \"/audio/bgm/GF_EV9_Story.m4a\", \"/audio/se/Rope.m4a\", \"/audio/se/AVG_engine_speedup.m4a\", \"/audio/se/AVG_Door_Hit.m4a\", \"/audio/se/AVG_Thunder_Dry.m4a\", \"/images/background/2021white_berlin.png\", \"/audio/bgm/BGM_23S_Expedition_Story.m4a\", \"/images/background/2021white_safehouse.png\", \"/audio/bgm/BGM_23S_Crossroads_Warrior.m4a\", \"/images/background/2022winter_16vs16_b.png\", \"/audio/se/ClothingUp.m4a\", \"/images/background/2021summer_m16_attack_1.png\", \"/audio/se/AVG_tele_disconnect.m4a\", \"/images/background/2021summer_m16_attack_2.png\", \"/audio/bgm/GF_EV9_Intermission.m4a\", \"/audio/se/AVG_tele_connect.m4a\", \"/audio/se/AVG_Punch_Hit.m4a\", \"/audio/se/AVG_20Winter_Cheers_People.m4a\", \"/audio/se/AVG_footsteps_woodfloor.m4a\", \"/audio/se/AVG_20Winter_Burnfire_Loop.m4a\", \"/images/background/2021summer_militaryairport.png\", \"/images/background/black.png\", \"/images/background/2021summer_m16_comeback.png\", \"/images/background/2022saros_petridish.png\", \"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/se/AVG_2023Slow_Heart_Monitor1.m4a\", \"/audio/bgm/BGM_Empty.m4a\", \"/images/background/2022winter_onway.png\", \"/images/background/2023slow_towerfall_a.png\", \"/audio/se/AVG_footsteps_cave.m4a\", \"/images/background/202406_grch38.png\", \"/audio/se/AVG_whitenoise.m4a\", \"/audio/bgm/GF_21summer_avg_Reunion.m4a\"]")
 ```
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask1,10,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2022winter_chesskingteam.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2022winter_chesskingteam.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>空气，渐渐变得稀薄。</p>
 
@@ -21,7 +21,7 @@ extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/images/background/2022wi
 
 :classes[!fade-in] :sprites[M16A1BOSS/2/] :remote[] :narrator[M16A1] :color[#fff] <p>……？！</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.7] :avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :background[] :classes[!night] /images/background/202406_grch38.png
 
@@ -29,7 +29,7 @@ extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/images/background/2022wi
 
 :se[] /audio/se/ClothingUp.m4a
 
-:classes[!blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>讶异地睁开双眼，M16缓缓站起。</p>
+:cg_effect[eye-open] :classes[!blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>讶异地睁开双眼，M16缓缓站起。</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>海浪在头顶闪烁着摇曳不定的光。</p>
 
@@ -57,23 +57,23 @@ extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/images/background/2022wi
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>忽然，M16想起什么。表情一瞬凝滞……</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.7] :avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :cg_effect[frame-start] :background[] :classes[!night] /images/background/black.png
 
-:classes[fade-in memories !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.5] :classes[fade-in memories !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:classes[!fade-in] :sprites[RO635Tarot/0/position] :remote[] :narrator[RO635] :color[#fff] <p>后来，一个名叫“雷纳德·卡加”的人给我们寄了一封信。</p>
+:classes[!fade-in] :sprites[RO635Tarot/0/position=0:250] :remote[] :narrator[RO635] :color[#fff] <p>后来，一个名叫“雷纳德·卡加”的人给我们寄了一封信。</p>
 
-:classes[!fade-in] :sprites[RO635Tarot/0/position] :remote[] :narrator[RO635] :color[#fff] <p>信中说，有拯救所有人的方法……</p>
+:classes[!fade-in] :sprites[RO635Tarot/0/position=0:250] :remote[] :narrator[RO635] :color[#fff] <p>信中说，有拯救所有人的方法……</p>
 
-:sprites[AR15Tarot/0/position] :remote[] :narrator[AR15] :color[#fff] <p>这就是那家伙说的——破除一切迷雾的酒？</p>
+:sprites[AR15Tarot/0/position=0:250] :remote[] :narrator[AR15] :color[#fff] <p>这就是那家伙说的——破除一切迷雾的酒？</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.7] :avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/202406_grch38.png
+:avg_anim[BlackMask2,1,0] :cg_effect[frame-stop] :background[] :classes[!night] /images/background/202406_grch38.png
 
-:classes[fade-in !blank !memories] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.5] :classes[fade-in !blank !memories] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :classes[!fade-in] :sprites[M16A1BOSS/4/] :remote[] :narrator[M16A1] :color[#fff] <p>“雷纳德·卡加”……</p>
 
@@ -105,15 +105,15 @@ extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/images/background/2022wi
 
 :sprites[M16A1BOSS/5/] :remote[] :narrator[M16A1] :color[#fff] <p>希望，这是最后一次。</p>
 
-:se[] /audio/se/AVG_Cloak_Whoosh.m4a
+:new_shake[Shake] :se[] /audio/se/AVG_Cloak_Whoosh.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>没有丝毫犹豫，M16笑着，大步踏入洞中……</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.7] :avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :cg_effect[common_fx:CJ_suduxian:1] :background[] :classes[!night] /images/background/black.png
 
-:se[] /audio/se/Stop_AVG_loop.m4a
+:cg_effect[sfx_drop:AVG_flag] :se[] /audio/se/Stop_AVG_loop.m4a
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>无尽的坠落中，她沉沉地闭上双眼……</p>
 
@@ -123,13 +123,13 @@ extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/images/background/2022wi
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>正如之前经历的无数岁月，那些无数个她所遗忘的，无数个轮回的时光……</p>
 
-:audio[] /audio/bgm/BGM_Empty.m4a
+:avg_anim[BlackMask1,1,0] :cg_effect[common_fx:CJ_suduxian_destroy:2] :audio[] /audio/bgm/BGM_Empty.m4a
 
 :se[] /audio/se/Stop_AVG_loop.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.7] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :se[] /audio/se/AVG_2023Slow_Heart_Monitor1.m4a
 
@@ -137,11 +137,11 @@ extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/images/background/2022wi
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>仪器规律的叫声将她从昏迷中唤醒。</p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.7] :avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :background[] :classes[!night] /images/background/2022saros_petridish.png
 
-:classes[!blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.8] :cg_effect[eye-open] :classes[!blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>M16缓缓睁开眼，打量着熟悉却陌生的实验室天花板。</p>
 
@@ -267,13 +267,13 @@ extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/images/background/2022wi
 
 :sprites[/0/] :remote[] :narrator[M16A1] :color[#fff] <p><span style="color: #00CCFF">……你们需要我做什么？</span></p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.7] :avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2021summer_militaryairport.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2021summer_militaryairport.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.7] :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :classes[!fade-in] :sprites[M16A1BOSS/2/] :remote[] :narrator[？？？] :color[#fff] <p>……收到。</p>
 
@@ -297,21 +297,21 @@ extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/images/background/2022wi
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……时候，就要到了。</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.7] :avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
-:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.7] :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :se[] /audio/se/AVG_Door_Hit.m4a
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>咣！</p>
 
-:sprites[NPC-Morridow/9/position] :remote[] :narrator[默莉朵] :color[#fff] <p>呃！？</p>
+:sprites[NPC-Morridow/9/position=0:90] :remote[] :narrator[默莉朵] :color[#fff] <p>呃！？</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>伴随着一声巨响，直升机忽然剧烈地摇荡起来。</p>
 
-:sprites[NPC-Morridow/9/position] :remote[] :narrator[默莉朵] :color[#fff] <p>什么……发生什么事？！</p>
+:sprites[NPC-Morridow/9/position=0:90] :remote[] :narrator[默莉朵] :color[#fff] <p>什么……发生什么事？！</p>
 
 :se[] /audio/se/AVG_Door_Hit.m4a
 
@@ -321,11 +321,11 @@ extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/images/background/2022wi
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>这一回，默莉朵终于辨认出了声音的来源。有什么东西，在对直升机进行冲撞——</p>
 
-:sprites[NPC-Morridow/9/position] :remote[] :narrator[默莉朵] :color[#fff] <p>你是……什么——！？</p>
+:sprites[NPC-Morridow/9/position=0:90] :remote[] :narrator[默莉朵] :color[#fff] <p>你是……什么——！？</p>
 
 :sprites[/0/] :remote[] :narrator[？？？] :color[#fff] <p>……</p>
 
-:sprites[NPC-Morridow/9/position] :remote[] :narrator[默莉朵] :color[#fff] <p>！</p>
+:sprites[NPC-Morridow/9/position=0:90] :remote[] :narrator[默莉朵] :color[#fff] <p>！</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>难以置信的现实就这样出现在眼前。</p>
 
@@ -333,11 +333,11 @@ extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/images/background/2022wi
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>但是——</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2021summer_m16_attack_1.png
+:avg_anim[BlackPoint2,1,0] :new_shake[Shake] :background[] :classes[!night] /images/background/2021summer_m16_attack_1.png
 
-:se[] /audio/se/AVG_Thunder_Dry.m4a
+:cg_effect[sfx_drop:AVG_Helicopter_BG] :se[] /audio/se/AVG_Thunder_Dry.m4a
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[默莉朵] :color[#fff] <p>什么……什，什么啊！！！</p>
 
@@ -371,7 +371,7 @@ extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/images/background/2022wi
 
 :sprites[/0/] :remote[] :narrator[默莉朵] :color[#fff] <p>等……！</p>
 
-:se[] /audio/se/Explode.m4a
+:new_shake[Shake] :se[] /audio/se/Explode.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>轰！</p>
 
@@ -399,7 +399,7 @@ extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/images/background/2022wi
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>甚至于——</p>
 
-:background[] :classes[!night] /images/background/2021summer_m16_attack_2.png
+:new_shake[Shake] :background[] :classes[!night] /images/background/2021summer_m16_attack_2.png
 
 :se[] /audio/se/AVG_Door_Hit.m4a
 
@@ -413,7 +413,7 @@ extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/images/background/2022wi
 
 :sprites[/0/] :remote[] :narrator[默莉朵] :color[#fff] <p>事到如今——怎么可能让你——！！</p>
 
-:se[] /audio/se/AVG_Door_Hit.m4a
+:cg_effect[sfx_drop:AVG_bigglassbreak] :new_shake[Shake] :se[] /audio/se/AVG_Door_Hit.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>咚！</p>
 
@@ -443,9 +443,9 @@ extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/images/background/2022wi
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>在火焰的灼烧声中，M16的脚步就像丧钟的倒计时一样敲在了默莉朵的心里。</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2021summer_m16_comeback.png
+:avg_anim[BlackMask2,1,0] :cg_effect[common_fx:CJ_rain:3] :background[] :classes[!night] /images/background/2021summer_m16_comeback.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……</p>
 
@@ -459,7 +459,7 @@ extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/images/background/2022wi
 
 :sprites[/0/] :remote[] :narrator[M16A1] :color[#fff] <p>……</p>
 
-:background[] :classes[!night] /images/background/2021summer_militaryairport.png
+:new_shake[Shake] :background[] :classes[!night] /images/background/2021summer_militaryairport.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
@@ -473,13 +473,13 @@ extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/images/background/2022wi
 
 :sprites[M16A1BOSS/2/] :remote[] :narrator[M16A1] :color[#fff] <p>……时候到了啊。</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.7] :avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2021white_safehouse.png
+:avg_anim[BlackMask2,1,0] :cg_effect[common_fx:CJ_rain_destroy:4] :background[] :classes[!night] /images/background/2021white_safehouse.png
 
 :audio[] /audio/bgm/GF_EV9_Story.m4a
 
-:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.7] :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :classes[!fade-in] :sprites[M16A1BOSS/2/] :remote[] :narrator[M16A1] :color[#fff] <p>你们那么紧张干什么？</p>
 
@@ -511,11 +511,11 @@ extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/images/background/2022wi
 
 :sprites[M16A1BOSS/2/] :remote[] :narrator[M16A1] :color[#fff] <p>单纯的字面意思。</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.7] :avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2021white_berlin.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2021white_berlin.png
 
-:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.7] :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :classes[!fade-in] :sprites[M16A1BOSS/2/] :remote[] :narrator[M16A1] :color[#fff] <p>你总是在追求这些旁人不屑一顾的东西，指挥官。</p>
 
@@ -593,19 +593,19 @@ extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/images/background/2022wi
 
 :sprites[M16A1BOSS/0/] :remote[] :narrator[M16A1] :color[#fff] <p>她已经不是M4，但我们仍然执行着共同的约定……</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.7] :avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :se[] /audio/se/AVG_Door_Hit.m4a
 
-:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.7] :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.7] :avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2022winter_16vs16_b.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2022winter_16vs16_b.png
 
-:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.7] :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[M16A1] :color[#fff] <p>……原来是你。</p>
 
@@ -613,9 +613,9 @@ extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/images/background/2022wi
 
 :sprites[/0/] :remote[] :narrator[RPK16] :color[#fff] <p>你要的答案不在这边。</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[M16A1] :color[#fff] <p>……</p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[M16A1] :color[#fff] <p>……</p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :se[] /audio/se/ClothingUp.m4a
 
@@ -635,9 +635,9 @@ extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/images/background/2022wi
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>RPK16舔舐着口中的血，看着她的背影，背靠着身后的墙，缓缓合上了眼睛。</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.7] :avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2022winter_onway.png
+:ctrl_shake[2,99999,0,2] :avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2022winter_onway.png
 
 :se[] /audio/se/AVG_engine_speedup.m4a
 
@@ -681,13 +681,13 @@ extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/images/background/2022wi
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>最后一次，M16A1深深地呼吸。闭上眼，探入熟悉的空间。</p>
 
-:se[] /audio/se/AVG_tele_connect.m4a
+:ctrl_shake[2,1,0,1] :avg_anim[BlackMask1,1,0] :se[] /audio/se/AVG_tele_connect.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.7] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
-:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.5] :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :classes[!fade-in] :sprites[M16A1BOSS/2/] :remote[] :narrator[M16A1] :color[#fff] <p><span style="color: #00CCFF">……不会有错，安洁肯定在东塔。</span></p>
 
@@ -703,30 +703,30 @@ extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/images/background/2022wi
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p><span style="color: #00CCFF">登出完成。</span></p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.7] :avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2023slow_towerfall_a.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2023slow_towerfall_a.png
 
 :se[] /audio/se/AVG_20Winter_Burnfire_Loop.m4a
 
-:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[1] :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>轰隆隆——</p>
+:avg_anim[BlackMask1,1,0] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>轰隆隆——</p>
 
 :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>沉闷的爆炸声连绵不断，远处的阿佛那斯已经注定了倒塌的命运。</p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>M16望向窗外燃烧的阿佛那斯，AR15终于等到了RO和SOP2。</p>
+:cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>M16望向窗外燃烧的阿佛那斯，AR15终于等到了RO和SOP2。</p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :classes[fade-in !blank] :sprites[M16A1BOSS/2/] :remote[] :narrator[M16A1] :color[#fff] <p>我们法兰克福见。</p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.7] :avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
-:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>柏林的故事结束了，法兰克福的才刚刚开始。</p>
+:cg_effect[narrator-mode] :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>柏林的故事结束了，法兰克福的才刚刚开始。</p>
 
-:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>今夜注定无眠。</p>
+:cg_effect[narrator-mode] :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>今夜注定无眠。</p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

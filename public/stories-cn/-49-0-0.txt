@@ -3,13 +3,13 @@ extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": 
 extern.preloadResources("[\"/audio/bgm/m_19christmas_theme.m4a\", \"/audio/bgm/BGM_21Christmas_Christmas.m4a\", \"/audio/se/Rope.m4a\", \"/audio/se/AVG_Door_Hit.m4a\", \"/audio/se/AVG_lifttable.m4a\", \"/audio/se/AVG_Crowd_Run.m4a\", \"/audio/se/ClothingUp.m4a\", \"/audio/se/AVG_tele_disconnect.m4a\", \"/images/background/bg-barxmas.png\", \"/audio/se/RunStep.m4a\", \"/images/background/black.png\", \"/audio/se/AVG_Combat_Hits.m4a\", \"/images/background/2021_christmas.png\", \"/audio/se/AVG_BaseDoor_Open.m4a\", \"/audio/se/AVG_Punch.m4a\", \"/audio/se/Select.m4a\", \"/audio/bgm/m_19christmas_battle.m4a\", \"/audio/bgm/BGM_Empty.m4a\", \"/audio/se/AVG_whitenoise.m4a\"]")
 ```
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask1,10,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/bg-barxmas.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/bg-barxmas.png
 
 :audio[] /audio/bgm/m_19christmas_theme.m4a
 
@@ -57,7 +57,7 @@ extern.preloadResources("[\"/audio/bgm/m_19christmas_theme.m4a\", \"/audio/bgm/B
 
 :sprites[M1873Mod/0/] :remote[] :narrator[柯尔特左轮] :color[#fff] <p>我要！</p>
 
-:se[] /audio/se/AVG_Door_Hit.m4a
+:new_shake[Shake] :se[] /audio/se/AVG_Door_Hit.m4a
 
 :sprites[M1873Mod/0/] :remote[] :narrator[柯尔特左轮] :color[#fff] <p>一百吨可乐！！！</p>
 
@@ -65,19 +65,19 @@ extern.preloadResources("[\"/audio/bgm/m_19christmas_theme.m4a\", \"/audio/bgm/B
 
 :sprites[64typeMod/0/] :remote[] :narrator[64式] :color[#fff] <p>别想了，五六儿，圣诞币不能吃的！</p>
 
-:se[] /audio/se/Select.m4a
+:new_shake[Shake] :se[] /audio/se/Select.m4a
 
-:sprites[92type/0/shake] :remote[] :narrator[92式] :color[#fff] <p>再说一遍，你要把圣诞币给谁？！</p>
+:sprites[92type/0/shake=0.1] :remote[] :narrator[92式] :color[#fff] <p>再说一遍，你要把圣诞币给谁？！</p>
 
-:se[] /audio/se/ClothingUp.m4a
+:cg_effect[sfx_drop:AVG_Combat_Hits] :se[] /audio/se/ClothingUp.m4a
 
-:sprites[AAT52/0/shake] :remote[] :narrator[AAT52] :color[#fff] <p>我、我要给司登！司登的也会给我！</p>
+:sprites[AAT52/0/shake=0.1] :remote[] :narrator[AAT52] :color[#fff] <p>我、我要给司登！司登的也会给我！</p>
 
-:sprites[StenMK2Mod/0/shake] :remote[] :narrator[司登MkⅡ] :color[#fff] <p>别打了！<span style="font-size: 0.5em">还有我的准备给马卡洛夫……</span></p>
+:sprites[StenMK2Mod/0/shake=0.1] :remote[] :narrator[司登MkⅡ] :color[#fff] <p>别打了！<span style="font-size: 0.5em">还有我的准备给马卡洛夫……</span></p>
 
 :sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>……</p>
 
-:se[] /audio/se/AVG_lifttable.m4a
+:ctrl_shake[2,4,0.1,5] :se[] /audio/se/AVG_lifttable.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>在咖啡厅有限的空间里，人形们发挥出无穷的精力打成一团。</p>
 
@@ -89,7 +89,7 @@ extern.preloadResources("[\"/audio/bgm/m_19christmas_theme.m4a\", \"/audio/bgm/B
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>格琳娜打开了咖啡厅的照明，但没能阻止人形们的混乱。</p>
 
-:se[] /audio/se/AVG_whitenoise.m4a
+:cg_effect[sfx_drop:AVG_Tinnitus] :new_shake[Shake] :se[] /audio/se/AVG_whitenoise.m4a
 
 :sprites[NPC-Kalin/8/] :remote[] :narrator[格琳娜] :color[#fff] <p>停一停！我还有事没说完！</p>
 
@@ -121,9 +121,9 @@ extern.preloadResources("[\"/audio/bgm/m_19christmas_theme.m4a\", \"/audio/bgm/B
 
 :sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>呃……我还没……</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2021_christmas.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/2021_christmas.png
 
 :audio[] /audio/bgm/m_19christmas_battle.m4a
 
@@ -131,7 +131,7 @@ extern.preloadResources("[\"/audio/bgm/m_19christmas_theme.m4a\", \"/audio/bgm/B
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[MK23] :color[#fff] <p>当然是送给我了，对吧，Darling☆</p>
 
-:se[] /audio/se/AVG_Punch.m4a
+:new_shake[Shake] :se[] /audio/se/AVG_Punch.m4a
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[KAC PDW] :color[#fff] <p>姐姐你多心了，Honey的圣诞币是为我而留的❤</p>
 
@@ -171,9 +171,9 @@ extern.preloadResources("[\"/audio/bgm/m_19christmas_theme.m4a\", \"/audio/bgm/B
 
 :sprites[/0/] :remote[] :narrator[格琳娜] :color[#fff] <p>嘘——指挥官，让惊喜再晚来一点吧。</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/bg-barxmas.png
+:avg_anim[BlackPoint2,1,0] :new_shake[Shake] :background[] :classes[!night] /images/background/bg-barxmas.png
 
 :classes[fade-in !blank] :sprites[IDWMod/0/] :remote[] :narrator[IDW] :color[#fff] <p><span style="font-size: 1.0em">哇，长官的圣诞币喵……IDW也想要喵！</span></p>
 
@@ -207,12 +207,12 @@ extern.preloadResources("[\"/audio/bgm/m_19christmas_theme.m4a\", \"/audio/bgm/B
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>厚重的阴影逼近了惊恐的指挥官。</p>
 
-:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>你们不要过来啊！！！</p>
+:ctrl_shake[2,2,0.1,5] :sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>你们不要过来啊！！！</p>
 
 :se[] /audio/se/RunStep.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>在指挥官的惊声尖叫和夺命狂奔中，今年的圣诞节热闹开场了。</p>
 
-:audio[] /audio/bgm/BGM_Empty.m4a
+:avg_anim[BlackPoint1,1,0] :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

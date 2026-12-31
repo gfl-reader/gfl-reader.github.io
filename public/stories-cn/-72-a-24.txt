@@ -3,13 +3,13 @@ extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": 
 extern.preloadResources("[\"/images/background/2022saros_battleild_a.png\", \"/audio/se/Explode.m4a\", \"/audio/se/Stop_AVG_loop.m4a\", \"/audio/se/AVG_Cloak_Whoosh.m4a\", \"/images/background/202410_nele_e.png\", \"/audio/se/AVG_20Winter_Door_Open.m4a\", \"/audio/se/Rope.m4a\", \"/images/background/202410_industrialpark.png\", \"/audio/se/AVG_Button_Click.m4a\", \"/audio/se/AVG_20Winter_Knife_Whoosh.m4a\", \"/images/background/单挑.png\", \"/images/background/202410_scar-h.png\", \"/images/background/bg-fortress.png\", \"/images/background/2023slow_lastwords_b.png\", \"/audio/se/ClothingUp.m4a\", \"/audio/bgm/BGM_Scar_Battle.m4a\", \"/images/background/202408_room.png\", \"/audio/se/AVG_tele_disconnect.m4a\", \"/audio/bgm/BGM_ev2410_MareLunaris.m4a\", \"/audio/se/AVG_tele_connect.m4a\", \"/audio/se/AVG_Punch_Hit.m4a\", \"/audio/se/AVG_pistol_finalshot_sup.m4a\", \"/audio/se/AVG_Door_Open_Close.m4a\", \"/audio/se/AVG_20Winter_Door_Car_Open.m4a\", \"/audio/se/AVG_rifle_finalshot_n.m4a\", \"/audio/se/AVG_footsteps_woodfloor.m4a\", \"/audio/se/RunStep.m4a\", \"/audio/se/AVG_XXS_kick.m4a\", \"/images/background/black.png\", \"/audio/se/AVG_Camera_Focus.m4a\", \"/images/background/202410_nele_a.png\", \"/audio/bgm/BGM_ev2410_RespectedGray.m4a\", \"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/se/AVG_Punch.m4a\", \"/audio/se/Select.m4a\", \"/audio/bgm/BGM_Empty.m4a\", \"/audio/se/AVG_Grey_Hand_Mech.m4a\", \"/audio/se/AVG_footsteps_cave.m4a\", \"/audio/bgm/BGM_Hume_ImFutue_Main.m4a\", \"/audio/se/Heartbeat.m4a\", \"/audio/bgm/BGM_ev2408_BeeCatcher.m4a\"]")
 ```
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask1,10,0] :background[] :classes[!night] /images/background/black.png
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/bg-fortress.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/bg-fortress.png
 
-:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.5] :bg_move[1] :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :audio[] /audio/bgm/BGM_ev2410_MareLunaris.m4a
 
@@ -17,41 +17,41 @@ extern.preloadResources("[\"/images/background/2022saros_battleild_a.png\", \"/a
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>几名涅托已经做好了接应的准备，拉普拉斯走向她们。</p>
 
-:sprites[NytoWhite/0/position] :remote[] :narrator[白涅托] :color[#fff] <p>拉普拉斯大人，请随我们前往安全屋，默莉朵姐姐说她很快就到。</p>
+:sprites[NytoWhite/0/position=0:50] :remote[] :narrator[白涅托] :color[#fff] <p>拉普拉斯大人，请随我们前往安全屋，默莉朵姐姐说她很快就到。</p>
 
 :sprites[NPC-Laplace/11/] :remote[] :narrator[拉普拉斯] :color[#fff] <p>嗯。</p>
 
 :se[] /audio/se/AVG_footsteps_cave.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>拉普拉斯淡然地跟上，全然没有在意追随自己的眼睛。</p>
+:cg_delay[0.5] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>拉普拉斯淡然地跟上，全然没有在意追随自己的眼睛。</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:cg_effect[common_fx:202410_FrontSight:1] :background[] :classes[!night] /images/background/black.png
 
 :se[] /audio/se/Stop_AVG_loop.m4a
 
-:classes[!blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.2] :classes[!blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/bg-fortress.png
+
+:se[] /audio/se/AVG_Camera_Focus.m4a
+
+:cg_delay[0.7] :classes[fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :background[] :classes[!night] /images/background/bg-fortress.png
 
 :se[] /audio/se/AVG_Camera_Focus.m4a
 
-:classes[fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[1] :bg_move[2] :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/bg-fortress.png
+:avg_anim[BlackMask1,1,0] :se[] /audio/se/ClothingUp.m4a
 
-:se[] /audio/se/AVG_Camera_Focus.m4a
+:cg_delay[0.5] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/202410_scar-h.png
 
-:se[] /audio/se/ClothingUp.m4a
-
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
-
-:background[] :classes[!night] /images/background/202410_scar-h.png
-
-:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……远处。</p>
+:bg_move[3] :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……远处。</p>
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>透过瞄准镜，阿玛瑞丝清晰地看着那个人走向古堡。</p>
 
@@ -59,41 +59,41 @@ extern.preloadResources("[\"/images/background/2022saros_battleild_a.png\", \"/a
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>她的手指几乎要按捺不住扣下去的冲动，但她知道现在需要耐心。</p>
 
-:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>这一幕戏，即将抵达它的高潮。</p>
+:cg_delay[0.5] :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>这一幕戏，即将抵达它的高潮。</p>
 
 :sprites[/0/] :remote[] :narrator[阿玛瑞丝] :color[#fff] <p>默然忍受命运的暴虐毒箭，或是挺身反抗人世的无涯苦难。</p>
 
-:sprites[/0/] :remote[] :narrator[阿玛瑞丝] :color[#fff] <p>这两种行为，究竟哪一种更高贵？</p>
+:cg_delay[0.5] :sprites[/0/] :remote[] :narrator[阿玛瑞丝] :color[#fff] <p>这两种行为，究竟哪一种更高贵？</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
-
-:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
-
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
-
-:background[] :classes[!night] /images/background/单挑.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/单挑.png
+
+:cg_delay[0.5] :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……古堡走廊。</p>
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>白涅托引领拉普拉斯来到安全屋前。</p>
 
-:sprites[NytoWhite/0/position] :remote[] :narrator[白涅托] :color[#fff] <p>拉普拉斯大人，我们会在门外守卫。</p>
+:sprites[NytoWhite/0/position=0:50] :remote[] :narrator[白涅托] :color[#fff] <p>拉普拉斯大人，我们会在门外守卫。</p>
 
-:sprites[NytoWhite/0/position] :remote[] :narrator[白涅托] :color[#fff] <p>您有任何需要可以直接叫我们。</p>
+:sprites[NytoWhite/0/position=0:50] :remote[] :narrator[白涅托] :color[#fff] <p>您有任何需要可以直接叫我们。</p>
 
 :sprites[NPC-Laplace/11/] :remote[] :narrator[拉普拉斯] :color[#fff] <p>嗯。</p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>冷淡地点点头，拉普拉斯走进房间。</p>
+:cg_delay[0.5] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>冷淡地点点头，拉普拉斯走进房间。</p>
 
-:se[] /audio/se/AVG_Door_Open_Close.m4a
+:avg_anim[BlackPoint1,1,0] :se[] /audio/se/AVG_Door_Open_Close.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/202410_nele_e.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/202410_nele_e.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
@@ -127,9 +127,9 @@ extern.preloadResources("[\"/images/background/2022saros_battleild_a.png\", \"/a
 
 :se[] /audio/se/AVG_pistol_finalshot_sup.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.5] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:audio[] /audio/bgm/BGM_Empty.m4a
+:new_shake[Shake] :audio[] /audio/bgm/BGM_Empty.m4a
 
 :se[] /audio/se/AVG_XXS_kick.m4a
 
@@ -155,11 +155,11 @@ extern.preloadResources("[\"/images/background/2022saros_battleild_a.png\", \"/a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>然后她转过身——</p>
 
-:se[] /audio/se/AVG_Cloak_Whoosh.m4a
+:avg_anim[BlackPoint1,1,0] :se[] /audio/se/AVG_Cloak_Whoosh.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
@@ -187,11 +187,11 @@ extern.preloadResources("[\"/images/background/2022saros_battleild_a.png\", \"/a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>清脆的声响，来自前方的黑暗。</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.5] :avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :cg_effect[common_fx:202410_Nele_1:2] :background[] :classes[!night] /images/background/black.png
 
-:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.5] :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :se[] /audio/se/AVG_footsteps_woodfloor.m4a
 
@@ -211,7 +211,7 @@ extern.preloadResources("[\"/images/background/2022saros_battleild_a.png\", \"/a
 
 :sprites[/0/] :remote[] :narrator[奈乐] :color[#fff] <p>……玛莎•迈特纳，死罪，拉普拉斯。</p>
 
-:sprites[/0/] :remote[] :narrator[奈乐] :color[#fff] <p>你已经从人类，彻底地变成了恶魔。</p>
+:cg_delay[0.5] :sprites[/0/] :remote[] :narrator[奈乐] :color[#fff] <p>你已经从人类，彻底地变成了恶魔。</p>
 
 :sprites[/0/] :remote[] :narrator[拉普拉斯] :color[#fff] <p>有趣，我倒是觉得这种变化使得我更像我自己。</p>
 
@@ -305,19 +305,19 @@ extern.preloadResources("[\"/images/background/2022saros_battleild_a.png\", \"/a
 
 :sprites[/0/] :remote[] :narrator[奈乐] :color[#fff] <p>……你该带着他一起下地狱。</p>
 
-:sprites[/0/] :remote[] :narrator[奈乐] :color[#fff] <p>而不是继续为祸人间。</p>
+:cg_delay[0.5] :sprites[/0/] :remote[] :narrator[奈乐] :color[#fff] <p>而不是继续为祸人间。</p>
 
-:audio[] /audio/bgm/BGM_Empty.m4a
+:avg_anim[BlackMask1,1,0] :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/202410_industrialpark.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/202410_industrialpark.png
 
 :audio[] /audio/bgm/BGM_ev2410_MareLunaris.m4a
 
@@ -341,7 +341,7 @@ extern.preloadResources("[\"/images/background/2022saros_battleild_a.png\", \"/a
 
 :sprites[NPC-Hebe/5/|NPC-Bramedb/4/] :remote[] :narrator[赫柏] :color[#fff] <p>反正你留在战场也只是拖后腿。</p>
 
-:sprites[NPC-Bramedb/4/] :remote[] :narrator[布拉梅德] :color[#fff] <p></p>
+:cg_delay[0.5] :sprites[NPC-Bramedb/4/] :remote[] :narrator[布拉梅德] :color[#fff] <p></p>
 
 :sprites[NPC-Bramedb/4/] :remote[] :narrator[布拉梅德] :color[#fff] <p>……我试试。</p>
 
@@ -349,7 +349,7 @@ extern.preloadResources("[\"/images/background/2022saros_battleild_a.png\", \"/a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>布拉梅德退至一边，开始寻找格雷身上的突破口。</p>
 
-:se[] /audio/se/AVG_20Winter_Knife_Whoosh.m4a
+:new_shake[Shake] :se[] /audio/se/AVG_20Winter_Knife_Whoosh.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>而格雷经过几番激战，只是淡然甩掉了刀刃上的血迹，朝着赫柏发起了新一轮的袭击——</p>
 
@@ -359,11 +359,11 @@ extern.preloadResources("[\"/images/background/2022saros_battleild_a.png\", \"/a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>隐匿，高速，致命。</p>
 
-:se[] /audio/se/AVG_20Winter_Knife_Whoosh.m4a
+:new_shake[Shake] :se[] /audio/se/AVG_20Winter_Knife_Whoosh.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>格雷完全跟得上她的速度，阻挡她的每一次攻击，但这也意味着自己的节奏被对方完全牵制。</p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>在某些片刻，赫柏的眼眸中闪烁着什么印记，但或许是因为同为帕拉蒂斯，又或许是因为自己恰好的避开，印记并未完成刻印。</p>
+:cg_delay[0.5] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>在某些片刻，赫柏的眼眸中闪烁着什么印记，但或许是因为同为帕拉蒂斯，又或许是因为自己恰好的避开，印记并未完成刻印。</p>
 
 :se[] /audio/se/AVG_keyboardtype_sci.m4a
 
@@ -379,13 +379,13 @@ extern.preloadResources("[\"/images/background/2022saros_battleild_a.png\", \"/a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>格雷脱离赫柏的牵制，径直冲向布拉梅德——</p>
 
-:se[] /audio/se/AVG_Punch_Hit.m4a
+:new_shake[Shake] :se[] /audio/se/AVG_Punch_Hit.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>嘭——</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>躲闪不及的布拉梅德只能硬生生接下这一击。</p>
 
-:se[] /audio/se/Explode.m4a
+:ctrl_shake[2,3,0,3] :se[] /audio/se/Explode.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>咚。天旋地转后，布拉梅德被甩出了角落，倒在地上暂时无法动弹。</p>
 
@@ -395,25 +395,25 @@ extern.preloadResources("[\"/images/background/2022saros_battleild_a.png\", \"/a
 
 :se[] /audio/se/AVG_tele_connect.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.5] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :sprites[NPC-Hebe/7/] :remote[] :narrator[赫柏] :color[#fff] <p>……这已经超出了我的认知，尼梅兰。</p>
 
-:sprites[NPC-Nemhran/0/position,通讯框] :remote[NPC-Nemhran/0] :narrator[尼梅兰] :color[#fff] <p><span style="color: #00CCFF">我知道了……现在紧急联络拉普拉斯大人。</span></p>
+:sprites[NPC-Nemhran/0/position=80:90,通讯框] :remote[NPC-Nemhran/0] :narrator[尼梅兰] :color[#fff] <p><span style="color: #00CCFF">我知道了……现在紧急联络拉普拉斯大人。</span></p>
 
-:sprites[NPC-Nemhran/0/position,通讯框] :remote[NPC-Nemhran/0] :narrator[尼梅兰] :color[#fff] <p><span style="color: #00CCFF">现有的条件，我们没办法解决她。</span></p>
+:sprites[NPC-Nemhran/0/position=80:90,通讯框] :remote[NPC-Nemhran/0] :narrator[尼梅兰] :color[#fff] <p><span style="color: #00CCFF">现有的条件，我们没办法解决她。</span></p>
 
-:audio[] /audio/bgm/BGM_Empty.m4a
+:avg_anim[BlackMask1,1,0] :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/202410_scar-h.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/202410_scar-h.png
 
 :audio[] /audio/bgm/BGM_Scar_Battle.m4a
 
@@ -453,7 +453,7 @@ extern.preloadResources("[\"/images/background/2022saros_battleild_a.png\", \"/a
 
 :sprites[/0/] :remote[] :narrator[阿玛瑞丝] :color[#fff] <p>成功的“露尼西亚”必须同时拥有链接识底深湖和茧的能力。</p>
 
-:sprites[/0/] :remote[] :narrator[阿玛瑞丝] :color[#fff] <p>而这边的“露尼西亚”已经破茧成蝶……留在这里的，只是冗余数据。</p>
+:cg_delay[0.5] :sprites[/0/] :remote[] :narrator[阿玛瑞丝] :color[#fff] <p>而这边的“露尼西亚”已经破茧成蝶……留在这里的，只是冗余数据。</p>
 
 :sprites[/0/] :remote[] :narrator[AK-12] :color[#fff] <p><span style="color: #00CCFF">……那艾尔玛留下的那把钥匙没有用处了？</span></p>
 
@@ -465,15 +465,15 @@ extern.preloadResources("[\"/images/background/2022saros_battleild_a.png\", \"/a
 
 :sprites[/0/] :remote[] :narrator[阿玛瑞丝] :color[#fff] <p>毕竟我是月亮的孩子，神赐福的礼物。</p>
 
-:sprites[/0/] :remote[] :narrator[阿玛瑞丝] :color[#fff] <p>死罪……我很感谢你……感谢你赐予我这样的礼物……</p>
+:cg_delay[0.5] :sprites[/0/] :remote[] :narrator[阿玛瑞丝] :color[#fff] <p>死罪……我很感谢你……感谢你赐予我这样的礼物……</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2022saros_battleild_a.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2022saros_battleild_a.png
 
 :se[] /audio/se/AVG_keyboardtype_sci.m4a
 
-:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.5] :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……进入自己的心智空间，这里已经空无一物。</p>
 
@@ -483,7 +483,7 @@ extern.preloadResources("[\"/images/background/2022saros_battleild_a.png\", \"/a
 
 :sprites[NPC-SCAR-H/0/] :remote[] :narrator[阿玛瑞丝] :color[#fff] <p>你想明白自己到底做错了什么吗？</p>
 
-:sprites[NPC-SCAR-H/0/] :remote[] :narrator[阿玛瑞丝] :color[#fff] <p></p>
+:cg_delay[0.5] :sprites[NPC-SCAR-H/0/] :remote[] :narrator[阿玛瑞丝] :color[#fff] <p></p>
 
 :sprites[NPC-SCAR-H/0/] :remote[] :narrator[阿玛瑞丝] :color[#fff] <p>……算了，你这辈子都想不明白。</p>
 
@@ -495,19 +495,19 @@ extern.preloadResources("[\"/images/background/2022saros_battleild_a.png\", \"/a
 
 :se[] /audio/se/AVG_20Winter_Door_Open.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>轻轻抬手拉开门，那是一地湛蓝的月光……</p>
+:cg_delay[0.5] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>轻轻抬手拉开门，那是一地湛蓝的月光……</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/202410_industrialpark.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/202410_industrialpark.png
 
-:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.3] :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :se[] /audio/se/AVG_20Winter_Knife_Whoosh.m4a
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>赫柏的攻击速度和频率加快了。</p>
 
-:audio[] /audio/bgm/BGM_ev2410_MareLunaris.m4a
+:new_shake[Shake] :audio[] /audio/bgm/BGM_ev2410_MareLunaris.m4a
 
 :se[] /audio/se/AVG_Punch.m4a
 
@@ -525,7 +525,7 @@ extern.preloadResources("[\"/images/background/2022saros_battleild_a.png\", \"/a
 
 :se[] /audio/se/AVG_XXS_kick.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>嘭！</p>
+:cg_effect[visual:white-out:0:1:1] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>嘭！</p>
 
 :sprites[NPC-MrsGray/9/] :remote[] :narrator[格雷] :color[#fff] <p>……</p>
 
@@ -539,15 +539,15 @@ extern.preloadResources("[\"/images/background/2022saros_battleild_a.png\", \"/a
 
 :sprites[NPC-MorridowNew/1/] :remote[] :narrator[默莉朵] :color[#fff] <p>稍后再解释。</p>
 
-:se[] /audio/se/AVG_Grey_Hand_Mech.m4a
+:new_shake[Shake] :se[] /audio/se/AVG_Grey_Hand_Mech.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>默莉朵展开机械义肢，抱起了布拉梅德和赫柏。</p>
 
-:se[] /audio/se/AVG_Cloak_Whoosh.m4a
+:avg_anim[BlackPoint1,1,0] :se[] /audio/se/AVG_Cloak_Whoosh.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.7] :avg_anim[BlackPoint2,1,0] :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>随后，她的身影消失在了原地。</p>
 
@@ -557,11 +557,11 @@ extern.preloadResources("[\"/images/background/2022saros_battleild_a.png\", \"/a
 
 :sprites[NPC-MrsGray/9/] :remote[] :narrator[格雷] :color[#fff] <p>是否继续追踪？请下达指令。</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2023slow_lastwords_b.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2023slow_lastwords_b.png
 
-:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.5] :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :classes[!fade-in] :sprites[NPC-SCAR-H/0/] :remote[] :narrator[阿玛瑞丝] :color[#fff] <p>不必，你的任务已经完成，返回基地吧。</p>
 
@@ -569,7 +569,7 @@ extern.preloadResources("[\"/images/background/2022saros_battleild_a.png\", \"/a
 
 :se[] /audio/se/AVG_tele_disconnect.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.5] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
@@ -587,33 +587,33 @@ extern.preloadResources("[\"/images/background/2022saros_battleild_a.png\", \"/a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>稍纵即逝的黄昏……</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[night] /images/background/black.png
 
 :classes[fade-in !blank night] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[night] /images/background/2023slow_lastwords_b.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[night] /images/background/2023slow_lastwords_b.png
 
 :classes[fade-in !blank night] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>丝毫不在意人形的眷恋与挽留，夜晚降临了。</p>
 
-:classes[!fade-in] :sprites[NPC-SCAR-H/0/] :remote[] :narrator[阿玛瑞丝] :color[#fff] <p>死罪，我来了。</p>
+:cg_delay[0.5] :classes[!fade-in] :sprites[NPC-SCAR-H/0/] :remote[] :narrator[阿玛瑞丝] :color[#fff] <p>死罪，我来了。</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :classes[fade-in !blank !night] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[night] /images/background/202410_nele_e.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[night] /images/background/202410_nele_e.png
 
 :audio[] /audio/bgm/BGM_ev2408_BeeCatcher.m4a
 
-:classes[fade-in !blank night] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.5] :classes[fade-in !blank night] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :classes[!fade-in] :sprites[NPC-Laplace/11/] :remote[] :narrator[拉普拉斯] :color[#fff] <p>我已经了解你来此的目的。</p>
 
@@ -635,7 +635,7 @@ extern.preloadResources("[\"/images/background/2022saros_battleild_a.png\", \"/a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>滴滴——</p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>往日需要等待良久的通讯，今天却被很快接起。</p>
+:cg_delay[0.5] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>往日需要等待良久的通讯，今天却被很快接起。</p>
 
 :sprites[NPC-William/0/通讯框] :remote[NPC-William/0] :narrator[？？] :color[#fff] <p><span style="color: #00CCFF">……老师，你是来交代遗言的吗？</span></p>
 
@@ -693,19 +693,19 @@ extern.preloadResources("[\"/images/background/2022saros_battleild_a.png\", \"/a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>啪……</p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>威廉挂断了通讯。</p>
+:cg_delay[0.5] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>威廉挂断了通讯。</p>
 
 :se[] /audio/se/ClothingUp.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>拉普拉斯重新看向了面前持枪的陌生女孩。</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/202410_nele_a.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/202410_nele_a.png
 
 :se[] /audio/se/Select.m4a
 
-:classes[fade-in !blank !night] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.5] :classes[fade-in !blank !night] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :audio[] /audio/bgm/BGM_ev2410_RespectedGray.m4a
 
@@ -775,7 +775,7 @@ extern.preloadResources("[\"/images/background/2022saros_battleild_a.png\", \"/a
 
 :se[] /audio/se/ClothingUp.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>拉普拉斯将手里的平板扔在一边。</p>
+:cg_delay[0.5] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>拉普拉斯将手里的平板扔在一边。</p>
 
 :sprites[/0/] :remote[] :narrator[拉普拉斯] :color[#fff] <p>……格雷说的是对的，家族传承……资源倾斜……全都没有用……</p>
 
@@ -785,7 +785,7 @@ extern.preloadResources("[\"/images/background/2022saros_battleild_a.png\", \"/a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>奈乐陷入崩溃的大声呼喊——</p>
 
-:sprites[/0/] :remote[] :narrator[奈乐] :color[#fff] <p><span style="font-size: 1.0em">没有！你不是我的老师！</span></p>
+:new_shake[Shake] :sprites[/0/] :remote[] :narrator[奈乐] :color[#fff] <p><span style="font-size: 1.0em">没有！你不是我的老师！</span></p>
 
 :sprites[/0/] :remote[] :narrator[奈乐] :color[#fff] <p><span style="font-size: 1.0em">你不配做我的老师！</span></p>
 
@@ -799,9 +799,9 @@ extern.preloadResources("[\"/images/background/2022saros_battleild_a.png\", \"/a
 
 :sprites[/0/] :remote[] :narrator[拉普拉斯] :color[#fff] <p>“海拉”项目的日志密钥是……</p>
 
-:se[] /audio/se/AVG_rifle_finalshot_n.m4a
+:cg_effect[common_fx:202410_Nele_2:3] :se[] /audio/se/AVG_rifle_finalshot_n.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.5] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :background[] :classes[!night] /images/background/202410_nele_a.png
 
@@ -809,7 +809,7 @@ extern.preloadResources("[\"/images/background/2022saros_battleild_a.png\", \"/a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[1] :cg_effect[common_fx:202410_Nele_2:4] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>奈乐忍不住开了枪——</p>
 
@@ -827,7 +827,7 @@ extern.preloadResources("[\"/images/background/2022saros_battleild_a.png\", \"/a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.5] :cg_effect[common_fx:202410_Nele_2:5] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>她必须去死！</p>
 
@@ -837,7 +837,7 @@ extern.preloadResources("[\"/images/background/2022saros_battleild_a.png\", \"/a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.5] :cg_effect[common_fx:202410_Nele_2:6] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>必须去死！</p>
 
@@ -847,37 +847,37 @@ extern.preloadResources("[\"/images/background/2022saros_battleild_a.png\", \"/a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[1] :cg_effect[common_fx:202410_Nele_2:7] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :background[] :classes[!night] /images/background/black.png
 
 :se[] /audio/se/AVG_rifle_finalshot_n.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p><span style="font-size: 1.0em">去死！</span></p>
+:cg_delay[0.7] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p><span style="font-size: 1.0em">去死！</span></p>
 
-:audio[] /audio/bgm/BGM_Empty.m4a
+:avg_anim[BlackMask1,1,0] :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Hume_ImFutue_Main.m4a
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:classes[!fade-in] :sprites[/0/] :remote[] :narrator[拉普拉斯] :color[#fff] <p>……SFDSEGBWQE1345……</p>
+:cg_delay[0.5] :classes[!fade-in] :sprites[/0/] :remote[] :narrator[拉普拉斯] :color[#fff] <p>……SFDSEGBWQE1345……</p>
 
-:se[] /audio/se/Heartbeat.m4a
+:cg_effect[sfx_drop:AVG_XXS_kick] :se[] /audio/se/Heartbeat.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>拉普拉斯倒在血液里，生命在这具躯体飞速流逝，而她还在勉力吐出最后的词句。</p>
+:cg_delay[0.5] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>拉普拉斯倒在血液里，生命在这具躯体飞速流逝，而她还在勉力吐出最后的词句。</p>
 
 :sprites[/0/] :remote[] :narrator[拉普拉斯] :color[#fff] <p>……对我来讲……传承即永生……</p>
 
-:sprites[/0/] :remote[] :narrator[拉普拉斯] :color[#fff] <p>现在……我才真正地……活着……</p>
+:cg_delay[0.5] :sprites[/0/] :remote[] :narrator[拉普拉斯] :color[#fff] <p>现在……我才真正地……活着……</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/202408_room.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/202408_room.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
@@ -923,7 +923,7 @@ extern.preloadResources("[\"/images/background/2022saros_battleild_a.png\", \"/a
 
 :se[] /audio/se/ClothingUp.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>奈乐怔怔地看向窗台，厚重的深色窗帘没有透出一丝光来。</p>
+:cg_delay[0.5] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>奈乐怔怔地看向窗台，厚重的深色窗帘没有透出一丝光来。</p>
 
 :sprites[NPC-Nele/9/] :remote[] :narrator[奈乐] :color[#fff] <p>现在是什么时候了？</p>
 
@@ -935,6 +935,6 @@ extern.preloadResources("[\"/images/background/2022saros_battleild_a.png\", \"/a
 
 :sprites[NPC-SCAR-H/0/] :remote[] :narrator[阿玛瑞丝] :color[#fff] <p>但是曙光出现了。</p>
 
-:sprites[NPC-SCAR-H/0/] :remote[] :narrator[阿玛瑞丝] :color[#fff] <p>明天和曙光，会一起到来。</p>
+:cg_delay[0.5] :sprites[NPC-SCAR-H/0/] :remote[] :narrator[阿玛瑞丝] :color[#fff] <p>明天和曙光，会一起到来。</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

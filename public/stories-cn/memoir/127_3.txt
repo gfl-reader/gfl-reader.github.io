@@ -3,31 +3,31 @@ extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": 
 extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/audio/se/AVG_Cloak_Whoosh.m4a\", \"/audio/se/Rope.m4a\", \"/audio/se/AVG_Door_Hit.m4a\", \"/audio/se/AVG_whitenoise.m4a\", \"/audio/se/AVG_lifttable.m4a\", \"/audio/se/AVG_Alarm_Distance.m4a\", \"/audio/bgm/BGM_Truth.m4a\", \"/audio/bgm/GF_EV6_G&K_pt1.m4a\", \"/images/background/作战室avg.png\", \"/audio/se/ClothingUp.m4a\", \"/audio/se/AVG_tele_disconnect.m4a\", \"/audio/se/AVG_weapon_reload.m4a\", \"/audio/se/AVG_tele_connect.m4a\", \"/audio/se/AVG_Punch_Hit.m4a\", \"/audio/se/AVG_Creep.m4a\", \"/audio/se/AVG_Bullet_Hit_Wall.m4a\", \"/audio/se/AVG_20Winter_Door_Car_Open.m4a\", \"/audio/se/AVG_rifle_finalshot_n.m4a\", \"/audio/se/RunStep.m4a\", \"/audio/se/AVG_XXS_kick.m4a\", \"/images/background/black.png\", \"/audio/se/AVG_ElecSpace.m4a\", \"/audio/bgm/m_19summer_mainenemy_h.m4a\", \"/audio/bgm/GF_EV6_SF_pt1.m4a\", \"/audio/se/Select.m4a\", \"/audio/bgm/BGM_Empty.m4a\", \"/audio/se/AVG_Grey_Hand_Mech.m4a\", \"/audio/se/Gunfight.m4a\", \"/audio/bgm/GF_EV6_90w_pt1.m4a\", \"/images/background/2022winter_redarea.png\"]")
 ```
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask1,10,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/GF_EV6_90w_pt1.m4a
 
-:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[M99] :color[#fff] <p><span style="color: #00CCFF">79？</span></p>
+:cg_delay[0.5] :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[M99] :color[#fff] <p><span style="color: #00CCFF">79？</span></p>
 
-:classes[!fade-in] :sprites[/0/] :remote[] :narrator[M99] :color[#fff] <p><span style="color: #00CCFF">79！？</span></p>
+:cg_delay[0.7] :classes[!fade-in] :sprites[/0/] :remote[] :narrator[M99] :color[#fff] <p><span style="color: #00CCFF">79！？</span></p>
 
 :sprites[/0/] :remote[] :narrator[79式] :color[#fff] <p>唔……唔……</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :background[] :classes[!night] /images/background/2022winter_redarea.png
 
-:classes[!blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[1] :cg_effect[eye-open] :classes[!blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :sprites[79type/0/] :remote[] :narrator[79式] :color[#fff] <p>怎、怎么回事……</p>
 
-:sprites[M99/0/position,通讯框] :remote[M99/0] :narrator[M99] :color[#fff] <p><span style="color: #00CCFF">79？发生什么事情了！？</span></p>
+:sprites[M99/0/position=0:150,通讯框] :remote[M99/0] :narrator[M99] :color[#fff] <p><span style="color: #00CCFF">79？发生什么事情了！？</span></p>
 
 :sprites[79type/0/] :remote[] :narrator[79式] :color[#fff] <p>班长……？</p>
 
@@ -51,7 +51,7 @@ extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/audio/se/AVG_Cloak_Whoos
 
 :sprites[NPC-PasserbyM/0/] :remote[] :narrator[囚徒] :color[#fff] <p>该死的！</p>
 
-:audio[] /audio/bgm/BGM_Empty.m4a
+:new_shake[Shake] :audio[] /audio/bgm/BGM_Empty.m4a
 
 :se[] /audio/se/Gunfight.m4a
 
@@ -59,13 +59,13 @@ extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/audio/se/AVG_Cloak_Whoos
 
 :audio[] /audio/bgm/GF_EV6_G&K_pt1.m4a
 
-:sprites[M99/0/position,通讯框] :remote[M99/0] :narrator[M99] :color[#fff] <p><span style="color: #00CCFF">79，你那边是不是有枪声！？</span></p>
+:sprites[M99/0/position=0:150,通讯框] :remote[M99/0] :narrator[M99] :color[#fff] <p><span style="color: #00CCFF">79，你那边是不是有枪声！？</span></p>
 
 :sprites[79type/0/] :remote[] :narrator[79式] :color[#fff] <p>我——</p>
 
 :sprites[/0/] :remote[] :narrator[店员] :color[#fff] <p><span style="font-size: 1.0em">救、救命啊——！！！</span></p>
 
-:se[] /audio/se/AVG_Punch_Hit.m4a
+:new_shake[Shake] :se[] /audio/se/AVG_Punch_Hit.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>之前还慵懒的店员被眼前惊险的场面吓到，他惊叫着想逃进店员休息室，结果半路被机械人形给揪了回来。</p>
 
@@ -73,19 +73,19 @@ extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/audio/se/AVG_Cloak_Whoos
 
 :sprites[79type/0/] :remote[] :narrator[79式] :color[#fff] <p>班长，我们稍后再联系！</p>
 
-:sprites[M99/0/position,通讯框] :remote[M99/0] :narrator[M99] :color[#fff] <p><span style="color: #00CCFF">等等，你该不会是要——</span></p>
+:sprites[M99/0/position=0:150,通讯框] :remote[M99/0] :narrator[M99] :color[#fff] <p><span style="color: #00CCFF">等等，你该不会是要——</span></p>
 
 :se[] /audio/se/AVG_tele_disconnect.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.4] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :se[] /audio/se/AVG_Creep.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>挂断通讯，79式从混乱的货架堆中绕到了囚徒和机械人形的侧后方，随后用枪瞄准了机械人形身上的动力中枢。</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>只要一击命中，这个最大的威胁便会消除，而剩下的那名囚徒对79式来说完全不在话下。</p>
 
@@ -93,19 +93,19 @@ extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/audio/se/AVG_Cloak_Whoos
 
 :classes[!fade-in] :sprites[79type/0/] :remote[] :narrator[79式] :color[#fff] <p>……咦？</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2022winter_redarea.png
+:ctrl_shake[2,500,0.1,3] :avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2022winter_redarea.png
 
-:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:bg_move[1] :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>79式发现，瞄镜里的准星飘忽不定，无法精准指向目标。</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:ctrl_shake[2,0.1,0.1,0] :avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2022winter_redarea.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/2022winter_redarea.png
 
-:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:bg_move[2] :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :classes[!fade-in] :sprites[79type/0/] :remote[] :narrator[79式] :color[#fff] <p>对了，我现在……！</p>
 
@@ -113,17 +113,17 @@ extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/audio/se/AVG_Cloak_Whoos
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>79式低头看了看自己的双手，仅仅只是抓握几下，手指就颤抖个不停。</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/作战室avg.png
+:avg_anim[BlackMask2,1,0] :cg_effect[frame-start] :background[] :classes[!night] /images/background/作战室avg.png
 
 :classes[fade-in memories !blank] :sprites[NPC-Kalin/3/] :remote[] :narrator[格琳娜] :color[#fff] <p>这可是你最后一台能用的素体了，故障还那么多。</p>
 
 :classes[fade-in memories !blank] :sprites[NPC-Kalin/3/] :remote[] :narrator[格琳娜] :color[#fff] <p>如果强行参加战斗，且不说后面不会再有可替换的素体，就连你的心智也可能会承受超常的负荷，而产生熔毁的风险的。</p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2022winter_redarea.png
+:avg_anim[BlackMask2,1,0] :cg_effect[frame-stop] :background[] :classes[!night] /images/background/2022winter_redarea.png
 
 :classes[fade-in !blank !memories] :sprites[79type/0/] :remote[] :narrator[79式] :color[#fff] <p>……</p>
 
@@ -131,7 +131,7 @@ extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/audio/se/AVG_Cloak_Whoos
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>商店内外的交火逐渐平息，由于机械人形的存在，遭受损失的警方从原本的进攻转变成包围，并不断向店内的囚徒喊话劝降。</p>
 
-:se[] /audio/se/Gunfight.m4a
+:new_shake[Shake] :se[] /audio/se/Gunfight.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>这种徒劳的行动只换来了机械人形的枪声作为回应。</p>
 
@@ -173,7 +173,7 @@ extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/audio/se/AVG_Cloak_Whoos
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>面对机械人形黑洞洞的枪口，79式下意识抓起散落在地上的袋装咖啡，反手丢了出去——</p>
 
-:se[] /audio/se/Gunfight.m4a
+:new_shake[Shake] :se[] /audio/se/Gunfight.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>砰砰砰！</p>
 
@@ -187,9 +187,9 @@ extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/audio/se/AVG_Cloak_Whoos
 
 :sprites[79type/0/] :remote[] :narrator[79式] :color[#fff] <p><span style="color: #A9A9A9">好机会！</span></p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2022winter_redarea.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/2022winter_redarea.png
 
 :se[] /audio/se/RunStep.m4a
 
@@ -201,7 +201,7 @@ extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/audio/se/AVG_Cloak_Whoos
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>做好打算的79式抵近到机械人形跟前，随即扣动了扳机——</p>
 
-:se[] /audio/se/Gunfight.m4a
+:new_shake[Shake] :se[] /audio/se/Gunfight.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>砰砰砰——！</p>
 
@@ -211,11 +211,11 @@ extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/audio/se/AVG_Cloak_Whoos
 
 :sprites[79type/0/] :remote[] :narrator[79式] :color[#fff] <p>什……</p>
 
-:se[] /audio/se/Rope.m4a
+:cg_effect[sfx_drop:AVG_Punch] :se[] /audio/se/Rope.m4a
 
-:sprites[79type/0/shake,scale,position] :remote[] :narrator[79式] :color[#fff] <p>唔呃——！！！</p>
+:sprites[79type/0/shake,scale=1.3,position=0:-250] :remote[] :narrator[79式] :color[#fff] <p>唔呃——！！！</p>
 
-:se[] /audio/se/AVG_Cloak_Whoosh.m4a
+:ctrl_shake[2,5,0.1,6] :se[] /audio/se/AVG_Cloak_Whoosh.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>来不及再次开火，79式便被械人形单手掐住脖子。随着一阵天旋地转，她被重重地砸向警车车顶。</p>
 
@@ -227,9 +227,9 @@ extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/audio/se/AVG_Cloak_Whoos
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>轰！</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2022winter_redarea.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2022winter_redarea.png
 
 :audio[] /audio/bgm/GF_EV6_SF_pt1.m4a
 
@@ -263,11 +263,11 @@ extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/audio/se/AVG_Cloak_Whoos
 
 :sprites[79type/0/] :remote[] :narrator[79式] :color[#fff] <p>怎么可能……输给你啊！</p>
 
-:se[] /audio/se/RunStep.m4a
+:cg_effect[sfx_drop:AVG_Cloak_Whoosh] :se[] /audio/se/RunStep.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>79式躲过监管人形的手掌，而后拼尽全部动力，将破门锤砸向它的动力中枢。</p>
 
-:audio[] /audio/bgm/BGM_Empty.m4a
+:new_shake[Shake] :audio[] /audio/bgm/BGM_Empty.m4a
 
 :se[] /audio/se/AVG_Door_Hit.m4a
 
@@ -279,7 +279,7 @@ extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/audio/se/AVG_Cloak_Whoos
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>被破门锤砸坏的动力中枢产生了巨大的裂缝，而消防喷头的喷射的液体渗入其中，造成短路。</p>
 
-:se[] /audio/se/AVG_lifttable.m4a
+:ctrl_shake[2,4,0.1,5] :se[] /audio/se/AVG_lifttable.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>原本压迫感十足的机械人形就这样僵在原地，接着，便直挺挺地倒在了地上。</p>
 
@@ -289,17 +289,17 @@ extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/audio/se/AVG_Cloak_Whoos
 
 :se[] /audio/se/ClothingUp.m4a
 
-:sprites[79type/0/shake] :remote[] :narrator[79式] :color[#fff] <p>……咳咳咳！</p>
+:cg_effect[visual:white-out:0:1:1] :sprites[79type/0/shake] :remote[] :narrator[79式] :color[#fff] <p>……咳咳咳！</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :se[] /audio/se/AVG_ElecSpace.m4a
 
-:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p><span style="color: #00CCFF">系统>></span> 警告——心智过载！</p>
+:cg_effect[narrator-mode] :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p><span style="color: #00CCFF">系统>></span> 警告——心智过载！</p>
 
-:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p><span style="color: #00CCFF">系统>></span> 警告——心智过载！</p>
+:cg_effect[narrator-mode] :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p><span style="color: #00CCFF">系统>></span> 警告——心智过载！</p>
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>耳中不断循环着告警声，79式知道自己的素体已经到了极限。</p>
 
@@ -309,15 +309,15 @@ extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/audio/se/AVG_Cloak_Whoos
 
 :sprites[/0/] :remote[] :narrator[囚徒] :color[#fff] <p>该死的……！</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :background[] :classes[!night] /images/background/2022winter_redarea.png
 
-:classes[!blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.5] :cg_effect[eye-open] :bg_move[3] :classes[!blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :se[] /audio/se/ClothingUp.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.5] :bg_move[4] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>看到机械人形被打倒，79式失去动力，原本躲藏着的囚徒便跳了出来。</p>
 
@@ -329,14 +329,14 @@ extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/audio/se/AVG_Cloak_Whoos
 
 :sprites[NPC-PasserbyM/0/] :remote[] :narrator[囚徒] :color[#fff] <p>给我去死吧……！</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
-:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>到此……为止了……</p>
+:cg_effect[narrator-mode] :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>到此……为止了……</p>
 
 :se[] /audio/se/AVG_rifle_finalshot_n.m4a
 
-:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[1] :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

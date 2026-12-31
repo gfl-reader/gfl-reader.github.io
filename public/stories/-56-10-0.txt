@@ -3,17 +3,17 @@ extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": 
 extern.preloadResources("[\"/images/background/2021summer_street.png\", \"/audio/bgm/GF_EV9_Story.m4a\", \"/audio/se/AVG_2022Saros_SCARL1.m4a\", \"/audio/se/AVG_Door_Hit.m4a\", \"/images/background/bg_base.png\", \"/images/background/black.png\", \"/audio/bgm/BGM_Scar_Shenzhizi.m4a\", \"/audio/bgm/GF_Emotional_Without_Chorus_loop.m4a\", \"/audio/se/AVG_tele_connect.m4a\", \"/images/background/单挑.png\", \"/audio/bgm/BGM_Empty.m4a\", \"/images/background/2022saros_mansionlobby.png\", \"/audio/se/AVG_21Winter_Ink_Drop_Single.m4a\", \"/images/background/2022saros_messykitchen.png\", \"/audio/se/AVG_tele_disconnect.m4a\", \"/audio/bgm/GF_21summer_battle_4.m4a\", \"/audio/se/AVG_2022Saros_SCARL2.m4a\", \"/audio/se/ClothingUp.m4a\", \"/audio/se/RunStep.m4a\", \"/audio/bgm/GUN_CineTense_loop.m4a\"]")
 ```
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask1,10,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2022saros_mansionlobby.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2022saros_mansionlobby.png
 
 :audio[] /audio/bgm/GF_21summer_battle_4.m4a
 
-:classes[fade-in memories !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>2051. Operation Couatl, in the Dead Sea.</p>
+:cg_effect[narrator-mode] :classes[fade-in memories !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>2051. Operation Couatl, in the Dead Sea.</p>
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>This is her last gasp, the final flop of a fish on dry land, a dying bird's last squawk.</p>
 
@@ -35,9 +35,9 @@ extern.preloadResources("[\"/images/background/2021summer_street.png\", \"/audio
 
 :sprites[NPC-SCAR-L/1/] :remote[] :narrator[Aliana] :color[#fff] <p>I'll send you on your way first.</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[Eula] :color[#fff] <p>...</p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[Eula] :color[#fff] <p>...</p>
 
-:classes[fade-in !blank] :sprites[NPC-SCAR-L/1/] :remote[] :narrator[Aliana] :color[#fff] <p>You're next, Olivia.</p>
+:avg_anim[BlackMask2,1,0] :classes[fade-in !blank] :sprites[NPC-SCAR-L/1/] :remote[] :narrator[Aliana] :color[#fff] <p>You're next, Olivia.</p>
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[Olivia] :color[#fff] <p>If this is an order...</p>
 
@@ -49,17 +49,17 @@ extern.preloadResources("[\"/images/background/2021summer_street.png\", \"/audio
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>A teardrop blurs her vision.</p>
 
-:se[] /audio/se/AVG_2022Saros_SCARL2.m4a
+:avg_anim[BlackMask1,1,0] :se[] /audio/se/AVG_2022Saros_SCARL2.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Bang—</p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Bang—</p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0;BlackMask1,1,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank fade-in !memories !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...</p>
+:cg_effect[box-gone-last] :classes[blank fade-in !memories !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...</p>
 
-:background[] :classes[night] /images/background/2022saros_messykitchen.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[night] /images/background/2022saros_messykitchen.png
 
 :classes[fade-in night] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Samo lies on the sofa, playing with the two shell casings in her hand.</p>
 
@@ -71,29 +71,29 @@ extern.preloadResources("[\"/images/background/2021summer_street.png\", \"/audio
 
 :classes[!fade-in] :sprites[NPC-SCAR-H/1/] :remote[] :narrator[Samo] :color[#fff] <p>Cheryl, were you hit on the back of the head? Over here.</p>
 
-:sprites[NPC-Cheryl/2/position] :remote[] :narrator[Cheryl] :color[#fff] <p>Hah?</p>
+:sprites[NPC-Cheryl/2/position=0:-100] :remote[] :narrator[Cheryl] :color[#fff] <p>Hah?</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Cheryl turns back, somewhat angrily.</p>
 
-:sprites[NPC-Cheryl/2/position] :remote[] :narrator[Cheryl] :color[#fff] <p>You're being very rude, you know. I'm trying to help you think of a solution and here you are, insinuating something's wrong with my head!</p>
+:sprites[NPC-Cheryl/2/position=0:-100] :remote[] :narrator[Cheryl] :color[#fff] <p>You're being very rude, you know. I'm trying to help you think of a solution and here you are, insinuating something's wrong with my head!</p>
 
 :sprites[NPC-SCAR-H/1/] :remote[] :narrator[Samo] :color[#fff] <p>...That's not what I meant.</p>
 
-:sprites[NPC-SCAR-H/1/|NPC-Cheryl/2/position] :remote[] :narrator[Cheryl] :color[#fff] <p>Then what did you mean?</p>
+:sprites[NPC-SCAR-H/1/|NPC-Cheryl/2/position=0:-100] :remote[] :narrator[Cheryl] :color[#fff] <p>Then what did you mean?</p>
 
 :sprites[NPC-SCAR-H/1/] :remote[] :narrator[Samo] :color[#fff] <p>Answer me first.</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Cheryl touches the back of her head, and then she suddenly exclaims in realization.</p>
 
-:sprites[NPC-Cheryl/0/position] :remote[] :narrator[Cheryl] :color[#fff] <p>Ah, I know! If I'm not wrong, I suddenly went blind after I hit the back of my head on something.</p>
+:sprites[NPC-Cheryl/0/position=0:-100] :remote[] :narrator[Cheryl] :color[#fff] <p>Ah, I know! If I'm not wrong, I suddenly went blind after I hit the back of my head on something.</p>
 
-:sprites[NPC-SCAR-H/1/|NPC-Cheryl/0/position] :remote[] :narrator[Samo] :color[#fff] <p>Hm... I remember you had blood on the back of your head and your neck when I saw you.</p>
+:sprites[NPC-SCAR-H/1/|NPC-Cheryl/0/position=0:-100] :remote[] :narrator[Samo] :color[#fff] <p>Hm... I remember you had blood on the back of your head and your neck when I saw you.</p>
 
-:sprites[NPC-SCAR-H/1/|NPC-Cheryl/3/position] :remote[] :narrator[Cheryl] :color[#fff] <p>You, you remembered!</p>
+:sprites[NPC-SCAR-H/1/|NPC-Cheryl/3/position=0:-100] :remote[] :narrator[Cheryl] :color[#fff] <p>You, you remembered!</p>
 
-:sprites[NPC-SCAR-H/1/|NPC-Cheryl/3/position] :remote[] :narrator[Samo] :color[#fff] <p>Well, some images came to mind...</p>
+:sprites[NPC-SCAR-H/1/|NPC-Cheryl/3/position=0:-100] :remote[] :narrator[Samo] :color[#fff] <p>Well, some images came to mind...</p>
 
-:sprites[NPC-Cheryl/3/position] :remote[] :narrator[Cheryl] :color[#fff] <p>...Anything else?</p>
+:sprites[NPC-Cheryl/3/position=0:-100] :remote[] :narrator[Cheryl] :color[#fff] <p>...Anything else?</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>A shell casing falls from Samo's hand to her tummy. The other casing from 13 years ago gleams dully in her palm.</p>
 
@@ -101,19 +101,19 @@ extern.preloadResources("[\"/images/background/2021summer_street.png\", \"/audio
 
 :sprites[NPC-SCAR-H/1/] :remote[] :narrator[Samo] :color[#fff] <p>It was snowing lightly and the ground was slippery. Your school had set up lots of anti slip rugs in the corridors.</p>
 
-:sprites[NPC-SCAR-H/1/|NPC-Cheryl/0/position] :remote[] :narrator[Cheryl] :color[#fff] <p>That's right! There were always kids slipping and falling back then...</p>
+:sprites[NPC-SCAR-H/1/|NPC-Cheryl/0/position=0:-100] :remote[] :narrator[Cheryl] :color[#fff] <p>That's right! There were always kids slipping and falling back then...</p>
 
-:sprites[NPC-SCAR-H/1/|NPC-Cheryl/0/position] :remote[] :narrator[Samo] :color[#fff] <p>Your pink dress was very close to the color of the rugs, and when I found you, you were face down on the edge of a rug...</p>
+:sprites[NPC-SCAR-H/1/|NPC-Cheryl/0/position=0:-100] :remote[] :narrator[Samo] :color[#fff] <p>Your pink dress was very close to the color of the rugs, and when I found you, you were face down on the edge of a rug...</p>
 
-:sprites[NPC-SCAR-H/1/|NPC-Cheryl/3/position] :remote[] :narrator[Cheryl] :color[#fff] <p>Big Sis...</p>
+:sprites[NPC-SCAR-H/1/|NPC-Cheryl/3/position=0:-100] :remote[] :narrator[Cheryl] :color[#fff] <p>Big Sis...</p>
 
-:sprites[NPC-SCAR-H/1/|NPC-Cheryl/3/position] :remote[] :narrator[Samo] :color[#fff] <p>You reached out and touched the gun in my hand and begged me to teach you...</p>
+:sprites[NPC-SCAR-H/1/|NPC-Cheryl/3/position=0:-100] :remote[] :narrator[Samo] :color[#fff] <p>You reached out and touched the gun in my hand and begged me to teach you...</p>
 
-:sprites[NPC-SCAR-H/1/|NPC-Cheryl/3/position] :remote[] :narrator[Cheryl] :color[#fff] <p>Yeah! I begged for a long time before you let me touch it.</p>
+:sprites[NPC-SCAR-H/1/|NPC-Cheryl/3/position=0:-100] :remote[] :narrator[Cheryl] :color[#fff] <p>Yeah! I begged for a long time before you let me touch it.</p>
 
-:sprites[NPC-SCAR-H/1/|NPC-Cheryl/3/position] :remote[] :narrator[Samo] :color[#fff] <p>...</p>
+:sprites[NPC-SCAR-H/1/|NPC-Cheryl/3/position=0:-100] :remote[] :narrator[Samo] :color[#fff] <p>...</p>
 
-:sprites[NPC-Cheryl/3/position] :remote[] :narrator[Cheryl] :color[#fff] <p>...Big Sis, it really is you...</p>
+:sprites[NPC-Cheryl/3/position=0:-100] :remote[] :narrator[Cheryl] :color[#fff] <p>...Big Sis, it really is you...</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Samo turns to the side and the casing on her tummy falls to the ground.</p>
 
@@ -121,15 +121,15 @@ extern.preloadResources("[\"/images/background/2021summer_street.png\", \"/audio
 
 :sprites[NPC-SCAR-H/1/] :remote[] :narrator[Samo] :color[#fff] <p>Thank you, Cheryl. I remember who I am now.</p>
 
-:sprites[NPC-Cheryl/3/position] :remote[] :narrator[Cheryl] :color[#fff] <p>You're Big Sis Eula!</p>
+:sprites[NPC-Cheryl/3/position=0:-100] :remote[] :narrator[Cheryl] :color[#fff] <p>You're Big Sis Eula!</p>
 
 :sprites[NPC-SCAR-H/1/] :remote[] :narrator[Samo] :color[#fff] <p>No, I'm not Eula.</p>
 
 :audio[] /audio/bgm/BGM_Scar_Shenzhizi.m4a
 
-:sprites[NPC-Cheryl/0/position] :remote[] :narrator[Cheryl] :color[#fff] <p>...</p>
+:sprites[NPC-Cheryl/0/position=0:-100] :remote[] :narrator[Cheryl] :color[#fff] <p>...</p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Cheryl's gaze flickers and she backs up several steps in disbelief.</p>
+:avg_anim[Shake,1,0] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Cheryl's gaze flickers and she backs up several steps in disbelief.</p>
 
 :sprites[/0/] :remote[] :narrator[Cheryl] :color[#fff] <p>...No, how could this be... What kind of joke is this...</p>
 
@@ -137,17 +137,17 @@ extern.preloadResources("[\"/images/background/2021summer_street.png\", \"/audio
 
 :sprites[NPC-SCAR-H/1/同时置暗] :remote[] :narrator[Cheryl] :color[#fff] <p>I think I need to cool down for a bit...</p>
 
-:classes[blank] :sprites[NPC-SCAR-H/1/] :remote[] :narrator[Samo] :color[#fff] <p>...</p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[NPC-SCAR-H/1/] :remote[] :narrator[Samo] :color[#fff] <p>...</p>
 
-:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>A moment later, Cheryl comes out from her room.</p>
+:avg_anim[BlackPoint2,1,0] :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>A moment later, Cheryl comes out from her room.</p>
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>She picks up the cartridge that fell to the ground.</p>
 
-:classes[!fade-in] :sprites[NPC-Cheryl/4/position] :remote[] :narrator[Cheryl] :color[#fff] <p>But you had the same casing Big Sis Eula gave me...</p>
+:classes[!fade-in] :sprites[NPC-Cheryl/4/position=0:-100] :remote[] :narrator[Cheryl] :color[#fff] <p>But you had the same casing Big Sis Eula gave me...</p>
 
-:sprites[NPC-SCAR-H/1/|NPC-Cheryl/4/position] :remote[] :narrator[Samo] :color[#fff] <p>...We were all from the same squad, so we all used the same rounds.</p>
+:sprites[NPC-SCAR-H/1/|NPC-Cheryl/4/position=0:-100] :remote[] :narrator[Samo] :color[#fff] <p>...We were all from the same squad, so we all used the same rounds.</p>
 
-:sprites[NPC-SCAR-H/1/|NPC-Cheryl/4/position] :remote[] :narrator[Samo] :color[#fff] <p>I'm very sorry.</p>
+:sprites[NPC-SCAR-H/1/|NPC-Cheryl/4/position=0:-100] :remote[] :narrator[Samo] :color[#fff] <p>I'm very sorry.</p>
 
 :sprites[NPC-SCAR-H/1/|NPC-Cheryl/4/] :remote[] :narrator[Cheryl] :color[#fff] <p>If... If you're not Big Sis Eula...</p>
 
@@ -159,11 +159,11 @@ extern.preloadResources("[\"/images/background/2021summer_street.png\", \"/audio
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The light in Cheryl's eyes wavers like a candle in the wind.</p>
 
-:sprites[NPC-Cheryl/5/position] :remote[] :narrator[Cheryl] :color[#fff] <p>...Are you telling me they're ALL in your neural cloud?</p>
+:sprites[NPC-Cheryl/5/position=0:-100] :remote[] :narrator[Cheryl] :color[#fff] <p>...Are you telling me they're ALL in your neural cloud?</p>
 
-:sprites[NPC-Cheryl/5/position] :remote[] :narrator[Cheryl] :color[#fff] <p>In... In that case, could you bring Big Sis Eula out to meet me?</p>
+:sprites[NPC-Cheryl/5/position=0:-100] :remote[] :narrator[Cheryl] :color[#fff] <p>In... In that case, could you bring Big Sis Eula out to meet me?</p>
 
-:sprites[NPC-Cheryl/5/position] :remote[] :narrator[Cheryl] :color[#fff] <p>Back then, the first person I wanted to see after regaining my sight was her...</p>
+:sprites[NPC-Cheryl/5/position=0:-100] :remote[] :narrator[Cheryl] :color[#fff] <p>Back then, the first person I wanted to see after regaining my sight was her...</p>
 
 :sprites[NPC-SCAR-H/1/] :remote[] :narrator[Samo] :color[#fff] <p>...I'm sorry.</p>
 
@@ -179,7 +179,7 @@ extern.preloadResources("[\"/images/background/2021summer_street.png\", \"/audio
 
 :sprites[NPC-SCAR-H/1/] :remote[] :narrator[Samo] :color[#fff] <p>Do you understand now, Cheryl?</p>
 
-:sprites[NPC-Cheryl/5/position] :remote[] :narrator[Cheryl] :color[#fff] <p>...</p>
+:sprites[NPC-Cheryl/5/position=0:-100] :remote[] :narrator[Cheryl] :color[#fff] <p>...</p>
 
 :sprites[NPC-SCAR-H/1/] :remote[] :narrator[Samo] :color[#fff] <p>Eula isn't coming back. You should forget about her.</p>
 
@@ -195,7 +195,7 @@ extern.preloadResources("[\"/images/background/2021summer_street.png\", \"/audio
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Cheryl watches her dumbly from where she's standing.</p>
 
-:sprites[NPC-Cheryl/5/position] :remote[] :narrator[Cheryl] :color[#fff] <p>Samo...</p>
+:sprites[NPC-Cheryl/5/position=0:-100] :remote[] :narrator[Cheryl] :color[#fff] <p>Samo...</p>
 
 :sprites[NPC-SCAR-H/1/] :remote[] :narrator[Samo] :color[#fff] <p>I'm going now. Take care of yourself.</p>
 
@@ -205,31 +205,31 @@ extern.preloadResources("[\"/images/background/2021summer_street.png\", \"/audio
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Bam—Cheryl rushes out the door and into Samo's back.</p>
 
-:sprites[NPC-Cheryl/5/position] :remote[] :narrator[Cheryl] :color[#fff] <p>No matter what your name is, it doesn't change the fact that you're the garbage Doll that I bought.</p>
+:sprites[NPC-Cheryl/5/position=0:-100] :remote[] :narrator[Cheryl] :color[#fff] <p>No matter what your name is, it doesn't change the fact that you're the garbage Doll that I bought.</p>
 
 :sprites[NPC-SCAR-H/1/] :remote[] :narrator[Samo] :color[#fff] <p>...</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Cheryl grabs onto Samo's clothing.</p>
 
-:sprites[NPC-Cheryl/5/position] :remote[] :narrator[Cheryl] :color[#fff] <p>I still want to protect you, even if you're not Eula.</p>
+:sprites[NPC-Cheryl/5/position=0:-100] :remote[] :narrator[Cheryl] :color[#fff] <p>I still want to protect you, even if you're not Eula.</p>
 
-:sprites[NPC-Cheryl/5/position] :remote[] :narrator[Cheryl] :color[#fff] <p>Big Sis Eula gave me courage, and I want to pay it forward to someone else who needs it.</p>
+:sprites[NPC-Cheryl/5/position=0:-100] :remote[] :narrator[Cheryl] :color[#fff] <p>Big Sis Eula gave me courage, and I want to pay it forward to someone else who needs it.</p>
 
-:sprites[NPC-Cheryl/5/position] :remote[] :narrator[Cheryl] :color[#fff] <p>Even if it's not Big Sis Eula herself.</p>
+:sprites[NPC-Cheryl/5/position=0:-100] :remote[] :narrator[Cheryl] :color[#fff] <p>Even if it's not Big Sis Eula herself.</p>
 
 :sprites[NPC-SCAR-H/1/] :remote[] :narrator[Samo] :color[#fff] <p>...</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Samo can feel the back of her clothes growing moist from Cheryl's tears.</p>
 
-:sprites[NPC-Cheryl/5/position] :remote[] :narrator[Cheryl] :color[#fff] <p>Plus, I've already designated you as the heroine of this work of mine. How can the heroine lose so easily? I need to help you...</p>
+:sprites[NPC-Cheryl/5/position=0:-100] :remote[] :narrator[Cheryl] :color[#fff] <p>Plus, I've already designated you as the heroine of this work of mine. How can the heroine lose so easily? I need to help you...</p>
 
 :sprites[NPC-SCAR-H/1/] :remote[] :narrator[Samo] :color[#fff] <p>You can't help me.</p>
 
-:audio[] /audio/bgm/BGM_Empty.m4a
+:avg_anim[BlackMask1,1,0] :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[Cheryl] :color[#fff] <p>...No. This time, I've got a perfect plan.</p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[Cheryl] :color[#fff] <p>...No. This time, I've got a perfect plan.</p>
 
-:background[] :classes[night] /images/background/单挑.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[night] /images/background/单挑.png
 
 :audio[] /audio/bgm/GF_EV9_Story.m4a
 
@@ -245,57 +245,57 @@ extern.preloadResources("[\"/images/background/2021summer_street.png\", \"/audio
 
 :classes[fade-in night !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>However, an uninvited guest blocks the doorway.</p>
 
-:classes[!fade-in] :sprites[NytoIsomer/3/position,gradientshow] :remote[] :narrator[Dandelion] :color[#fff] <p>...Good morning, SCAR-L, or should I say, Sergeant Aliana.</p>
+:classes[!fade-in] :sprites[NytoIsomer/3/position=0:-80,gradientshow=2] :remote[] :narrator[Dandelion] :color[#fff] <p>...Good morning, SCAR-L, or should I say, Sergeant Aliana.</p>
 
-:classes[!fade-in] :sprites[NytoIsomer/3/position,gradientshow] :remote[] :narrator[Dandelion] :color[#fff] <p>Up so early for work? You really are a legendary Doll.</p>
+:classes[!fade-in] :sprites[NytoIsomer/3/position=0:-80,gradientshow=2] :remote[] :narrator[Dandelion] :color[#fff] <p>Up so early for work? You really are a legendary Doll.</p>
 
-:sprites[NPC-SCAR-L/0/|NytoIsomer/3/position] :remote[] :narrator[Aliana] :color[#fff] <p>...</p>
+:sprites[NPC-SCAR-L/0/|NytoIsomer/3/position=0:-80] :remote[] :narrator[Aliana] :color[#fff] <p>...</p>
 
-:sprites[NPC-SCAR-L/0/|NytoIsomer/3/position] :remote[] :narrator[Dandelion] :color[#fff] <p>Unfortunately, Dolls nowadays don't understand what legends are. Your teammates just went to complain to the Commander.</p>
+:sprites[NPC-SCAR-L/0/|NytoIsomer/3/position=0:-80] :remote[] :narrator[Dandelion] :color[#fff] <p>Unfortunately, Dolls nowadays don't understand what legends are. Your teammates just went to complain to the Commander.</p>
 
-:sprites[NPC-SCAR-L/0/|NytoIsomer/3/position] :remote[] :narrator[Dandelion] :color[#fff] <p>(Sigh) There was so much weeping and gnashing of teeth, it hurt my heart just to watch it.</p>
+:sprites[NPC-SCAR-L/0/|NytoIsomer/3/position=0:-80] :remote[] :narrator[Dandelion] :color[#fff] <p>(Sigh) There was so much weeping and gnashing of teeth, it hurt my heart just to watch it.</p>
 
-:sprites[NytoIsomer/3/position] :remote[] :narrator[Dandelion] :color[#fff] <p>To think that on the first day of returning to modern society, a legendary Doll would end up as an officer with no men.</p>
+:sprites[NytoIsomer/3/position=0:-80] :remote[] :narrator[Dandelion] :color[#fff] <p>To think that on the first day of returning to modern society, a legendary Doll would end up as an officer with no men.</p>
 
 :sprites[NPC-SCAR-L/0/] :remote[] :narrator[Aliana] :color[#fff] <p>If you're here to tell me about this, I already know.</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Aliana's face reveals no emotion. She nods and prepares to leave, but Dandelion looms in front of her again, like a clingy ex.</p>
 
-:sprites[NytoIsomer/3/position] :remote[] :narrator[Dandelion] :color[#fff] <p>I'm not the same as those Dolls who only have processing speeds of 128kb/s. I'm quite interested in you.</p>
+:sprites[NytoIsomer/3/position=0:-80] :remote[] :narrator[Dandelion] :color[#fff] <p>I'm not the same as those Dolls who only have processing speeds of 128kb/s. I'm quite interested in you.</p>
 
-:sprites[NPC-SCAR-L/0/|NytoIsomer/3/position] :remote[] :narrator[Aliana] :color[#fff] <p>Because we use different systems?</p>
+:sprites[NPC-SCAR-L/0/|NytoIsomer/3/position=0:-80] :remote[] :narrator[Aliana] :color[#fff] <p>Because we use different systems?</p>
 
-:sprites[NPC-SCAR-L/0/|NytoIsomer/3/position] :remote[] :narrator[Dandelion] :color[#fff] <p>Yes, but that's not all.</p>
+:sprites[NPC-SCAR-L/0/|NytoIsomer/3/position=0:-80] :remote[] :narrator[Dandelion] :color[#fff] <p>Yes, but that's not all.</p>
 
-:sprites[NPC-SCAR-L/0/|NytoIsomer/3/position] :remote[] :narrator[Dandelion] :color[#fff] <p>I've been watching you ever since you heroically took down our Commander.</p>
+:sprites[NPC-SCAR-L/0/|NytoIsomer/3/position=0:-80] :remote[] :narrator[Dandelion] :color[#fff] <p>I've been watching you ever since you heroically took down our Commander.</p>
 
-:sprites[NPC-SCAR-L/0/|NytoIsomer/3/position] :remote[] :narrator[Aliana] :color[#fff] <p>And what is your conclusion from the day's observations?</p>
+:sprites[NPC-SCAR-L/0/|NytoIsomer/3/position=0:-80] :remote[] :narrator[Aliana] :color[#fff] <p>And what is your conclusion from the day's observations?</p>
 
-:sprites[NPC-SCAR-L/0/|NytoIsomer/3/position] :remote[] :narrator[Dandelion] :color[#fff] <p>I can't read you, Sergeant Aliana.</p>
+:sprites[NPC-SCAR-L/0/|NytoIsomer/3/position=0:-80] :remote[] :narrator[Dandelion] :color[#fff] <p>I can't read you, Sergeant Aliana.</p>
 
-:sprites[NPC-SCAR-L/0/|NytoIsomer/3/position] :remote[] :narrator[Aliana] :color[#fff] <p>Nor do I want to be read by you.</p>
+:sprites[NPC-SCAR-L/0/|NytoIsomer/3/position=0:-80] :remote[] :narrator[Aliana] :color[#fff] <p>Nor do I want to be read by you.</p>
 
-:sprites[NPC-SCAR-L/0/|NytoIsomer/3/position] :remote[] :narrator[Dandelion] :color[#fff] <p>How cold. Why don't we make a deal?</p>
+:sprites[NPC-SCAR-L/0/|NytoIsomer/3/position=0:-80] :remote[] :narrator[Dandelion] :color[#fff] <p>How cold. Why don't we make a deal?</p>
 
-:sprites[NPC-SCAR-L/0/|NytoIsomer/3/position] :remote[] :narrator[Aliana] :color[#fff] <p>I'm a soldier, not a merchant.</p>
+:sprites[NPC-SCAR-L/0/|NytoIsomer/3/position=0:-80] :remote[] :narrator[Aliana] :color[#fff] <p>I'm a soldier, not a merchant.</p>
 
-:sprites[NytoIsomer/3/position] :remote[] :narrator[Dandelion] :color[#fff] <p>I've never treated my business partners poorly. You can ask 15 if you don't believe me.</p>
+:sprites[NytoIsomer/3/position=0:-80] :remote[] :narrator[Dandelion] :color[#fff] <p>I've never treated my business partners poorly. You can ask 15 if you don't believe me.</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Aliana's face is as blank as before.</p>
 
-:sprites[NytoIsomer/3/position] :remote[] :narrator[Dandelion] :color[#fff] <p>I just want to look at your base layer code. If you could just grant me access...</p>
+:sprites[NytoIsomer/3/position=0:-80] :remote[] :narrator[Dandelion] :color[#fff] <p>I just want to look at your base layer code. If you could just grant me access...</p>
 
-:sprites[NPC-SCAR-L/0/|NytoIsomer/3/position] :remote[] :narrator[Aliana] :color[#fff] <p>Did the Commander send you to feel me out?</p>
+:sprites[NPC-SCAR-L/0/|NytoIsomer/3/position=0:-80] :remote[] :narrator[Aliana] :color[#fff] <p>Did the Commander send you to feel me out?</p>
 
-:sprites[NPC-SCAR-L/0/|NytoIsomer/3/position] :remote[] :narrator[Dandelion] :color[#fff] <p>Would I need to ask you if I was here on the Commander's orders?</p>
+:sprites[NPC-SCAR-L/0/|NytoIsomer/3/position=0:-80] :remote[] :narrator[Dandelion] :color[#fff] <p>Would I need to ask you if I was here on the Commander's orders?</p>
 
-:sprites[NPC-SCAR-L/0/|NytoIsomer/3/position] :remote[] :narrator[Dandelion] :color[#fff] <p>Also, don't you think doing bad things behind the Commander's back is pretty fun?</p>
+:sprites[NPC-SCAR-L/0/|NytoIsomer/3/position=0:-80] :remote[] :narrator[Dandelion] :color[#fff] <p>Also, don't you think doing bad things behind the Commander's back is pretty fun?</p>
 
-:sprites[NPC-SCAR-L/0/|NytoIsomer/3/position] :remote[] :narrator[Aliana] :color[#fff] <p>...You are testing a Ranger's loyalty.</p>
+:sprites[NPC-SCAR-L/0/|NytoIsomer/3/position=0:-80] :remote[] :narrator[Aliana] :color[#fff] <p>...You are testing a Ranger's loyalty.</p>
 
-:sprites[NPC-SCAR-L/0/|NytoIsomer/3/position] :remote[] :narrator[Dandelion] :color[#fff] <p>Aw, don't be such a stuck in the mud. I can trade you someone else's code in exchange. So, which person on the base do you want to look into?</p>
+:sprites[NPC-SCAR-L/0/|NytoIsomer/3/position=0:-80] :remote[] :narrator[Dandelion] :color[#fff] <p>Aw, don't be such a stuck in the mud. I can trade you someone else's code in exchange. So, which person on the base do you want to look into?</p>
 
-:sprites[NytoIsomer/3/position] :remote[] :narrator[Dandelion] :color[#fff] <p>15? Your teammates? Ever wanted to know how they're badmouthing you in secret?</p>
+:sprites[NytoIsomer/3/position=0:-80] :remote[] :narrator[Dandelion] :color[#fff] <p>15? Your teammates? Ever wanted to know how they're badmouthing you in secret?</p>
 
 :sprites[NPC-SCAR-L/0/] :remote[] :narrator[Aliana] :color[#fff] <p>...</p>
 
@@ -303,7 +303,7 @@ extern.preloadResources("[\"/images/background/2021summer_street.png\", \"/audio
 
 :sprites[NPC-SCAR-L/0/] :remote[] :narrator[Aliana] :color[#fff] <p>Do you want to invite them to see as well?</p>
 
-:sprites[NytoIsomer/3/position] :remote[] :narrator[Dandelion] :color[#fff] <p>You're such an antique...</p>
+:sprites[NytoIsomer/3/position=0:-80] :remote[] :narrator[Dandelion] :color[#fff] <p>You're such an antique...</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Dandelion storms off. </p>
 
@@ -345,11 +345,11 @@ extern.preloadResources("[\"/images/background/2021summer_street.png\", \"/audio
 
 :sprites[NPC-SCAR-L/0/] :remote[] :narrator[Aliana] :color[#fff] <p>May I go now?</p>
 
-:audio[] /audio/bgm/BGM_Empty.m4a
+:avg_anim[BlackMask1,1,0] :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[AR15Mod/3/] :remote[] :narrator[ST AR-15] :color[#fff] <p>Please do.</p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[AR15Mod/3/] :remote[] :narrator[ST AR-15] :color[#fff] <p>Please do.</p>
 
-:background[] :classes[night] /images/background/bg_base.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[night] /images/background/bg_base.png
 
 :audio[] /audio/bgm/GUN_CineTense_loop.m4a
 
@@ -361,7 +361,7 @@ extern.preloadResources("[\"/images/background/2021summer_street.png\", \"/audio
 
 :classes[!fade-in] :sprites[NPC-SCAR-L/0/] :remote[] :narrator[Aliana] :color[#fff] <p>...Does everyone in the Griffin base like visiting others in the middle of the night to talk?</p>
 
-:sprites[M26MASS/0/position] :remote[] :narrator[M26-MASS] :color[#fff] <p>Miss Dandelion said you were running away from home again and asked us to follow you, in case a certain WW3 vet didn't know about modern traffic rules.</p>
+:sprites[M26MASS/0/position=-200:80] :remote[] :narrator[M26-MASS] :color[#fff] <p>Miss Dandelion said you were running away from home again and asked us to follow you, in case a certain WW3 vet didn't know about modern traffic rules.</p>
 
 :sprites[NPC-SCAR-L/0/] :remote[] :narrator[Aliana] :color[#fff] <p>She said you don't acknowledge me as team leader any more.</p>
 
@@ -375,11 +375,11 @@ extern.preloadResources("[\"/images/background/2021summer_street.png\", \"/audio
 
 :sprites[NPC-SCR/0/] :remote[] :narrator[SCR] :color[#fff] <p>Not when you're going to settle it with a gun.</p>
 
-:sprites[M60/0/position] :remote[] :narrator[M60] :color[#fff] <p>So, are we going? Better hurry up if you are, otherwise other people are going to ask questions and that's going to take forever.</p>
+:sprites[M60/0/position=0:-50] :remote[] :narrator[M60] :color[#fff] <p>So, are we going? Better hurry up if you are, otherwise other people are going to ask questions and that's going to take forever.</p>
 
-:classes[blank] :sprites[NPC-SCAR-L/0/] :remote[] :narrator[Aliana] :color[#fff] <p>...</p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[NPC-SCAR-L/0/] :remote[] :narrator[Aliana] :color[#fff] <p>...</p>
 
-:background[] :classes[night] /images/background/2021summer_street.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[night] /images/background/2021summer_street.png
 
 :classes[fade-in night !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Late at night, in a Berlin residential district.</p>
 
@@ -395,15 +395,15 @@ extern.preloadResources("[\"/images/background/2021summer_street.png\", \"/audio
 
 :sprites[NPC-SCAR-L/0/] :remote[] :narrator[Aliana] :color[#fff] <p>You were the ones who wanted to follow me.</p>
 
-:sprites[M26MASS/0/position] :remote[] :narrator[M26-MASS] :color[#fff] <p>...At least tell us what you want to do.</p>
+:sprites[M26MASS/0/position=-200:80] :remote[] :narrator[M26-MASS] :color[#fff] <p>...At least tell us what you want to do.</p>
 
 :sprites[NPC-SCAR-L/0/] :remote[] :narrator[Aliana] :color[#fff] <p>I want to have words with my long-lost sister.</p>
 
-:sprites[M60/0/position] :remote[] :narrator[M60] :color[#fff] <p>Since when did you have a sister?</p>
+:avg_anim[Shake,1,0] :sprites[M60/0/position=0:-50] :remote[] :narrator[M60] :color[#fff] <p>Since when did you have a sister?</p>
 
-:sprites[M60/0/position] :remote[] :narrator[M60] :color[#fff] <p>No, wait, why is your sister here?</p>
+:sprites[M60/0/position=0:-50] :remote[] :narrator[M60] :color[#fff] <p>No, wait, why is your sister here?</p>
 
-:sprites[M60/0/position] :remote[] :narrator[M60] :color[#fff] <p>Before that, why couldn't you just call her?</p>
+:sprites[M60/0/position=0:-50] :remote[] :narrator[M60] :color[#fff] <p>Before that, why couldn't you just call her?</p>
 
 :se[] /audio/se/RunStep.m4a
 
@@ -413,14 +413,14 @@ extern.preloadResources("[\"/images/background/2021summer_street.png\", \"/audio
 
 :sprites[Contender/0/] :remote[] :narrator[Contender] :color[#fff] <p>That woman!</p>
 
-:sprites[M26MASS/0/position] :remote[] :narrator[M26-MASS] :color[#fff] <p>Shouldn't we do something like disarm security or cut the power first?</p>
+:sprites[M26MASS/0/position=-200:80] :remote[] :narrator[M26-MASS] :color[#fff] <p>Shouldn't we do something like disarm security or cut the power first?</p>
 
-:sprites[M26MASS/0/position] :remote[] :narrator[M26-MASS] :color[#fff] <p>Just walking in the front door is a little... Wait a minute, where's Aliana?</p>
+:sprites[M26MASS/0/position=-200:80] :remote[] :narrator[M26-MASS] :color[#fff] <p>Just walking in the front door is a little... Wait a minute, where's Aliana?</p>
 
 :sprites[M249SAW/0/] :remote[] :narrator[M249SAW] :color[#fff] <p>...She's climbing a pipe up the side of the building.</p>
 
-:sprites[M26MASS/0/position] :remote[] :narrator[M26-MASS] :color[#fff] <p>That quickly!?</p>
+:sprites[M26MASS/0/position=-200:80] :remote[] :narrator[M26-MASS] :color[#fff] <p>That quickly!?</p>
 
 :sprites[M249SAW/0/] :remote[] :narrator[M249SAW] :color[#fff] <p>Well, she's special forces. She doesn't take the stairs like we do.</p>
 
-:classes[blank] :sprites[NPC-SCR/2/] :remote[] :narrator[SCR] :color[#fff] <p>Come on, let's follow her.</p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[NPC-SCR/2/] :remote[] :narrator[SCR] :color[#fff] <p>Come on, let's follow her.</p>

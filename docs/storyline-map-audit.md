@@ -636,7 +636,7 @@ extras listing does not override that direct interpreter evidence.
 ## Night stage chapters (EP. 1–10)
 
 - `test/build-storyline-maps.ts` now splits the Midnight/Night Battle scripts (`N-N-Nn.txt`) out of each EP. 1–10 parent chapter into its own main-story chapter named `EP. N Night Stage`, inserted immediately after the parent: 1 Petite Courier, 2 Professional Help, 3 Anonymous Rescue, 4 One-Week Teammates, 5 Peculiar Vendor, 6 People in the Flask, 7 One-Sided Memory, 8 Eagle and the Jackdaw, 9 The Way Back is Paved with Light, 10 The Battlefield without Her. Each night chapter keeps its four stages as a linear four-node chain; the parent chapter keeps its Normal and Emergency stages. The split is idempotent (chapters already named `Night Stage` are never split or duplicated again).
-- Reading order keeps One-Week Teammates / Night 4 between Chapter 6 and Chapter 7 as a blue night-stage branch (`nightStage: true`) that is mandatory for progression and the reading percentage; Deep Dive Audio Files remains an optional blue side entry. Night 1 Petite Courier, Night 3 Anonymous Rescue, Night 5 Peculiar Vendor, Night 8 Eagle and the Jackdaw and Night 10 The Battlefield without Her live in the post-GFL2 bonus tier because their casts include GFL2 playable returnees and they are not already in the arcs. Night 2, 6, 7 and 9 stay in the Main story library. None of the night chapters are in the Sangvis Ferri manga bundle, and Singularity is explicitly opted out too.
+- Reading order keeps One-Week Teammates / Night 4 between Chapter 6 and Chapter 7 as a blue night-stage branch (`nightStage: true`) that is mandatory for progression and the reading percentage; Deep Dive Audio Files is now a mandatory blue side entry. Night 1 Petite Courier, Night 3 Anonymous Rescue, Night 5 Peculiar Vendor, Night 8 Eagle and the Jackdaw and Night 10 The Battlefield without Her live in the post-GFL2 bonus tier because their casts include GFL2 playable returnees and they are not already in the arcs. Night 2, 6, 7 and 9 stay in the Main story library. None of the night chapters are in the Sangvis Ferri manga bundle, and Singularity is explicitly opted out too.
 - Optional behavior is driven by `readingEntryIsOptional()` (`optional` or `bonus`), not `nightStage`: "next unread chapter", "next chapter", `findNextUnread` and `nextInOrder` skip optional/bonus entries, and `mandatoryReadingKeys()` excludes them from the header reading percentage. Night 4 is included in automatic next-chapter suggestions and the percentage. The end-card optional night-stage fallback only applies to unlisted night chapters; ending any EP. 1–10 parent still offers its unlisted night stage as an optional blue choice.
 - Default covers for the ten night chapters are explicit `cover-choices.json` entries set to each chapter's most frequently used non-generic background (counted from `:background[...]` lines across the chapter's scripts); `pnpm build-covers` now counts all backgrounds and picks the most frequent, and `pnpm build-cover-candidates` regenerates the full selectable background list for the cover audit.
 
@@ -655,12 +655,11 @@ extras listing does not override that direct interpreter evidence.
   every rebuild. The generator exempts this chapter from the under-10-paragraph
   short-scene collapse, so the map chain is `#016 → #017 → #018 → #019` with no
   jump or folded nodes; no other chapter's collapse rule changed.
-- The reading-order entry is at the same optional tier as the night stages:
-  `nightStage: true`, `mangaBundle: false`, blue branch card/connector, skipped
-  by the normal next-chapter / next-unread chains, and offered by the end card
-  as "Optional audio files" after finishing Deep Dive. It is not labelled
-  "NIGHT": its kicker is `Chapter 8.5` and its card banner is
-  `CH.8.5 Audio Files`.
+- The reading-order entry keeps `nightStage: true`, `mangaBundle: false`, and
+  the blue branch card/connector, but no `optional` flag: its 18 clips count
+  toward the reading percentage and are included in the normal next-chapter /
+  next-unread chains after Deep Dive. It is not labelled "NIGHT": its kicker
+  is `Chapter 8.5` and its card banner is `CH.8.5 Audio Files`.
 - Default cover: `cover-choices.json` and `cover-crops.json` pin the chapter to
   `/images/background/metro.png`, the most frequently used non-generic
   background in the Deep Dive (`-10-*`–`-13-*`) scripts (13 `:background[]`
@@ -677,7 +676,7 @@ extras listing does not override that direct interpreter evidence.
   M500), Berlin (13 → RO635 → 13.25 → G11 → 13.5 → 13.75 → AN-94 → AK-15 →
   13.8), Avernus (13.9 → 13.95 → Maze Guess → 14) and Frankfurt
   (Lost in Thoughts → 15.1 → 15.2 → 15.3 → AK-12 → 15.4 → 15.5 → 15.6 →
-  15.7 → 15.8 → 15.9). Deep Dive Audio Files remains an optional blue side
+  15.7 → 15.8 → 15.9). Deep Dive Audio Files is a mandatory blue side
   entry immediately after Deep Dive. Every MOD story remains its own standalone
   card; no subtitle or "Mods: ..." annotation line is rendered.
 - `Pre-GFL2 Bonus Content` is rendered after the "story continues in
@@ -713,7 +712,7 @@ extras listing does not override that direct interpreter evidence.
   now checks the explicit `optional`/`bonus` flags, not `nightStage`, so
   Night 4 One-Week Teammates stays blue but is mandatory in the main story:
   automatic next-chapter / next-unread suggestions include it and
-  `mandatoryReadingKeys()` counts it. Audio Files stays optional; bonus
+  `mandatoryReadingKeys()` counts it, as does Deep Dive Audio Files; bonus
   entries stay optional and are excluded from the header reading percentage.
 - Night-stage cards render `CH.` + the large chapter number like normal
   chapters, followed by a small `NIGHT` label pulled slightly toward the
@@ -2531,3 +2530,30 @@ and no branches. The raw/EN/CN paired inventories are unchanged (EP1–7 eight
 scripts each; EP8 nine with its point inside II; EP9 EN eight / CN nine; EP10
 ten with points inside II and IV). Node counts, map totals, and file counts
 are unchanged by tree pinning; only the EP8 Night II bundle order changes.
+
+
+## Whole-file duplicate secondary scripts (2026-12-31)
+
+Seven secondary `.txt` files were 1:1 dialogue duplicates of earlier files in
+the same story node and were removed from their `files` arrays wholesale,
+following the existing `REMOVED_FILES` + `RETAINED_UNREFERENCED_FILES`
+precedent (original scripts stay on disk as mirrored source material):
+
+- EP. 7.5 Arctic Warfare, `The Wolves Gather I`: `-2-1-4-point2207.txt`
+  repeats `-2-1-1.txt` paragraphs 84–90 (EN exact; CN 6/7 identical, one line
+  reworded). Removed from `ARCTIC_FILE_ORDER` too.
+- EP. 7.75 Blindfold Theorem I–IV: `-7-1-3round1.txt`, `-7-2-3round1.txt`,
+  `-7-3-3round1.txt`, `-7-4-3round1.txt` repeat the EN comm-dialogue tails of
+  `-7-{1,2,3,4}-1.txt` (36 paragraphs total); the official interpreter
+  playlist omits these Round 1 files. To avoid losing CN-only text, their CN
+  dialogue and merged character/resource headers were relocated into the
+  retained CN `-7-{1,2,3,4}-1.txt` files (EN/CN paragraph counts now match).
+- EP. 13.95 Eclipses & Saros, `Third Contact`: `battleavg/-56-15-begin.txt`
+  and `battleavg/-56-15-finish.txt` repeat `-56-15-begin.txt` and
+  `-56-15-finish.txt`, which are the interpreter-playlist keys. The two CN-only
+  gameplay hint lines from `battleavg/-56-15-begin.txt` were relocated into CN
+  `-56-15-begin.txt`.
+
+Intentional repeats were kept: `9-1-1e.txt` (Emergency stage variant),
+`-58-3-f20-postcredits.txt` (separate Post-credits node), and short one-line
+interlude/placeholder echoes in EP. 11.75, EP. 13.9 and Anniversary Dolls.

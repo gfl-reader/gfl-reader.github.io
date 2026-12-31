@@ -3,13 +3,13 @@ extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": 
 extern.preloadResources("[\"/audio/se/AVG_Gunfire.m4a\", \"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/se/AVG_Punch_Hit.m4a\", \"/images/background/black.png\", \"/audio/se/Select.m4a\", \"/audio/se/AVG_weapon_reload.m4a\", \"/audio/se/AVG_Jet_Passby.m4a\", \"/audio/se/AVG_lifttable.m4a\", \"/images/background/2022winter_tower_inside_e.png\", \"/images/background/2022winter_tower_inside_w.png\", \"/audio/bgm/BGM_Empty.m4a\", \"/images/background/2022winter_bridge.png\", \"/audio/se/AVG_Creep.m4a\", \"/audio/se/Gunfight.m4a\", \"/images/background/2022winter_onway.png\", \"/audio/se/AVG_Stiff.m4a\", \"/audio/se/Stop_AVG_loop.m4a\", \"/audio/bgm/BGM_Brain.m4a\", \"/audio/bgm/m_avg_labyrinth.m4a\", \"/audio/se/ClothingUp.m4a\", \"/images/background/2022winter_tower.png\"]")
 ```
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask1,10,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2022winter_bridge.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2022winter_bridge.png
 
 :audio[] /audio/bgm/BGM_Brain.m4a
 
@@ -45,11 +45,11 @@ extern.preloadResources("[\"/audio/se/AVG_Gunfire.m4a\", \"/audio/se/AVG_keyboar
 
 :sprites[NytoIsomer/9/] :remote[] :narrator[Dandelion] :color[#fff] <p>Aliana's shut down the Evangel Axis from the inside...</p>
 
-:se[] /audio/se/AVG_Punch_Hit.m4a
+:new_shake[Shake] :se[] /audio/se/AVG_Punch_Hit.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>ST AR-15 savagely kicks the device next to Dandelion.</p>
 
-:se[] /audio/se/AVG_lifttable.m4a
+:ctrl_shake[2,4,0.1,8] :se[] /audio/se/AVG_lifttable.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Thunk—the moment it hits the ground and breaks open, the ruthless Nytos surrounding them suddenly collapse in unison like they had lost power.</p>
 
@@ -63,9 +63,9 @@ extern.preloadResources("[\"/audio/se/AVG_Gunfire.m4a\", \"/audio/se/AVG_keyboar
 
 :sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>Well, whatever it was, the Nytos ought to be completely out of control now.</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2022winter_onway.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2022winter_onway.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
@@ -77,9 +77,9 @@ extern.preloadResources("[\"/audio/se/AVG_Gunfire.m4a\", \"/audio/se/AVG_keyboar
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The bombers, as white as swans, race across the sky.</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2022winter_tower_inside_e.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2022winter_tower_inside_e.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Inside Avernus.</p>
 
@@ -105,7 +105,7 @@ extern.preloadResources("[\"/audio/se/AVG_Gunfire.m4a\", \"/audio/se/AVG_keyboar
 
 :sprites[Nyto/2/] :remote[] :narrator[Black Nyto] :color[#fff] <p>This isn't real!</p>
 
-:sprites[NytoWhite/1/shake] :remote[] :narrator[White Nyto] :color[#fff] <p>...Waaahhhh...!!</p>
+:sprites[NytoWhite/1/shake=0.1] :remote[] :narrator[White Nyto] :color[#fff] <p>...Waaahhhh...!!</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Another girl in white hugs her friend's corpse and wails in despair.</p>
 
@@ -119,19 +119,19 @@ extern.preloadResources("[\"/audio/se/AVG_Gunfire.m4a\", \"/audio/se/AVG_keyboar
 
 :background[] :classes[!night] /images/background/black.png
 
-:se[] /audio/se/AVG_Stiff.m4a
+:cg_effect[sfx_drop:AVG_Door_Hit] :se[] /audio/se/AVG_Stiff.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Splat. She hits the ground in front of the statue, her blood splattering all over its base...</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2022winter_tower.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2022winter_tower.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Her eyes, wide open, gaze up at the headless statue of the goddess, who looks forever pristine in the simulated daylight.</p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2022winter_tower_inside_w.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2022winter_tower_inside_w.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Inside the Western Tower. </p>
 
@@ -169,4 +169,4 @@ extern.preloadResources("[\"/audio/se/AVG_Gunfire.m4a\", \"/audio/se/AVG_keyboar
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>And where they emerge, there is light.</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

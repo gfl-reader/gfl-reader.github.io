@@ -3,13 +3,13 @@ extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": 
 extern.preloadResources("[\"/audio/se/Battlefield.m4a\", \"/audio/se/AVG_footsteps_woodfloor.m4a\", \"/audio/se/MachineGunBurst.m4a\", \"/images/background/black.png\", \"/audio/se/AVG_weapon_reload.m4a\", \"/audio/bgm/BGM_Danger.m4a\", \"/audio/bgm/BGM_War.m4a\", \"/audio/bgm/BGM_Battle.m4a\", \"/audio/se/AVG_tele_connect.m4a\", \"/audio/se/Alarm.m4a\", \"/audio/bgm/BGM_Empty.m4a\", \"/audio/se/AVG_tele_disconnect.m4a\", \"/audio/se/Gunfight.m4a\", \"/audio/se/AVG_pistol_finalshot_sup.m4a\", \"/audio/se/AVG_rifle_finalshot_h.m4a\", \"/audio/se/AVG_rifle_finalshot_3h.m4a\", \"/audio/se/RunStep.m4a\", \"/images/background/bg-wildbattle.png\", \"/audio/bgm/BGM_Sneak.m4a\", \"/audio/se/AVG_bigglassbreak.m4a\", \"/audio/se/Explode.m4a\"]")
 ```
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask1,10,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>On the battlefield.</p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>On the battlefield.</p>
 
-:background[] :classes[!night] /images/background/bg-wildbattle.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/bg-wildbattle.png
 
 :audio[] /audio/bgm/BGM_War.m4a
 
@@ -27,7 +27,7 @@ extern.preloadResources("[\"/audio/se/Battlefield.m4a\", \"/audio/se/AVG_footste
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Military forces that have entered the base are completely scattered and in disarray, but gunfire still rings out in the distance. The remaining Dolls keep disrupting the surviving squads, trying to slow down their attempt to regroup.</p>
 
-:se[] /audio/se/AVG_tele_connect.m4a
+:cg_effect[sfx_drop:Gunfight] :se[] /audio/se/AVG_tele_connect.m4a
 
 :sprites[NPC-Kalin/4/通讯框] :remote[NPC-Kalin/4] :narrator[Kalina] :color[#fff] <p><span style="color: #00CCFF">Commander, do you read me?</span></p>
 
@@ -67,7 +67,7 @@ extern.preloadResources("[\"/audio/se/Battlefield.m4a\", \"/audio/se/AVG_footste
 
 :sprites[NPC-Kalin/4/] :remote[NPC-Kalin/4] :narrator[Kalina] :color[#fff] <p><span style="color: #00CCFF">Yes, right away.</span></p>
 
-:se[] /audio/se/AVG_tele_disconnect.m4a
+:cg_effect[sfx_drop:Gunfight] :se[] /audio/se/AVG_tele_disconnect.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The gunfire intensifies right away. The soldiers and their automatons nervously run toward the firefight.</p>
 
@@ -161,7 +161,7 @@ extern.preloadResources("[\"/audio/se/Battlefield.m4a\", \"/audio/se/AVG_footste
 
 :sprites[NPC-Yegor/3/] :remote[] :narrator[Military Officer] :color[#fff] <p>As long as the Captain reaches the control room, our comrades won't have died in vain. Hurry and contact the other—</p>
 
-:audio[] /audio/bgm/BGM_Sneak.m4a
+:avg_anim[BlackPoint1,1,0] :audio[] /audio/bgm/BGM_Sneak.m4a
 
 :se[] /audio/se/AVG_pistol_finalshot_sup.m4a
 
@@ -169,9 +169,9 @@ extern.preloadResources("[\"/audio/se/Battlefield.m4a\", \"/audio/se/AVG_footste
 
 :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>I promptly roll into the bunker and put another round into each of their heads for good measure, then take the weapons and radio from one of them before running toward the valve.</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The enemy doesn't seem to have noticed that their commanders have been killed amidst the clamor of battle. This gives me enough time to do my work.</p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The enemy doesn't seem to have noticed that their commanders have been killed amidst the clamor of battle. This gives me enough time to do my work.</p>
 
-:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...</p>
+:avg_anim[BlackPoint2,1,0] :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...</p>
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The explosives and detonators are in good condition. Now all I need to do is get to safety and trigger them.</p>
 
@@ -299,13 +299,13 @@ extern.preloadResources("[\"/audio/se/Battlefield.m4a\", \"/audio/se/AVG_footste
 
 :sprites[NPC-Soldier/0/] :remote[] :narrator[Military Trooper] :color[#fff] <p>Found the rat! Open fire!</p>
 
-:se[] /audio/se/RunStep.m4a
+:avg_anim[RunFast,1,0] :cg_effect[sfx_drop:Gunfight] :se[] /audio/se/RunStep.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Bullets fall like rain, hot on the heels of my feet.</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>I throw the rifle aside without a second thought and run past the junction up ahead at top speed.</p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>I dodge the last few bullets and elude the enemies' pursuit by rolling into a narrow alley.</p>
+:cg_effect[box-gone-last] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>I dodge the last few bullets and elude the enemies' pursuit by rolling into a narrow alley.</p>
 
 :se[] /audio/se/AVG_rifle_finalshot_h.m4a
 
@@ -313,17 +313,17 @@ extern.preloadResources("[\"/audio/se/Battlefield.m4a\", \"/audio/se/AVG_footste
 
 :se[] /audio/se/MachineGunBurst.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The soldiers shoot into the alley where I'm hiding in pairs, one kneeling, one standing.</p>
+:cg_effect[visual:white-in:0:1:1] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The soldiers shoot into the alley where I'm hiding in pairs, one kneeling, one standing.</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>I hear another team approach the alley, but the fire on my side is too heavy and I can't poke my head out.</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>There is a clatter, followed by the sound of something rolling into the alley.</p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...It's a grenade.</p>
+:cg_effect[box-gone-last] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...It's a grenade.</p>
 
 :se[] /audio/se/Explode.m4a
 
-:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Urk!</p>
+:cg_effect[visual:white-out:0:1:1] :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Urk!</p>
 
 :se[] /audio/se/AVG_bigglassbreak.m4a
 
@@ -393,6 +393,6 @@ extern.preloadResources("[\"/audio/se/Battlefield.m4a\", \"/audio/se/AVG_footste
 
 :sprites[UMP45Mod/0/|HK416Mod/0/] :remote[UMP45Mod/0|HK416Mod/0] :narrator[Commander] :color[#fff] <p>We need to get to high ground. The sea valves are about to blow.</p>
 
-:classes[blank] :sprites[UMP45Mod/0/|HK416Mod/0/] :remote[UMP45Mod/0|HK416Mod/0] :narrator[UMP45] :color[#fff] <p><span style="color: #00CCFF">Then we'd better hurry. Escaping from such an exposed position won't be easy.</span></p>
+:avg_anim[BlackMask1,1,0] :classes[blank] :sprites[UMP45Mod/0/|HK416Mod/0/] :remote[UMP45Mod/0|HK416Mod/0] :narrator[UMP45] :color[#fff] <p><span style="color: #00CCFF">Then we'd better hurry. Escaping from such an exposed position won't be easy.</span></p>
 
-:classes[blank] :sprites[UMP45Mod/0/|HK416Mod/0/] :remote[UMP45Mod/0|HK416Mod/0] :narrator[UMP45] :color[#fff] <p><span style="color: #00CCFF">(Sighs) ...As much as I don't want to, we'll need to ask them for help.</span></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[UMP45Mod/0/|HK416Mod/0/] :remote[UMP45Mod/0|HK416Mod/0] :narrator[UMP45] :color[#fff] <p><span style="color: #00CCFF">(Sighs) ...As much as I don't want to, we'll need to ask them for help.</span></p>

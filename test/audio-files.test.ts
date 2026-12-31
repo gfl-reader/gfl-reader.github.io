@@ -7,7 +7,7 @@ import {
   readingEntryIsSideBranch, readingEntryKicker, readingEntryLabel, readingEntryTitle,
   readingEntryIsAudioFiles,
 } from '../src/story/display';
-import { resolveReadingOrder } from '../src/story/readingOrder';
+import { mandatoryReadingKeys, readingEntryIsOptional, resolveReadingOrder } from '../src/story/readingOrder';
 
 const rawChapters = JSON.parse(
   fs.readFileSync('src/assets/chapters.json', 'utf8'),
@@ -74,13 +74,16 @@ describe('Deep Dive Audio Files chapter', () => {
     });
   });
 
-  test('is an optional blue reading-order side chapter right after Deep Dive', () => {
+  test('is a mandatory blue reading-order side chapter right after Deep Dive', () => {
     const resolved = resolveReadingOrder(rawChapters);
     const deepDive = resolved.find((entry) => entry.title === 'Deep Dive');
     const audio = resolved.find((entry) => entry.chapters[0]?.name === 'EP. 8.5 Audio Files');
     if (!deepDive) throw new Error('missing Deep Dive reading entry');
     if (!audio) throw new Error('missing Audio Files reading entry');
     assert.ok(audio.index > deepDive.index);
+    assert.equal(audio.optional, undefined);
+    assert.equal(readingEntryIsOptional(audio), false);
+    assert.ok(mandatoryReadingKeys(resolved).includes('-85-audio-001.txt'));
     assert.equal(readingEntryIsSideBranch(audio), true);
     assert.equal(readingEntryIsAudioFiles(audio), true);
     assert.equal(audio.nightStage, true);

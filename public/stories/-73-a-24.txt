@@ -3,17 +3,17 @@ extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": 
 extern.preloadResources("[\"/images/background/black.png\", \"/audio/bgm/BGM_Empty.m4a\", \"/images/background/树林.png\", \"/audio/se/AVG_AMB_Wind.m4a\", \"/audio/bgm/GF_EV9_Intermission.m4a\", \"/audio/se/AVG_XXS_kick.m4a\", \"/audio/se/Stop_AVG_loop.m4a\", \"/images/background/2022winter_bedroom.png\", \"/audio/se/ClothingUp.m4a\", \"/audio/se/AVG_Creep.m4a\", \"/audio/se/AVG_tele_connect.m4a\", \"/audio/se/AVG_The_Division_Baggage_bomb_Activation.m4a\", \"/audio/se/AVG_20Winter_Door_Car_Open.m4a\", \"/audio/bgm/BGM_TheUniverse-TheWheelofFortune.m4a\", \"/audio/se/Rope.m4a\", \"/audio/se/AVG_20Winter_Door_Close.m4a\", \"/audio/se/AVG_20Winter_Door_Open.m4a\", \"/audio/bgm/GF_2022_Summer_Battle_3.m4a\", \"/audio/se/RunStep.m4a\", \"/audio/se/AVG_Wheelchair.m4a\", \"/audio/se/AVG_Fire_Bonfire.m4a\", \"/audio/se/AVG_gun_silencer.m4a\", \"/audio/se/AVG_Door_Hit.m4a\", \"/audio/se/AVG_Cloak_Whoosh.m4a\", \"/images/background/bg-interrogationroom.png\", \"/audio/bgm/BGM_carmona.m4a\", \"/audio/se/AVG_engine_speedup.m4a\", \"/audio/se/AVG_HeavyVehicle_Stop.m4a\", \"/audio/se/AVG_Moto_Start.m4a\", \"/audio/se/AVG_Moto_Run.m4a\", \"/images/background/主界面背景.png\", \"/audio/se/AVG_Team_Running.m4a\", \"/audio/se/AVG_20Winter_Burnfire_Loop.m4a\", \"/audio/bgm/BGM_arenabreakout_battle2.m4a\", \"/audio/se/AVG_weapon_reload.m4a\", \"/audio/se/Gunfight.m4a\"]")
 ```
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask1,10,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/树林.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/树林.png
 
-:se[] /audio/se/AVG_AMB_Wind.m4a
+:cg_effect[sfx_drop:AVG_Creep] :se[] /audio/se/AVG_AMB_Wind.m4a
 
-:classes[!blank fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.5] :classes[!blank fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :audio[] /audio/bgm/GF_EV9_Intermission.m4a
 
@@ -21,13 +21,13 @@ extern.preloadResources("[\"/images/background/black.png\", \"/audio/bgm/BGM_Emp
 
 :sprites[NPC-MDR_AB/0/] :remote[] :narrator[Kuro] :color[#fff] <p>Never thought Hecate would show such mercy. Looks like the intel I had on her was wrong.</p>
 
-:sprites[NPC-P90_AB/0/position] :remote[] :narrator[Mityl] :color[#fff] <p>Mercy? Hecate? Did I hear that right?</p>
+:sprites[NPC-P90_AB/0/position=0:-50] :remote[] :narrator[Mityl] :color[#fff] <p>Mercy? Hecate? Did I hear that right?</p>
 
 :sprites[NPC-MDR_AB/0/] :remote[] :narrator[Kuro] :color[#fff] <p>Four years ago, if she hadn't shown mercy and instead killed that glory-hungry traitor, she could've claimed all the credit and gotten the reward.</p>
 
 :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>She got to where she is not because she's ruthless, but because she has more principles than most.</p>
 
-:se[] /audio/se/AVG_XXS_kick.m4a
+:new_shake[Shake] :se[] /audio/se/AVG_XXS_kick.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Kuro unties the ropes from the box, casually lifting one of the handles. She tries to hoist it up, but her strained arm gives out from earlier exertion, and the box thuds back to the ground.</p>
 
@@ -43,19 +43,19 @@ extern.preloadResources("[\"/images/background/black.png\", \"/audio/bgm/BGM_Emp
 
 :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Let's go find a ride. We're almost at the hotel.</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :se[] /audio/se/Stop_AVG_loop.m4a
 
-:classes[!blank fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.5] :classes[!blank fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2022winter_bedroom.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2022winter_bedroom.png
 
-:classes[!blank fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.5] :classes[!blank fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>At dusk, less than two hours from the scheduled time.</p>
 
@@ -101,7 +101,7 @@ extern.preloadResources("[\"/images/background/black.png\", \"/audio/bgm/BGM_Emp
 
 :se[] /audio/se/AVG_The_Division_Baggage_bomb_Activation.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.5] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :se[] /audio/se/AVG_20Winter_Door_Car_Open.m4a
 
@@ -109,7 +109,7 @@ extern.preloadResources("[\"/images/background/black.png\", \"/audio/bgm/BGM_Emp
 
 :se[] /audio/se/ClothingUp.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Commander can't see inside from their angle. The man reaches in, carefully inspecting something.</p>
+:cg_delay[0.5] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Commander can't see inside from their angle. The man reaches in, carefully inspecting something.</p>
 
 :sprites[/0/] :remote[] :narrator[Man] :color[#fff] <p>She's alive.</p>
 
@@ -133,7 +133,7 @@ extern.preloadResources("[\"/images/background/black.png\", \"/audio/bgm/BGM_Emp
 
 :audio[] /audio/bgm/BGM_TheUniverse-TheWheelofFortune.m4a
 
-:sprites[NPC-P90_AB/0/position,shake] :remote[] :narrator[Mityl] :color[#fff] <p>It's a person... There's a person in that box!</p>
+:sprites[NPC-P90_AB/0/position=0:-50,shake] :remote[] :narrator[Mityl] :color[#fff] <p>It's a person... There's a person in that box!</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Mityl's gasp escapes her mouth before she can clap a hand over her mouth. Her eyes widen in shock. Kuro grabs her arm.</p>
 
@@ -157,9 +157,9 @@ extern.preloadResources("[\"/images/background/black.png\", \"/audio/bgm/BGM_Emp
 
 :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Right. Got it.</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:se[] /audio/se/AVG_20Winter_Door_Close.m4a
+:avg_anim[BlackPoint2,1,0] :se[] /audio/se/AVG_20Winter_Door_Close.m4a
 
 :classes[!blank fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The two men exit, shutting the door behind them.</p>
 
@@ -181,19 +181,19 @@ extern.preloadResources("[\"/images/background/black.png\", \"/audio/bgm/BGM_Emp
 
 :sprites[/0/] :remote[] :narrator[Waiter] :color[#fff] <p>Allow me to escort you to your room.</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :classes[!blank fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2022winter_bedroom.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/2022winter_bedroom.png
 
 :se[] /audio/se/AVG_20Winter_Door_Open.m4a
 
-:classes[!blank fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.5] :classes[!blank fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Room 307, Northridge Hotel.</p>
 
@@ -205,33 +205,33 @@ extern.preloadResources("[\"/images/background/black.png\", \"/audio/bgm/BGM_Emp
 
 :sprites[NPC-MDR_AB/0/] :remote[] :narrator[Kuro] :color[#fff] <p>That's why there were air holes, and why they insisted it be delivered within 24 hours.</p>
 
-:sprites[NPC-P90_AB/0/position] :remote[] :narrator[Mityl] :color[#fff] <p>Imagine if we'd dropped it off the cliff...</p>
+:sprites[NPC-P90_AB/0/position=0:-50] :remote[] :narrator[Mityl] :color[#fff] <p>Imagine if we'd dropped it off the cliff...</p>
 
-:sprites[NPC-P90_AB/0/position,同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>Good thing we didn't. She's alive.</p>
+:sprites[NPC-P90_AB/0/position=0:-50,同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>Good thing we didn't. She's alive.</p>
 
-:sprites[NPC-P90_AB/0/position] :remote[] :narrator[Mityl] :color[#fff] <p>What about Beluga? Does she also know that it was a girl inside the box?</p>
+:sprites[NPC-P90_AB/0/position=0:-50] :remote[] :narrator[Mityl] :color[#fff] <p>What about Beluga? Does she also know that it was a girl inside the box?</p>
 
-:sprites[NPC-P90_AB/0/position] :remote[] :narrator[Mityl] :color[#fff] <p>Definitely. Hecate too.</p>
+:sprites[NPC-P90_AB/0/position=0:-50] :remote[] :narrator[Mityl] :color[#fff] <p>Definitely. Hecate too.</p>
 
-:sprites[NPC-P90_AB/0/position] :remote[] :narrator[Mityl] :color[#fff] <p>Beluga clearly knows the girl, and yet she still had us bring her here. Why?</p>
+:sprites[NPC-P90_AB/0/position=0:-50] :remote[] :narrator[Mityl] :color[#fff] <p>Beluga clearly knows the girl, and yet she still had us bring her here. Why?</p>
 
-:sprites[NPC-P90_AB/0/position,同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>The box had cutting-edge biometric locks and could only be opened with two people. Forcing it open could've harmed the girl inside.</p>
+:sprites[NPC-P90_AB/0/position=0:-50,同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>The box had cutting-edge biometric locks and could only be opened with two people. Forcing it open could've harmed the girl inside.</p>
 
 :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>If we didn't bring her to Northridge, she'd have died inside. This was Beluga's only option.</p>
 
 :sprites[NPC-MDR_AB/0/] :remote[] :narrator[Kuro] :color[#fff] <p>Who is this girl, anyway? To have both Doss and Hecate fighting over her—it's totally unheard of.</p>
 
-:sprites[NPC-P90_AB/0/position] :remote[] :narrator[Mityl] :color[#fff] <p>Whoever she is... To drug someone and lock them in a box... they're no good people.</p>
+:sprites[NPC-P90_AB/0/position=0:-50] :remote[] :narrator[Mityl] :color[#fff] <p>Whoever she is... To drug someone and lock them in a box... they're no good people.</p>
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:sprites[NPC-P90_AB/0/position] :remote[] :narrator[Mityl] :color[#fff] <p>Should we... should we...?</p>
+:sprites[NPC-P90_AB/0/position=0:-50] :remote[] :narrator[Mityl] :color[#fff] <p>Should we... should we...?</p>
 
 :se[] /audio/se/ClothingUp.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Mityl trails off. The three exchange glances. No one needs to say it aloud.</p>
 
-:sprites[NPC-P90_AB/0/position] :remote[] :narrator[Mityl] :color[#fff] <p>Just like when we let John go on the boat.</p>
+:sprites[NPC-P90_AB/0/position=0:-50] :remote[] :narrator[Mityl] :color[#fff] <p>Just like when we let John go on the boat.</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>They nod to each other, sharing a knowing smile.</p>
 
@@ -249,15 +249,15 @@ extern.preloadResources("[\"/images/background/black.png\", \"/audio/bgm/BGM_Emp
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Commander bolts to the door and tries to open it, only to find it locked from the outside.</p>
 
-:se[] /audio/se/AVG_Wheelchair.m4a
+:new_shake[Shake] :se[] /audio/se/AVG_Wheelchair.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>They yank on the white-painted wooden door. The wood strains under the force.</p>
 
-:sprites[NPC-P90_AB/0/position] :remote[] :narrator[Mityl] :color[#fff] <p>They're tying up loose ends!</p>
+:sprites[NPC-P90_AB/0/position=0:-50] :remote[] :narrator[Mityl] :color[#fff] <p>They're tying up loose ends!</p>
 
-:sprites[NPC-P90_AB/0/position] :remote[] :narrator[Mityl] :color[#fff] <p>That's why they opened the box in front of us and didn't bother to hide their secrets.</p>
+:sprites[NPC-P90_AB/0/position=0:-50] :remote[] :narrator[Mityl] :color[#fff] <p>That's why they opened the box in front of us and didn't bother to hide their secrets.</p>
 
-:se[] /audio/se/AVG_Fire_Bonfire.m4a
+:cg_effect[common_fx:CJ_fire:1] :se[] /audio/se/AVG_Fire_Bonfire.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>From the gap beneath the door, flames and smoke begin to seep in.</p>
 
@@ -271,7 +271,7 @@ extern.preloadResources("[\"/images/background/black.png\", \"/audio/bgm/BGM_Emp
 
 :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Hang on!</p>
 
-:se[] /audio/se/AVG_Door_Hit.m4a
+:new_shake[Shake] :se[] /audio/se/AVG_Door_Hit.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Commander hears a shot fired from a suppressed pistol—then the door is kicked open from the outside.</p>
 
@@ -283,19 +283,19 @@ extern.preloadResources("[\"/images/background/black.png\", \"/audio/bgm/BGM_Emp
 
 :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>It's you?</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :se[] /audio/se/Stop_AVG_loop.m4a
 
 :classes[!blank fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/bg-interrogationroom.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/bg-interrogationroom.png
 
-:classes[!blank fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.5] :classes[!blank fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The next day, in a hidden room one kilometer northwest of the Northridge Hotel, a phone call takes place.</p>
 
@@ -305,23 +305,23 @@ extern.preloadResources("[\"/images/background/black.png\", \"/audio/bgm/BGM_Emp
 
 :sprites[/0/] :remote[] :narrator[Female Voice] :color[#fff] <p><span style="color: #00CCFF">All we know is that it was a woman missing an eye.</span></p>
 
-:sprites[/0/] :remote[] :narrator[Female Voice] :color[#fff] <p><span style="color: #00CCFF">Mhm. Those three special operatives have already been dealt with, but I suspect someone else showed up at the Northridge Hotel last night.</span></p>
+:cg_delay[0.5] :sprites[/0/] :remote[] :narrator[Female Voice] :color[#fff] <p><span style="color: #00CCFF">Mhm. Those three special operatives have already been dealt with, but I suspect someone else showed up at the Northridge Hotel last night.</span></p>
 
 :sprites[/0/] :remote[] :narrator[Female Voice] :color[#fff] <p><span style="color: #00CCFF">Don't worry. I'll get to the bottom of this.</span></p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :classes[!blank fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/树林.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/树林.png
 
 :audio[] /audio/bgm/BGM_carmona.m4a
 
-:classes[!blank fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.5] :classes[!blank fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>In the woods, fifty kilometers from the Northridge Hotel.</p>
 
@@ -331,11 +331,11 @@ extern.preloadResources("[\"/images/background/black.png\", \"/audio/bgm/BGM_Emp
 
 :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>We're far enough. We should be safe now.</p>
 
-:se[] /audio/se/AVG_HeavyVehicle_Stop.m4a
+:avg_anim[BlackPoint1,1,0] :se[] /audio/se/AVG_HeavyVehicle_Stop.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:classes[!blank fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.7] :avg_anim[BlackPoint2,1,0] :classes[!blank fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The jeep halts. One, two, three... seven people hop off.</p>
 
@@ -353,7 +353,7 @@ extern.preloadResources("[\"/images/background/black.png\", \"/audio/bgm/BGM_Emp
 
 :sprites[RPK16/4/] :remote[] :narrator[Renate] :color[#fff] <p>She's like a blade of grass growing from the driest stones in Kamona. She won't die without meaning.</p>
 
-:sprites[NPC-P90_AB/0/position] :remote[] :narrator[Mityl] :color[#fff] <p>I hope she's okay... Thank you. You saved our lives!</p>
+:sprites[NPC-P90_AB/0/position=0:-50] :remote[] :narrator[Mityl] :color[#fff] <p>I hope she's okay... Thank you. You saved our lives!</p>
 
 :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Yeah, thanks. This was the second time you've charged into a burning building. What were you even doing in Northridge?</p>
 
@@ -371,7 +371,7 @@ extern.preloadResources("[\"/images/background/black.png\", \"/audio/bgm/BGM_Emp
 
 :se[] /audio/se/ClothingUp.m4a
 
-:sprites[NPC-P90_AB/0/position] :remote[] :narrator[Mityl] :color[#fff] <p>Beluga!</p>
+:sprites[NPC-P90_AB/0/position=0:-50] :remote[] :narrator[Mityl] :color[#fff] <p>Beluga!</p>
 
 :sprites[AK12/0/] :remote[] :narrator[Lucia] :color[#fff] <p>You know her?</p>
 
@@ -419,7 +419,7 @@ extern.preloadResources("[\"/images/background/black.png\", \"/audio/bgm/BGM_Emp
 
 :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Trust me. It won't be.</p>
 
-:sprites[NPC-P90_AB/0/position] :remote[] :narrator[Mityl] :color[#fff] <p>Bye! Stay safe!</p>
+:sprites[NPC-P90_AB/0/position=0:-50] :remote[] :narrator[Mityl] :color[#fff] <p>Bye! Stay safe!</p>
 
 :sprites[NPC-MDR_AB/0/] :remote[] :narrator[Kuro] :color[#fff] <p>Bye!</p>
 
@@ -427,17 +427,17 @@ extern.preloadResources("[\"/images/background/black.png\", \"/audio/bgm/BGM_Emp
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The jeep carries off the four girls and the unconscious Angelia. The forest is quiet again, with only the Commander, Kuro, and Mityl left behind.</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/树林.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/树林.png
 
-:classes[!blank fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.5] :classes[!blank fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The morning sun rises slowly, dissolving the night fog clinging to the woods.</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>After two days and nights of chaos and peril, this hastily assembled team finally finds a moment of peace.</p>
 
-:sprites[NPC-P90_AB/0/position] :remote[] :narrator[Mityl] :color[#fff] <p>Crap! What about the girl in the box?</p>
+:sprites[NPC-P90_AB/0/position=0:-50] :remote[] :narrator[Mityl] :color[#fff] <p>Crap! What about the girl in the box?</p>
 
 :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Don't worry. Beluga would never leave her behind...</p>
 
@@ -455,23 +455,23 @@ extern.preloadResources("[\"/images/background/black.png\", \"/audio/bgm/BGM_Emp
 
 :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Shall we... go on together?</p>
 
-:audio[] /audio/bgm/BGM_Empty.m4a
+:avg_anim[BlackPoint1,1,0] :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :classes[!blank fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[night] /images/background/主界面背景.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[night] /images/background/主界面背景.png
 
-:classes[!blank night fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.5] :classes[!blank night fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Late night, at an unspecified forest camp somewhere in the Dark Zone in Kamona.</p>
 
-:sprites[NPC-P90_AB/0/position] :remote[] :narrator[Mityl] :color[#fff] <p><span style="font-size: 0.5em">Follow me.</span></p>
+:sprites[NPC-P90_AB/0/position=0:-50] :remote[] :narrator[Mityl] :color[#fff] <p><span style="font-size: 0.5em">Follow me.</span></p>
 
 :se[] /audio/se/AVG_Team_Running.m4a
 
@@ -481,13 +481,13 @@ extern.preloadResources("[\"/images/background/black.png\", \"/audio/bgm/BGM_Emp
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>A familiar "bird call" echoes from the trees ahead—it is Kuro, signaling her position and urging them on.</p>
 
-:sprites[NPC-P90_AB/0/position] :remote[] :narrator[Mityl] :color[#fff] <p><span style="font-size: 0.5em">This way.</span></p>
+:sprites[NPC-P90_AB/0/position=0:-50] :remote[] :narrator[Mityl] :color[#fff] <p><span style="font-size: 0.5em">This way.</span></p>
 
 :se[] /audio/se/AVG_20Winter_Burnfire_Loop.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The kidnapped civilians are led to safety. At the same time, plumes of flame rise from several tents in the center of the camp. The Commander loops in from a side path and joins them.</p>
 
-:sprites[NPC-P90_AB/0/position] :remote[] :narrator[Mityl] :color[#fff] <p>Timing's perfect.</p>
+:sprites[NPC-P90_AB/0/position=0:-50] :remote[] :narrator[Mityl] :color[#fff] <p>Timing's perfect.</p>
 
 :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>You ready?</p>
 
@@ -499,10 +499,10 @@ extern.preloadResources("[\"/images/background/black.png\", \"/audio/bgm/BGM_Emp
 
 :sprites[NPC-MDR_AB/0/] :remote[] :narrator[Kuro] :color[#fff] <p>Then it's showtime!</p>
 
-:se[] /audio/se/Gunfight.m4a
+:new_shake[Shake] :se[] /audio/se/Gunfight.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Three figures dive into the Kamona jungle under the cover of night, cutting through the long-standing rot of the Dark Zone with fire and gunfire in their wake.</p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Faint, perhaps—but light all the same. Light that refuses to be extinguished by the dark.</p>
+:cg_delay[0.5] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Faint, perhaps—but light all the same. Light that refuses to be extinguished by the dark.</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

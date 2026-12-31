@@ -3,13 +3,13 @@ extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": 
 extern.preloadResources("[\"/images/background/black.png\", \"/audio/bgm/BGM_Empty.m4a\", \"/audio/se/AirRaidWarning.m4a\", \"/audio/se/AVG_Strike_Single_Loop.m4a\", \"/audio/se/Stop_AVG_loop.m4a\", \"/images/background/2022winter_blackcity.png\", \"/audio/bgm/BGM_ev2412_2064.m4a\", \"/audio/se/AVG_Team_Running.m4a\", \"/audio/se/AVG_tele_disconnect.m4a\", \"/audio/se/AVG_Cannon_Aim.m4a\", \"/audio/se/AVG_Button_Click.m4a\", \"/audio/se/AVG_Cannon_Fire.m4a\", \"/images/background/202412_aerialview_b.png\", \"/audio/se/AVG_Jet_Passby.m4a\", \"/audio/se/ClothingUp.m4a\", \"/audio/se/AVG_2022Saros_button.m4a\", \"/audio/se/AVG_2022Saros_Gunpast.m4a\", \"/audio/se/AVG_Jet_Flyby.m4a\", \"/audio/se/AVG_NightVision_Start.m4a\", \"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/se/AVG_Strike_Start.m4a\", \"/images/background/202412_highway_b.png\", \"/audio/se/AVG_Car_Horn.m4a\", \"/audio/se/AVG_20Winter_Horn_Car.m4a\", \"/audio/se/AVG_whitenoise.m4a\", \"/audio/bgm/GF_EV5_BattleL1.m4a\", \"/audio/se/AVG_Bomber_Flying.m4a\", \"/audio/se/AVG_Bomber_Flyby.m4a\", \"/audio/se/AVG_Strike_Single.m4a\", \"/audio/se/AVG_20Winter_Door_Car_Open.m4a\", \"/audio/se/AVG_Crowd_Run.m4a\", \"/audio/se/Explode.m4a\", \"/audio/se/AVG_20Winter_People_Panic.m4a\", \"/images/background/fullwhite.png\", \"/audio/se/AVG_Explo_Close.m4a\", \"/images/background/202412_highway_a.png\", \"/audio/se/AVG_Creep.m4a\", \"/audio/se/AVG_21Winter_Fire_Truck.m4a\", \"/audio/se/RunStep.m4a\", \"/images/background/202404_elmo_frankfurt.png\", \"/audio/bgm/GF_22W_BGM_2.m4a\", \"/audio/se/AVG_tele_connect.m4a\", \"/audio/se/AVG_door_elecport.m4a\", \"/images/background/2021white_griffinspawar.png\", \"/audio/bgm/BGM_ev2412_tranquility.m4a\", \"/audio/se/Rope.m4a\", \"/audio/se/AVG_21Winter_Subway.m4a\", \"/images/background/2022summer_secondclass.png\", \"/audio/bgm/BGM_23S_Winter_Night.m4a\", \"/audio/se/AVG_XXS_kick.m4a\", \"/audio/se/AVG_Station_Bell.m4a\", \"/images/background/2022summer_joint.png\", \"/audio/se/AVG_va_addingredient.m4a\", \"/audio/se/AVG_Carriage_Loop.m4a\"]")
 ```
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask1,10,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :se[] /audio/se/AirRaidWarning.m4a
 
@@ -19,11 +19,11 @@ extern.preloadResources("[\"/images/background/black.png\", \"/audio/bgm/BGM_Emp
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>They are met with the roar of fighter jets and frequent booms of explosions coming from within the city.</p>
 
-:se[] /audio/se/Stop_AVG_loop.m4a
+:avg_anim[BlackPoint1,1,0] :se[] /audio/se/Stop_AVG_loop.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2022winter_blackcity.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/2022winter_blackcity.png
 
 :audio[] /audio/bgm/BGM_ev2412_2064.m4a
 
@@ -47,7 +47,7 @@ extern.preloadResources("[\"/images/background/black.png\", \"/audio/bgm/BGM_Emp
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The squad leader orders his subordinates to shut off their comms—the screeching static is only adding to the tension.</p>
 
-:se[] /audio/se/AVG_Cannon_Aim.m4a
+:ctrl_shake[2,6,0,4] :se[] /audio/se/AVG_Cannon_Aim.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Nearby, along the ruined highway, various anti-aircraft guns and vehicles rotate their turrets, firing 30mm rounds into the pitch-black sky. </p>
 
@@ -59,19 +59,19 @@ extern.preloadResources("[\"/images/background/black.png\", \"/audio/bgm/BGM_Emp
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>One of the squad members aims at a large shadow flying overhead. As the targeting system emits a steady beep, he pulls the trigger.</p>
 
-:se[] /audio/se/AVG_Cannon_Fire.m4a
+:new_shake[Shake] :se[] /audio/se/AVG_Cannon_Fire.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Whoosh!</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The missile launches from its tube, drawing a white arc across the city sky.</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/202412_aerialview_b.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/202412_aerialview_b.png
 
 :se[] /audio/se/AVG_Jet_Passby.m4a
 
-:classes[!blank fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.5] :classes[!blank fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[Weapon Systems Officer] :color[#fff] <p>Missile! Six o'clock low!</p>
 
@@ -81,21 +81,21 @@ extern.preloadResources("[\"/images/background/black.png\", \"/audio/bgm/BGM_Emp
 
 :se[] /audio/se/AVG_2022Saros_button.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.1] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :se[] /audio/se/AVG_2022Saros_button.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.1] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :se[] /audio/se/AVG_2022Saros_button.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Warned by his comrade sitting behind him, the pilot quickly activates the electronic countermeasures, turns the aircraft, and releases a set of flares.</p>
 
-:se[] /audio/se/AVG_2022Saros_Gunpast.m4a
+:ctrl_shake[2,5,0,3] :avg_anim[BlackPoint1,1,0] :se[] /audio/se/AVG_2022Saros_Gunpast.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:se[] /audio/se/AVG_Jet_Flyby.m4a
+:avg_anim[BlackPoint2,1,0] :se[] /audio/se/AVG_Jet_Flyby.m4a
 
 :classes[!blank fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>A second later, the missile whisks past, barely missing their wing and trailing a streak of white smoke.</p>
 
@@ -105,11 +105,11 @@ extern.preloadResources("[\"/images/background/black.png\", \"/audio/bgm/BGM_Emp
 
 :sprites[/0/] :remote[] :narrator[Weapon Systems Officer] :color[#fff] <p>Good news! We've got data on the enemy's EW unit!</p>
 
-:se[] /audio/se/AVG_NightVision_Start.m4a
+:avg_anim[BlackPoint1,1,0] :se[] /audio/se/AVG_NightVision_Start.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackPoint2,1,0] :cg_effect[common_fx:202412_UAV_a:1] :background[] :classes[!night] /images/background/black.png
 
 :classes[!blank fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
@@ -129,27 +129,27 @@ extern.preloadResources("[\"/images/background/black.png\", \"/audio/bgm/BGM_Emp
 
 :se[] /audio/se/AVG_Strike_Start.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Beneath the wing, a missile detaches from its pylon and streaks into the darkness ahead.</p>
+:cg_delay[0.5] :cg_effect[visual:white-out:0:1:1] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Beneath the wing, a missile detaches from its pylon and streaks into the darkness ahead.</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/black.png
+
+:cg_delay[0.7] :classes[!blank fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/202412_aerialview_b.png
 
 :classes[!blank fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.5] :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Within ten seconds, a fireball lights up the darkness. The blip vanishes from the radar screen...</p>
 
-:background[] :classes[!night] /images/background/202412_aerialview_b.png
+:avg_anim[BlackPoint1,1,0] :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[!blank fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Within ten seconds, a fireball lights up the darkness. The blip vanishes from the radar screen...</p>
-
-:audio[] /audio/bgm/BGM_Empty.m4a
-
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
-
-:background[] :classes[night] /images/background/202412_highway_b.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[night] /images/background/202412_highway_b.png
 
 :classes[!blank night fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...On the Autobahn.</p>
 
@@ -169,7 +169,7 @@ extern.preloadResources("[\"/images/background/black.png\", \"/audio/bgm/BGM_Emp
 
 :se[] /audio/se/AVG_20Winter_Horn_Car.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.2] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :se[] /audio/se/AVG_Car_Horn.m4a
 
@@ -183,7 +183,7 @@ extern.preloadResources("[\"/images/background/black.png\", \"/audio/bgm/BGM_Emp
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The radio is overrun with static. The shrill noise quickly drowns out all speech.</p>
 
-:audio[] /audio/bgm/GF_EV5_BattleL1.m4a
+:ctrl_shake[2,5,0,2] :audio[] /audio/bgm/GF_EV5_BattleL1.m4a
 
 :se[] /audio/se/AVG_Bomber_Flying.m4a
 
@@ -201,15 +201,15 @@ extern.preloadResources("[\"/images/background/black.png\", \"/audio/bgm/BGM_Emp
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Whuuuummmm— A fighter jet whizzes past overhead, the tremendous noise stabbing into every eardrum. It is flying so low that the motorist can clearly make out the slender white missiles under its wings.</p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>All of a sudden, the night sky above the city lights up in an instant, as if it's a lightning strike.</p>
+:cg_effect[visual:white-out:0:1:1] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>All of a sudden, the night sky above the city lights up in an instant, as if it's a lightning strike.</p>
 
-:se[] /audio/se/AVG_Strike_Single.m4a
+:ctrl_shake[2,3,0,5] :se[] /audio/se/AVG_Strike_Single.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>BOOM!!! Then comes a thunderous explosion, followed by a cacophony of crackles, like fireworks bursting in all directions.</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:classes[!blank fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>In the rearview mirror, Frankfurt's night sky is on fire. A massive mushroom-shaped plume rises into the air.</p>
+:avg_anim[BlackMask2,1,0] :classes[!blank fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>In the rearview mirror, Frankfurt's night sky is on fire. A massive mushroom-shaped plume rises into the air.</p>
 
 :classes[!fade-in] :sprites[NPC-People_Male/6/] :remote[] :narrator[Middle-Aged Motorist] :color[#fff] <p>Dear Lord... Holy Mother of God... Run!</p>
 
@@ -219,7 +219,7 @@ extern.preloadResources("[\"/images/background/black.png\", \"/audio/bgm/BGM_Emp
 
 :se[] /audio/se/AVG_20Winter_Horn_Car.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.2] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :se[] /audio/se/AVG_Car_Horn.m4a
 
@@ -229,7 +229,7 @@ extern.preloadResources("[\"/images/background/black.png\", \"/audio/bgm/BGM_Emp
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>But fear spreads like a plague. More people abandon their cars and flee toward the city's edge on foot.</p>
 
-:se[] /audio/se/Explode.m4a
+:new_shake[Shake] :se[] /audio/se/Explode.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Crash! A jet's right wing is hit, disintegrating into pieces. Like a bird with a broken wing, the aircraft spirals rapidly from hundreds of meters up—heading straight for the serpentine line of traffic below.</p>
 
@@ -249,9 +249,9 @@ extern.preloadResources("[\"/images/background/black.png\", \"/audio/bgm/BGM_Emp
 
 :classes[!night] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>A massive explosion engulfs the earth.</p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last;visual:white-in:0:1:1] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[night] /images/background/202412_highway_a.png
+:cg_effect[common_fx:202412_kx_yan:2;visual:white-out:0:1:1] :background[] :classes[night] /images/background/202412_highway_a.png
 
 :classes[night] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
@@ -277,19 +277,19 @@ extern.preloadResources("[\"/images/background/black.png\", \"/audio/bgm/BGM_Emp
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>He looks around in a daze. Stumbling against the traffic, he heads back toward the burning city.</p>
 
-:se[] /audio/se/AVG_20Winter_People_Panic.m4a
+:cg_effect[sfx_drop:AVG_Crowd_Run] :se[] /audio/se/AVG_20Winter_People_Panic.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>More people emerge from the wreckage, staggering to lift their loved ones, running blindly for their lives.</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :classes[!blank !night fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:se[] /audio/se/AVG_21Winter_Fire_Truck.m4a
+:avg_anim[BlackMask2,1,0] :se[] /audio/se/AVG_21Winter_Fire_Truck.m4a
 
 :classes[!blank fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>This disaster struck without warning. No one knows when—or if—it would end.</p>
 
@@ -321,17 +321,17 @@ extern.preloadResources("[\"/images/background/black.png\", \"/audio/bgm/BGM_Emp
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[!blank fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.7] :classes[!blank fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/202404_elmo_frankfurt.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/202404_elmo_frankfurt.png
 
 :classes[!blank fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...On board the Elmo.</p>
 
@@ -345,13 +345,13 @@ extern.preloadResources("[\"/images/background/black.png\", \"/audio/bgm/BGM_Emp
 
 :se[] /audio/se/AVG_tele_connect.m4a
 
-:sprites[AR18/2/position,通讯框] :remote[AR18/2] :narrator[AR-18] :color[#fff] <p><span style="color: #00CCFF">Frankfurt is still under EM interference. Our Aeneas Conference Room can only maintain communications among Griffin T-Dolls; we're unable to contact anyone else for now.</span></p>
+:sprites[AR18/2/position=0:100,通讯框] :remote[AR18/2] :narrator[AR-18] :color[#fff] <p><span style="color: #00CCFF">Frankfurt is still under EM interference. Our Aeneas Conference Room can only maintain communications among Griffin T-Dolls; we're unable to contact anyone else for now.</span></p>
 
-:sprites[AR18/2/position,同时置暗,通讯框] :remote[AR18/2] :narrator[Commander] :color[#fff] <p>Got it. Any other news?</p>
+:sprites[AR18/2/position=0:100,同时置暗,通讯框] :remote[AR18/2] :narrator[Commander] :color[#fff] <p>Got it. Any other news?</p>
 
-:sprites[AR18/2/position,通讯框] :remote[AR18/2] :narrator[AR-18] :color[#fff] <p><span style="color: #00CCFF">It's been confirmed that Frankfurt International Airport, the military airfield to the west, and the air-defense missile site in the Taunus have all been crippled by airstrikes. No Soviet ground forces detected yet.</span> </p>
+:sprites[AR18/2/position=0:100,通讯框] :remote[AR18/2] :narrator[AR-18] :color[#fff] <p><span style="color: #00CCFF">It's been confirmed that Frankfurt International Airport, the military airfield to the west, and the air-defense missile site in the Taunus have all been crippled by airstrikes. No Soviet ground forces detected yet.</span> </p>
 
-:sprites[AR18/2/position,通讯框] :remote[AR18/2] :narrator[AR-18] :color[#fff] <p><span style="color: #00CCFF">Also, Chairman Groß has made a public statement declaring that the German Democratic Republic is now in a state of war.</span></p>
+:sprites[AR18/2/position=0:100,通讯框] :remote[AR18/2] :narrator[AR-18] :color[#fff] <p><span style="color: #00CCFF">Also, Chairman Groß has made a public statement declaring that the German Democratic Republic is now in a state of war.</span></p>
 
 :se[] /audio/se/ClothingUp.m4a
 
@@ -361,23 +361,23 @@ extern.preloadResources("[\"/images/background/black.png\", \"/audio/bgm/BGM_Emp
 
 :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>And what about DEFY and 404? They're still hiding in the urban area...</p>
 
-:sprites[AR18/2/position,通讯框] :remote[AR18/2] :narrator[AR-18] :color[#fff] <p><span style="color: #00CCFF">The surrounding residents have taken shelter in defensive structures. DEFY and 404 are also out of harm's way in safe houses for now.</span> </p>
+:sprites[AR18/2/position=0:100,通讯框] :remote[AR18/2] :narrator[AR-18] :color[#fff] <p><span style="color: #00CCFF">The surrounding residents have taken shelter in defensive structures. DEFY and 404 are also out of harm's way in safe houses for now.</span> </p>
 
-:sprites[AR18/2/position,通讯框] :remote[AR18/2] :narrator[AR-18] :color[#fff] <p><span style="color: #00CCFF">However, Commander...</span></p>
+:sprites[AR18/2/position=0:100,通讯框] :remote[AR18/2] :narrator[AR-18] :color[#fff] <p><span style="color: #00CCFF">However, Commander...</span></p>
 
-:sprites[AR18/2/position,同时置暗] :remote[AR18/2] :narrator[Commander] :color[#fff] <p>What is it?</p>
+:sprites[AR18/2/position=0:100,同时置暗] :remote[AR18/2] :narrator[Commander] :color[#fff] <p>What is it?</p>
 
-:sprites[AR18/2/position,通讯框] :remote[AR18/2] :narrator[AR-18] :color[#fff] <p><span style="color: #00CCFF">It's extremely likely for a recon plane to mistake the Elmo for a threatening military target due to its considerable size. Staying aboard puts your own safety at risk.</span> </p>
+:sprites[AR18/2/position=0:100,通讯框] :remote[AR18/2] :narrator[AR-18] :color[#fff] <p><span style="color: #00CCFF">It's extremely likely for a recon plane to mistake the Elmo for a threatening military target due to its considerable size. Staying aboard puts your own safety at risk.</span> </p>
 
-:sprites[AR18/2/position,通讯框] :remote[AR18/2] :narrator[AR-18] :color[#fff] <p><span style="color: #00CCFF">I recommend you disembark and relocate to a safe defensive structure for now.</span></p>
+:sprites[AR18/2/position=0:100,通讯框] :remote[AR18/2] :narrator[AR-18] :color[#fff] <p><span style="color: #00CCFF">I recommend you disembark and relocate to a safe defensive structure for now.</span></p>
 
-:sprites[AR18/2/position,同时置暗] :remote[AR18/2] :narrator[Commander] :color[#fff] <p>I don't think so. Frankfurt has plenty of higher-value targets; they won't come for an insignificant outsider like me just yet. </p>
+:sprites[AR18/2/position=0:100,同时置暗] :remote[AR18/2] :narrator[Commander] :color[#fff] <p>I don't think so. Frankfurt has plenty of higher-value targets; they won't come for an insignificant outsider like me just yet. </p>
 
-:sprites[AR18/2/position,同时置暗] :remote[AR18/2] :narrator[Commander] :color[#fff] <p>Besides, Nemhran ventured out alone this time—it's a rare opportunity. I'm not letting her slip away right in front of me.</p>
+:sprites[AR18/2/position=0:100,同时置暗] :remote[AR18/2] :narrator[Commander] :color[#fff] <p>Besides, Nemhran ventured out alone this time—it's a rare opportunity. I'm not letting her slip away right in front of me.</p>
 
-:sprites[AR18/2/position,通讯框] :remote[AR18/2] :narrator[AR-18] :color[#fff] <p><span style="color: #00CCFF">...Understood.</span> </p>
+:sprites[AR18/2/position=0:100,通讯框] :remote[AR18/2] :narrator[AR-18] :color[#fff] <p><span style="color: #00CCFF">...Understood.</span> </p>
 
-:sprites[AR18/2/position,通讯框] :remote[AR18/2] :narrator[AR-18] :color[#fff] <p><span style="color: #00CCFF">I'll draft a few plans later. Please take your personal safety seriously.</span></p>
+:sprites[AR18/2/position=0:100,通讯框] :remote[AR18/2] :narrator[AR-18] :color[#fff] <p><span style="color: #00CCFF">I'll draft a few plans later. Please take your personal safety seriously.</span></p>
 
 :se[] /audio/se/AVG_tele_disconnect.m4a
 
@@ -439,17 +439,17 @@ extern.preloadResources("[\"/images/background/black.png\", \"/audio/bgm/BGM_Emp
 
 :sprites[RO635Mod/0/] :remote[] :narrator[RO635] :color[#fff] <p>Yes, Commander.</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :se[] /audio/se/AVG_door_elecport.m4a
 
 :classes[!blank fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2021white_griffinspawar.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2021white_griffinspawar.png
 
 :audio[] /audio/bgm/BGM_ev2412_tranquility.m4a
 
@@ -469,7 +469,7 @@ extern.preloadResources("[\"/images/background/black.png\", \"/audio/bgm/BGM_Emp
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The old man looks at them blankly, as if it takes him a long time to understand the words.</p>
 
-:sprites[/0/] :remote[] :narrator[Elderly Man] :color[#fff] <p>...It's mine. Fritz sent it to me.</p>
+:cg_delay[0.5] :sprites[/0/] :remote[] :narrator[Elderly Man] :color[#fff] <p>...It's mine. Fritz sent it to me.</p>
 
 :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Could you prove that?</p>
 
@@ -499,13 +499,13 @@ extern.preloadResources("[\"/images/background/black.png\", \"/audio/bgm/BGM_Emp
 
 :se[] /audio/se/ClothingUp.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Suddenly, large tears roll down his weathered cheeks.</p>
+:cg_delay[0.5] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Suddenly, large tears roll down his weathered cheeks.</p>
 
 :sprites[/0/] :remote[] :narrator[Elderly Man] :color[#fff] <p>He came back in such a small coffin... </p>
 
 :sprites[/0/] :remote[] :narrator[Elderly Man] :color[#fff] <p>He wasn't killed by the Neo-Soviets—he died at the hands of his own countrymen...</p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The old man drifts into his own world again.</p>
+:cg_delay[0.5] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The old man drifts into his own world again.</p>
 
 :sprites[/0/] :remote[] :narrator[Elderly Man] :color[#fff] <p>I still remember—he was born on Christmas Day, 2024. Such a tiny little thing... </p>
 
@@ -555,19 +555,19 @@ extern.preloadResources("[\"/images/background/black.png\", \"/audio/bgm/BGM_Emp
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Commander picks up M99's arm and leaves.</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :se[] /audio/se/AVG_door_elecport.m4a
 
 :classes[!blank fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/202404_elmo_frankfurt.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/202404_elmo_frankfurt.png
 
-:classes[!blank fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.5] :classes[!blank fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :se[] /audio/se/AVG_tele_connect.m4a
 
@@ -581,19 +581,19 @@ extern.preloadResources("[\"/images/background/black.png\", \"/audio/bgm/BGM_Emp
 
 :sprites[RO635Mod/0/通讯框] :remote[RO635Mod/0] :narrator[RO635] :color[#fff] <p><span style="color: #00CCFF">Understood, Commander. I'll take care of things.</span></p>
 
-:se[] /audio/se/AVG_tele_disconnect.m4a
+:avg_anim[BlackPoint1,1,0] :se[] /audio/se/AVG_tele_disconnect.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
 :classes[!blank fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/202404_elmo_frankfurt.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/202404_elmo_frankfurt.png
 
 :classes[!blank fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
@@ -607,17 +607,17 @@ extern.preloadResources("[\"/images/background/black.png\", \"/audio/bgm/BGM_Emp
 
 :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>The last time I heard this movie mentioned... was a long time ago...</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :se[] /audio/se/AVG_21Winter_Subway.m4a
 
 :classes[!blank fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2022summer_secondclass.png
+:avg_anim[BlackMask2,1,0] :cg_effect[frame-start] :background[] :classes[!night] /images/background/2022summer_secondclass.png
 
 :classes[!blank memories fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...</p>
 
@@ -631,7 +631,7 @@ extern.preloadResources("[\"/images/background/black.png\", \"/audio/bgm/BGM_Emp
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The woman was sharp and poised, dressed in a neat but slightly old military uniform.</p>
 
-:se[] /audio/se/AVG_XXS_kick.m4a
+:new_shake[Shake] :se[] /audio/se/AVG_XXS_kick.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Thud. The Commander places their luggage on the rack, then impatiently taps the man's shoulder, gesturing for him to move.</p>
 
@@ -663,7 +663,7 @@ extern.preloadResources("[\"/images/background/black.png\", \"/audio/bgm/BGM_Emp
 
 :sprites[/0/] :remote[] :narrator[Roman] :color[#fff] <p>You're absolutely right!</p>
 
-:se[] /audio/se/AVG_XXS_kick.m4a
+:ctrl_shake[2,1,0,3] :se[] /audio/se/AVG_XXS_kick.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Thunk. The Commander sets their travel mug down on the table heavily with a scowl.</p>
 
@@ -715,15 +715,15 @@ extern.preloadResources("[\"/images/background/black.png\", \"/audio/bgm/BGM_Emp
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The woman actually starts signing. The Commander abruptly stands up and heads off to the water dispenser with their travel mug.</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :classes[!blank fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2022summer_joint.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2022summer_joint.png
 
 :se[] /audio/se/AVG_va_addingredient.m4a
 
@@ -743,7 +743,7 @@ extern.preloadResources("[\"/images/background/black.png\", \"/audio/bgm/BGM_Emp
 
 :se[] /audio/se/Rope.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Commander twists the lid loose with ease.</p>
+:cg_delay[0.5] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Commander twists the lid loose with ease.</p>
 
 :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>You want to refill it with hot water, right?</p>
 
@@ -767,7 +767,7 @@ extern.preloadResources("[\"/images/background/black.png\", \"/audio/bgm/BGM_Emp
 
 :sprites[/0/] :remote[] :narrator[Elderly Woman] :color[#fff] <p>Robin has passed away. He died on the battlefield. </p>
 
-:sprites[/0/] :remote[] :narrator[Elderly Woman] :color[#fff] <p>In that battle three months ago...</p>
+:cg_delay[0.5] :sprites[/0/] :remote[] :narrator[Elderly Woman] :color[#fff] <p>In that battle three months ago...</p>
 
 :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>...I'm sorry.</p>
 
@@ -815,15 +815,15 @@ extern.preloadResources("[\"/images/background/black.png\", \"/audio/bgm/BGM_Emp
 
 :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Right. I wish you a safe journey.</p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Watching the old woman slowly return to her seat, the Commander picks up their own travel mug and goes back to theirs.</p>
+:cg_delay[0.5] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Watching the old woman slowly return to her seat, the Commander picks up their own travel mug and goes back to theirs.</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[frame-stop;box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :se[] /audio/se/AVG_21Winter_Subway.m4a
 
-:classes[!blank !memories fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.5] :classes[!blank !memories fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :se[] /audio/se/AVG_Carriage_Loop.m4a
 
@@ -835,6 +835,6 @@ extern.preloadResources("[\"/images/background/black.png\", \"/audio/bgm/BGM_Emp
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Back in the year 2050, the Neo-Soviet Union, though filled with war and pain, still had hope. </p>
 
-:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Hope, like the lilies by the roadside, burgeoned in spring.</p>
+:cg_delay[0.5] :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Hope, like the lilies by the roadside, burgeoned in spring.</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

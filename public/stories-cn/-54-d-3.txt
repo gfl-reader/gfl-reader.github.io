@@ -3,13 +3,13 @@ extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": 
 extern.preloadResources("[\"/audio/se/Stop_AVG_loop.m4a\", \"/audio/se/AVG_20Winter_Drink_Tea.m4a\", \"/images/background/bg-theatre.png\", \"/audio/bgm/GF_EV9_Story.m4a\", \"/audio/se/Rope.m4a\", \"/images/background/bg-bar.png\", \"/audio/se/AVG_applause_indoor.m4a\", \"/audio/se/AVG_Rocket_Gun_Truck.m4a\", \"/audio/se/ClothingUp.m4a\", \"/audio/se/AVG_20Winter_Door_Car_Open.m4a\", \"/images/background/2022winter_bedroom.png\", \"/images/background/black.png\", \"/images/background/bg_street.png\", \"/audio/bgm/GF_21winter_avg_nightbar.m4a\", \"/audio/se/AVG_BaseDoor_Open.m4a\", \"/audio/bgm/m_avg_labyrinth.m4a\", \"/audio/se/AVG_21Winter_Camera_Flash.m4a\", \"/images/background/2020summerorphanage.png\", \"/audio/bgm/GF_21summer_avg_Demon.m4a\", \"/audio/bgm/BGM_Empty.m4a\"]")
 ```
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask1,10,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/bg-theatre.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/bg-theatre.png
 
 :audio[] /audio/bgm/GF_21winter_avg_nightbar.m4a
 
@@ -71,17 +71,17 @@ extern.preloadResources("[\"/audio/se/Stop_AVG_loop.m4a\", \"/audio/se/AVG_20Win
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>同在发言席的格雷女士用余光深深地打量着鲁戈萨医生，露出了意味不明的笑容……</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……</p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2022winter_bedroom.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/2022winter_bedroom.png
 
 :audio[] /audio/bgm/GF_EV9_Story.m4a
 
@@ -139,7 +139,7 @@ extern.preloadResources("[\"/audio/se/Stop_AVG_loop.m4a\", \"/audio/se/AVG_20Win
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:sprites[NPC-Doctor/0/shake] :remote[] :narrator[鲁戈萨医生] :color[#fff] <p>卢……卡斯？</p>
+:sprites[NPC-Doctor/0/shake=0.1] :remote[] :narrator[鲁戈萨医生] :color[#fff] <p>卢……卡斯？</p>
 
 :audio[] /audio/bgm/m_avg_labyrinth.m4a
 
@@ -179,17 +179,17 @@ extern.preloadResources("[\"/audio/se/Stop_AVG_loop.m4a\", \"/audio/se/AVG_20Win
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>在一阵古怪的静默过后，面容慈祥的白发老者终于低头，用温暖的掌心握住了自己的手……</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……</p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/bg_street.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/bg_street.png
 
 :audio[] /audio/bgm/GF_EV9_Story.m4a
 
@@ -243,9 +243,9 @@ extern.preloadResources("[\"/audio/se/Stop_AVG_loop.m4a\", \"/audio/se/AVG_20Win
 
 `branch == 0 or branch == 2` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>在青年医生的凝视中，尤金•鲁戈萨带着卢卡斯朝背着父亲的难民坚定地走去……</p>
 
-`branch == 0 or branch == 2` :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] `branch == 0 or branch == 2` :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:se[] /audio/se/ClothingUp.m4a
+:avg_anim[BlackPoint2,1,0] :se[] /audio/se/ClothingUp.m4a
 
 `branch == 0 or branch == 2` :classes[fade-in !blank] :sprites[NPC-Doctor/0/] :remote[] :narrator[鲁戈萨医生] :color[#fff] <p>患者皮肤硅化程度？</p>
 
@@ -297,9 +297,9 @@ extern.preloadResources("[\"/audio/se/Stop_AVG_loop.m4a\", \"/audio/se/AVG_20Win
 
 `branch == 0 or branch == 1` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>鲁戈萨医生朝乞丐微微鞠躬，在后者绝望的呜咽与挽留中，背身朝长桌的方向走去……</p>
 
-`branch == 0 or branch == 1` :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] `branch == 0 or branch == 1` :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/bg_street.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/bg_street.png
 
 `branch == 0 or branch == 1` :classes[fade-in !blank] :sprites[NPC-Doctor/0/] :remote[] :narrator[鲁戈萨医生] :color[#fff] <p>……可能有炎症，需要抽血化验。</p>
 
@@ -331,17 +331,17 @@ extern.preloadResources("[\"/audio/se/Stop_AVG_loop.m4a\", \"/audio/se/AVG_20Win
 
 `branch == 0 or branch == 1` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>鲁戈萨医生茫然而失落地凝视着卢卡斯的身影，低头看了看自己苍老的双手，若有所思……</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……</p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2020summerorphanage.png
+:avg_anim[BlackMask2,1,0] :cg_effect[frame-start] :background[] :classes[!night] /images/background/2020summerorphanage.png
 
 :classes[fade-in memories !blank] :sprites[/0/] :remote[] :narrator[难民A] :color[#fff] <p>热度退了！我的妹妹有救了……鲁戈萨医生，谢谢您！！！</p>
 
@@ -353,21 +353,21 @@ extern.preloadResources("[\"/audio/se/Stop_AVG_loop.m4a\", \"/audio/se/AVG_20Win
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>虽然口中说着“不要激动”，但鲁戈萨医生依然被这位年轻人的欢乐所感染，嘴角抑制不住地扬起。</p>
 
-:se[] /audio/se/Rope.m4a
+:cg_effect[sfx_drop:ClothingUp] :se[] /audio/se/Rope.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>他敞开怀抱，结结实实地接受了少年的拥抱。</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>余光中，妻子与孩子倚在门边，笑得灿烂……</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :cg_effect[frame-stop] :background[] :classes[!night] /images/background/black.png
 
 :classes[fade-in !blank !memories] :sprites[/0/] :remote[] :narrator[？？？] :color[#fff] <p>先生，请醒一醒，列车快到了。</p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/bg-bar.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/bg-bar.png
 
 :se[] /audio/se/ClothingUp.m4a
 
@@ -383,4 +383,4 @@ extern.preloadResources("[\"/audio/se/Stop_AVG_loop.m4a\", \"/audio/se/AVG_20Win
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

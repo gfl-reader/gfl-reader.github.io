@@ -3,21 +3,21 @@ extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": 
 extern.preloadResources("[\"/audio/se/AVG_Punch_Hit.m4a\", \"/audio/se/AVG_whitenoise.m4a\", \"/audio/bgm/GF_20HW_Scene_BPM82_loop.m4a\", \"/images/background/bg-beachnight.png\", \"/audio/se/DealCards.m4a\", \"/audio/se/AVG_Cloak_Whoosh.m4a\", \"/images/background/black.png\", \"/images/background/bg-grass.png\", \"/audio/se/Rope.m4a\", \"/audio/se/AVG_AMB_waves_and_seagulls_oneshot.m4a\", \"/audio/bgm/BGM_22Swim_langrensha.m4a\", \"/audio/se/AVG_tele_connect.m4a\", \"/audio/bgm/BGM_Empty.m4a\", \"/audio/bgm/GF_Swim_Marnie.m4a\", \"/audio/se/AVG_File_Put.m4a\", \"/audio/se/AVG_tele_disconnect.m4a\", \"/audio/se/AVG_Crowd_Run.m4a\", \"/audio/se/AVG_Combat_Hits.m4a\", \"/audio/bgm/m_avg_tension.m4a\", \"/audio/se/Stop_AVG_loop.m4a\", \"/audio/se/ClothingUp.m4a\", \"/audio/se/RunStep.m4a\", \"/audio/se/AVG_Button_Click.m4a\", \"/audio/se/AVG_Zipper.m4a\"]")
 ```
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask1,10,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
-:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>On the beach, shrouded in the night, the voting session finally draws to a close.</p>
+:cg_effect[narrator-mode] :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>On the beach, shrouded in the night, the voting session finally draws to a close.</p>
 
-:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>With the help of the [Seals of the Wolfpack], Type 4 ascends to the MVP throne.</p>
+:cg_effect[narrator-mode] :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>With the help of the [Seals of the Wolfpack], Type 4 ascends to the MVP throne.</p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/bg-beachnight.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/bg-beachnight.png
 
 :audio[] /audio/bgm/BGM_22Swim_langrensha.m4a
 
@@ -121,11 +121,11 @@ extern.preloadResources("[\"/audio/se/AVG_Punch_Hit.m4a\", \"/audio/se/AVG_white
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>FN-57 rubs Type 4's little head, and she and DP-12 exchange a knowing smile...</p>
 
-:audio[] /audio/bgm/BGM_Empty.m4a
+:avg_anim[BlackMask1,1,0] :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[night] /images/background/bg-grass.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[night] /images/background/bg-grass.png
 
 :classes[fade-in night !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...At the awards podium.</p>
 
@@ -141,11 +141,11 @@ extern.preloadResources("[\"/audio/se/AVG_Punch_Hit.m4a\", \"/audio/se/AVG_white
 
 :se[] /audio/se/AVG_Punch_Hit.m4a
 
-:sprites[G41/2/position,shake] :remote[] :narrator[G41] :color[#fff] <p>Ah! Sorry!</p>
+:sprites[G41/2/position=0:60,shake] :remote[] :narrator[G41] :color[#fff] <p>Ah! Sorry!</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>A fuzzy little head bumps into FN-57 as its owner turns around.</p>
 
-:sprites[FN57/6/position] :remote[] :narrator[FN-57] :color[#fff] <p>Hm? What are you doing?</p>
+:sprites[FN57/6/position=0:60] :remote[] :narrator[FN-57] :color[#fff] <p>Hm? What are you doing?</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>FN-57 smiles and pats G41's head, showing an unusually good mood.</p>
 
@@ -207,7 +207,7 @@ extern.preloadResources("[\"/audio/se/AVG_Punch_Hit.m4a\", \"/audio/se/AVG_white
 
 :sprites[AA12/2/position] :remote[] :narrator[AA-12] :color[#fff] <p>Captain 57?</p>
 
-:sprites[FN57/6/position] :remote[] :narrator[FN-57] :color[#fff] <p>Good evening~</p>
+:sprites[FN57/6/position=0:60] :remote[] :narrator[FN-57] :color[#fff] <p>Good evening~</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>FN-57 elegantly drapes an arm around AA-12's shoulders, giving her a perfect, unobstructed view of the awards stage.</p>
 
@@ -223,9 +223,9 @@ extern.preloadResources("[\"/audio/se/AVG_Punch_Hit.m4a\", \"/audio/se/AVG_white
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>AA-12 looks at the inexplicably confident FN-57 in confusion, then turns her eyes back to the awards stage...</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...Several minutes later.</p>
+:avg_anim[BlackPoint2,1,0] :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...Several minutes later.</p>
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>On the awards stage, the searchlights set a fervent mood.</p>
 
@@ -369,7 +369,7 @@ extern.preloadResources("[\"/audio/se/AVG_Punch_Hit.m4a\", \"/audio/se/AVG_white
 
 :sprites[G36/8/] :remote[] :narrator[G36] :color[#fff] <p>G28。</p>
 
-:sprites[G28/4/position] :remote[] :narrator[G28] :color[#fff] <p>Got it!</p>
+:sprites[G28/4/position=0:130] :remote[] :narrator[G28] :color[#fff] <p>Got it!</p>
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
@@ -441,7 +441,7 @@ extern.preloadResources("[\"/audio/se/AVG_Punch_Hit.m4a\", \"/audio/se/AVG_white
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Ding!</p>
 
-:audio[] /audio/bgm/BGM_Empty.m4a
+:new_shake[Shake] :audio[] /audio/bgm/BGM_Empty.m4a
 
 :sprites[/0/] :remote[] :narrator[???] :color[#fff] <p><span style="font-size: 1.0em"><span style="color: #00CCFF">AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA!!!!!</span></span></p>
 
@@ -557,11 +557,11 @@ extern.preloadResources("[\"/audio/se/AVG_Punch_Hit.m4a\", \"/audio/se/AVG_white
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Amid the roughhousing and shouting, a fresh chaos is brewing...</p>
 
-:audio[] /audio/bgm/BGM_Empty.m4a
+:avg_anim[BlackMask1,1,0] :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/bg-beachnight.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/bg-beachnight.png
 
 :audio[] /audio/bgm/GF_Swim_Marnie.m4a
 
@@ -615,4 +615,4 @@ extern.preloadResources("[\"/audio/se/AVG_Punch_Hit.m4a\", \"/audio/se/AVG_white
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Lycan Sanctuary [END]</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

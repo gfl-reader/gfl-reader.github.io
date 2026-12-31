@@ -73,7 +73,6 @@ import {
   planPortraitDelayUpdate, portraitDelayKey, type PortraitDelayPending,
 } from '../../story/portraitDelay';
 import { nativeClipWallDuration, type NativeClipName } from '../../story/prologueEffects';
-import { stripChoicePromptBlackMasks } from '../../story/globalAvgMotionCues';
 import { storyHasActiveSparkStart } from '../../story/cgEffects';
 import { sanitizeNarratorName, stripHtml, visibleStoryText } from '../../story/storyTextLines';
 import { EYE_OPEN_DURATION_MS } from '../../story/eyeOpenEffect';
@@ -1240,6 +1239,11 @@ const activeVideo = computed(() => videoRuntime.active?.video ?? null);
 const activeEndingMarker = computed(() => videoRuntime.endingMarker !== null);
 const activeSlowShock = computed(() => videoRuntime.slowShock !== null);
 const activeNativeOldEd = computed(() => videoRuntime.nativeOldEd !== null);
+/** True while any credits/credits2 presentation (in-chapter roll, Slow Shock,
+ * native Credits2) is showing, so its music is not muted on focus loss. */
+const creditsActive = computed(() =>
+  videoRuntime.credits !== null || activeSlowShock.value || activeNativeOldEd.value,
+);
 const showSlowShockEarlyLyrics = computed(() => (
   slowShockSongStartedAt.value !== null
   && !activeSlowShock.value
@@ -1608,7 +1612,9 @@ function playNativeOldEd(endingId: string, nextKey?: string, returnHome = false)
       : now - current * 1000;
     oldEdSongId.value = endingId;
     oldEdSongStartedAt.value = songStartedAt;
-    videoRuntime.startNativeOldEd(endingId, songStartedAt, now);
+    // Carry an already-active Spark emitter into the credits so the embers
+    // run uninterrupted from story into the Fixed Point roll (no respawn).
+    videoRuntime.startNativeOldEd(endingId, songStartedAt, now, undefined, cgSpark.value);
     applyBackgroundVolume();
   })();
   pendingCreditsStart = task;
@@ -2021,7 +2027,15 @@ function applyCgEffectTag(raw: string) {
         creditsReturnHome = false;
         // The Credits2 cue opens the native prefab Timeline. Lyric graphics stay
         // on the actual song clock from the earlier BGM line; BGM is not restarted.
-        videoRuntime.startNativeOldEd(nativeEnding.id, songStartedAt, now);
+        // Carry an already-active Spark emitter into the credits so the embers
+        // run uninterrupted from story into the Fixed Point roll (no respawn).
+        videoRuntime.startNativeOldEd(
+          nativeEnding.id,
+          songStartedAt,
+          now,
+          undefined,
+          cgSpark.value,
+        );
         if (needsSongStart) {
           // Direct entry into a timeline replay has no prior in-script BGM
           // line: start the ED once at this cue.
@@ -2395,13 +2409,7 @@ async function nextLine(option?: number) {
         return;
       }
     }
-    const avgAnimTag = stripChoicePromptBlackMasks(
-      (tags as Tags & { avg_anim?: string }).avg_anim ?? '',
-      toText(line.text ?? ''),
-      // eslint-disable-next-line @typescript-eslint/no-use-before-define
-      isLastVisibleTurnBeforeChoice(),
-      loadedStoryKey.value || storyKey.value,
-    );
+    const avgAnimTag = (tags as Tags & { avg_anim?: string }).avg_anim;
     if (avgAnimTag) {
       applyAvgAnimTag(avgAnimTag);
     }
@@ -2663,6 +2671,23 @@ async function nextLine(option?: number) {
     }
     l = story.next();
   }
+  // A box-gone fade-to-black (BlackMask1/BlackPoint1) queued on the final
+  // paragraph of this node gates the node transition like native
+  // Effect1FinishHandle: the next story file must not start loading until the
+  // mask has completed. pendingFxGateMs is set by flushBoxGoneClips during
+  // the advance out of the last line; it is only checked inside the while
+  // loop, so when story.next() returns null we check it here before
+  // resetCgEffects clears it on the next story load.
+  if (pendingFxGateMs > 0) {
+    const gateMs = pendingFxGateMs;
+    pendingFxGateMs = 0;
+    const gateGeneration = loadGeneration;
+    // eslint-disable-next-line no-await-in-loop
+    await waitFxGate(gateMs);
+    if (disposed || gateGeneration !== loadGeneration) {
+      return;
+    }
+  }
   // Stage-only mid-chapter PVs (battle_action_config 9999 M4OGAScutin for
   // All-Devouring Sea of Flowers - Combat) run after the story node finishes,
   // matching native where the combat stage starts after the story stage.
@@ -2762,34 +2787,6 @@ function peekNextNarrator(): string | null {
     return null;
   } catch {
     return null;
-  } finally {
-    if (saved !== undefined) {
-      story.loadState(saved);
-    }
-  }
-}
-
-/** True when no further visible prose turn exists before the next choice. */
-function isLastVisibleTurnBeforeChoice(): boolean {
-  let saved: string | undefined;
-  try {
-    saved = story.saveState();
-    for (let guard = 0; guard < 100; guard += 1) {
-      const next = story.next();
-      if (!next) {
-        return false;
-      }
-      if ((next as SelectLine).select) {
-        return true;
-      }
-      const line = next as TextLine;
-      if (visibleStoryText(line.text ?? '') !== '') {
-        return false;
-      }
-    }
-    return false;
-  } catch {
-    return false;
   } finally {
     if (saved !== undefined) {
       story.loadState(saved);
@@ -3358,7 +3355,9 @@ async function updateStory(chunk?: string, restart = false) {
   // Native goParticleSpark lives on AVGController across story files: when the
   // incoming node re-declares <火花> before any <关闭火花>, keep the existing
   // emitter running rather than resetting and respawning it.
-  if (carriedSpark && storyHasActiveSparkStart(storyKey.value)) {
+  // When entering a credits post-credits node (oldEdSongId still set), keep an
+  // already-active Spark emitter alive across the credits boundary as well.
+  if (carriedSpark && (storyHasActiveSparkStart(storyKey.value) || oldEdSongId.value !== null)) {
     cgSpark.value = true;
   }
   try {
@@ -4227,6 +4226,11 @@ function activeReaderMedia(): HTMLAudioElement[] {
   return Array.from(found);
 }
 function pauseAudioForFocusLoss() {
+  if (creditsActive.value) {
+    // Let credits/credits2 music keep playing when the window loses focus;
+    // the mute-when-out-of-focus toggle must not silence the ending song.
+    return;
+  }
   focusAudioPause.pause(activeReaderMedia());
 }
 function resumeAudioAfterFocus(force = false) {

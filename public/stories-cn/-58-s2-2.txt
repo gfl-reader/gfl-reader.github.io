@@ -3,13 +3,13 @@ extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": 
 extern.preloadResources("[\"/audio/se/AVG_Cloak_Whoosh.m4a\", \"/images/background/2022winter_tower_inside_e.png\", \"/images/background/2022winter_unicornteam.png\", \"/audio/bgm/GF_EV9_Story.m4a\", \"/audio/se/AVG_Door_Hit.m4a\", \"/audio/se/AVG_20Winter_Knife_Whoosh.m4a\", \"/audio/se/ClothingUp.m4a\", \"/audio/bgm/m_19summer_zombie_n.m4a\", \"/audio/se/AVG_Team_Running.m4a\", \"/images/background/black.png\", \"/audio/se/AVG_20Winter_Gate_Close.m4a\", \"/audio/se/AVG_PPT_Switch.m4a\", \"/audio/se/AVG_Camera_Focus.m4a\", \"/audio/se/AVG_Shield_Startup.m4a\", \"/audio/bgm/m_avg_labyrinth.m4a\", \"/images/background/2022saros_spotlight.png\", \"/images/background/17xh-shootingrange.png\", \"/audio/bgm/BGM_Empty.m4a\", \"/audio/bgm/BGM_Room.m4a\"]")
 ```
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask1,10,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2022winter_tower_inside_e.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/2022winter_tower_inside_e.png
 
 :audio[] /audio/bgm/GF_EV9_Story.m4a
 
@@ -37,17 +37,17 @@ extern.preloadResources("[\"/audio/se/AVG_Cloak_Whoosh.m4a\", \"/images/backgrou
 
 `branch = 0`
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>点击放大镜，进行敏感信息挖掘</p>
+:cg_effect[hide-dialogue;tips:Click%20the%20magnifying%20glass%20to%20perform%20Sensitive%20Intel%20Extraction] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>点击放大镜，进行敏感信息挖掘</p>
 
 `branch == 0 or branch == 1` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>楼梯扶手。</p>
 
-:audio[] /audio/bgm/m_avg_labyrinth.m4a
+:avg_anim[BlackPoint1,1,0] :audio[] /audio/bgm/m_avg_labyrinth.m4a
 
 `branch == 0 or branch == 1` :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>法官的目光直勾勾盯着走廊边缘的扶手，一连串干涸的血迹摇摇欲坠地走向了其中一个训练室。</p>
 
-`branch == 0 or branch == 1` :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>注意到了法官的视线，炼金术士悄无声息地走向了训练室。</p>
+:cg_effect[box-gone-last] `branch == 0 or branch == 1` :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>注意到了法官的视线，炼金术士悄无声息地走向了训练室。</p>
 
-:background[] :classes[!night] /images/background/2022saros_spotlight.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/2022saros_spotlight.png
 
 :se[] /audio/se/AVG_20Winter_Gate_Close.m4a
 
@@ -103,17 +103,17 @@ extern.preloadResources("[\"/audio/se/AVG_Cloak_Whoosh.m4a\", \"/images/backgrou
 
 `branch == 0 or branch == 1` :sprites[BossJustice/0/] :remote[] :narrator[法官] :color[#fff] <p>走了。</p>
 
-`branch == 0 or branch == 1` :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] `branch == 0 or branch == 1` :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2022winter_tower_inside_e.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2022winter_tower_inside_e.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
 `branch == 0 or branch == 1` :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-`branch == 0 or branch == 2` :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>法官推开门，走入一间空空荡荡的训练室。</p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] `branch == 0 or branch == 2` :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>法官推开门，走入一间空空荡荡的训练室。</p>
 
-:background[] :classes[!night] /images/background/17xh-shootingrange.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/17xh-shootingrange.png
 
 :audio[] /audio/bgm/m_19summer_zombie_n.m4a
 
@@ -141,7 +141,7 @@ extern.preloadResources("[\"/audio/se/AVG_Cloak_Whoosh.m4a\", \"/images/backgrou
 
 `branch == 0 or branch == 2` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>嗖——一个靶标以极快的速度擦过破坏者的身边。</p>
 
-`branch == 0 or branch == 2` :sprites[BOSS-6/0/shake] :remote[] :narrator[破坏者] :color[#fff] <p>什么东西啊？！耍我吗！</p>
+`branch == 0 or branch == 2` :sprites[BOSS-6/0/shake=0.1] :remote[] :narrator[破坏者] :color[#fff] <p>什么东西啊？！耍我吗！</p>
 
 :se[] /audio/se/AVG_Cloak_Whoosh.m4a
 
@@ -179,19 +179,19 @@ extern.preloadResources("[\"/audio/se/AVG_Cloak_Whoosh.m4a\", \"/images/backgrou
 
 `branch == 0 or branch == 2` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>在破坏者胆颤的注视下，梦想家开始着手收集帕拉蒂斯训练设备的记录数据。</p>
 
-:audio[] /audio/bgm/BGM_Empty.m4a
+:avg_anim[BlackMask1,1,0] :audio[] /audio/bgm/BGM_Empty.m4a
 
-`branch == 0 or branch == 2` :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] `branch == 0 or branch == 2` :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2022winter_tower_inside_e.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2022winter_tower_inside_e.png
 
 `branch == 0 or branch == 2` :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:se[] /audio/se/AVG_20Winter_Gate_Close.m4a
+:avg_anim[BlackMask1,1,0] :se[] /audio/se/AVG_20Winter_Gate_Close.m4a
 
-`branch == 0 or branch == 3` :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>法官盯着墙上的怪异凸起，然后猛地拉开——</p>
+:cg_effect[box-gone-last] `branch == 0 or branch == 3` :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>法官盯着墙上的怪异凸起，然后猛地拉开——</p>
 
-:background[] :classes[!night] /images/background/2022winter_unicornteam.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2022winter_unicornteam.png
 
 :audio[] /audio/bgm/BGM_Room.m4a
 
@@ -223,13 +223,13 @@ extern.preloadResources("[\"/audio/se/AVG_Cloak_Whoosh.m4a\", \"/images/backgrou
 
 `branch == 0 or branch == 3` :sprites[BOSS-6/0/同时置暗] :remote[] :narrator[] :color[#fff] <p>破坏者忍不住打了个寒颤。</p>
 
-`branch == 0 or branch == 3` :sprites[BOSS-6/0/shake] :remote[] :narrator[破坏者] :color[#fff] <p>别说了！我们快走吧，法官！</p>
+`branch == 0 or branch == 3` :sprites[BOSS-6/0/shake=0.1] :remote[] :narrator[破坏者] :color[#fff] <p>别说了！我们快走吧，法官！</p>
 
 `branch == 0 or branch == 3` :sprites[BossJustice/0/] :remote[] :narrator[法官] :color[#fff] <p>嗯，这里没有什么有价值的东西。</p>
 
-`branch == 0 or branch == 3` :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] `branch == 0 or branch == 3` :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2022winter_tower_inside_e.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2022winter_tower_inside_e.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
@@ -237,4 +237,4 @@ extern.preloadResources("[\"/audio/se/AVG_Cloak_Whoosh.m4a\", \"/images/backgrou
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>现场信息搜集完毕。</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

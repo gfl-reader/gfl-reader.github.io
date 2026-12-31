@@ -10,10 +10,7 @@ import {
   portraitGradientWallDurationMs,
   samplePortraitGradient,
 } from '../src/story/portraitGradient';
-import {
-  applyPortraitGradientDurations, applyPortraitGradientDurationsCn,
-  applySpriteScaleOverrides, applySpriteScaleOverridesCn, parseSpriteEffects,
-} from '../src/story/spriteTransforms';
+import { applySpriteScaleOverrides, parseSpriteEffects } from '../src/story/spriteTransforms';
 import { focusOverrideForSprites } from '../src/story/spritePresentation';
 
 interface GradientCue {
@@ -187,46 +184,26 @@ describe('native portrait gradient cue inventory', () => {
     ]);
   });
 
-  test('source transform injects every mapped duration exactly once and idempotently', () => {
+  test('baked EN script carries every mapped duration exactly once', () => {
     Object.entries(gradientData.stories).forEach(([story, cues]) => {
-      const source = readStory(story);
-      const once = applySpriteScaleOverrides(source, story);
-      const twice = applySpriteScaleOverrides(once, story);
-      assert.equal(twice, once, `${story} transform must be idempotent`);
-      // Gradient-only pass proves no unrelated line is touched; scale and
-      // position overrides are covered by sprite-transforms/cn tests.
-      const gradientOnly = applyPortraitGradientDurations(source, story);
-      assert.equal(applyPortraitGradientDurations(gradientOnly, story), gradientOnly);
-      const sourceLines = source.split('\n');
-      const lines = gradientOnly.split('\n');
-      assert.equal(lines.length, sourceLines.length, `${story} line count`);
-      const byLine = new Map(cues.map((cue) => [cue.line, cue]));
-      lines.forEach((line, index) => {
-        const physical = index + 1;
-        const original = sourceLines[index];
-        if (!byLine.has(physical)) {
-          assert.equal(line, original, `${story}:${physical} unrelated line changed`);
-          return;
-        }
-        const cue = byLine.get(physical)!;
+      const lines = readStory(story).split('\n');
+      cues.forEach((cue) => {
+        const line = lines[cue.line - 1];
         const tokens = gradientTokensInLine(line);
-        assert.equal(tokens.length, 1, `${story}:${physical} one gradient token`);
+        assert.equal(tokens.length, 1, `${story}:${cue.line} one gradient token`);
         const expectedName = cue.kind === 'show' ? 'gradientshow' : 'gradienthide';
         assert.equal(tokens[0].name, expectedName);
         assert.equal(Number(tokens[0].valueText), cue.value);
-        // Only the gradient effect inside :sprites may differ from the mirror.
-        assert.equal(
-          line.replace(/gradientshow=\d+(?:\.\d+)?|gradienthide=\d+(?:\.\d+)?/g, (m) => m.split('=')[0]),
-          original,
-          `${story}:${physical} only the gradient duration may be attached`,
-        );
+        const attached = Array.from(line.match(new RegExp(String.raw`${expectedName}=\d+(?:\.\d+)?`, 'g')) ?? []);
+        assert.equal(attached.length, 1, `${story}:${cue.line} one duration attached`);
+        assert.equal(attached[0], `${expectedName}=${cue.value}`, `${story}:${cue.line} duration`);
       });
     });
   });
 
   test('every compiled gradient line parses to the native tween length', () => {
     Object.entries(gradientData.stories).forEach(([story, cues]) => {
-      const lines = applySpriteScaleOverrides(readStory(story), story).split('\n');
+      const lines = readStory(story).split('\n');
       cues.forEach((cue) => {
         const line = lines[cue.line - 1];
         const token = /:sprites\[([^\]]*)\]/.exec(line)![1].split('|')
@@ -283,27 +260,13 @@ describe('CN portrait gradient relocation', () => {
     assert.deepEqual(actual, expected);
   });
 
-  test('CN transform injects every relocated duration, preserves other lines, and is idempotent', () => {
+  test('baked CN script carries every relocated duration', () => {
     Object.entries(cnGradientData.stories).forEach(([story, cues]) => {
-      const source = readCnStory(story);
-      const gradientOnly = applyPortraitGradientDurationsCn(source, story);
-      assert.equal(applyPortraitGradientDurationsCn(gradientOnly, story), gradientOnly);
-      const full = applySpriteScaleOverridesCn(source, story);
-      assert.equal(applySpriteScaleOverridesCn(full, story), full);
-      const sourceLines = source.split('\n');
-      const lines = gradientOnly.split('\n');
-      assert.equal(lines.length, sourceLines.length, `${story} line count`);
-      const byLine = new Map(cues.map((cue) => [cue.line, cue]));
-      lines.forEach((line, index) => {
-        const physical = index + 1;
-        const original = sourceLines[index];
-        if (!byLine.has(physical)) {
-          assert.equal(line, original, `${story}:${physical} unrelated line changed`);
-          return;
-        }
-        const cue = byLine.get(physical)!;
+      const lines = readCnStory(story).split('\n');
+      cues.forEach((cue) => {
+        const line = lines[cue.line - 1];
         const tokens = gradientTokensInLine(line);
-        assert.equal(tokens.length, 1, `${story}:${physical} one gradient token`);
+        assert.equal(tokens.length, 1, `${story}:${cue.line} one gradient token`);
         const expectedName = cue.kind === 'show' ? 'gradientshow' : 'gradienthide';
         assert.equal(tokens[0].name, expectedName);
         assert.equal(Number(tokens[0].valueText), cue.value);
@@ -317,11 +280,6 @@ describe('CN portrait gradient relocation', () => {
           durationSeconds: cue.value,
           nativeDurationMs: cue.value * 1000,
         });
-      });
-      // The full transform may also apply CN scale/position overrides; every
-      // gradient line must still carry the same numeric tween duration.
-      cues.forEach((cue) => {
-        assert.ok(full.split('\n')[cue.line - 1].includes(`${cue.kind === 'show' ? 'gradientshow' : 'gradienthide'}=${cue.value}`));
       });
     });
   });

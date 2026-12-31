@@ -3,13 +3,13 @@ extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": 
 extern.preloadResources("[\"/audio/bgm/m_avg_labyrinth.m4a\", \"/audio/bgm/BGM_Empty.m4a\", \"/images/background/2022winter_bridge.png\", \"/images/background/rednet.png\", \"/images/background/black.png\", \"/audio/se/AVG_door_elecport.m4a\", \"/audio/bgm/GF_EV9_Story.m4a\", \"/audio/se/AVG_whitenoise.m4a\", \"/images/background/fullwhite.png\", \"/audio/se/AVG_Rain_Heavy.m4a\", \"/audio/se/Stop_AVG_loop.m4a\", \"/audio/se/AVG_2022Saros_SCARL2.m4a\"]")
 ```
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask1,10,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2022winter_bridge.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2022winter_bridge.png
 
 :audio[] /audio/bgm/GF_EV9_Story.m4a
 
@@ -23,7 +23,7 @@ extern.preloadResources("[\"/audio/bgm/m_avg_labyrinth.m4a\", \"/audio/bgm/BGM_E
 
 `branch = 0`
 
-:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Click the magnifying glass to perform sensitive site exploitation.</p>
+:cg_effect[hide-dialogue;tips:Click%20the%20magnifying%20glass%20to%20perform%20Sensitive%20Intel%20Extraction] :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Click the magnifying glass to perform sensitive site exploitation.</p>
 
 `branch == 0 or branch == 1` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>... </p>
 
@@ -47,9 +47,9 @@ extern.preloadResources("[\"/audio/bgm/m_avg_labyrinth.m4a\", \"/audio/bgm/BGM_E
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>But surprisingly enough, someone has left a little surprise behind.</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/rednet.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/rednet.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
@@ -59,7 +59,7 @@ extern.preloadResources("[\"/audio/bgm/m_avg_labyrinth.m4a\", \"/audio/bgm/BGM_E
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>This is a surveillance video clip...</p>
 
-:background[] :classes[!night] /images/background/fullwhite.png
+:cg_effect[video:NoiseVideo:overlay:1] :background[] :classes[!night] /images/background/fullwhite.png
 
 :se[] /audio/se/AVG_Rain_Heavy.m4a
 
@@ -71,7 +71,7 @@ extern.preloadResources("[\"/audio/bgm/m_avg_labyrinth.m4a\", \"/audio/bgm/BGM_E
 
 :se[] /audio/se/Stop_AVG_loop.m4a
 
-:classes[memories] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The security camera is zoomed in to fully encompass the lab entrance. </p>
+:cg_effect[visual:white-out:0:1:1] :classes[memories] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The security camera is zoomed in to fully encompass the lab entrance. </p>
 
 :classes[memories] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Even the conversation behind the door is perfectly audible.</p>
 
@@ -105,13 +105,13 @@ extern.preloadResources("[\"/audio/bgm/m_avg_labyrinth.m4a\", \"/audio/bgm/BGM_E
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>She twirls a strand of her hair around her fingers. After taking the time to compose herself, she saunters off.</p>
 
-:background[] :classes[!night] /images/background/fullwhite.png
+:cg_effect[video:NoiseVideo:overlay:1] :background[] :classes[!night] /images/background/fullwhite.png
 
 :se[] /audio/se/AVG_Rain_Heavy.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2022winter_bridge.png
+:cg_effect[visual:white-out:0:1:1] :background[] :classes[!night] /images/background/2022winter_bridge.png
 
 :se[] /audio/se/Stop_AVG_loop.m4a
 
@@ -119,7 +119,7 @@ extern.preloadResources("[\"/audio/bgm/m_avg_labyrinth.m4a\", \"/audio/bgm/BGM_E
 
 :background[] :classes[!night] /images/background/black.png
 
-:se[] /audio/se/AVG_2022Saros_SCARL2.m4a
+:cg_effect[sfx_drop:AVG_21Winter_Phone_Crash] :se[] /audio/se/AVG_2022Saros_SCARL2.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Snap!</p>
 
@@ -137,4 +137,4 @@ extern.preloadResources("[\"/audio/bgm/m_avg_labyrinth.m4a\", \"/audio/bgm/BGM_E
 
 :sprites[/0/] :remote[] :narrator[???] :color[#fff] <p>Let's go, then. I've long wanted to meet that Commander of yours.</p>
 
-:classes[blank !memories] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...</p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank !memories] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...</p>

@@ -3,13 +3,13 @@ extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": 
 extern.preloadResources("[\"/audio/bgm/BGM_23S_ED.m4a\", \"/audio/se/Explode.m4a\", \"/audio/se/Stop_AVG_loop.m4a\", \"/images/background/2023slow_towercorridor.png\", \"/images/background/2022winter_tower_inside_e.png\", \"/audio/bgm/GF_22W_BGM_2.m4a\", \"/audio/se/Rope.m4a\", \"/audio/se/AVG_engine_speedup.m4a\", \"/audio/se/AVG_lifttable.m4a\", \"/images/background/2022winter_confinementroom.png\", \"/audio/bgm/BGM_23S_War_Sacrifice.m4a\", \"/images/background/2023slow_towerfall_b.png\", \"/audio/se/ClothingUp.m4a\", \"/audio/se/AVG_tele_disconnect.m4a\", \"/audio/se/AVG_tele_connect.m4a\", \"/audio/se/AVG_Creep.m4a\", \"/audio/se/RunStep.m4a\", \"/audio/se/AVG_Team_Running.m4a\", \"/audio/se/AVG_XXS_kick.m4a\", \"/images/background/black.png\", \"/images/background/2023slow_towerfall_c.png\", \"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/se/AVG_Punch.m4a\", \"/images/background/2022winter_blackarea_1.png\", \"/audio/bgm/BGM_23S_Winter_Night_Highcut.m4a\", \"/audio/se/AVG_Jet_Passby.m4a\", \"/images/background/2019summer_7.png\", \"/audio/bgm/BGM_Empty.m4a\", \"/images/background/2023slow_towerfall_a.png\"]")
 ```
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask1,10,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2023slow_towercorridor.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2023slow_towercorridor.png
 
 :audio[] /audio/bgm/GF_22W_BGM_2.m4a
 
@@ -19,7 +19,7 @@ extern.preloadResources("[\"/audio/bgm/BGM_23S_ED.m4a\", \"/audio/se/Explode.m4a
 
 :classes[!fade-in] :sprites[RO635Mod/0/] :remote[] :narrator[RO635] :color[#fff] <p>……安洁？</p>
 
-:se[] /audio/se/AVG_Punch.m4a
+:new_shake[Shake] :se[] /audio/se/AVG_Punch.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>RO635跌跌撞撞地往回跑去，一个朦胧的身影撞向了她——</p>
 
@@ -27,7 +27,7 @@ extern.preloadResources("[\"/audio/bgm/BGM_23S_ED.m4a\", \"/audio/se/Explode.m4a
 
 :sprites[RO635Mod/3/] :remote[] :narrator[RO635] :color[#fff] <p>SOP2！你……</p>
 
-:se[] /audio/se/AVG_XXS_kick.m4a
+:ctrl_shake[2,1,0.1,5] :se[] /audio/se/AVG_XXS_kick.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>SOP2倒在RO635的面前，她的素体已经是崩溃的状态，能够走到现在完全是个奇迹。</p>
 
@@ -71,15 +71,15 @@ extern.preloadResources("[\"/audio/bgm/BGM_23S_ED.m4a\", \"/audio/se/Explode.m4a
 
 :sprites[M4 SOPMOD IIMod/1/] :remote[] :narrator[M4 SOPMOD II] :color[#fff] <p>RO……</p>
 
-:audio[] /audio/bgm/BGM_Empty.m4a
+:avg_anim[BlackPoint1,1,0] :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2022winter_confinementroom.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/2022winter_confinementroom.png
 
 :audio[] /audio/bgm/BGM_23S_War_Sacrifice.m4a
 
-:se[] /audio/se/RunStep.m4a
+:cg_effect[sfx_drop:AVG_BaseDoor_Open] :se[] /audio/se/RunStep.m4a
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>RO635跌跌撞撞地跑向安洁的房间——</p>
 
@@ -89,11 +89,11 @@ extern.preloadResources("[\"/audio/bgm/BGM_23S_ED.m4a\", \"/audio/se/Explode.m4a
 
 :classes[!fade-in] :sprites[RO635Mod/3/] :remote[] :narrator[RO635] :color[#fff] <p>安洁……</p>
 
-:sprites[M4 SOPMOD IIMod/1/shake] :remote[] :narrator[M4 SOPMOD II] :color[#fff] <p>我有点困了……RO，我睡会……</p>
+:sprites[M4 SOPMOD IIMod/1/shake=0.1] :remote[] :narrator[M4 SOPMOD II] :color[#fff] <p>我有点困了……RO，我睡会……</p>
 
 :sprites[RO635Mod/3/] :remote[] :narrator[RO635] :color[#fff] <p>SOP2！</p>
 
-:se[] /audio/se/AVG_XXS_kick.m4a
+:ctrl_shake[2,1,0.1,5] :se[] /audio/se/AVG_XXS_kick.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>坐在地上的SOP2露出一个睡眼惺忪的笑容，然后就一头栽倒下去。</p>
 
@@ -111,9 +111,9 @@ extern.preloadResources("[\"/audio/bgm/BGM_23S_ED.m4a\", \"/audio/se/Explode.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>深深呼吸一次，RO635架着SOP2走向了房间外……</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2022winter_tower_inside_e.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2022winter_tower_inside_e.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……阿佛那斯，东塔，顶层附近。</p>
 
@@ -161,13 +161,13 @@ extern.preloadResources("[\"/audio/bgm/BGM_23S_ED.m4a\", \"/audio/se/Explode.m4a
 
 :sprites[HK416Mod/0/] :remote[] :narrator[HK416] :color[#fff] <p>都给我动起来！时间不多了！</p>
 
-:se[] /audio/se/AVG_Team_Running.m4a
+:ctrl_shake[2,3,0.1,5] :se[] /audio/se/AVG_Team_Running.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>HK416推着UMP45带路，同时拽着不情愿移动的AR15和移动缓慢的G11，朝着阿佛那斯外冲去……</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2019summer_7.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2019summer_7.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
@@ -181,23 +181,23 @@ extern.preloadResources("[\"/audio/bgm/BGM_23S_ED.m4a\", \"/audio/se/Explode.m4a
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>指挥官的目光紧紧锁在每一个光点上，相比于阿佛那斯，这些闪烁光点都显得那么渺小。</p>
 
-:sprites[AR18/2/position] :remote[] :narrator[AR18] :color[#fff] <p>指挥官，蒲公英已经撤离了阿佛那斯，抵达安全区域，预计将在20分钟后回到艾莫号。</p>
+:sprites[AR18/2/position=0:120] :remote[] :narrator[AR18] :color[#fff] <p>指挥官，蒲公英已经撤离了阿佛那斯，抵达安全区域，预计将在20分钟后回到艾莫号。</p>
 
-:sprites[AR18/2/position] :remote[] :narrator[AR18] :color[#fff] <p>Fe56预计将在5分钟后撤离阿佛那斯。</p>
+:sprites[AR18/2/position=0:120] :remote[] :narrator[AR18] :color[#fff] <p>Fe56预计将在5分钟后撤离阿佛那斯。</p>
 
 :sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>好，让她们再快点。</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>指挥官焦灼地望向一边的倒计时，距离轰炸开始，已经十分逼近了。</p>
 
-:sprites[AR18/2/position] :remote[] :narrator[AR18] :color[#fff] <p>是。</p>
+:sprites[AR18/2/position=0:120] :remote[] :narrator[AR18] :color[#fff] <p>是。</p>
 
-:sprites[AR18/2/position] :remote[] :narrator[AR18] :color[#fff] <p>还有，AR15要求留在安全区域，等待SOP2和RO撤出后一起返回艾莫号。</p>
+:sprites[AR18/2/position=0:120] :remote[] :narrator[AR18] :color[#fff] <p>还有，AR15要求留在安全区域，等待SOP2和RO撤出后一起返回艾莫号。</p>
 
-:sprites[AR18/2/position,同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>……</p>
+:sprites[AR18/2/position=0:120,同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>……</p>
 
-:sprites[AR18/2/position,同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>RO还没有消息吗？</p>
+:sprites[AR18/2/position=0:120,同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>RO还没有消息吗？</p>
 
-:sprites[AR18/2/position] :remote[] :narrator[AR18] :color[#fff] <p>SCR确认她们收到了撤退指令。</p>
+:sprites[AR18/2/position=0:120] :remote[] :narrator[AR18] :color[#fff] <p>SCR确认她们收到了撤退指令。</p>
 
 :sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>……</p>
 
@@ -205,9 +205,9 @@ extern.preloadResources("[\"/audio/bgm/BGM_23S_ED.m4a\", \"/audio/se/Explode.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>指挥官的目光又落回了模拟沙盘，在这些沙盘上闪烁的光点背后，还有更多本应闪烁着的光点黯淡无光。</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2022winter_blackarea_1.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2022winter_blackarea_1.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……“死海”边缘。</p>
 
@@ -223,9 +223,9 @@ extern.preloadResources("[\"/audio/bgm/BGM_23S_ED.m4a\", \"/audio/se/Explode.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>鲁斯兰二世投下的毁灭的种子，仿佛永远屹立不倒的阿佛那斯，她眼睁睁看着两者的距离越来越小……</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2023slow_towerfall_a.png
+:ctrl_shake[2,5,0.1,6] :avg_anim[BlackMask2,1,0] :cg_effect[common_fx:AVG_hui:1] :background[] :classes[!night] /images/background/2023slow_towerfall_a.png
 
 :se[] /audio/se/Explode.m4a
 
@@ -235,13 +235,13 @@ extern.preloadResources("[\"/audio/bgm/BGM_23S_ED.m4a\", \"/audio/se/Explode.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>冲着这惊骇世人的盛景，AR15声嘶力竭地呐喊着，但她听不清自己的声音，也听不见有没有回应。</p>
 
-:se[] /audio/se/AVG_XXS_kick.m4a
+:new_shake[Shake] :se[] /audio/se/AVG_XXS_kick.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>UMP45将她按倒在地，避免她冲动地加入这毁灭的舞蹈。</p>
 
 :sprites[/0/] :remote[] :narrator[UMP45] :color[#fff] <p>……</p>
 
-:sprites[/0/] :remote[] :narrator[AR15] :color[#fff] <p><span style="font-size: 1.0em">SOP2！RO！</span></p>
+:ctrl_shake[2,3,0.1,5] :sprites[/0/] :remote[] :narrator[AR15] :color[#fff] <p><span style="font-size: 1.0em">SOP2！RO！</span></p>
 
 :sprites[/0/] :remote[] :narrator[HK416] :color[#fff] <p>冷静点！</p>
 
@@ -255,11 +255,11 @@ extern.preloadResources("[\"/audio/bgm/BGM_23S_ED.m4a\", \"/audio/se/Explode.m4a
 
 :sprites[/0/] :remote[] :narrator[AR15] :color[#fff] <p>……RO？！</p>
 
-:audio[] /audio/bgm/BGM_Empty.m4a
+:avg_anim[BlackMask1,1,0] :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2023slow_towerfall_b.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2023slow_towerfall_b.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>在火光中不断剥落的阿佛那斯前，两个熟悉的身影出现在了AR15的视线中。</p>
 
@@ -267,9 +267,9 @@ extern.preloadResources("[\"/audio/bgm/BGM_23S_ED.m4a\", \"/audio/se/Explode.m4a
 
 :sprites[/0/] :remote[] :narrator[AR15] :color[#fff] <p>RO！SOP2！</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2023slow_towerfall_c.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2023slow_towerfall_c.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[RO635] :color[#fff] <p>SOP2进入了自动休眠，她的素体损耗太厉害了。</p>
 
@@ -279,11 +279,11 @@ extern.preloadResources("[\"/audio/bgm/BGM_23S_ED.m4a\", \"/audio/se/Explode.m4a
 
 :sprites[/0/] :remote[] :narrator[RO635] :color[#fff] <p>……</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:audio[] /audio/bgm/BGM_23S_ED.m4a
+:avg_anim[BlackMask2,1,0] :audio[] /audio/bgm/BGM_23S_ED.m4a
 
-:se[] /audio/se/Stop_AVG_loop.m4a
+:cg_effect[sfx_drop:AVG_Creep] :se[] /audio/se/Stop_AVG_loop.m4a
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>在AR15的帮忙下，RO635将SOP2抬上了返回艾莫号的吉普车。</p>
 
@@ -301,11 +301,11 @@ extern.preloadResources("[\"/audio/bgm/BGM_23S_ED.m4a\", \"/audio/se/Explode.m4a
 
 :sprites[/0/] :remote[] :narrator[UMP45] :color[#fff] <p>走吧，该回去了。</p>
 
-:se[] /audio/se/AVG_engine_speedup.m4a
+:avg_anim[BlackMask1,1,0] :se[] /audio/se/AVG_engine_speedup.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :se[] /audio/se/AVG_engine_speedup.m4a
 
@@ -317,6 +317,6 @@ extern.preloadResources("[\"/audio/bgm/BGM_23S_ED.m4a\", \"/audio/se/Explode.m4a
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>RO635一直盯着后视镜，在阿佛那斯彻底消失的那一瞬间，她的眼泪才终于漫过干涸的脸颊。</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>【慢休克 END】</p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>【慢休克 END】</p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[video:2023SpringEd_2:cutscene:1] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

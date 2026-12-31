@@ -950,7 +950,6 @@ export function storyHasActiveSparkStart(storyKey: string): boolean {
   const firstStop = cues.findIndex((cue) => cue.kind === 'spark-stop');
   return firstStart >= 0 && (firstStop < 0 || firstStart < firstStop);
 }
-
 /** Exact text-aligned native `<睁眼>` occurrences outside the prologue. */
 export const GLOBAL_EYE_OPEN_CUES = EYE_OPEN_CUES as unknown as {
   schemaVersion: number;
@@ -1368,7 +1367,10 @@ export function injectCgEffectTags(markdown: string, storyKey: string): string {
     && boxGoneLast.size === 0) {
     return cleaned;
   }
-  const lines = cleaned.split('\n');
+  // Strip any existing reader-injected :cg_effect[...] prefix so this pass is
+  // idempotent when applied to an already-annotated script.
+  const lines = cleaned.split('\n')
+    .map((line) => line.replace(/^:cg_effect\[[^\]]*\]\s?/, ''));
   const byLine = new Map<number, string[]>();
   cues.forEach((cue) => {
     const directives = byLine.get(cue.compiledLine) ?? [];

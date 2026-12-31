@@ -3,19 +3,19 @@ extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": 
 extern.preloadResources("[\"/audio/bgm/BGM_Empty.m4a\", \"/images/background/bg-corridor.png\", \"/audio/bgm/BGM_Room.m4a\", \"/images/background/black.png\", \"/images/background/2020summerorphanage.png\", \"/audio/se/Gunfight.m4a\", \"/audio/bgm/BGM_Sneak.m4a\", \"/audio/bgm/BGM_Battle.m4a\", \"/images/background/bg-slum.png\", \"/audio/bgm/BGM_Brain.m4a\"]")
 ```
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask1,10,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
-:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[Hint] :color[#fff] <p><span style="color: #FFFF00">For the sake of continuity, please read this excerpt after you have completed "Delta Attack - Beginning".</span></p>
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[Hint] :color[#fff] <p></p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...</p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...</p>
 
-:background[] :classes[!night] /images/background/bg-corridor.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/bg-corridor.png
 
 :audio[] /audio/bgm/BGM_Room.m4a
 
@@ -107,9 +107,9 @@ extern.preloadResources("[\"/audio/bgm/BGM_Empty.m4a\", \"/images/background/bg-
 
 :sprites[NPC-Ambassador/0/] :remote[] :narrator[Ulrich] :color[#fff] <p>Protecting our country's interests is our common goal, so I will do whatever I can for this noble cause.</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[Mayor of Bremen] :color[#fff] <p>Thank you for everything you have done for Bremen and for our country.</p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[Mayor of Bremen] :color[#fff] <p>Thank you for everything you have done for Bremen and for our country.</p>
 
-:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...</p>
+:avg_anim[BlackMask2,1,0] :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...</p>
 
 :classes[!fade-in] :sprites[NPC-Morridow/1/通讯框] :remote[NPC-Morridow/1] :narrator[Morridow] :color[#fff] <p><span style="color: #00CCFF">The mayor actually said that?</span></p>
 
@@ -137,11 +137,11 @@ extern.preloadResources("[\"/audio/bgm/BGM_Empty.m4a\", \"/images/background/bg-
 
 :sprites[NPC-Morridow/1/通讯框] :remote[NPC-Morridow/1] :narrator[Morridow] :color[#fff] <p><span style="color: #00CCFF">Yes, Frau Ulrich, I will do my utmost best.</span></p>
 
-:classes[blank] :sprites[NPC-Ambassador/0/] :remote[] :narrator[Ulrich] :color[#fff] <p>Whatever the outcome of this capture operation, tell Ange to get in touch with me once you leave the settlement. </p>
+:avg_anim[BlackMask1,1,0] :classes[blank] :sprites[NPC-Ambassador/0/] :remote[] :narrator[Ulrich] :color[#fff] <p>Whatever the outcome of this capture operation, tell Ange to get in touch with me once you leave the settlement. </p>
 
-:classes[blank] :sprites[NPC-Ambassador/0/] :remote[] :narrator[Ulrich] :color[#fff] <p>There are certain matters that we can attend to only after this is over.</p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[NPC-Ambassador/0/] :remote[] :narrator[Ulrich] :color[#fff] <p>There are certain matters that we can attend to only after this is over.</p>
 
-:background[] :classes[!night] /images/background/bg-slum.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/bg-slum.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...</p>
 
@@ -155,7 +155,7 @@ extern.preloadResources("[\"/audio/bgm/BGM_Empty.m4a\", \"/images/background/bg-
 
 :sprites[NPC-Ange/2/] :remote[] :narrator[Angelia] :color[#fff] <p>We have no time to waste on these people. We must hurry and find Powell.</p>
 
-:sprites[AK12/12/position] :remote[] :narrator[AK-12] :color[#fff] <p>Ange, take a look at this.</p>
+:sprites[AK12/12/position=0:-70] :remote[] :narrator[AK-12] :color[#fff] <p>Ange, take a look at this.</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Lucia hands Ange an ID she has found while searching the "refugees". It bears the insignia of the Mobile Einsatzkommando.</p>
 
@@ -173,7 +173,7 @@ extern.preloadResources("[\"/audio/bgm/BGM_Empty.m4a\", \"/images/background/bg-
 
 :sprites[NPC-Keven/0/] :remote[] :narrator[J] :color[#fff] <p>Save me your schadenfreude. This is exactly why we're needed for the job.</p>
 
-:sprites[AN94/11/position,通讯框] :remote[AN94/11] :narrator[AN-94] :color[#fff] <p><span style="color: #00CCFF">Ange, enemy reinforcements are heading this way.</span></p>
+:sprites[AN94/11/position=0:-70,通讯框] :remote[AN94/11] :narrator[AN-94] :color[#fff] <p><span style="color: #00CCFF">Ange, enemy reinforcements are heading this way.</span></p>
 
 :sprites[NPC-Ange/2/] :remote[] :narrator[Angelia] :color[#fff] <p>Got it. We're getting out of here.</p>
 
@@ -185,15 +185,15 @@ extern.preloadResources("[\"/audio/bgm/BGM_Empty.m4a\", \"/images/background/bg-
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>In the end, probably intimidated by their enemies' strength, they decide to give up the chase and withdraw with their unconscious colleagues.</p>
 
-:sprites[AK12/12/position] :remote[] :narrator[AK-12] :color[#fff] <p>The cops have left the alley.</p>
+:sprites[AK12/12/position=0:-70] :remote[] :narrator[AK-12] :color[#fff] <p>The cops have left the alley.</p>
 
 :sprites[NPC-Ange/2/] :remote[] :narrator[Angelia] :color[#fff] <p>They gave up then. Smart choice. </p>
 
 :sprites[NPC-Ange/2/] :remote[] :narrator[Angelia] :color[#fff] <p>Alright. Renate, sit rep.</p>
 
-:sprites[RPK16/7/position,通讯框] :remote[RPK16/7] :narrator[RPK-16] :color[#fff] <p><span style="color: #00CCFF">The HVT has entered the Refugee Support Center indicated on our map. It looks like a church.</span> </p>
+:sprites[RPK16/7/position=0:-70,通讯框] :remote[RPK16/7] :narrator[RPK-16] :color[#fff] <p><span style="color: #00CCFF">The HVT has entered the Refugee Support Center indicated on our map. It looks like a church.</span> </p>
 
-:sprites[RPK16/7/position,通讯框] :remote[RPK16/7] :narrator[RPK-16] :color[#fff] <p><span style="color: #00CCFF">I'm detecting multiple human bio signs on the second floor. He's not alone.</span></p>
+:sprites[RPK16/7/position=0:-70,通讯框] :remote[RPK16/7] :narrator[RPK-16] :color[#fff] <p><span style="color: #00CCFF">I'm detecting multiple human bio signs on the second floor. He's not alone.</span></p>
 
 :sprites[NPC-Ange/2/] :remote[] :narrator[Angelia] :color[#fff] <p>Seal off the back door. Don't let them escape. </p>
 
@@ -211,21 +211,21 @@ extern.preloadResources("[\"/audio/bgm/BGM_Empty.m4a\", \"/images/background/bg-
 
 :sprites[NPC-Ange/2/] :remote[] :narrator[Angelia] :color[#fff] <p><span style="color: #00CCFF">Lucia, watch the front entrance. Don't let anyone out.</span></p>
 
-:sprites[AK12/12/position,通讯框] :remote[AK12/12] :narrator[AK-12] :color[#fff] <p><span style="color: #00CCFF">Are you sure about this?</span> </p>
+:sprites[AK12/12/position=0:-70,通讯框] :remote[AK12/12] :narrator[AK-12] :color[#fff] <p><span style="color: #00CCFF">Are you sure about this?</span> </p>
 
-:sprites[AK12/12/position,通讯框] :remote[AK12/12] :narrator[AK-12] :color[#fff] <p><span style="color: #00CCFF">The capture will likely go better if you leave that to us.</span></p>
+:sprites[AK12/12/position=0:-70,通讯框] :remote[AK12/12] :narrator[AK-12] :color[#fff] <p><span style="color: #00CCFF">The capture will likely go better if you leave that to us.</span></p>
 
 :sprites[NPC-Ange/2/] :remote[] :narrator[Angelia] :color[#fff] <p><span style="color: #00CCFF">You need to secure the perimeter of the church. Compared to Powell, I'm more worried about the cops of questionable allegiance.</span></p>
 
-:sprites[AK12/12/position,通讯框] :remote[AK12/12] :narrator[AK-12] :color[#fff] <p><span style="color: #00CCFF">Understood.</span> </p>
+:sprites[AK12/12/position=0:-70,通讯框] :remote[AK12/12] :narrator[AK-12] :color[#fff] <p><span style="color: #00CCFF">Understood.</span> </p>
 
-:sprites[AK12/12/position,通讯框] :remote[AK12/12] :narrator[AK-12] :color[#fff] <p><span style="color: #00CCFF">We've lost our stalkers, but the refugees nearby have started gathering this way. This doesn't look entirely natural.</span></p>
+:sprites[AK12/12/position=0:-70,通讯框] :remote[AK12/12] :narrator[AK-12] :color[#fff] <p><span style="color: #00CCFF">We've lost our stalkers, but the refugees nearby have started gathering this way. This doesn't look entirely natural.</span></p>
 
 :sprites[NPC-Ange/2/] :remote[] :narrator[Angelia] :color[#fff] <p><span style="color: #00CCFF">Aide summoned by the HVT?</span></p>
 
-:sprites[AK12/12/position,通讯框] :remote[AK12/12] :narrator[AK-12] :color[#fff] <p><span style="color: #00CCFF">I'm not sure. They aren't displaying any hostile behavior, but they could be tipping others off about our location.</span> </p>
+:sprites[AK12/12/position=0:-70,通讯框] :remote[AK12/12] :narrator[AK-12] :color[#fff] <p><span style="color: #00CCFF">I'm not sure. They aren't displaying any hostile behavior, but they could be tipping others off about our location.</span> </p>
 
-:sprites[AK12/12/position,通讯框] :remote[AK12/12] :narrator[AK-12] :color[#fff] <p><span style="color: #00CCFF">We will try our best to avoid getting spotted as we relocate to a new observation point.</span></p>
+:sprites[AK12/12/position=0:-70,通讯框] :remote[AK12/12] :narrator[AK-12] :color[#fff] <p><span style="color: #00CCFF">We will try our best to avoid getting spotted as we relocate to a new observation point.</span></p>
 
 :sprites[NPC-Ange/2/] :remote[] :narrator[Angelia] :color[#fff] <p><span style="color: #00CCFF">Copy that.</span></p>
 
@@ -291,13 +291,13 @@ extern.preloadResources("[\"/audio/bgm/BGM_Empty.m4a\", \"/images/background/bg-
 
 :sprites[NPC-Ange/2/] :remote[] :narrator[Angelia] :color[#fff] <p>Don't make a peep and just stay close to me, okay?</p>
 
-:audio[] /audio/bgm/BGM_Sneak.m4a
+:avg_anim[BlackPoint1,1,0] :audio[] /audio/bgm/BGM_Sneak.m4a
 
 :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Morridow nods uncertainly. </p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Ange pulls out her pistol and vaults through the window quietly into the building with Morridow.</p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Ange pulls out her pistol and vaults through the window quietly into the building with Morridow.</p>
 
-:background[] :classes[!night] /images/background/2020summerorphanage.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/2020summerorphanage.png
 
 :classes[fade-in !blank] :sprites[NPC-Ange/2/] :remote[] :narrator[Angelia] :color[#fff] <p><span style="color: #00CCFF">We're in. There are two staircases with access to the second floor. You two take over the one on the other side.</span> </p>
 
@@ -387,9 +387,9 @@ extern.preloadResources("[\"/audio/bgm/BGM_Empty.m4a\", \"/images/background/bg-
 
 :sprites[NPC-Keven/0/] :remote[] :narrator[J] :color[#fff] <p>Fine, forget I asked.</p>
 
-:sprites[AK12/12/position,通讯框] :remote[AK12/12] :narrator[AK-12] :color[#fff] <p><span style="color: #00CCFF">Watch out, Ange. The refugees outside heard the gunshots and are gathering outside the church.</span> </p>
+:sprites[AK12/12/position=0:-70,通讯框] :remote[AK12/12] :narrator[AK-12] :color[#fff] <p><span style="color: #00CCFF">Watch out, Ange. The refugees outside heard the gunshots and are gathering outside the church.</span> </p>
 
-:sprites[AK12/12/position,通讯框] :remote[AK12/12] :narrator[AK-12] :color[#fff] <p><span style="color: #00CCFF">They have the building completely surrounded. I suggest you stay put inside.</span></p>
+:sprites[AK12/12/position=0:-70,通讯框] :remote[AK12/12] :narrator[AK-12] :color[#fff] <p><span style="color: #00CCFF">They have the building completely surrounded. I suggest you stay put inside.</span></p>
 
 :sprites[NPC-Ange/2/] :remote[] :narrator[Angelia] :color[#fff] <p><span style="color: #00CCFF">Crap...</span> </p>
 
@@ -407,27 +407,27 @@ extern.preloadResources("[\"/audio/bgm/BGM_Empty.m4a\", \"/images/background/bg-
 
 :sprites[NPC-Hopps/0/通讯框] :remote[NPC-Hopps/0] :narrator[Hopps] :color[#fff] <p><span style="color: #00CCFF">I'll do my best.</span></p>
 
-:sprites[AK12/12/position,通讯框] :remote[AK12/12] :narrator[AK-12] :color[#fff] <p><span style="color: #00CCFF">Do you have the HVT?</span></p>
+:sprites[AK12/12/position=0:-70,通讯框] :remote[AK12/12] :narrator[AK-12] :color[#fff] <p><span style="color: #00CCFF">Do you have the HVT?</span></p>
 
 :sprites[NPC-Ange/2/] :remote[] :narrator[Angelia] :color[#fff] <p><span style="color: #00CCFF">No, the capture failed. The target escaped through the cellar.</span> </p>
 
 :sprites[NPC-Ange/2/] :remote[] :narrator[Angelia] :color[#fff] <p><span style="color: #00CCFF">Renate, can you spot the HVT?</span></p>
 
-:sprites[RPK16/7/position,通讯框] :remote[RPK16/7] :narrator[RPK-16] :color[#fff] <p><span style="color: #00CCFF">Ange messed up. How unusual.</span></p>
+:sprites[RPK16/7/position=0:-70,通讯框] :remote[RPK16/7] :narrator[RPK-16] :color[#fff] <p><span style="color: #00CCFF">Ange messed up. How unusual.</span></p>
 
 :sprites[NPC-Ange/2/] :remote[] :narrator[Angelia] :color[#fff] <p><span style="color: #00CCFF">Answer me!</span></p>
 
-:sprites[RPK16/7/position,通讯框] :remote[RPK16/7] :narrator[RPK-16] :color[#fff] <p><span style="color: #00CCFF">I'll try to find him, but the refugees around us are getting uncomfortably close.</span> </p>
+:sprites[RPK16/7/position=0:-70,通讯框] :remote[RPK16/7] :narrator[RPK-16] :color[#fff] <p><span style="color: #00CCFF">I'll try to find him, but the refugees around us are getting uncomfortably close.</span> </p>
 
-:sprites[RPK16/7/position,通讯框] :remote[RPK16/7] :narrator[RPK-16] :color[#fff] <p><span style="color: #00CCFF">Permission to intimidate them with our weapons?</span></p>
+:sprites[RPK16/7/position=0:-70,通讯框] :remote[RPK16/7] :narrator[RPK-16] :color[#fff] <p><span style="color: #00CCFF">Permission to intimidate them with our weapons?</span></p>
 
 :sprites[NPC-Ange/2/] :remote[] :narrator[Angelia] :color[#fff] <p><span style="color: #00CCFF">Permission granted, but don't fire unless you absolutely have to.</span></p>
 
-:sprites[RPK16/7/position,通讯框] :remote[RPK16/7] :narrator[RPK-16] :color[#fff] <p><span style="color: #00CCFF">We will respond in an appropriately friendly manner.</span> </p>
+:sprites[RPK16/7/position=0:-70,通讯框] :remote[RPK16/7] :narrator[RPK-16] :color[#fff] <p><span style="color: #00CCFF">We will respond in an appropriately friendly manner.</span> </p>
 
-:sprites[RPK16/7/position,通讯框] :remote[RPK16/7] :narrator[RPK-16] :color[#fff] <p><span style="color: #00CCFF">Still, the refugees around the church are getting rowdy. They seem very angry about the lack of rations today.</span> </p>
+:sprites[RPK16/7/position=0:-70,通讯框] :remote[RPK16/7] :narrator[RPK-16] :color[#fff] <p><span style="color: #00CCFF">Still, the refugees around the church are getting rowdy. They seem very angry about the lack of rations today.</span> </p>
 
-:sprites[RPK16/7/position,通讯框] :remote[RPK16/7] :narrator[RPK-16] :color[#fff] <p><span style="color: #00CCFF">If they get their hands on you, they'll probably make a delicious lunch out of you.</span></p>
+:sprites[RPK16/7/position=0:-70,通讯框] :remote[RPK16/7] :narrator[RPK-16] :color[#fff] <p><span style="color: #00CCFF">If they get their hands on you, they'll probably make a delicious lunch out of you.</span></p>
 
 :sprites[NPC-Ange/2/] :remote[] :narrator[Angelia] :color[#fff] <p><span style="color: #00CCFF">Thanks for the warning. Capture the HVT and bring him to the church.</span> </p>
 
@@ -435,17 +435,17 @@ extern.preloadResources("[\"/audio/bgm/BGM_Empty.m4a\", \"/images/background/bg-
 
 :sprites[NPC-Ange/2/] :remote[] :narrator[Angelia] :color[#fff] <p><span style="color: #00CCFF">Take Erwin with you. Lucia and Antje, keep the situation outside under control.</span></p>
 
-:sprites[AK12/12/position,通讯框] :remote[AK12/12] :narrator[AK-12] :color[#fff] <p><span style="color: #00CCFF">Copy that.</span></p>
+:sprites[AK12/12/position=0:-70,通讯框] :remote[AK12/12] :narrator[AK-12] :color[#fff] <p><span style="color: #00CCFF">Copy that.</span></p>
 
-:sprites[RPK16/7/position,通讯框] :remote[RPK16/7] :narrator[RPK-16] :color[#fff] <p><span style="color: #00CCFF">Didn't you just give a grand speech about not exploiting Dolls? Now you're leaving the nastiest job to us.</span></p>
+:sprites[RPK16/7/position=0:-70,通讯框] :remote[RPK16/7] :narrator[RPK-16] :color[#fff] <p><span style="color: #00CCFF">Didn't you just give a grand speech about not exploiting Dolls? Now you're leaving the nastiest job to us.</span></p>
 
 :sprites[NPC-Ange/2/] :remote[] :narrator[Angelia] :color[#fff] <p><span style="color: #00CCFF">Oh please, I know you enjoy it.</span></p>
 
-:sprites[RPK16/7/position,通讯框] :remote[RPK16/7] :narrator[RPK-16] :color[#fff] <p><span style="color: #00CCFF">By the way, Powell just has to be alive when I bring him to you, right?</span></p>
+:sprites[RPK16/7/position=0:-70,通讯框] :remote[RPK16/7] :narrator[RPK-16] :color[#fff] <p><span style="color: #00CCFF">By the way, Powell just has to be alive when I bring him to you, right?</span></p>
 
 :sprites[NPC-Ange/2/] :remote[] :narrator[Angelia] :color[#fff] <p><span style="color: #00CCFF">I have no complaints as long as he can speak. Otherwise, do as you please.</span></p>
 
-:sprites[RPK16/7/position,通讯框] :remote[RPK16/7] :narrator[RPK-16] :color[#fff] <p><span style="color: #00CCFF">Hahaha... I was hoping you'd say that.</span></p>
+:sprites[RPK16/7/position=0:-70,通讯框] :remote[RPK16/7] :narrator[RPK-16] :color[#fff] <p><span style="color: #00CCFF">Hahaha... I was hoping you'd say that.</span></p>
 
 :sprites[NPC-Ange/2/] :remote[] :narrator[Angelia] :color[#fff] <p>J, what have you found?</p>
 
@@ -463,33 +463,33 @@ extern.preloadResources("[\"/audio/bgm/BGM_Empty.m4a\", \"/images/background/bg-
 
 :sprites[NPC-Keven/0/] :remote[] :narrator[J] :color[#fff] <p>Don't look at me like that, the entire Stasi knows about your daring escapade with K.</p>
 
-:sprites[RPK16/7/position,通讯框] :remote[RPK16/7] :narrator[RPK-16] :color[#fff] <p><span style="color: #00CCFF">Ange, we've once again located the HVT.</span> </p>
+:sprites[RPK16/7/position=0:-70,通讯框] :remote[RPK16/7] :narrator[RPK-16] :color[#fff] <p><span style="color: #00CCFF">Ange, we've once again located the HVT.</span> </p>
 
-:sprites[RPK16/7/position,通讯框] :remote[RPK16/7] :narrator[RPK-16] :color[#fff] <p><span style="color: #00CCFF">He has emerged in the residential area and is moving south.</span> </p>
+:sprites[RPK16/7/position=0:-70,通讯框] :remote[RPK16/7] :narrator[RPK-16] :color[#fff] <p><span style="color: #00CCFF">He has emerged in the residential area and is moving south.</span> </p>
 
-:sprites[RPK16/7/position,通讯框] :remote[RPK16/7] :narrator[RPK-16] :color[#fff] <p><span style="color: #00CCFF">He is taking cover among a group of refugees, and the ones around us are getting restless.</span> </p>
+:sprites[RPK16/7/position=0:-70,通讯框] :remote[RPK16/7] :narrator[RPK-16] :color[#fff] <p><span style="color: #00CCFF">He is taking cover among a group of refugees, and the ones around us are getting restless.</span> </p>
 
-:sprites[RPK16/7/position,通讯框] :remote[RPK16/7] :narrator[RPK-16] :color[#fff] <p><span style="color: #00CCFF">I don't think they want us to be snooping around.</span> </p>
+:sprites[RPK16/7/position=0:-70,通讯框] :remote[RPK16/7] :narrator[RPK-16] :color[#fff] <p><span style="color: #00CCFF">I don't think they want us to be snooping around.</span> </p>
 
-:sprites[RPK16/7/position,通讯框] :remote[RPK16/7] :narrator[RPK-16] :color[#fff] <p><span style="color: #00CCFF">Erwin, give them a glimpse of your combat knife.</span> </p>
+:sprites[RPK16/7/position=0:-70,通讯框] :remote[RPK16/7] :narrator[RPK-16] :color[#fff] <p><span style="color: #00CCFF">Erwin, give them a glimpse of your combat knife.</span> </p>
 
-:sprites[RPK16/7/position,通讯框] :remote[RPK16/7] :narrator[RPK-16] :color[#fff] <p><span style="color: #00CCFF">...</span> </p>
+:sprites[RPK16/7/position=0:-70,通讯框] :remote[RPK16/7] :narrator[RPK-16] :color[#fff] <p><span style="color: #00CCFF">...</span> </p>
 
-:sprites[RPK16/7/position,通讯框] :remote[RPK16/7] :narrator[RPK-16] :color[#fff] <p><span style="color: #00CCFF">Okay, they now have no problem with our snooping around.</span> </p>
+:sprites[RPK16/7/position=0:-70,通讯框] :remote[RPK16/7] :narrator[RPK-16] :color[#fff] <p><span style="color: #00CCFF">Okay, they now have no problem with our snooping around.</span> </p>
 
-:sprites[RPK16/7/position,通讯框] :remote[RPK16/7] :narrator[RPK-16] :color[#fff] <p><span style="color: #00CCFF">But we'd better be on our way. Lucia, do you have visuals on the HVT's location?</span></p>
+:sprites[RPK16/7/position=0:-70,通讯框] :remote[RPK16/7] :narrator[RPK-16] :color[#fff] <p><span style="color: #00CCFF">But we'd better be on our way. Lucia, do you have visuals on the HVT's location?</span></p>
 
-:sprites[AK12/12/position,通讯框] :remote[AK12/12] :narrator[AK-12] :color[#fff] <p><span style="color: #00CCFF">One moment, establishing visual link.</span> </p>
+:sprites[AK12/12/position=0:-70,通讯框] :remote[AK12/12] :narrator[AK-12] :color[#fff] <p><span style="color: #00CCFF">One moment, establishing visual link.</span> </p>
 
-:sprites[AK12/12/position,通讯框] :remote[AK12/12] :narrator[AK-12] :color[#fff] <p><span style="color: #00CCFF">Right, that's him. We'll keep observing the HVT. You now have his real-time coordinates.</span> </p>
+:sprites[AK12/12/position=0:-70,通讯框] :remote[AK12/12] :narrator[AK-12] :color[#fff] <p><span style="color: #00CCFF">Right, that's him. We'll keep observing the HVT. You now have his real-time coordinates.</span> </p>
 
-:sprites[AK12/12/position,通讯框] :remote[AK12/12] :narrator[AK-12] :color[#fff] <p><span style="color: #00CCFF">You'd better hurry. I have a feeling that things are going to get worse the longer this drags on.</span></p>
+:sprites[AK12/12/position=0:-70,通讯框] :remote[AK12/12] :narrator[AK-12] :color[#fff] <p><span style="color: #00CCFF">You'd better hurry. I have a feeling that things are going to get worse the longer this drags on.</span></p>
 
-:sprites[RPK16/7/position,通讯框] :remote[RPK16/7] :narrator[RPK-16] :color[#fff] <p><span style="color: #00CCFF">Understood. Finally, we can take credit for a capture.</span> </p>
+:sprites[RPK16/7/position=0:-70,通讯框] :remote[RPK16/7] :narrator[RPK-16] :color[#fff] <p><span style="color: #00CCFF">Understood. Finally, we can take credit for a capture.</span> </p>
 
-:sprites[RPK16/7/position,通讯框] :remote[RPK16/7] :narrator[RPK-16] :color[#fff] <p><span style="color: #00CCFF">It was always you who got all the glory. Erwin isn't too pleased about that.</span></p>
+:sprites[RPK16/7/position=0:-70,通讯框] :remote[RPK16/7] :narrator[RPK-16] :color[#fff] <p><span style="color: #00CCFF">It was always you who got all the glory. Erwin isn't too pleased about that.</span></p>
 
-:sprites[AK12/12/position,通讯框] :remote[AK12/12] :narrator[AK-12] :color[#fff] <p><span style="color: #00CCFF">You mean YOU are not too pleased about that. As if Erwin would care about this kind of thing.</span></p>
+:sprites[AK12/12/position=0:-70,通讯框] :remote[AK12/12] :narrator[AK-12] :color[#fff] <p><span style="color: #00CCFF">You mean YOU are not too pleased about that. As if Erwin would care about this kind of thing.</span></p>
 
 :sprites[NPC-Hopps/0/] :remote[] :narrator[Hopps] :color[#fff] <p>Ange, can your Doll squad come and give us some support?</p>
 
@@ -529,6 +529,6 @@ extern.preloadResources("[\"/audio/bgm/BGM_Empty.m4a\", \"/images/background/bg-
 
 :sprites[NPC-Keven/0/] :remote[] :narrator[J] :color[#fff] <p>We are in the heart of a well-populated city. Please don't turn this place into a second Belgrade... K said he'll bring backup ASAP.</p>
 
-:classes[blank] :sprites[NPC-Ange/2/] :remote[] :narrator[Angelia] :color[#fff] <p>Fine. Let's hope he'll be on time for once. We must hold this church until DEFY completes the capture. </p>
+:avg_anim[BlackMask1,1,0] :classes[blank] :sprites[NPC-Ange/2/] :remote[] :narrator[Angelia] :color[#fff] <p>Fine. Let's hope he'll be on time for once. We must hold this church until DEFY completes the capture. </p>
 
-:classes[blank] :sprites[NPC-Ange/2/] :remote[] :narrator[Angelia] :color[#fff] <p>If the refugees manage to get through, none of us will live to see the sun rise tomorrow.</p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[NPC-Ange/2/] :remote[] :narrator[Angelia] :color[#fff] <p>If the refugees manage to get through, none of us will live to see the sun rise tomorrow.</p>

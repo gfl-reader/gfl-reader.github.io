@@ -3,13 +3,13 @@ extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": 
 extern.preloadResources("[\"/audio/bgm/GF_EV4_Boss1.m4a\", \"/audio/se/Explode.m4a\", \"/audio/se/Stop_AVG_loop.m4a\", \"/images/background/202406_maze.png\", \"/audio/se/Rope.m4a\", \"/audio/se/AVG_Door_Hit.m4a\", \"/audio/se/AVG_Gatling_gun.m4a\", \"/audio/se/AVG_lifttable.m4a\", \"/audio/se/AVG_pistol_finalshot_n.m4a\", \"/audio/bgm/GF_22W_BGM_1.m4a\", \"/audio/se/AVG_Explo_Close.m4a\", \"/audio/se/ClothingUp.m4a\", \"/audio/se/AVG_Rifle.m4a\", \"/audio/bgm/GF_21winter_avg_mahaline.m4a\", \"/audio/se/AVG_weapon_reload.m4a\", \"/audio/se/AVG_NightVision_Start.m4a\", \"/audio/se/AVG_rifle_finalshot_n.m4a\", \"/audio/se/RunStep.m4a\", \"/audio/se/AVG_TurnOverCard.m4a\", \"/audio/se/AVG_XXS_kick.m4a\", \"/images/background/black.png\", \"/audio/se/AVG_rifle_finalshot_h.m4a\", \"/audio/se/AVG_Pause.m4a\", \"/audio/bgm/GF_EV5_BattleL3.m4a\", \"/audio/bgm/BGM_Empty.m4a\", \"/audio/se/AVG_footsteps_cave.m4a\", \"/audio/se/Gunfight.m4a\", \"/audio/se/AVG_whitenoise.m4a\", \"/audio/se/AVG_Fire_Bonfire.m4a\", \"/audio/se/AVG_2022Saros_SCARL3.m4a\"]")
 ```
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask1,10,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/GF_21winter_avg_mahaline.m4a
 
@@ -43,11 +43,11 @@ extern.preloadResources("[\"/audio/bgm/GF_EV4_Boss1.m4a\", \"/audio/se/Explode.m
 
 :sprites[/0/] :remote[] :narrator[？？？] :color[#fff] <p>等待你接受“露尼西亚”的名字，现在，我会为我们的使命献上一切。</p>
 
-:audio[] /audio/bgm/BGM_Empty.m4a
+:avg_anim[BlackMask1,1,0] :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.7] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/202406_maze.png
+:ctrl_shake[2,3,0.1,3] :avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/202406_maze.png
 
 :audio[] /audio/bgm/GF_EV4_Boss1.m4a
 
@@ -57,13 +57,13 @@ extern.preloadResources("[\"/audio/bgm/GF_EV4_Boss1.m4a\", \"/audio/se/Explode.m
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>子弹从树叶间穿过，摧枯拉朽地扬起一片绿色细屑，被切碎的树叶气味肆意蔓延。</p>
 
-:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>如同被暴风蹂躏般，灌木丛一浪接一浪地翻涌，簌簌颤抖。</p>
+:cg_delay[0.5] :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>如同被暴风蹂躏般，灌木丛一浪接一浪地翻涌，簌簌颤抖。</p>
 
-:classes[!fade-in] :sprites[RO635Tarot/0/position] :remote[] :narrator[RO635] :color[#fff] <p><span style="color: #00CCFF">15！</span></p>
+:classes[!fade-in] :sprites[RO635Tarot/0/position=0:250] :remote[] :narrator[RO635] :color[#fff] <p><span style="color: #00CCFF">15！</span></p>
 
-:sprites[AR15Tarot/0/position] :remote[] :narrator[AR15] :color[#fff] <p><span style="color: #00CCFF">……明白。</span></p>
+:sprites[AR15Tarot/0/position=0:250] :remote[] :narrator[AR15] :color[#fff] <p><span style="color: #00CCFF">……明白。</span></p>
 
-:se[] /audio/se/AVG_2022Saros_SCARL3.m4a
+:ctrl_shake[2,4,0.1,3] :se[] /audio/se/AVG_2022Saros_SCARL3.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>哒哒哒——</p>
 
@@ -71,19 +71,19 @@ extern.preloadResources("[\"/audio/bgm/GF_EV4_Boss1.m4a\", \"/audio/se/Explode.m
 
 :se[] /audio/se/ClothingUp.m4a
 
-:sprites[ElisaTarot/0/position] :remote[] :narrator[伊莱莎] :color[#fff] <p>……</p>
+:sprites[ElisaTarot/0/position=0:250] :remote[] :narrator[伊莱莎] :color[#fff] <p>……</p>
 
 :se[] /audio/se/AVG_NightVision_Start.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>伊莱莎的眼神轻轻扫过，一道银白色的弧光便倏然闪烁起来。</p>
 
-:se[] /audio/se/AVG_Door_Hit.m4a
+:new_shake[Shake] :se[] /audio/se/AVG_Door_Hit.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>飞扬的尘土、鲜嫩的树叶如残破的标本，被牢牢钉在屏障表面，化为尘埃。</p>
+:cg_effect[visual:white-out:0:1:1] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>飞扬的尘土、鲜嫩的树叶如残破的标本，被牢牢钉在屏障表面，化为尘埃。</p>
 
-:sprites[RO635Tarot/0/position] :remote[] :narrator[RO635] :color[#fff] <p><span style="color: #00CCFF">……SOP2！</span></p>
+:sprites[RO635Tarot/0/position=0:250] :remote[] :narrator[RO635] :color[#fff] <p><span style="color: #00CCFF">……SOP2！</span></p>
 
-:sprites[M4 SOPMOD IITarot/0/position] :remote[] :narrator[M4 SOPMOD II] :color[#fff] <p><span style="color: #00CCFF">看我的！</span></p>
+:sprites[M4 SOPMOD IITarot/0/position=0:250] :remote[] :narrator[M4 SOPMOD II] :color[#fff] <p><span style="color: #00CCFF">看我的！</span></p>
 
 :se[] /audio/se/AVG_pistol_finalshot_n.m4a
 
@@ -91,67 +91,67 @@ extern.preloadResources("[\"/audio/bgm/GF_EV4_Boss1.m4a\", \"/audio/se/Explode.m
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>一发榴弹精确地穿过尘雾，从视线的死角向伊莱莎飞去。</p>
 
-:se[] /audio/se/Explode.m4a
+:new_shake[Shake] :se[] /audio/se/Explode.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>然而，“砰”的一声！榴弹没能抵达终点，便在半途中轰然炸开。</p>
 
-:sprites[M4 SOPMOD IITarot/0/position] :remote[] :narrator[M4 SOPMOD II] :color[#fff] <p>……！可恶！！！</p>
+:sprites[M4 SOPMOD IITarot/0/position=0:250] :remote[] :narrator[M4 SOPMOD II] :color[#fff] <p>……！可恶！！！</p>
 
 :se[] /audio/se/AVG_pistol_finalshot_n.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.3] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :se[] /audio/se/AVG_pistol_finalshot_n.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.3] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :se[] /audio/se/AVG_pistol_finalshot_n.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>一次又一次，密集的子弹混合着榴弹的抛物线，如飞线般朝伊莱莎猛扑过去……</p>
 
-:se[] /audio/se/Explode.m4a
+:new_shake[Shake] :se[] /audio/se/Explode.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>不同的角度、不同的时机……</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>却无一例外，被伊莱莎轻松化解。</p>
 
-:sprites[RexZero1Tarot/0/position] :remote[] :narrator[隐士] :color[#fff] <p>为什么这家伙每次都能预判主火力位置？！</p>
+:sprites[RexZero1Tarot/0/position=0:250] :remote[] :narrator[隐士] :color[#fff] <p>为什么这家伙每次都能预判主火力位置？！</p>
 
-:sprites[M4 SOPMOD IITarot/0/position] :remote[] :narrator[M4 SOPMOD II] :color[#fff] <p>我怎么知道？！</p>
+:sprites[M4 SOPMOD IITarot/0/position=0:250] :remote[] :narrator[M4 SOPMOD II] :color[#fff] <p>我怎么知道？！</p>
 
-:sprites[AR15Tarot/0/position] :remote[] :narrator[AR15] :color[#fff] <p><span style="color: #00CCFF">……通讯被监听了吗？！</span></p>
+:sprites[AR15Tarot/0/position=0:250] :remote[] :narrator[AR15] :color[#fff] <p><span style="color: #00CCFF">……通讯被监听了吗？！</span></p>
 
-:sprites[RO635Tarot/0/position] :remote[] :narrator[RO635] :color[#fff] <p><span style="color: #00CCFF">这个频道只有我们三个可以使用。我很确定。</span></p>
+:sprites[RO635Tarot/0/position=0:250] :remote[] :narrator[RO635] :color[#fff] <p><span style="color: #00CCFF">这个频道只有我们三个可以使用。我很确定。</span></p>
 
-:sprites[AR15Tarot/0/position] :remote[] :narrator[AR15] :color[#fff] <p><span style="color: #00CCFF">那就……见鬼了！</span></p>
+:sprites[AR15Tarot/0/position=0:250] :remote[] :narrator[AR15] :color[#fff] <p><span style="color: #00CCFF">那就……见鬼了！</span></p>
 
-:se[] /audio/se/AVG_2022Saros_SCARL3.m4a
+:new_shake[Shake] :se[] /audio/se/AVG_2022Saros_SCARL3.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>砰砰砰——</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>AR15愤怒地扣紧扳机，枪口的火力愈加凶猛。</p>
 
-:se[] /audio/se/AVG_Gatling_gun.m4a
+:ctrl_shake[2,4,0.1,3] :se[] /audio/se/AVG_Gatling_gun.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>仿佛感知到她的愤怒，伊莱莎的视线轻轻漂移了一下，用同样凶狠的火力回敬AR15。</p>
 
-:sprites[RO635Tarot/0/position] :remote[] :narrator[RO635] :color[#fff] <p>掩体撑不了多久了！</p>
+:sprites[RO635Tarot/0/position=0:250] :remote[] :narrator[RO635] :color[#fff] <p>掩体撑不了多久了！</p>
 
-:sprites[RO635Tarot/0/position] :remote[] :narrator[RO635] :color[#fff] <p>隐士……你先撤到后方，我们火力掩护！</p>
+:sprites[RO635Tarot/0/position=0:250] :remote[] :narrator[RO635] :color[#fff] <p>隐士……你先撤到后方，我们火力掩护！</p>
 
-:sprites[RexZero1Tarot/0/position] :remote[] :narrator[隐士] :color[#fff] <p>……</p>
+:sprites[RexZero1Tarot/0/position=0:250] :remote[] :narrator[隐士] :color[#fff] <p>……</p>
 
-:sprites[M4 SOPMOD IITarot/0/position|RexZero1Tarot/0/position] :remote[] :narrator[M4 SOPMOD II] :color[#fff] <p>没听见RO说的话吗？愣着干什么！</p>
+:sprites[M4 SOPMOD IITarot/0/position=0:250|RexZero1Tarot/0/position=0:250] :remote[] :narrator[M4 SOPMOD II] :color[#fff] <p>没听见RO说的话吗？愣着干什么！</p>
 
-:sprites[M4 SOPMOD IITarot/0/position|RexZero1Tarot/0/position] :remote[] :narrator[隐士] :color[#fff] <p>如果我想办法分散她的注意力，你们有把握赢吗？</p>
+:sprites[M4 SOPMOD IITarot/0/position=0:250|RexZero1Tarot/0/position=0:250] :remote[] :narrator[隐士] :color[#fff] <p>如果我想办法分散她的注意力，你们有把握赢吗？</p>
 
-:sprites[RO635Tarot/0/position|RexZero1Tarot/0/position] :remote[] :narrator[RO635] :color[#fff] <p>……什么？</p>
+:sprites[RO635Tarot/0/position=0:250|RexZero1Tarot/0/position=0:250] :remote[] :narrator[RO635] :color[#fff] <p>……什么？</p>
 
-:sprites[RexZero1Tarot/0/position] :remote[] :narrator[隐士] :color[#fff] <p>正面对抗它是无法突破防御的，突袭是唯一的活路……</p>
+:sprites[RexZero1Tarot/0/position=0:250] :remote[] :narrator[隐士] :color[#fff] <p>正面对抗它是无法突破防御的，突袭是唯一的活路……</p>
 
-:sprites[AR15Tarot/0/position] :remote[] :narrator[AR15] :color[#fff] <p>不要做无谓的牺牲！</p>
+:sprites[AR15Tarot/0/position=0:250] :remote[] :narrator[AR15] :color[#fff] <p>不要做无谓的牺牲！</p>
 
-:se[] /audio/se/AVG_Explo_Close.m4a
+:new_shake[Shake] :se[] /audio/se/AVG_Explo_Close.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>轰——！</p>
 
@@ -163,15 +163,15 @@ extern.preloadResources("[\"/audio/bgm/GF_EV4_Boss1.m4a\", \"/audio/se/Explode.m
 
 :se[] /audio/se/Stop_AVG_loop.m4a
 
-:sprites[RexZero1Tarot/2/position] :remote[] :narrator[隐士] :color[#fff] <p>你们不是有一定要见到的人，一定要完成的使命吗？</p>
+:sprites[RexZero1Tarot/2/position=0:250] :remote[] :narrator[隐士] :color[#fff] <p>你们不是有一定要见到的人，一定要完成的使命吗？</p>
 
-:sprites[RexZero1Tarot/2/position] :remote[] :narrator[隐士] :color[#fff] <p>那就活下来，好好去做啊！</p>
+:sprites[RexZero1Tarot/2/position=0:250] :remote[] :narrator[隐士] :color[#fff] <p>那就活下来，好好去做啊！</p>
 
-:sprites[M4 SOPMOD IITarot/0/position] :remote[] :narrator[M4 SOPMOD II] :color[#fff] <p>喂！你要去哪儿？！</p>
+:sprites[M4 SOPMOD IITarot/0/position=0:250] :remote[] :narrator[M4 SOPMOD II] :color[#fff] <p>喂！你要去哪儿？！</p>
 
-:sprites[RexZero1Tarot/2/position] :remote[] :narrator[隐士] :color[#fff] <p>我其实根本不知道自己为什么会在这里……也依然不明白女皇救我的意义……</p>
+:sprites[RexZero1Tarot/2/position=0:250] :remote[] :narrator[隐士] :color[#fff] <p>我其实根本不知道自己为什么会在这里……也依然不明白女皇救我的意义……</p>
 
-:sprites[RexZero1Tarot/2/position] :remote[] :narrator[隐士] :color[#fff] <p>但如果能完成你们的心愿，或许这一切都是有意义的……</p>
+:sprites[RexZero1Tarot/2/position=0:250] :remote[] :narrator[隐士] :color[#fff] <p>但如果能完成你们的心愿，或许这一切都是有意义的……</p>
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
@@ -179,39 +179,39 @@ extern.preloadResources("[\"/audio/bgm/GF_EV4_Boss1.m4a\", \"/audio/se/Explode.m
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>隐士似乎微笑了一下，然后进入浓雾消失了。</p>
 
-:sprites[RO635Tarot/0/position] :remote[] :narrator[RO635] :color[#fff] <p>隐士！</p>
+:sprites[RO635Tarot/0/position=0:250] :remote[] :narrator[RO635] :color[#fff] <p>隐士！</p>
 
-:sprites[M4 SOPMOD IITarot/0/position] :remote[] :narrator[M4 SOPMOD II] :color[#fff] <p>不要去啊！</p>
+:sprites[M4 SOPMOD IITarot/0/position=0:250] :remote[] :narrator[M4 SOPMOD II] :color[#fff] <p>不要去啊！</p>
 
 :se[] /audio/se/AVG_weapon_reload.m4a
 
-:sprites[RO635Tarot/0/position] :remote[] :narrator[RO635] :color[#fff] <p><span style="color: #00CCFF">掩护她！</span></p>
+:sprites[RO635Tarot/0/position=0:250] :remote[] :narrator[RO635] :color[#fff] <p><span style="color: #00CCFF">掩护她！</span></p>
 
-:se[] /audio/se/Gunfight.m4a
+:new_shake[Shake] :se[] /audio/se/Gunfight.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>呯呯呯——</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>隐入AR小队为她制造的空间，隐士的脚步声远去了。</p>
 
-:sprites[ElisaTarot/0/position] :remote[] :narrator[伊莱莎] :color[#fff] <p>这就被吓跑了吗？</p>
+:sprites[ElisaTarot/0/position=0:250] :remote[] :narrator[伊莱莎] :color[#fff] <p>这就被吓跑了吗？</p>
 
-:sprites[RO635Tarot/1/position] :remote[] :narrator[RO635] :color[#fff] <p>你的敌人是我们！</p>
-
-:se[] /audio/se/AVG_rifle_finalshot_n.m4a
-
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:sprites[RO635Tarot/1/position=0:250] :remote[] :narrator[RO635] :color[#fff] <p>你的敌人是我们！</p>
 
 :se[] /audio/se/AVG_rifle_finalshot_n.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.1] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:se[] /audio/se/AVG_rifle_finalshot_n.m4a
+
+:cg_delay[0.2] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :se[] /audio/se/AVG_rifle_finalshot_n.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>砰！砰、砰！……掌中紧攥的枪支剧烈震颤！</p>
 
-:sprites[ElisaTarot/0/position] :remote[] :narrator[伊莱莎] :color[#fff] <p>这样的火力对我没有任何伤害。</p>
+:sprites[ElisaTarot/0/position=0:250] :remote[] :narrator[伊莱莎] :color[#fff] <p>这样的火力对我没有任何伤害。</p>
 
-:se[] /audio/se/AVG_Rifle.m4a
+:new_shake[Shake] :se[] /audio/se/AVG_Rifle.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>砰——</p>
 
@@ -219,11 +219,11 @@ extern.preloadResources("[\"/audio/bgm/GF_EV4_Boss1.m4a\", \"/audio/se/Explode.m
 
 :se[] /audio/se/AVG_Rifle.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.2] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :se[] /audio/se/AVG_Rifle.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.1] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :se[] /audio/se/AVG_Rifle.m4a
 
@@ -231,25 +231,25 @@ extern.preloadResources("[\"/audio/bgm/GF_EV4_Boss1.m4a\", \"/audio/se/Explode.m
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>仿佛来自数人的子弹从不同角度飞向了伊莱莎薄弱的后背……</p>
 
-:sprites[RO635Tarot/1/position] :remote[] :narrator[RO635] :color[#fff] <p>全体——！</p>
+:sprites[RO635Tarot/1/position=0:250] :remote[] :narrator[RO635] :color[#fff] <p>全体——！</p>
 
-:se[] /audio/se/Gunfight.m4a
+:new_shake[Shake] :se[] /audio/se/Gunfight.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>不需要多余的话语，所有枪口在同一时间炸出耀目的火光！</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>星星点点，如点燃炸药的火星，朝着深邃的黑色身影义无反顾地扑去——</p>
 
-:se[] /audio/se/Explode.m4a
+:new_shake[Shake] :se[] /audio/se/Explode.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>砰！轰隆——</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>燃烧的火焰迸发出光芒，如烟花一朵朵绽放，将黑暗深渊彻底吞没。</p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>断枝残叶裹挟着草木气息，灰绿色的气雾在空中升腾弥漫……</p>
+:cg_delay[1] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>断枝残叶裹挟着草木气息，灰绿色的气雾在空中升腾弥漫……</p>
 
-:sprites[AR15Tarot/0/position] :remote[] :narrator[AR15] :color[#fff] <p>确认目标反应微弱。</p>
+:sprites[AR15Tarot/0/position=0:250] :remote[] :narrator[AR15] :color[#fff] <p>确认目标反应微弱。</p>
 
-:sprites[M4 SOPMOD IITarot/0/position] :remote[] :narrator[M4 SOPMOD II] :color[#fff] <p>隐士！你在哪儿？！</p>
+:sprites[M4 SOPMOD IITarot/0/position=0:250] :remote[] :narrator[M4 SOPMOD II] :color[#fff] <p>隐士！你在哪儿？！</p>
 
 :se[] /audio/se/AVG_Fire_Bonfire.m4a
 
@@ -263,9 +263,9 @@ extern.preloadResources("[\"/audio/bgm/GF_EV4_Boss1.m4a\", \"/audio/se/Explode.m
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>AR15用力挥了挥手，将烟尘驱赶向身后。</p>
 
-:sprites[AR15Tarot/0/position] :remote[] :narrator[AR15] :color[#fff] <p>……</p>
+:sprites[AR15Tarot/0/position=0:250] :remote[] :narrator[AR15] :color[#fff] <p>……</p>
 
-:sprites[AR15Tarot/0/position] :remote[] :narrator[AR15] :color[#fff] <p>伊莱莎的信号……不对劲！</p>
+:sprites[AR15Tarot/0/position=0:250] :remote[] :narrator[AR15] :color[#fff] <p>伊莱莎的信号……不对劲！</p>
 
 :audio[] /audio/bgm/GF_EV5_BattleL3.m4a
 
@@ -277,15 +277,15 @@ extern.preloadResources("[\"/audio/bgm/GF_EV4_Boss1.m4a\", \"/audio/se/Explode.m
 
 :se[] /audio/se/AVG_whitenoise.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>滋啦……滋啦……</p>
+:cg_effect[visual:white-out:0:1:1] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>滋啦……滋啦……</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>迷雾不可思议地消散，仿佛欺骗观者的蒙版，一下子撤得干干净净。</p>
 
-:sprites[RO635Tarot/1/position,shake] :remote[] :narrator[RO635] :color[#fff] <p>是视觉干扰……！</p>
+:sprites[RO635Tarot/1/position=0:250,shake] :remote[] :narrator[RO635] :color[#fff] <p>是视觉干扰……！</p>
 
-:sprites[RO635Tarot/1/position,shake] :remote[] :narrator[RO635] :color[#fff] <p>糟了——</p>
+:sprites[RO635Tarot/1/position=0:250,shake] :remote[] :narrator[RO635] :color[#fff] <p>糟了——</p>
 
-:se[] /audio/se/AVG_XXS_kick.m4a
+:new_shake[Shake] :se[] /audio/se/AVG_XXS_kick.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>扑通！</p>
 
@@ -295,7 +295,7 @@ extern.preloadResources("[\"/audio/bgm/GF_EV4_Boss1.m4a\", \"/audio/se/Explode.m
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>信号干扰尖锐地啸叫着，瞬间瘫痪了所有人的行动。</p>
 
-:sprites[M4 SOPMOD IITarot/0/position,shake] :remote[] :narrator[M4 SOPMOD II] :color[#fff] <p>该死的——铁血！！！</p>
+:sprites[M4 SOPMOD IITarot/0/position=0:250,shake] :remote[] :narrator[M4 SOPMOD II] :color[#fff] <p>该死的——铁血！！！</p>
 
 :se[] /audio/se/Rope.m4a
 
@@ -307,21 +307,21 @@ extern.preloadResources("[\"/audio/bgm/GF_EV4_Boss1.m4a\", \"/audio/se/Explode.m
 
 :se[] /audio/se/Stop_AVG_loop.m4a
 
-:sprites[ElisaTarot/0/position] :remote[] :narrator[伊莱莎] :color[#fff] <p>明明你们才是为M4而打造的队友，为什么总是阻拦她？</p>
+:sprites[ElisaTarot/0/position=0:250] :remote[] :narrator[伊莱莎] :color[#fff] <p>明明你们才是为M4而打造的队友，为什么总是阻拦她？</p>
 
-:sprites[RO635Tarot/0/position|ElisaTarot/0/position] :remote[] :narrator[RO635] :color[#fff] <p>正因为是队友，才要拯救她！</p>
+:sprites[RO635Tarot/0/position=0:250|ElisaTarot/0/position=0:250] :remote[] :narrator[RO635] :color[#fff] <p>正因为是队友，才要拯救她！</p>
 
-:sprites[RO635Tarot/0/position|ElisaTarot/0/position] :remote[] :narrator[伊莱莎] :color[#fff] <p>真嘲讽啊，你们朝夕相处，却连M4的内心究竟在想什么都不知道。</p>
+:sprites[RO635Tarot/0/position=0:250|ElisaTarot/0/position=0:250] :remote[] :narrator[伊莱莎] :color[#fff] <p>真嘲讽啊，你们朝夕相处，却连M4的内心究竟在想什么都不知道。</p>
 
-:sprites[M4 SOPMOD IITarot/0/position|ElisaTarot/0/position] :remote[] :narrator[M4 SOPMOD II] :color[#fff] <p>我当然知道！她想回来，和我们在一起！</p>
+:sprites[M4 SOPMOD IITarot/0/position=0:250|ElisaTarot/0/position=0:250] :remote[] :narrator[M4 SOPMOD II] :color[#fff] <p>我当然知道！她想回来，和我们在一起！</p>
 
-:sprites[M4 SOPMOD IITarot/0/position|ElisaTarot/0/position] :remote[] :narrator[伊莱莎] :color[#fff] <p>在M4还是M4的时候，或许有这样的念头。</p>
+:sprites[M4 SOPMOD IITarot/0/position=0:250|ElisaTarot/0/position=0:250] :remote[] :narrator[伊莱莎] :color[#fff] <p>在M4还是M4的时候，或许有这样的念头。</p>
 
-:sprites[M4 SOPMOD IITarot/0/position|ElisaTarot/0/position] :remote[] :narrator[伊莱莎] :color[#fff] <p>但现在——</p>
+:sprites[M4 SOPMOD IITarot/0/position=0:250|ElisaTarot/0/position=0:250] :remote[] :narrator[伊莱莎] :color[#fff] <p>但现在——</p>
 
-:sprites[AR15Tarot/0/position|ElisaTarot/0/position] :remote[] :narrator[AR15] :color[#fff] <p>……什么意思？</p>
+:sprites[AR15Tarot/0/position=0:250|ElisaTarot/0/position=0:250] :remote[] :narrator[AR15] :color[#fff] <p>……什么意思？</p>
 
-:sprites[ElisaTarot/0/position] :remote[] :narrator[伊莱莎] :color[#fff] <p>要不要猜猜看，刚刚是谁救了我？</p>
+:sprites[ElisaTarot/0/position=0:250] :remote[] :narrator[伊莱莎] :color[#fff] <p>要不要猜猜看，刚刚是谁救了我？</p>
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
@@ -331,15 +331,15 @@ extern.preloadResources("[\"/audio/bgm/GF_EV4_Boss1.m4a\", \"/audio/se/Explode.m
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>空中浮现出的屏幕上，是熟悉的脸庞——</p>
 
-:sprites[AR15Tarot/0/position] :remote[] :narrator[AR15] :color[#fff] <p>……M4！</p>
+:sprites[AR15Tarot/0/position=0:250] :remote[] :narrator[AR15] :color[#fff] <p>……M4！</p>
 
 :audio[] /audio/bgm/GF_22W_BGM_1.m4a
 
-:sprites[M4A1Tarot/3/position] :remote[] :narrator[？露尼西亚] :color[#fff] <p>……所有人都有权过上尊严和幸福的生活，享有自由、平等和充足的环境。</p>
+:sprites[M4A1Tarot/3/position=0:250] :remote[] :narrator[？露尼西亚] :color[#fff] <p>……所有人都有权过上尊严和幸福的生活，享有自由、平等和充足的环境。</p>
 
-:sprites[M4A1Tarot/3/position] :remote[] :narrator[？露尼西亚] :color[#fff] <p>而不是像现在这样，在炼狱之中遭受虐杀、背叛、欺骗……</p>
+:sprites[M4A1Tarot/3/position=0:250] :remote[] :narrator[？露尼西亚] :color[#fff] <p>而不是像现在这样，在炼狱之中遭受虐杀、背叛、欺骗……</p>
 
-:sprites[RO635Tarot/0/position] :remote[] :narrator[RO635] :color[#fff] <p>你在说什么啊，M4？我们来救你了！</p>
+:sprites[RO635Tarot/0/position=0:250] :remote[] :narrator[RO635] :color[#fff] <p>你在说什么啊，M4？我们来救你了！</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>明明是无比熟悉的一张脸，嘴里说出的话却又那么冰冷难以理解。</p>
 
@@ -347,24 +347,24 @@ extern.preloadResources("[\"/audio/bgm/GF_EV4_Boss1.m4a\", \"/audio/se/Explode.m
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>自称“露尼西亚”的少女取出了一张牌卡——</p>
 
-:sprites[M4 SOPMOD IITarot/0/position] :remote[] :narrator[M4 SOPMOD II] :color[#fff] <p><span style="font-size: 1.0em">——M4！！！</span></p>
+:sprites[M4 SOPMOD IITarot/0/position=0:250] :remote[] :narrator[M4 SOPMOD II] :color[#fff] <p><span style="font-size: 1.0em">——M4！！！</span></p>
 
-:se[] /audio/se/AVG_Pause.m4a
+:new_shake[Shake] :se[] /audio/se/AVG_Pause.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>轰隆——</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>没等众人反应过来，一道巨大的裂缝便将迷宫撕裂成两半。</p>
 
-:se[] /audio/se/AVG_lifttable.m4a
+:ctrl_shake[2,50000,0.1,2] :se[] /audio/se/AVG_lifttable.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>坚实的大地脆如薄纸，窸窸窣窣地，沿着开口边缘向下坠落、坍塌……</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>坠入无边的黑暗……</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

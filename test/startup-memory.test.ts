@@ -9,6 +9,6 @@ describe('home startup memory guards', () => {
     const simulator = read('src/components/simulator/StorySimulator.vue');
     expect(simulator).toContain("defineAsyncComponent(() => import('../viewer/StoryTeller.vue'))");
     expect(simulator).toContain("defineAsyncComponent(() => import('./StoryChart.vue'))");
-    expect(simulator).toContain("import('../../story/annotateStory')");
+    expect(simulator).toContain("import('../../story/compiler')");
   });
 });

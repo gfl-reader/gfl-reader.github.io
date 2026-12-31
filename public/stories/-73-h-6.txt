@@ -3,35 +3,35 @@ extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": 
 extern.preloadResources("[\"/images/background/black.png\", \"/audio/bgm/BGM_Empty.m4a\", \"/images/background/主界面背景.png\", \"/audio/bgm/GF_MAP11_BGM.m4a\", \"/audio/se/AVG_wind_grass.m4a\", \"/audio/se/AVG_footsteps_woodfloor.m4a\", \"/audio/se/Stop_AVG_loop.m4a\", \"/audio/se/AVG_Cloak_Whoosh.m4a\", \"/audio/se/AVG_footsteps_cave.m4a\", \"/audio/se/ClothingUp.m4a\", \"/audio/se/AVG_Combat_Hits.m4a\", \"/images/background/树林.png\", \"/audio/se/Rope.m4a\", \"/audio/se/AVG_Punch.m4a\", \"/audio/se/Select.m4a\", \"/audio/se/AVG_Punch_Hit.m4a\", \"/audio/se/AVG_XXS_kick.m4a\", \"/audio/se/AVG_21Winter_OperatingDisc_Drop.m4a\", \"/audio/se/AVG_Button_Click.m4a\", \"/audio/se/AVG_21Winter_Phone_Crash.m4a\", \"/audio/se/AVG_amb_wilderness.m4a\", \"/images/background/bg_inner.png\", \"/audio/bgm/BGM_carmona.m4a\", \"/images/background/2022winter_snowmountain.png\", \"/audio/se/AVG_Zipper.m4a\"]")
 ```
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask1,10,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[night] /images/background/主界面背景.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[night] /images/background/主界面背景.png
 
 :audio[] /audio/bgm/GF_MAP11_BGM.m4a
 
 :se[] /audio/se/AVG_wind_grass.m4a
 
-:classes[!blank night fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.5] :classes[!blank night fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Nightfall. At a forest camp in Kamona, the Commander, Mityl, and Kuro observe quietly from the camp's perimeter.</p>
 
-:sprites[NPC-P90_AB/0/position] :remote[] :narrator[Mityl] :color[#fff] <p>Are we really going in? Blackgold's camps aren't exactly easy to break into.</p>
+:sprites[NPC-P90_AB/0/position=0:-50] :remote[] :narrator[Mityl] :color[#fff] <p>Are we really going in? Blackgold's camps aren't exactly easy to break into.</p>
 
 :sprites[NPC-MDR_AB/0/] :remote[] :narrator[Kuro] :color[#fff] <p>What's to be afraid of? Worst case, we can still run.</p>
 
-:sprites[NPC-P90_AB/0/position] :remote[] :narrator[Mityl] :color[#fff] <p>But are we even sure there'll be clues here?</p>
+:sprites[NPC-P90_AB/0/position=0:-50] :remote[] :narrator[Mityl] :color[#fff] <p>But are we even sure there'll be clues here?</p>
 
 :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>The client said Stone was transferred here. If we want to know what really happened that day, he's the only one who can tell us.</p>
 
-:sprites[NPC-P90_AB/0/position] :remote[] :narrator[Mityl] :color[#fff] <p>There's no other way?</p>
+:sprites[NPC-P90_AB/0/position=0:-50] :remote[] :narrator[Mityl] :color[#fff] <p>There's no other way?</p>
 
 :sprites[NPC-MDR_AB/0/] :remote[] :narrator[Kuro] :color[#fff] <p>Unless you want to go ask Hecate?</p>
 
-:sprites[NPC-P90_AB/0/position] :remote[] :narrator[Mityl] :color[#fff] <p>...</p>
+:sprites[NPC-P90_AB/0/position=0:-50] :remote[] :narrator[Mityl] :color[#fff] <p>...</p>
 
 :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>We don't have to clash head-on. Ideally, we'll find something in his quarters... Someone's coming.</p>
 
@@ -43,7 +43,7 @@ extern.preloadResources("[\"/images/background/black.png\", \"/audio/bgm/BGM_Emp
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Under the glow of the camp lights, the three clearly see a long scar running down his exposed right eye.</p>
 
-:sprites[NPC-P90_AB/0/position] :remote[] :narrator[Mityl] :color[#fff] <p>Is that him?</p>
+:sprites[NPC-P90_AB/0/position=0:-50] :remote[] :narrator[Mityl] :color[#fff] <p>Is that him?</p>
 
 :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Not sure. Too much is hidden by the helmet and mask. Keep watching.</p>
 
@@ -51,9 +51,9 @@ extern.preloadResources("[\"/images/background/black.png\", \"/audio/bgm/BGM_Emp
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The tent has no windows, and the entrance flap is lowered, blocking all light and sound from inside.</p>
 
-:se[] /audio/se/AVG_footsteps_cave.m4a
+:cg_effect[sfx_drop:AVG_footsteps_woodfloor] :se[] /audio/se/AVG_footsteps_cave.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>After a while, the man emerges with another similarly dressed special forces soldier, whose appearance is also entirely obscured by his mask and helmet.</p>
+:cg_delay[0.5] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>After a while, the man emerges with another similarly dressed special forces soldier, whose appearance is also entirely obscured by his mask and helmet.</p>
 
 :se[] /audio/se/Stop_AVG_loop.m4a
 
@@ -67,25 +67,25 @@ extern.preloadResources("[\"/images/background/black.png\", \"/audio/bgm/BGM_Emp
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Kuro pats the pouch on her chest rig, where Mityl just stuffed two more magazines.</p>
 
-:sprites[NPC-MDR_AB/0/] :remote[] :narrator[Kuro] :color[#fff] <p>Don't you worry!</p>
+:cg_delay[0.5] :sprites[NPC-MDR_AB/0/] :remote[] :narrator[Kuro] :color[#fff] <p>Don't you worry!</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :se[] /audio/se/AVG_Combat_Hits.m4a
 
-:classes[!blank !night fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.5] :classes[!blank !night fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[night] /images/background/树林.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[night] /images/background/树林.png
 
-:classes[!blank night fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.5] :classes[!blank night fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :se[] /audio/se/Rope.m4a
 
-:classes[!fade-in] :sprites[NPC-P90_AB/0/position] :remote[] :narrator[Mityl] :color[#fff] <p>Don't move!</p>
+:classes[!fade-in] :sprites[NPC-P90_AB/0/position=0:-50] :remote[] :narrator[Mityl] :color[#fff] <p>Don't move!</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>After a coordinated ambush and a swift skirmish, the two men who exited the tent are subdued.</p>
 
@@ -97,9 +97,9 @@ extern.preloadResources("[\"/images/background/black.png\", \"/audio/bgm/BGM_Emp
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The one with the scar on the face is the very man they're looking for—Stone. He scoffs with disdain.</p>
 
-:sprites[NPC-P90_AB/0/position] :remote[] :narrator[Mityl] :color[#fff] <p>I said, don't move!</p>
+:sprites[NPC-P90_AB/0/position=0:-50] :remote[] :narrator[Mityl] :color[#fff] <p>I said, don't move!</p>
 
-:se[] /audio/se/AVG_Punch.m4a
+:new_shake[Shake] :se[] /audio/se/AVG_Punch.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>She slams the rifle buttstock into Stone's back. The burly man stumbles forward, gritting his teeth to suppress a groan.</p>
 
@@ -123,17 +123,17 @@ extern.preloadResources("[\"/images/background/black.png\", \"/audio/bgm/BGM_Emp
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Mityl raises her weapon again and walks over to the masked operative, ready to rough him up a bit.</p>
 
-:se[] /audio/se/AVG_Cloak_Whoosh.m4a
+:new_shake[Shake] :se[] /audio/se/AVG_Cloak_Whoosh.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Suddenly, the supposedly restrained operative breaks free, catching Mityl off guard and grabbing for her gun.</p>
 
-:sprites[NPC-P90_AB/0/position] :remote[] :narrator[Mityl] :color[#fff] <p>!</p>
+:sprites[NPC-P90_AB/0/position=0:-50] :remote[] :narrator[Mityl] :color[#fff] <p>!</p>
 
 :se[] /audio/se/AVG_Punch_Hit.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>In a split second, the rifle is wrested from Mityl's hands, but she doesn't let go. Instead, she crashes into the kneeling man, driving her elbow into the back of his neck and rolling back to gain distance.</p>
 
-:se[] /audio/se/AVG_XXS_kick.m4a
+:new_shake[Shake] :se[] /audio/se/AVG_XXS_kick.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Blackgold operative, still bound at the feet, stumbles from the blow and topples sideways.</p>
 
@@ -155,13 +155,13 @@ extern.preloadResources("[\"/images/background/black.png\", \"/audio/bgm/BGM_Emp
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Though ambushed, the two men remember how quickly they were taken down. Embarrassment flickers across their faces.</p>
 
-:sprites[NPC-P90_AB/0/position] :remote[] :narrator[Mityl] :color[#fff] <p>What's this?...A dog tag?</p>
+:sprites[NPC-P90_AB/0/position=0:-50] :remote[] :narrator[Mityl] :color[#fff] <p>What's this?...A dog tag?</p>
 
 :se[] /audio/se/ClothingUp.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>She picks up the fallen object—an ID tag common in the Dark Zone. The engraved name is obscured by a bullet hole.</p>
 
-:sprites[NPC-P90_AB/0/position] :remote[] :narrator[Mityl] :color[#fff] <p>T, H... something... S?</p>
+:sprites[NPC-P90_AB/0/position=0:-50] :remote[] :narrator[Mityl] :color[#fff] <p>T, H... something... S?</p>
 
 :sprites[/0/] :remote[] :narrator[Commander & Kuro] :color[#fff] <p><span style="font-size: 1.0em">Hubert?!</span></p>
 
@@ -195,27 +195,27 @@ extern.preloadResources("[\"/images/background/black.png\", \"/audio/bgm/BGM_Emp
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Commander glances at Stone, who is still tied up nearby.</p>
 
-:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Come with me. I've got some questions for you.</p>
+:cg_delay[0.5] :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Come with me. I've got some questions for you.</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
 :classes[!blank !night fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[night] /images/background/树林.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[night] /images/background/树林.png
 
 :se[] /audio/se/AVG_amb_wilderness.m4a
 
-:classes[!blank night fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.5] :classes[!blank night fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[Hubert] :color[#fff] <p>A client?</p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Still unsure of Stone's role in all this, the Commander decides to speak to Hubert privately. and explain the circumstances</p>
+:cg_delay[0.5] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Still unsure of Stone's role in all this, the Commander decides to speak to Hubert privately. and explain the circumstances</p>
 
 :sprites[/0/] :remote[] :narrator[Hubert] :color[#fff] <p>Yes, I'm Hubert.</p>
 
@@ -233,25 +233,25 @@ extern.preloadResources("[\"/images/background/black.png\", \"/audio/bgm/BGM_Emp
 
 :sprites[/0/] :remote[] :narrator[Hubert] :color[#fff] <p>...Alright. Even if it's a bit early, it doesn't matter anymore.</p>
 
-:sprites[/0/] :remote[] :narrator[Hubert] :color[#fff] <p>I wasn't assassinated. I was transferred here for a covert mission. The mission's over now.</p>
+:cg_delay[0.5] :sprites[/0/] :remote[] :narrator[Hubert] :color[#fff] <p>I wasn't assassinated. I was transferred here for a covert mission. The mission's over now.</p>
 
 :sprites[/0/] :remote[] :narrator[Hubert] :color[#fff] <p>You misunderstood Hecate.</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :se[] /audio/se/Stop_AVG_loop.m4a
 
 :classes[!blank !night fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/bg_inner.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/bg_inner.png
 
 :audio[] /audio/bgm/BGM_carmona.m4a
 
-:classes[!blank memories fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.5] :classes[!blank memories fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>With the mission completed, the Blackgold operatives return to the camp for a debrief and operation review.</p>
 
@@ -321,7 +321,7 @@ extern.preloadResources("[\"/images/background/black.png\", \"/audio/bgm/BGM_Emp
 
 :sprites[/0/] :remote[] :narrator[Hubert] :color[#fff] <p>That was your position...</p>
 
-:sprites[NPC-Hecate_AB/0/] :remote[] :narrator[Hecate] :color[#fff] <p>Plan B.</p>
+:cg_delay[0.5] :sprites[NPC-Hecate_AB/0/] :remote[] :narrator[Hecate] :color[#fff] <p>Plan B.</p>
 
 :sprites[/0/] :remote[] :narrator[Hubert] :color[#fff] <p>...I'll write the report.</p>
 
@@ -329,21 +329,21 @@ extern.preloadResources("[\"/images/background/black.png\", \"/audio/bgm/BGM_Emp
 
 :sprites[NPC-Hecate_AB/0/] :remote[] :narrator[Hecate] :color[#fff] <p>Hubert!</p>
 
-:sprites[NPC-Hecate_AB/0/] :remote[] :narrator[Hecate] :color[#fff] <p>If you want to advance further, you'll need to prove yourself to me.</p>
+:cg_delay[0.5] :sprites[NPC-Hecate_AB/0/] :remote[] :narrator[Hecate] :color[#fff] <p>If you want to advance further, you'll need to prove yourself to me.</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :classes[!blank fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2022winter_snowmountain.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2022winter_snowmountain.png
 
 :se[] /audio/se/AVG_wind_grass.m4a
 
-:classes[!blank memories fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.5] :classes[!blank memories fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :se[] /audio/se/Rope.m4a
 
@@ -367,7 +367,7 @@ extern.preloadResources("[\"/images/background/black.png\", \"/audio/bgm/BGM_Emp
 
 :sprites[/0/] :remote[] :narrator[Saul] :color[#fff] <p>What's with that look on your face?</p>
 
-:se[] /audio/se/AVG_Button_Click.m4a
+:cg_effect[sfx_drop:AVG_Zipper] :se[] /audio/se/AVG_Button_Click.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Hubert puts down Hecate's pack and unbuckles it, rummaging through its contents.</p>
 
@@ -389,7 +389,7 @@ extern.preloadResources("[\"/images/background/black.png\", \"/audio/bgm/BGM_Emp
 
 :sprites[/0/] :remote[] :narrator[Hubert] :color[#fff] <p>Give it to her.</p>
 
-:se[] /audio/se/AVG_Zipper.m4a
+:cg_effect[sfx_drop:AVG_Button_Click] :se[] /audio/se/AVG_Zipper.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Saul grumbles as he goes. Hubert puts the pack back where it was, then looks toward Hecate.</p>
 
@@ -397,19 +397,19 @@ extern.preloadResources("[\"/images/background/black.png\", \"/audio/bgm/BGM_Emp
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Hubert straightens up subconsciously, adjusts his uniform, and walks over.</p>
 
-:sprites[/0/] :remote[] :narrator[Hubert] :color[#fff] <p>Ma'am...</p>
+:cg_delay[0.5] :sprites[/0/] :remote[] :narrator[Hubert] :color[#fff] <p>Ma'am...</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :classes[!blank !memories fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[night] /images/background/树林.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[night] /images/background/树林.png
 
-:classes[!blank night fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.5] :classes[!blank night fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>So... Hecate has actually been training you and setting you up for promotion?</p>
 
@@ -439,7 +439,7 @@ extern.preloadResources("[\"/images/background/black.png\", \"/audio/bgm/BGM_Emp
 
 :sprites[/0/] :remote[] :narrator[Hubert] :color[#fff] <p>Everything identifying me was supposed to be destroyed—like the buried stuff you saw. It's also why Stone shot my dog tag.</p>
 
-:sprites[/0/] :remote[] :narrator[Hubert] :color[#fff] <p>But I couldn't bear to leave it behind, so I took it with me. Didn't expect you to track me down and chase me all this way.</p>
+:cg_delay[0.5] :sprites[/0/] :remote[] :narrator[Hubert] :color[#fff] <p>But I couldn't bear to leave it behind, so I took it with me. Didn't expect you to track me down and chase me all this way.</p>
 
 :sprites[/0/] :remote[] :narrator[Hubert] :color[#fff] <p>I'm still... nowhere near as good as her.</p>
 
@@ -455,6 +455,6 @@ extern.preloadResources("[\"/images/background/black.png\", \"/audio/bgm/BGM_Emp
 
 :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Come on. The others are still waiting.</p>
 
-:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>At least... be glad she's not your enemy.</p>
+:cg_delay[0.5] :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>At least... be glad she's not your enemy.</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

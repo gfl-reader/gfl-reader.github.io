@@ -265,3 +265,18 @@ test('WebGL context creation is conservative and recovers from context loss', ()
   assert.include(component, 'watch(shaderVisible, (visible) => {\n  if (visible) nextTick(resizeCanvas);\n});');
   assert.include(component, 'new ResizeObserver(() => resizeCanvas())');
 });
+
+test('comm portrait geometry and texture swap atomically on expression changes', () => {
+  // Normalization scale/offset/rotation are derived from the presented sprite,
+  // not the incoming one, so the old portrait cannot be drawn under the new
+  // expression's normalized box while the incoming image is still loading.
+  assert.include(component, 'const presentedSprite = ref(props.sprite);');
+  assert.include(component, "presentedSprite.value.image.classList.contains('failed')");
+  assert.include(component, 'resolvePortraitPrefab(\n    presentedSprite.value.image.src,');
+  assert.include(component, 'effectivePortraitScale(\n    presentedSprite.value.image.src,');
+  assert.include(component, 'watch(() => props.sprite, () => {\n  loadTexture(glTexture);\n});');
+  // Commit only after the image preload succeeds and (for WebGL) uploads.
+  const load = component.slice(component.indexOf('function loadTexture('), component.indexOf('function loadLineTexture('));
+  assert.include(load, 'presentedSprite.value = props.sprite;\n    if (state) markTextureReady(state);');
+  assert.include(load, 'presentedSprite.value = incoming;');
+});

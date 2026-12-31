@@ -6,22 +6,31 @@ import {
   getCnEffectCuesAtLine,
   getCnEffectStory,
   getCnLineMap,
-  injectCnEffectTags,
 } from '../src/story/cnEffectInjection';
 
 function readCn(rel: string) {
   return fs.readFileSync(`public/stories-cn/${rel}`, 'utf8');
 }
+const MANAGED = ['cg_delay', 'avg_anim', 'cg_effect', 'bg_move'] as const;
 function prefixOf(line: string): string {
-  const match = /^(?::[a-z_]+\[[^\]]*\]\s?)+/.exec(line);
+  const match = /^(?::(?:cg_delay|avg_anim|cg_effect|bg_move)\[[^\]]*\]\s?)+/.exec(line);
   return match ? match[0].trim() : '';
+}
+function expectNoDuplicateManagedPrefixes(lines: string[], story: string) {
+  lines.forEach((line, index) => {
+    const rest = line.slice(prefixOf(line).length);
+    expect(rest, `${story}:${index + 1}`).not.toMatch(/:(?:cg_delay|avg_anim|cg_effect|bg_move)\[/);
+    MANAGED.forEach((family) => {
+      const count = (line.match(new RegExp(`:${family}\\[`, 'g')) ?? []).length;
+      expect(count, `${story}:${index + 1}:${family}`).toBeLessThanOrEqual(1);
+    });
+  });
 }
 
 describe('CN effect injection mapping', () => {
   it('relocates the prologue CG/scratch/pan/frame/spark/eye cues onto CN startavg/start0 lines', () => {
     const source = readCn('startavg/start0.txt');
-    const injected = injectCnEffectTags(source, 'startavg/start0.txt');
-    const lines = injected.split('\n');
+    const lines = source.split('\n');
     expect(lines.length).toBe(source.split('\n').length);
     expect(getCnLineMap('startavg/start0.txt')['20']).toBe(20);
     expect(getCnEffectCuesAtLine('startavg/start0.txt', 20)?.cg)
@@ -42,32 +51,24 @@ describe('CN effect injection mapping', () => {
     expect(lines[83]).toContain('se:TiexueDie');
     expect(lines[85]).toContain(':avg_anim[BlackPoint2,1,0]');
     expect(lines[85]).toContain('clip:BlackPoint2:1');
-    // Every annotated line must be an original CN line with only prefixes added.
-    lines.forEach((line, index) => {
-      const original = source.split('\n')[index];
-      if (line !== original) {
-        expect(line.endsWith(original)).toBe(true);
-        expect(prefixOf(line).length).toBeGreaterThan(0);
-      }
-    });
+    // Baked prefixes are leading and never duplicated on a line.
+    expectNoDuplicateManagedPrefixes(lines, 'startavg/start0.txt');
+    expect(lines[19].startsWith(':cg_effect[spark-start,1.7;eye-open] ')).toBe(true);
   });
 
-  it('keeps the 0-4-1 prologue alias on its CN lines and is idempotent', () => {
-    const source = readCn('0-4-1.txt');
-    const once = injectCnEffectTags(source, '0-4-1.txt');
-    const twice = injectCnEffectTags(once, '0-4-1.txt');
-    expect(twice).toBe(once);
-    const lines = once.split('\n');
+  it('keeps the 0-4-1 prologue alias on its CN lines without duplicate prefixes', () => {
+    const lines = readCn('0-4-1.txt').split('\n');
     expect(lines[19]).toContain('spark-start,1.7');
     expect(lines[41]).toContain('scratch-start,0');
     expect(lines[41]).toContain('pan-start,0');
     expect(lines[53]).toContain('scratch-stop,0');
+    expectNoDuplicateManagedPrefixes(lines, '0-4-1.txt');
   });
 
   it('maps shifted CN chapters to semantically corresponding CN lines, not EN line numbers', () => {
     // -1-2-2end: CN inserts an extra dialogue paragraph at line 52.
     const endSource = readCn('-1-2-2end.txt');
-    const endLines = injectCnEffectTags(endSource, '-1-2-2end.txt').split('\n');
+    const endLines = endSource.split('\n');
     expect(getCnLineMap('-1-2-2end.txt')['52']).toBe(54);
     expect(getCnLineMap('-1-2-2end.txt')['76']).toBe(78);
     expect(endLines[53]).toContain(':avg_anim[BlackMask2,1,0]');
@@ -77,7 +78,7 @@ describe('CN effect injection mapping', () => {
 
     // -10-1-1: CN is four lines shorter early on; M4A1 leaves at CN 26.
     const tenSource = readCn('-10-1-1.txt');
-    const tenLines = injectCnEffectTags(tenSource, '-10-1-1.txt').split('\n');
+    const tenLines = tenSource.split('\n');
     expect(getCnLineMap('-10-1-1.txt')['30']).toBe(26);
     expect(tenLines[25]).toContain(':avg_anim[BlackMask1,1,0]');
     expect(tenLines[25]).toContain('M4A1');
@@ -87,7 +88,7 @@ describe('CN effect injection mapping', () => {
 
     // -14-1-1: CN inserts lines later; PP90 [Bang bang!] moves from EN 106 to CN 108.
     const fourteenSource = readCn('-14-1-1.txt');
-    const fourteenLines = injectCnEffectTags(fourteenSource, '-14-1-1.txt').split('\n');
+    const fourteenLines = fourteenSource.split('\n');
     expect(getCnLineMap('-14-1-1.txt')['106']).toBe(108);
     expect(fourteenLines[107]).toContain(':avg_anim[Shake,1,0]');
     expect(fourteenLines[107]).toContain('PP90/0/|Vector/0/');
@@ -124,19 +125,18 @@ describe('CN effect injection mapping', () => {
     expect(CN_EFFECT_COUNTS.byFamily['hit-sea-cat']).toEqual({ total: 3, mapped: 3, unmapped: 0 });
     expect(CN_EFFECT_COUNTS.byFamily['npc-news-clear']).toEqual({ total: 35, mapped: 35, unmapped: 0 });
     // BIN_SlowIn relocates onto the corresponding CN background lines.
-    const slowInCn = injectCnEffectTags(readCn('-20-3-2end.txt'), '-20-3-2end.txt').split('\n');
+    const slowInCn = readCn('-20-3-2end.txt').split('\n');
     [414, 420, 424, 430, 434, 440, 466].forEach((line) => {
       expect(slowInCn[line - 1], `CN:${line}`).toContain('bin-slow-in');
       expect(slowInCn[line - 1]).toContain(':background[]');
     });
     expect(slowInCn[413]).toContain('frame-start');
     // CGDelay relocated onto CN lines of a shifted story.
-    const delayLines = injectCnEffectTags(readCn('-24-1-2first.txt'), '-24-1-2first.txt').split('\n');
+    const delayLines = readCn('-24-1-2first.txt').split('\n');
     expect(getCnEffectCuesAtLine('-24-1-2first.txt', 62)?.delay).toEqual(['0.8']);
     expect(delayLines[61]).toContain(':cg_delay[0.8]');
-    // A CN-only script with no raw US source has no cue source and is untouched.
-    const cnOnlyNoSource = readCn('anniversary6/-1.txt');
-    expect(injectCnEffectTags(cnOnlyNoSource, 'anniversary6/-1.txt')).toBe(cnOnlyNoSource);
+    // A CN-only script with no raw US source has no cue source and no baked directives.
+    expect(readCn('anniversary6/-1.txt')).not.toMatch(/:(?:cg_delay|avg_anim|cg_effect|bg_move)\[/);
     expect(getCnEffectStory('anniversary6/-1.txt')).toBeUndefined();
   });
 
@@ -152,9 +152,7 @@ describe('CN effect injection mapping', () => {
       .toEqual(['BlackMask2,1,0', 'BlackMask1,1,0']);
     expect(getCnEffectCuesAtLine('-24-15-2.txt', 36)?.cg)
       .toEqual(['box-gone-last', 'visual:white-in:0:4:0.25']);
-    const source = readCn('-24-15-2.txt');
-    const lines = injectCnEffectTags(source, '-24-15-2.txt').split('\n');
-    expect(lines.length).toBe(source.split('\n').length);
+    const lines = readCn('-24-15-2.txt').split('\n');
     expect(lines[5]).toContain(':avg_anim[BlackMask1,10,0]');
     expect(lines[59]).toContain(':cg_delay[0.8]');
     expect(lines[59]).toContain(':avg_anim[BlackMask2,1,0;BlackMask1,1,0]');
@@ -167,7 +165,7 @@ describe('CN effect injection mapping', () => {
     expect(getCnEffectCuesAtLine('13_3.txt', 64)).toBeUndefined();
     const cn13 = readCn('13_3.txt').split('\n');
     expect(cn13[63]).toContain(':classes[fade-in !blank !night]');
-    expect(injectCnEffectTags(cn13.join('\n'), '13_3.txt').split('\n')[63]).toBe(cn13[63]);
+    expect(cn13[63]).not.toContain(':avg_anim[');
 
     expect(getCnEffectStory('-19-1-2.txt')?.rawLineMap?.['33']).toBe(104);
     expect(getCnEffectCuesAtLine('-19-1-2.txt', 104)?.avg).toEqual(['BlackMask1,1,0']);
@@ -231,11 +229,9 @@ describe('CN effect injection mapping', () => {
     expect(story.lines['10']).toBeUndefined();
     expect(story.unmapped.length).toBeGreaterThan(0);
     expect(story.unmapped.every((cue) => cue.reason === 'divergent-cn-counterpart')).toBe(true);
-    // Divergent stories inject only manually verified anchors and leave the
+    // Divergent stories bake only manually verified anchors and leave the
     // remaining unmapped lines untouched.
-    const divergent = readCn('-38-5-1end.txt');
-    const injected = injectCnEffectTags(divergent, '-38-5-1end.txt');
-    expect(injected).not.toBe(divergent);
+    const divergentLines = readCn('-38-5-1end.txt').split('\n');
     expect(CN_EFFECT_STORIES['-38-5-1end.txt'].lines).toEqual({
       6: { avg: ['BlackMask1,10,0'] },
       10: { cg: ['box-gone-last'] },
@@ -244,6 +240,15 @@ describe('CN effect injection mapping', () => {
       206: { avg: ['BlackMask2,1,0'] },
       214: { avg: ['BlackMask1,1,0'], cg: ['box-gone-last'] },
     });
+    expect(divergentLines[5].startsWith(':avg_anim[BlackMask1,10,0] ')).toBe(true);
+    expect(divergentLines[9].startsWith(':cg_effect[box-gone-last] ')).toBe(true);
+    expect(divergentLines[11].startsWith(':avg_anim[BlackMask2,1,0] ')).toBe(true);
+    expect(divergentLines[203].startsWith(':avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] '))
+      .toBe(true);
+    expect(divergentLines[205].startsWith(':avg_anim[BlackMask2,1,0] ')).toBe(true);
+    expect(divergentLines[213].startsWith(':avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] '))
+      .toBe(true);
+    expect(readCn('-44-t2-2-ex.txt')).not.toMatch(/:(?:cg_delay|avg_anim|cg_effect|bg_move)\[/);
     expect(CN_EFFECT_STORIES['-38-5-1end.txt'].unmapped).toEqual([]);
   });
 });

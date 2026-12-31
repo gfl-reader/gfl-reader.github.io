@@ -3,17 +3,17 @@ extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": 
 extern.preloadResources("[\"/images/background/bg-ruinedcity.png\", \"/audio/se/Stop_AVG_loop.m4a\", \"/audio/se/AVG_Cloak_Whoosh.m4a\", \"/audio/bgm/BGM_TalesofTheBlackFreighter.m4a\", \"/audio/se/Rope.m4a\", \"/audio/se/AVG_Door_Hit.m4a\", \"/audio/bgm/BGM_23S_Crossroads_Warrior.m4a\", \"/audio/bgm/BGM_23S_War_Sacrifice.m4a\", \"/images/background/2020summerflowerfield.png\", \"/audio/se/ClothingUp.m4a\", \"/audio/se/AVG_weapon_reload.m4a\", \"/audio/se/AVG_Door_Open_Close.m4a\", \"/audio/se/AVG_footsteps_woodfloor.m4a\", \"/images/background/black.png\", \"/audio/se/AVG_door_elecport.m4a\", \"/images/background/bg-monument.png\", \"/audio/bgm/BGM_23S_Winter_Night_Slow_3.m4a\", \"/images/background/2021white_bar.png\", \"/audio/se/AVG_va_addingredient.m4a\", \"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/se/AVG_20Winter_Chains_Break.m4a\", \"/images/background/17xh-shootingrange.png\", \"/audio/bgm/BGM_Empty.m4a\", \"/audio/se/AVG_2023Slow_Keyboard_Correct.m4a\", \"/audio/se/AVG_footsteps_cave.m4a\", \"/audio/se/Gunfight.m4a\", \"/images/background/2019summer_12.png\"]")
 ```
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask1,10,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_23S_Winter_Night_Slow_3.m4a
 
-:classes[fade-in memories !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.7] :classes[fade-in memories !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>胜利是人类的，死亡是人形的，而到最后，又只有人类拥有死亡的权利。</p>
 
@@ -27,7 +27,7 @@ extern.preloadResources("[\"/images/background/bg-ruinedcity.png\", \"/audio/se/
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>亦或是……知晓它会给我们带来什么。</p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.6] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :sprites[/0/] :remote[] :narrator[？？？] :color[#fff] <p><span style="color: #00CCFF">AK-12，你的任务是歼灭将于两小时后通过这里的小队。</span></p>
 
@@ -37,11 +37,11 @@ extern.preloadResources("[\"/images/background/bg-ruinedcity.png\", \"/audio/se/
 
 :se[] /audio/se/AVG_weapon_reload.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.5] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :se[] /audio/se/Gunfight.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>呯呯呯——</p>
+:cg_delay[0.5] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>呯呯呯——</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>皮肤、血液、脂肪、肌肉、骨骼、内脏……</p>
 
@@ -55,15 +55,15 @@ extern.preloadResources("[\"/images/background/bg-ruinedcity.png\", \"/audio/se/
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>对人类而言，生与死是两扇紧紧相邻的门。</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.7] :avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/17xh-shootingrange.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/17xh-shootingrange.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
 :se[] /audio/se/AVG_door_elecport.m4a
 
-:classes[fade-in memories !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.8] :classes[fade-in memories !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>按照约定时间，AN-94和AK-12抵达了训练场。</p>
 
@@ -85,7 +85,7 @@ extern.preloadResources("[\"/images/background/bg-ruinedcity.png\", \"/audio/se/
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>一个陌生的声音从头顶方向传来。</p>
 
-:se[] /audio/se/AVG_Cloak_Whoosh.m4a
+:ctrl_shake[2,3,0,3] :se[] /audio/se/AVG_Cloak_Whoosh.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>紧接着，唰——</p>
 
@@ -175,19 +175,19 @@ extern.preloadResources("[\"/images/background/bg-ruinedcity.png\", \"/audio/se/
 
 :sprites[AK12/0/] :remote[] :narrator[AK-12] :color[#fff] <p>……看来我这次要赌输了。</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :se[] /audio/se/Gunfight.m4a
 
-:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[1] :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/bg-ruinedcity.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/bg-ruinedcity.png
 
-:classes[fade-in memories !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.05] :classes[fade-in memories !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……</p>
 
@@ -231,21 +231,21 @@ extern.preloadResources("[\"/images/background/bg-ruinedcity.png\", \"/audio/se/
 
 :sprites[NPC-Ange/10/] :remote[] :narrator[安洁莉娅] :color[#fff] <p>它可以很轻盈，也可以很沉重。</p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.5] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.7] :avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2020summerflowerfield.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2020summerflowerfield.png
 
-:classes[fade-in memories !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.5] :classes[fade-in memories !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :audio[] /audio/bgm/BGM_23S_War_Sacrifice.m4a
 
@@ -269,9 +269,9 @@ extern.preloadResources("[\"/images/background/bg-ruinedcity.png\", \"/audio/se/
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>在长久的凝视后，安洁转身握住AN-94搀扶的手，一言不发地转身离开了。</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.5] :avg_anim[BlackPoint2,1,0] :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :classes[!fade-in] :sprites[AK12/0/] :remote[] :narrator[AK-12] :color[#fff] <p>我以为你来是想说点什么。</p>
 
@@ -281,7 +281,7 @@ extern.preloadResources("[\"/images/background/bg-ruinedcity.png\", \"/audio/se/
 
 :sprites[NPC-Ange/21/] :remote[] :narrator[安洁莉娅] :color[#fff] <p>医生说我该练习走路了。</p>
 
-:sprites[AK12/0/] :remote[] :narrator[AK-12] :color[#fff] <p>……</p>
+:cg_delay[0.5] :sprites[AK12/0/] :remote[] :narrator[AK-12] :color[#fff] <p>……</p>
 
 :sprites[AK12/0/] :remote[] :narrator[AK-12] :color[#fff] <p>你刚刚盯着墓碑看的时候，在想些什么？</p>
 
@@ -305,19 +305,19 @@ extern.preloadResources("[\"/images/background/bg-ruinedcity.png\", \"/audio/se/
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>这就是死亡的重量吗？</p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.5] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.7] :avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :classes[fade-in !blank !memories] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/bg-monument.png
+:avg_anim[BlackMask2,1,0] :cg_effect[common_fx:AVG_xiaxue:1] :background[] :classes[!night] /images/background/bg-monument.png
 
-:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.5] :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>幻象消失了。</p>
 
@@ -349,13 +349,13 @@ extern.preloadResources("[\"/images/background/bg-ruinedcity.png\", \"/audio/se/
 
 :sprites[NPC-AK12Mod/4/] :remote[] :narrator[AK-12] :color[#fff] <p>你曾经说过，活着的人没有资格评判别人的牺牲是否有意义。</p>
 
-:sprites[NPC-AK12Mod/4/] :remote[] :narrator[AK-12] :color[#fff] <p></p>
+:cg_delay[0.5] :sprites[NPC-AK12Mod/4/] :remote[] :narrator[AK-12] :color[#fff] <p></p>
 
 :sprites[NPC-AK12Mod/4/] :remote[] :narrator[AK-12] :color[#fff] <p>可是死亡究竟带来了什么？</p>
 
 :sprites[NPC-AK12Mod/4/] :remote[] :narrator[AK-12] :color[#fff] <p>这个世界什么也没有改变。</p>
 
-:sprites[NPC-AK12Mod/4/] :remote[] :narrator[AK-12] :color[#fff] <p></p>
+:cg_delay[0.8] :sprites[NPC-AK12Mod/4/] :remote[] :narrator[AK-12] :color[#fff] <p></p>
 
 :sprites[NPC-AK12Mod/10/] :remote[] :narrator[AK-12] :color[#fff] <p>或许奇怪的是我，在死亡中寻找意义，本身就是件毫无意义的事。</p>
 
@@ -363,11 +363,11 @@ extern.preloadResources("[\"/images/background/bg-ruinedcity.png\", \"/audio/se/
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>按照安洁过去的习惯，AK-12将一束鲜花放在纪念碑前。</p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.5] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2019summer_12.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2019summer_12.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
@@ -375,13 +375,13 @@ extern.preloadResources("[\"/images/background/bg-ruinedcity.png\", \"/audio/se/
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>雪已经停下，在道路的两侧积起白线。</p>
 
-:se[] /audio/se/AVG_Door_Hit.m4a
+:new_shake[Shake] :se[] /audio/se/AVG_Door_Hit.m4a
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>街边只有一片萧瑟，AK-12撬开了一家早已关掉的酒吧大门。</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[night] /images/background/2021white_bar.png
+:avg_anim[BlackPoint2,1,0] :cg_effect[common_fx:CJ_WC_piaofu:2] :background[] :classes[night] /images/background/2021white_bar.png
 
 :se[] /audio/se/AVG_Door_Open_Close.m4a
 
@@ -417,63 +417,63 @@ extern.preloadResources("[\"/images/background/bg-ruinedcity.png\", \"/audio/se/
 
 :audio[] /audio/bgm/BGM_23S_Crossroads_Warrior.m4a
 
-:sprites[NPC-Ange/16/scale] :remote[] :narrator[安洁莉娅] :color[#fff] <p><span style="color: #00CCFF">有什么好后悔的？</span></p>
+:sprites[NPC-Ange/16/scale=1.06] :remote[] :narrator[安洁莉娅] :color[#fff] <p><span style="color: #00CCFF">有什么好后悔的？</span></p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>安洁的身影从空中浮现，坐在了她的身边。</p>
 
 :sprites[NPC-AK12Mod/4/] :remote[] :narrator[AK-12] :color[#fff] <p>也许，你跟我走，能多活几年。</p>
 
-:sprites[NPC-Ange/16/scale|NPC-AK12Mod/4/] :remote[] :narrator[安洁莉娅] :color[#fff] <p><span style="color: #00CCFF">如果做不到我想做的事，长寿又有什么意义？另一种折磨罢了。</span></p>
+:sprites[NPC-Ange/16/scale=1.06|NPC-AK12Mod/4/] :remote[] :narrator[安洁莉娅] :color[#fff] <p><span style="color: #00CCFF">如果做不到我想做的事，长寿又有什么意义？另一种折磨罢了。</span></p>
 
-:sprites[NPC-Ange/16/scale|NPC-AK12Mod/4/] :remote[] :narrator[AK-12] :color[#fff] <p>……</p>
+:sprites[NPC-Ange/16/scale=1.06|NPC-AK12Mod/4/] :remote[] :narrator[AK-12] :color[#fff] <p>……</p>
 
-:sprites[NPC-Ange/16/scale|NPC-AK12Mod/4/] :remote[] :narrator[安洁莉娅] :color[#fff] <p><span style="color: #00CCFF">你专门跑到这家酒吧，就为了说这些？</span></p>
+:sprites[NPC-Ange/16/scale=1.06|NPC-AK12Mod/4/] :remote[] :narrator[安洁莉娅] :color[#fff] <p><span style="color: #00CCFF">你专门跑到这家酒吧，就为了说这些？</span></p>
 
-:sprites[NPC-Ange/16/scale|NPC-AK12Mod/4/] :remote[] :narrator[安洁莉娅] :color[#fff] <p><span style="color: #00CCFF">别以为我不记得，这里是我曾经请你喝酒的酒吧。</span></p>
+:sprites[NPC-Ange/16/scale=1.06|NPC-AK12Mod/4/] :remote[] :narrator[安洁莉娅] :color[#fff] <p><span style="color: #00CCFF">别以为我不记得，这里是我曾经请你喝酒的酒吧。</span></p>
 
-:sprites[NPC-Ange/16/scale|NPC-AK12Mod/4/] :remote[] :narrator[AK-12] :color[#fff] <p>是啊……也就几年，一切都变了。</p>
+:sprites[NPC-Ange/16/scale=1.06|NPC-AK12Mod/4/] :remote[] :narrator[AK-12] :color[#fff] <p>是啊……也就几年，一切都变了。</p>
 
-:sprites[NPC-Ange/15/scale|NPC-AK12Mod/4/] :remote[] :narrator[安洁莉娅] :color[#fff] <p><span style="color: #00CCFF">你再这样肉麻下去，我要起鸡皮疙瘩了。</span></p>
+:sprites[NPC-Ange/15/scale=1.06|NPC-AK12Mod/4/] :remote[] :narrator[安洁莉娅] :color[#fff] <p><span style="color: #00CCFF">你再这样肉麻下去，我要起鸡皮疙瘩了。</span></p>
 
-:sprites[NPC-Ange/15/scale|NPC-AK12Mod/10/] :remote[] :narrator[AK-12] :color[#fff] <p>我本来以为会有很多话想跟你说。</p>
+:sprites[NPC-Ange/15/scale=1.06|NPC-AK12Mod/10/] :remote[] :narrator[AK-12] :color[#fff] <p>我本来以为会有很多话想跟你说。</p>
 
-:sprites[NPC-Ange/15/scale|NPC-AK12Mod/10/] :remote[] :narrator[AK-12] :color[#fff] <p>但是看见你的时候，突然觉得没有什么好说的了。</p>
+:sprites[NPC-Ange/15/scale=1.06|NPC-AK12Mod/10/] :remote[] :narrator[AK-12] :color[#fff] <p>但是看见你的时候，突然觉得没有什么好说的了。</p>
 
-:sprites[NPC-Ange/15/scale|NPC-AK12Mod/10/] :remote[] :narrator[安洁莉娅] :color[#fff] <p><span style="color: #00CCFF">那我可以走了？</span></p>
+:sprites[NPC-Ange/15/scale=1.06|NPC-AK12Mod/10/] :remote[] :narrator[安洁莉娅] :color[#fff] <p><span style="color: #00CCFF">那我可以走了？</span></p>
 
-:sprites[NPC-Ange/15/scale|NPC-AK12Mod/4/] :remote[] :narrator[AK-12] :color[#fff] <p>安洁。</p>
+:sprites[NPC-Ange/15/scale=1.06|NPC-AK12Mod/4/] :remote[] :narrator[AK-12] :color[#fff] <p>安洁。</p>
 
-:sprites[NPC-Ange/15/scale|NPC-AK12Mod/4/] :remote[] :narrator[安洁莉娅] :color[#fff] <p><span style="color: #00CCFF">嗯。</span></p>
+:sprites[NPC-Ange/15/scale=1.06|NPC-AK12Mod/4/] :remote[] :narrator[安洁莉娅] :color[#fff] <p><span style="color: #00CCFF">嗯。</span></p>
 
-:sprites[NPC-Ange/15/scale|NPC-AK12Mod/4/] :remote[] :narrator[AK-12] :color[#fff] <p>我现在知道死亡的意义了。</p>
+:sprites[NPC-Ange/15/scale=1.06|NPC-AK12Mod/4/] :remote[] :narrator[AK-12] :color[#fff] <p>我现在知道死亡的意义了。</p>
 
-:sprites[NPC-Ange/15/scale] :remote[] :narrator[安洁莉娅] :color[#fff] <p><span style="color: #00CCFF">……</span></p>
+:sprites[NPC-Ange/15/scale=1.06] :remote[] :narrator[安洁莉娅] :color[#fff] <p><span style="color: #00CCFF">……</span></p>
 
 :se[] /audio/se/ClothingUp.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>安洁把玩着手里的酒杯，笑了笑后和AK-12碰杯一饮而尽。</p>
 
-:sprites[NPC-Ange/16/scale] :remote[] :narrator[安洁莉娅] :color[#fff] <p><span style="color: #00CCFF">那就记住它，然后继续走下去。</span></p>
+:sprites[NPC-Ange/16/scale=1.06] :remote[] :narrator[安洁莉娅] :color[#fff] <p><span style="color: #00CCFF">那就记住它，然后继续走下去。</span></p>
 
 :sprites[NPC-AK12Mod/4/] :remote[] :narrator[AK-12] :color[#fff] <p>直到死亡降临？</p>
 
-:sprites[NPC-Ange/16/scale] :remote[] :narrator[安洁莉娅] :color[#fff] <p><span style="color: #00CCFF">直到死亡降临。</span></p>
+:sprites[NPC-Ange/16/scale=1.06] :remote[] :narrator[安洁莉娅] :color[#fff] <p><span style="color: #00CCFF">直到死亡降临。</span></p>
 
 :sprites[NPC-AK12Mod/4/] :remote[] :narrator[AK-12] :color[#fff] <p>可是人形没有死亡。</p>
 
-:sprites[NPC-Ange/16/scale] :remote[] :narrator[安洁莉娅] :color[#fff] <p><span style="color: #00CCFF">会有的。</span></p>
+:sprites[NPC-Ange/16/scale=1.06] :remote[] :narrator[安洁莉娅] :color[#fff] <p><span style="color: #00CCFF">会有的。</span></p>
 
-:sprites[NPC-Ange/16/scale] :remote[] :narrator[安洁莉娅] :color[#fff] <p><span style="color: #00CCFF">人类总有一天会灭绝，人形也会有这一天。</span></p>
+:sprites[NPC-Ange/16/scale=1.06] :remote[] :narrator[安洁莉娅] :color[#fff] <p><span style="color: #00CCFF">人类总有一天会灭绝，人形也会有这一天。</span></p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>不知道是不是酒精的作用，安洁的身影似乎缥缈了起来。</p>
 
 :sprites[NPC-AK12Mod/4/] :remote[] :narrator[AK-12] :color[#fff] <p>安洁。</p>
 
-:sprites[NPC-Ange/15/scale] :remote[] :narrator[安洁莉娅] :color[#fff] <p><span style="color: #00CCFF">又怎么了？</span></p>
+:sprites[NPC-Ange/15/scale=1.06] :remote[] :narrator[安洁莉娅] :color[#fff] <p><span style="color: #00CCFF">又怎么了？</span></p>
 
 :sprites[NPC-AK12Mod/4/] :remote[] :narrator[AK-12] :color[#fff] <p>你要记得，你还欠我一顿酒。</p>
 
-:sprites[NPC-Ange/21/scale] :remote[] :narrator[安洁莉娅] :color[#fff] <p><span style="color: #00CCFF">……</span></p>
+:sprites[NPC-Ange/21/scale=1.06] :remote[] :narrator[安洁莉娅] :color[#fff] <p><span style="color: #00CCFF">……</span></p>
 
 :sprites[NPC-AK12Mod/4/] :remote[] :narrator[AK-12] :color[#fff] <p>我后来把肖的保险柜偷了出来。</p>
 
@@ -483,11 +483,11 @@ extern.preloadResources("[\"/images/background/bg-ruinedcity.png\", \"/audio/se/
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>安洁烦恼地揉了揉头。</p>
 
-:sprites[NPC-Ange/15/scale] :remote[] :narrator[安洁莉娅] :color[#fff] <p><span style="color: #00CCFF">我欠了太多人酒了，下辈子只能开酒窖才还得清。</span></p>
+:sprites[NPC-Ange/15/scale=1.06] :remote[] :narrator[安洁莉娅] :color[#fff] <p><span style="color: #00CCFF">我欠了太多人酒了，下辈子只能开酒窖才还得清。</span></p>
 
 :sprites[NPC-AK12Mod/4/] :remote[] :narrator[AK-12] :color[#fff] <p>那很好，这样你能活得久一点。</p>
 
-:sprites[NPC-Ange/15/scale] :remote[] :narrator[安洁莉娅] :color[#fff] <p><span style="color: #00CCFF">……</span></p>
+:sprites[NPC-Ange/15/scale=1.06] :remote[] :narrator[安洁莉娅] :color[#fff] <p><span style="color: #00CCFF">……</span></p>
 
 :se[] /audio/se/ClothingUp.m4a
 
@@ -495,22 +495,22 @@ extern.preloadResources("[\"/images/background/bg-ruinedcity.png\", \"/audio/se/
 
 :sprites[NPC-AK12Mod/10/] :remote[] :narrator[AK-12] :color[#fff] <p>安洁。</p>
 
-:sprites[NPC-Ange/15/scale] :remote[] :narrator[安洁莉娅] :color[#fff] <p><span style="color: #00CCFF">嗯？</span></p>
+:sprites[NPC-Ange/15/scale=1.06] :remote[] :narrator[安洁莉娅] :color[#fff] <p><span style="color: #00CCFF">嗯？</span></p>
 
 :sprites[NPC-AK12Mod/4/] :remote[] :narrator[AK-12] :color[#fff] <p>再见了。</p>
 
-:sprites[NPC-Ange/15/scale] :remote[] :narrator[安洁莉娅] :color[#fff] <p></p>
+:cg_delay[0.6] :sprites[NPC-Ange/15/scale=1.06] :remote[] :narrator[安洁莉娅] :color[#fff] <p></p>
 
-:sprites[NPC-Ange/15/scale] :remote[] :narrator[安洁莉娅] :color[#fff] <p><span style="color: #00CCFF">……12，再见。</span></p>
+:sprites[NPC-Ange/15/scale=1.06] :remote[] :narrator[安洁莉娅] :color[#fff] <p><span style="color: #00CCFF">……12，再见。</span></p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :se[] /audio/se/ClothingUp.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>眨了眨眼，安洁已经从满是霉味和灰尘的酒吧中消失了。</p>
+:cg_effect[eye-open] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>眨了眨眼，安洁已经从满是霉味和灰尘的酒吧中消失了。</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>AK-12身边的座位依然蛛网遍布，桌上的两只酒杯盛满了伏特加。</p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.7] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

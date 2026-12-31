@@ -3,13 +3,13 @@ extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": 
 extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/audio/se/AVG_Cloak_Whoosh.m4a\", \"/audio/se/Rope.m4a\", \"/audio/se/AVG_Cut_Watermelon.m4a\", \"/audio/se/AVG_20Winter_Knife_Whoosh.m4a\", \"/audio/se/AVG_lifttable.m4a\", \"/images/background/2022winter_confinementroom.png\", \"/audio/se/ClothingUp.m4a\", \"/audio/se/AVG_tele_disconnect.m4a\", \"/audio/se/AVG_weapon_reload.m4a\", \"/audio/bgm/GF_MAP1_BGM.m4a\", \"/audio/se/AVG_tele_connect.m4a\", \"/audio/bgm/GF_22W_SFX_chant.m4a\", \"/audio/se/AVG_Bullte_Ricochet.m4a\", \"/audio/se/RunStep.m4a\", \"/audio/se/AVG_Team_Running.m4a\", \"/audio/se/AVG_XXS_kick.m4a\", \"/images/background/black.png\", \"/audio/se/AVG_door_elecport.m4a\", \"/audio/se/AVG_Combat_Hits.m4a\", \"/images/background/2022winter_tower_nyto.png\", \"/audio/se/AVG_Sword_Scope.m4a\", \"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/se/AVG_Water_Drip.m4a\", \"/audio/bgm/GF_21summer_avg_Demon.m4a\", \"/audio/bgm/GF_EV5_BattleL3.m4a\", \"/audio/bgm/BGM_Empty.m4a\", \"/audio/se/AVG_Grey_Hand_Mech.m4a\", \"/audio/bgm/BGM_Sneak.m4a\", \"/audio/bgm/GF_EV6_G&K_pt2.m4a\", \"/audio/se/Gunfight.m4a\", \"/images/background/2022winter_town.png\", \"/audio/se/Heartbeat.m4a\"]")
 ```
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask1,10,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2022winter_town.png
+:new_shake[Shake] :background[] :classes[!night] /images/background/2022winter_town.png
 
 :audio[] /audio/bgm/GF_EV6_G&K_pt2.m4a
 
@@ -29,11 +29,11 @@ extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/audio/se/AVG_Cloak_Whoos
 
 :sprites[M4 SOPMOD IIMod/3/] :remote[] :narrator[M4 SOPMOD II] :color[#fff] <p>看招！</p>
 
-:se[] /audio/se/AVG_Combat_Hits.m4a
+:new_shake[Shake] :se[] /audio/se/AVG_Combat_Hits.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>SOP2紧贴格雷，封锁她的行动，同时给出一招更比一招凶狠的攻击。</p>
 
-:se[] /audio/se/AVG_20Winter_Knife_Whoosh.m4a
+:ctrl_shake[2,1,0.1,8] :se[] /audio/se/AVG_20Winter_Knife_Whoosh.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>格雷也没有吝惜自己的刀刃，但总是恰好劈在了空气中。</p>
 
@@ -47,7 +47,7 @@ extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/audio/se/AVG_Cloak_Whoos
 
 :sprites[RO635Mod/4/] :remote[] :narrator[RO635] :color[#fff] <p>SOP2！</p>
 
-:sprites[M4 SOPMOD IIMod/3/shake] :remote[] :narrator[M4 SOPMOD II] :color[#fff] <p><span style="font-size: 1.0em">嘎嗷——！</span></p>
+:sprites[M4 SOPMOD IIMod/3/shake=0.1] :remote[] :narrator[M4 SOPMOD II] :color[#fff] <p><span style="font-size: 1.0em">嘎嗷——！</span></p>
 
 :se[] /audio/se/AVG_Cloak_Whoosh.m4a
 
@@ -55,7 +55,7 @@ extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/audio/se/AVG_Cloak_Whoos
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>SOP2立刻飞身上去，狠厉地朝着格雷的手臂撕扯上去。</p>
 
-:se[] /audio/se/AVG_Cut_Watermelon.m4a
+:new_shake[Shake] :se[] /audio/se/AVG_Cut_Watermelon.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>铿——</p>
 
@@ -85,17 +85,17 @@ extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/audio/se/AVG_Cloak_Whoos
 
 :sprites[NPC-MrsGray/9/] :remote[] :narrator[格雷] :color[#fff] <p>下次再见吧，可爱的小狗狗。</p>
 
-:se[] /audio/se/RunStep.m4a
+:new_shake[Shake] :se[] /audio/se/RunStep.m4a
 
 :sprites[M4 SOPMOD IIMod/3/] :remote[] :narrator[M4 SOPMOD II] :color[#fff] <p><span style="font-size: 1.0em">别跑！受死啊！！！</span></p>
 
-:se[] /audio/se/AVG_20Winter_Knife_Whoosh.m4a
+:cg_effect[sfx_drop:AVG_Cloak_Whoosh] :se[] /audio/se/AVG_20Winter_Knife_Whoosh.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>格雷蓦地一闪，避开了SOP2凌厉的攻击，同时翻上了废墟上层。</p>
 
 :sprites[RO635Mod/4/] :remote[] :narrator[RO635] :color[#fff] <p>别冲动！SOP2！</p>
 
-:audio[] /audio/bgm/BGM_Empty.m4a
+:ctrl_shake[2,3,0.1,10] :audio[] /audio/bgm/BGM_Empty.m4a
 
 :se[] /audio/se/Explode.m4a
 
@@ -107,7 +107,7 @@ extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/audio/se/AVG_Cloak_Whoos
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>SOP2的身影被掩埋。</p>
 
-:se[] /audio/se/RunStep.m4a
+:cg_effect[sfx_drop:AVG_tele_connect] :se[] /audio/se/RunStep.m4a
 
 :sprites[RO635Mod/4/] :remote[] :narrator[RO635] :color[#fff] <p>独角兽！需要援助！</p>
 
@@ -129,9 +129,9 @@ extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/audio/se/AVG_Cloak_Whoos
 
 :se[] /audio/se/AVG_XXS_kick.m4a
 
-:sprites[M4 SOPMOD IIMod/3/shake] :remote[] :narrator[M4 SOPMOD II] :color[#fff] <p><span style="font-size: 1.0em">呸——呸呸呸——</span></p>
+:sprites[M4 SOPMOD IIMod/3/shake=0.1] :remote[] :narrator[M4 SOPMOD II] :color[#fff] <p><span style="font-size: 1.0em">呸——呸呸呸——</span></p>
 
-:sprites[M4 SOPMOD IIMod/3/shake] :remote[] :narrator[M4 SOPMOD II] :color[#fff] <p>卑鄙无耻的混蛋！害我吃了一嘴泥！</p>
+:sprites[M4 SOPMOD IIMod/3/shake=0.1] :remote[] :narrator[M4 SOPMOD II] :color[#fff] <p>卑鄙无耻的混蛋！害我吃了一嘴泥！</p>
 
 :sprites[UMP9Mod/0/] :remote[] :narrator[UMP9] :color[#fff] <p>起码你刚刚扑过去的姿势真的很帅！</p>
 
@@ -175,9 +175,9 @@ extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/audio/se/AVG_Cloak_Whoos
 
 :sprites[RO635Mod/0/] :remote[] :narrator[RO635] :color[#fff] <p><span style="color: #A9A9A9">指挥官，我不会辜负你的信任的。</span></p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
@@ -251,11 +251,11 @@ extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/audio/se/AVG_Cloak_Whoos
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>剧痛的神经像是被针扎芒刺，在呻吟的梦呓中，安洁用尽所有的力气，将注意力集中在了眼睑上。</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :background[] :classes[!night] /images/background/2022winter_confinementroom.png
 
-:classes[!blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……久违的光明入眼，她看到的是熟悉的透明墙壁——</p>
+:cg_effect[eye-open] :classes[!blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……久违的光明入眼，她看到的是熟悉的透明墙壁——</p>
 
 :classes[!blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>一个衣着破烂，看上去就像是废弃异构体样的涅托静静地站在壁外，就这么看着她。</p>
 
@@ -331,21 +331,21 @@ extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/audio/se/AVG_Cloak_Whoos
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>隔着厚重的钢化玻璃，安洁看见自己愕然的脸映在克莱妲清晰的瞳孔中。</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……</p>
 
-:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last;visual:white-in:0:1:1] :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2022winter_tower_nyto.png
+:cg_effect[common_fx:CJ_WC_piaofu:1] :background[] :classes[!night] /images/background/2022winter_tower_nyto.png
 
 :audio[] /audio/bgm/GF_22W_SFX_chant.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……坐在长椅上的涅托们虔诚地低声吟唱着，歌声仿佛顺着雕塑手指的方向跃向了光。</p>
+:cg_effect[visual:white-out:0:1:1] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……坐在长椅上的涅托们虔诚地低声吟唱着，歌声仿佛顺着雕塑手指的方向跃向了光。</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>而在涅托们的前方，一位身着白色礼裙的女人孑然立在雕像前。</p>
 
@@ -359,49 +359,49 @@ extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/audio/se/AVG_Cloak_Whoos
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>在吟唱声中，那个女人对身旁的涅托使了个眼色，后者便乖巧地退出了这幅似乎圣洁的画面，来到了RPK16的面前。</p>
 
-:sprites[NytoWhite/0/position] :remote[] :narrator[艾希礼] :color[#fff] <p>我是艾希礼，请跟我来。</p>
+:sprites[NytoWhite/0/position=0:50] :remote[] :narrator[艾希礼] :color[#fff] <p>我是艾希礼，请跟我来。</p>
 
 :sprites[RPK16/0/] :remote[] :narrator[RPK16] :color[#fff] <p>好的。</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>RPK16微笑着，跟随眼前的涅托退出了大厅，很快，就只剩下两人单独相处。</p>
 
-:sprites[NytoWhite/0/position] :remote[] :narrator[艾希礼] :color[#fff] <p>安洁莉娅已经安顿好了？</p>
+:sprites[NytoWhite/0/position=0:50] :remote[] :narrator[艾希礼] :color[#fff] <p>安洁莉娅已经安顿好了？</p>
 
-:sprites[NytoWhite/0/position|RPK16/5/] :remote[] :narrator[RPK16] :color[#fff] <p>是的。</p>
+:sprites[NytoWhite/0/position=0:50|RPK16/5/] :remote[] :narrator[RPK16] :color[#fff] <p>是的。</p>
 
-:sprites[NytoWhite/0/position|RPK16/5/] :remote[] :narrator[艾希礼] :color[#fff] <p>尼梅兰姐姐对你很赏识。</p>
+:sprites[NytoWhite/0/position=0:50|RPK16/5/] :remote[] :narrator[艾希礼] :color[#fff] <p>尼梅兰姐姐对你很赏识。</p>
 
-:sprites[NytoWhite/0/position|RPK16/5/] :remote[] :narrator[艾希礼] :color[#fff] <p>她说你比格雷姐姐做事利落。</p>
+:sprites[NytoWhite/0/position=0:50|RPK16/5/] :remote[] :narrator[艾希礼] :color[#fff] <p>她说你比格雷姐姐做事利落。</p>
 
-:sprites[NytoWhite/0/position|RPK16/5/] :remote[] :narrator[RPK16] :color[#fff] <p>真是夸张，我只是尽了应尽的责任而已哦。</p>
+:sprites[NytoWhite/0/position=0:50|RPK16/5/] :remote[] :narrator[RPK16] :color[#fff] <p>真是夸张，我只是尽了应尽的责任而已哦。</p>
 
-:sprites[NytoWhite/0/position|RPK16/5/] :remote[] :narrator[艾希礼] :color[#fff] <p>我们对优秀者给予恰当的奖赏……你的梦想。</p>
+:sprites[NytoWhite/0/position=0:50|RPK16/5/] :remote[] :narrator[艾希礼] :color[#fff] <p>我们对优秀者给予恰当的奖赏……你的梦想。</p>
 
-:sprites[NytoWhite/0/position|RPK16/5/] :remote[] :narrator[艾希礼] :color[#fff] <p>帕拉蒂斯会为你兑现的。</p>
+:sprites[NytoWhite/0/position=0:50|RPK16/5/] :remote[] :narrator[艾希礼] :color[#fff] <p>帕拉蒂斯会为你兑现的。</p>
 
-:sprites[NytoWhite/0/position|RPK16/6/] :remote[] :narrator[RPK16] :color[#fff] <p>……那真是非常感谢。</p>
+:sprites[NytoWhite/0/position=0:50|RPK16/6/] :remote[] :narrator[RPK16] :color[#fff] <p>……那真是非常感谢。</p>
 
-:sprites[NytoWhite/0/position] :remote[] :narrator[艾希礼] :color[#fff] <p>跟我来吧。</p>
+:sprites[NytoWhite/0/position=0:50] :remote[] :narrator[艾希礼] :color[#fff] <p>跟我来吧。</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>微笑着，RPK16跟在了涅托的后面。</p>
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>她的笑容带着某种深意，目光凝视着涅托的背影。</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……</p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2022winter_town.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2022winter_town.png
 
 :audio[] /audio/bgm/BGM_Sneak.m4a
 
@@ -453,17 +453,17 @@ extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/audio/se/AVG_Cloak_Whoos
 
 :sprites[SP9/0/] :remote[] :narrator[莫娜] :color[#fff] <p><span style="color: #00CCFF">……</span></p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>在三人的注视下，在几个帕拉蒂斯单位的簇拥下，一身白衣的缇架着默莉朵走向前方的废墟建筑。</p>
+:avg_anim[BlackMask2,1,0] :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>在三人的注视下，在几个帕拉蒂斯单位的簇拥下，一身白衣的缇架着默莉朵走向前方的废墟建筑。</p>
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>眼看就要离开她们的视线范围……</p>
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>莫娜再次比划手势，示意她们也跟上。</p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:se[] /audio/se/AVG_Team_Running.m4a
+:avg_anim[BlackPoint2,1,0] :se[] /audio/se/AVG_Team_Running.m4a
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>距离再次缩短，之前还躲在她们视野死角的光景展现开来——</p>
 
@@ -511,13 +511,13 @@ extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/audio/se/AVG_Cloak_Whoos
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>嗡——</p>
 
-:audio[] /audio/bgm/GF_EV5_BattleL3.m4a
+:cg_effect[common_fx:CJ_zidan:2] :audio[] /audio/bgm/GF_EV5_BattleL3.m4a
 
 :se[] /audio/se/AVG_20Winter_Knife_Whoosh.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>嗡鸣的长剑震动着闪烁起一道凛冽的寒芒，刺目的白光在刹那间便已落至眼前——</p>
 
-:se[] /audio/se/AVG_Cut_Watermelon.m4a
+:new_shake[Shake] :se[] /audio/se/AVG_Cut_Watermelon.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p><span style="font-size: 1.0em">铮——！</span></p>
 
@@ -535,4 +535,4 @@ extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/audio/se/AVG_Cloak_Whoos
 
 :sprites[SP9/3/] :remote[] :narrator[莫娜] :color[#fff] <p>氮小队，准备迎战！</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

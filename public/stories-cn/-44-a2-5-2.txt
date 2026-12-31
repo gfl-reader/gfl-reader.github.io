@@ -3,17 +3,17 @@ extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": 
 extern.preloadResources("[\"/audio/se/AVG_20Winter_Door_Car_Close.m4a\", \"/audio/bgm/GF_EV6_SF_pt1.m4a\", \"/audio/se/Explode.m4a\", \"/audio/se/AVG_pistol_finalshot_n.m4a\", \"/audio/se/AVG_Crowd_Run.m4a\", \"/audio/se/Stop_AVG_loop.m4a\", \"/audio/se/AVG_20Winter_Burnfire_Loop.m4a\", \"/audio/se/AVG_The_Division_Machine_Gun_Tower_Shooting.m4a\", \"/images/background/black.png\", \"/images/background/bg_street.png\", \"/audio/bgm/BGM_Empty.m4a\", \"/audio/se/ClothingUp.m4a\", \"/audio/se/AVG_tele_disconnect.m4a\", \"/audio/se/Gunfight.m4a\", \"/audio/bgm/GF_EV5_BattleL2.m4a\", \"/audio/se/AVG_tele_connect.m4a\", \"/audio/se/AVG_21Winter_Fire_Truck.m4a\", \"/images/background/bg7-3.png\"]")
 ```
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask1,10,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[night] /images/background/bg7-3.png
+:avg_anim[BlackMask2,1,0] :cg_effect[spark-start,0] :new_shake[Shake] :background[] :classes[night] /images/background/bg7-3.png
 
 :audio[] /audio/bgm/GF_EV6_SF_pt1.m4a
 
-:se[] /audio/se/Explode.m4a
+:cg_effect[sfx_drop:AVG_20Winter_Burnfire_Loop] :se[] /audio/se/Explode.m4a
 
 :classes[fade-in !blank night] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>轰！</p>
 
@@ -77,9 +77,9 @@ extern.preloadResources("[\"/audio/se/AVG_20Winter_Door_Car_Close.m4a\", \"/audi
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>安洁看着逐渐靠近的白色士兵，另一只手已经摸向了匕首。</p>
 
-:audio[] /audio/bgm/BGM_Empty.m4a
+:new_shake[Shake] :audio[] /audio/bgm/BGM_Empty.m4a
 
-:se[] /audio/se/Explode.m4a
+:cg_effect[sfx_drop:Gunfight] :se[] /audio/se/Explode.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>轰！</p>
 
@@ -135,11 +135,11 @@ extern.preloadResources("[\"/audio/se/AVG_20Winter_Door_Car_Close.m4a\", \"/audi
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[night] /images/background/bg_street.png
+:avg_anim[BlackPoint2,1,0] :cg_effect[spark-stop,0] :new_shake[Shake] :background[] :classes[night] /images/background/bg_street.png
 
-:se[] /audio/se/Stop_AVG_loop.m4a
+:cg_effect[sfx_drop:Explode] :se[] /audio/se/Stop_AVG_loop.m4a
 
 :classes[fade-in !blank night] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>轰——！</p>
 
@@ -187,13 +187,13 @@ extern.preloadResources("[\"/audio/se/AVG_20Winter_Door_Car_Close.m4a\", \"/audi
 
 :sprites[NPC-Keven/2/] :remote[] :narrator[J] :color[#fff] <p>喂，别开玩笑，我怎么跟夏朵交代啊！</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :classes[fade-in !blank !night] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>AN94第一次见到J露出了惶恐和不安的表情。</p>
 
-:se[] /audio/se/Explode.m4a
+:new_shake[Shake] :se[] /audio/se/Explode.m4a
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>轰！</p>
 
@@ -203,7 +203,7 @@ extern.preloadResources("[\"/audio/se/AVG_20Winter_Door_Car_Close.m4a\", \"/audi
 
 :sprites[/0/] :remote[] :narrator[安洁] :color[#fff] <p>12……</p>
 
-:se[] /audio/se/AVG_20Winter_Burnfire_Loop.m4a
+:cg_effect[video:ink3:transition:0] :se[] /audio/se/AVG_20Winter_Burnfire_Loop.m4a
 
 :sprites[/0/] :remote[] :narrator[AN94] :color[#fff] <p>安洁？安洁？</p>
 
@@ -211,9 +211,9 @@ extern.preloadResources("[\"/audio/se/AVG_20Winter_Door_Car_Close.m4a\", \"/audi
 
 :sprites[/0/] :remote[] :narrator[AK15] :color[#fff] <p>马上。</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :se[] /audio/se/Stop_AVG_loop.m4a
 
@@ -231,9 +231,9 @@ extern.preloadResources("[\"/audio/se/AVG_20Winter_Door_Car_Close.m4a\", \"/audi
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[AN94] :color[#fff] <p>安洁！</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[night] /images/background/bg_street.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[night] /images/background/bg_street.png
 
 :classes[fade-in !blank night] :sprites[NPC-AngeDamage/2/] :remote[] :narrator[安洁] :color[#fff] <p>94……</p>
 
@@ -287,10 +287,10 @@ extern.preloadResources("[\"/audio/se/AVG_20Winter_Door_Car_Close.m4a\", \"/audi
 
 :se[] /audio/se/AVG_tele_disconnect.m4a
 
-:sprites[NPC-AngeDamage/3/shake] :remote[] :narrator[安洁] :color[#fff] <p>这……个，王……八……蛋。</p>
+:sprites[NPC-AngeDamage/3/shake=0.1] :remote[] :narrator[安洁] :color[#fff] <p>这……个，王……八……蛋。</p>
 
 :sprites[AN94/2/] :remote[] :narrator[AN94] :color[#fff] <p>安洁！安洁！</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

@@ -3,27 +3,27 @@ extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": 
 extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/audio/se/AVG_Cloak_Whoosh.m4a\", \"/audio/se/AVG_tinnitus_0.m4a\", \"/audio/se/AVG_Moto_Run.m4a\", \"/audio/bgm/GF_22W_BGM_2.m4a\", \"/audio/se/AVG_Geiger_Counter.m4a\", \"/audio/se/AVG_Gatling_gun.m4a\", \"/audio/se/AVG_20Winter_Knife_Whoosh.m4a\", \"/audio/se/AVG_lifttable.m4a\", \"/audio/bgm/GF_21summer_intro_DemonVariation.m4a\", \"/images/background/2022winter_blackarea_2.png\", \"/audio/se/ClothingUp.m4a\", \"/audio/bgm/GF_EV6_90w_pt3.m4a\", \"/audio/se/AVG_tele_disconnect.m4a\", \"/audio/se/AVG_weapon_reload.m4a\", \"/audio/se/AVG_tele_connect.m4a\", \"/audio/se/AVG_Bullte_Ricochet.m4a\", \"/audio/se/RunStep.m4a\", \"/audio/se/AVG_Team_Running.m4a\", \"/images/background/black.png\", \"/audio/se/AVG_Camera_Focus.m4a\", \"/audio/se/AVG_Sword_Scope.m4a\", \"/audio/bgm/GF_EV6_SF_pt1.m4a\", \"/audio/se/AVG_keyboardtype_sci.m4a\", \"/images/background/2022winter_blackarea_1.png\", \"/audio/se/Select.m4a\", \"/audio/se/AVG_Jet_Passby.m4a\", \"/audio/bgm/BGM_Empty.m4a\", \"/audio/se/Gunfight.m4a\", \"/audio/se/AVG_whitenoise.m4a\", \"/audio/se/AVG_The_Division_Baggage_bomb_Activation.m4a\"]")
 ```
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask1,10,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2022winter_blackarea_1.png
+:avg_anim[BlackPoint2,1,0] :new_shake[Shake] :background[] :classes[!night] /images/background/2022winter_blackarea_1.png
 
 :audio[] /audio/bgm/GF_21summer_intro_DemonVariation.m4a
 
-:se[] /audio/se/AVG_Cloak_Whoosh.m4a
+:cg_effect[sfx_drop:Gunfight] :se[] /audio/se/AVG_Cloak_Whoosh.m4a
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>枪弹、炮火、近距离的突袭……缇熟练地应对着各种攻击。</p>
 
-:se[] /audio/se/AVG_Bullte_Ricochet.m4a
+:cg_effect[sfx_drop:AVG_20Winter_Knife_Whoosh] :se[] /audio/se/AVG_Bullte_Ricochet.m4a
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>手中的剑仿佛是身体的延伸，灵活地完成攻击、格挡。</p>
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>她似乎还游刃有余，但再完美的剑术也难以抵御密集无间歇般的袭击……</p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :se[] /audio/se/Explode.m4a
 
@@ -35,7 +35,7 @@ extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/audio/se/AVG_Cloak_Whoos
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>像是沉溺在了深水潭中，尖锐的啸响弱化成了模糊的声音，眼前也升起了黑色的光斑……</p>
 
-:sprites[NPC-grig/3/shake] :remote[] :narrator[缇] :color[#fff] <p>……</p>
+:sprites[NPC-grig/3/shake=0.1] :remote[] :narrator[缇] :color[#fff] <p>……</p>
 
 :se[] /audio/se/AVG_whitenoise.m4a
 
@@ -67,9 +67,9 @@ extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/audio/se/AVG_Cloak_Whoos
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>缇用仅存的手臂抬起长剑，剑刃上映照出她锐利不减的眼神。</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2022winter_blackarea_1.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2022winter_blackarea_1.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
@@ -153,9 +153,9 @@ extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/audio/se/AVG_Cloak_Whoos
 
 :sprites[M4 SOPMOD IIMod/0/] :remote[] :narrator[M4 SOPMOD II] :color[#fff] <p>我刚刚大致侦查了下附近的地形，我来带路！</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:se[] /audio/se/AVG_Team_Running.m4a
+:avg_anim[BlackPoint2,1,0] :se[] /audio/se/AVG_Team_Running.m4a
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>泛着绿色的浓雾阻挡了视野，脚下崎岖不平的陌生地形也在想方设法地使绊子。</p>
 
@@ -213,9 +213,9 @@ extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/audio/se/AVG_Cloak_Whoos
 
 :sprites[XM8MOD/0/] :remote[] :narrator[XM8] :color[#fff] <p><span style="color: #00CCFF">队长，在那里！</span></p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2022winter_blackarea_2.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2022winter_blackarea_2.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>XM8用兴奋到颤抖的手指戳向了发现运输车的地方。</p>
 
@@ -239,29 +239,29 @@ extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/audio/se/AVG_Cloak_Whoos
 
 :sprites[/0/] :remote[] :narrator[小队众] :color[#fff] <p><span style="color: #00CCFF">收到！</span></p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :se[] /audio/se/AVG_Team_Running.m4a
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>借着昏暗天色的掩饰，一支五人小队摸向了哨所……</p>
 
-:audio[] /audio/bgm/BGM_Empty.m4a
+:avg_anim[BlackMask1,1,0] :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2022winter_blackarea_1.png
+:avg_anim[BlackPoint2,1,0] :new_shake[Shake] :background[] :classes[!night] /images/background/2022winter_blackarea_1.png
 
 :audio[] /audio/bgm/GF_EV6_SF_pt1.m4a
 
-:se[] /audio/se/Explode.m4a
+:cg_effect[sfx_drop:AVG_Gunfire] :se[] /audio/se/Explode.m4a
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>轰！！！</p>
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>在建筑师与计量官炮火的支援下，原本就被压制住的帕拉蒂斯杂兵一时间溃不成军，面对芮诺和莫娜默契的配合，他们被清理的速度大大加快。</p>
 
-:classes[!fade-in] :sprites[NPC-grig/3/shake] :remote[] :narrator[缇] :color[#fff] <p><span style="font-size: 1.0em">……呃！</span></p>
+:classes[!fade-in] :sprites[NPC-grig/3/shake=0.1] :remote[] :narrator[缇] :color[#fff] <p><span style="font-size: 1.0em">……呃！</span></p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>而在建筑师的狂轰滥炸下，原本就在崎岖的地形中发挥不利的缇踉跄了几下，速度大打折扣。</p>
 
@@ -271,13 +271,13 @@ extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/audio/se/AVG_Cloak_Whoos
 
 :sprites[QBZ191/0/] :remote[] :narrator[九号] :color[#fff] <p>好机会！</p>
 
-:se[] /audio/se/AVG_Gatling_gun.m4a
+:ctrl_shake[2,3,0.1,8] :se[] /audio/se/AVG_Gatling_gun.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>而就在她露出破绽的瞬间，始终盯着她的九号立刻抓住了这一机会，瞄准她一下便清空了弹匣内的全部子弹。</p>
 
-:sprites[NPC-grig/3/shake] :remote[] :narrator[缇] :color[#fff] <p>——！？</p>
+:sprites[NPC-grig/3/shake=0.1] :remote[] :narrator[缇] :color[#fff] <p>——！？</p>
 
-:se[] /audio/se/AVG_20Winter_Knife_Whoosh.m4a
+:cg_effect[sfx_drop:AVG_Bullte_Ricochet] :se[] /audio/se/AVG_20Winter_Knife_Whoosh.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>躲闪不及的缇抬起长剑，又打算将子弹蛮力格开。</p>
 
@@ -293,7 +293,7 @@ extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/audio/se/AVG_Cloak_Whoos
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>在这一刹那的迟疑间，炮火精准地落在了她的身上。</p>
 
-:se[] /audio/se/Explode.m4a
+:new_shake[Shake] :se[] /audio/se/Explode.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>轰！！！</p>
 
@@ -301,7 +301,7 @@ extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/audio/se/AVG_Cloak_Whoos
 
 :sprites[Rhino/0/] :remote[] :narrator[芮诺] :color[#fff] <p>收到！</p>
 
-:se[] /audio/se/AVG_Cloak_Whoosh.m4a
+:cg_effect[sfx_drop:AVG_Gray_Hand_Mech] :se[] /audio/se/AVG_Cloak_Whoosh.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>芮诺立刻飞身上去，在莫娜的协助下制约住了缇，开始对她仅剩的手臂进行拆卸。</p>
 
@@ -335,7 +335,7 @@ extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/audio/se/AVG_Cloak_Whoos
 
 :sprites[BOSS-9/0/] :remote[] :narrator[建筑师] :color[#fff] <p>要在这里杀掉？还是带回去？</p>
 
-:sprites[BOSS-7/0/position] :remote[] :narrator[计量官] :color[#fff] <p>不是说要拆掉四肢吗？</p>
+:sprites[BOSS-7/0/position=0:120] :remote[] :narrator[计量官] :color[#fff] <p>不是说要拆掉四肢吗？</p>
 
 :se[] /audio/se/ClothingUp.m4a
 
@@ -345,7 +345,7 @@ extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/audio/se/AVG_Cloak_Whoos
 
 :sprites[SP9/3/] :remote[] :narrator[莫娜] :color[#fff] <p><span style="font-size: 1.0em">——等等！小心！</span></p>
 
-:sprites[Rhino/0/shake] :remote[] :narrator[芮诺] :color[#fff] <p>——！？</p>
+:sprites[Rhino/0/shake=0.1] :remote[] :narrator[芮诺] :color[#fff] <p>——！？</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>就在众人商议要如何处理缇的时候，第一时间觉察到异常的莫娜发出了一声惊呼。</p>
 
@@ -361,7 +361,7 @@ extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/audio/se/AVG_Cloak_Whoos
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>下一秒——</p>
 
-:se[] /audio/se/Explode.m4a
+:new_shake[Shake] :se[] /audio/se/Explode.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p><span style="font-size: 1.0em">轰！！！！</span></p>
 
@@ -371,19 +371,19 @@ extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/audio/se/AVG_Cloak_Whoos
 
 :sprites[QBZ191/0/] :remote[] :narrator[九号] :color[#fff] <p>卧倒！</p>
 
-:se[] /audio/se/Explode.m4a
+:new_shake[Shake] :se[] /audio/se/Explode.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p><span style="font-size: 1.0em">轰！！！</span></p>
 
-:se[] /audio/se/Explode.m4a
+:new_shake[Shake] :se[] /audio/se/Explode.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p><span style="font-size: 1.0em">轰！！！！</span></p>
 
-:se[] /audio/se/Explode.m4a
+:new_shake[Shake] :se[] /audio/se/Explode.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p><span style="font-size: 1.0em">轰！！！！！！</span></p>
 
-:audio[] /audio/bgm/GF_EV6_90w_pt3.m4a
+:new_shake[Shake] :audio[] /audio/bgm/GF_EV6_90w_pt3.m4a
 
 :se[] /audio/se/AVG_Jet_Passby.m4a
 
@@ -401,13 +401,13 @@ extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/audio/se/AVG_Cloak_Whoos
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>白色的影子从天而降，她的身后，失去驾驶员的飞行器犹如无头苍蝇一般，直直地朝着另一头坠落了过去……</p>
 
-:se[] /audio/se/Explode.m4a
+:new_shake[Shake] :se[] /audio/se/Explode.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>轰！！！</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>白色的飞行器砸在一片碎石瓦砾之中，爆炸卷起一阵强烈的火光，而那个影子也重重地砸在了地面上。</p>
+:avg_anim[BlackPoint2,1,0] :cg_effect[spark-start,0] :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>白色的飞行器砸在一片碎石瓦砾之中，爆炸卷起一阵强烈的火光，而那个影子也重重地砸在了地面上。</p>
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>大地也震颤着，面对这娇小的少女，仿佛连空气也跟着凝结起来。</p>
 
@@ -431,9 +431,9 @@ extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/audio/se/AVG_Cloak_Whoos
 
 :sprites[QBZ191/2/] :remote[] :narrator[九号] :color[#fff] <p>那家伙是怎样……当我们不存在吗！？</p>
 
-:se[] /audio/se/RunStep.m4a
+:ctrl_shake[2,2,0.1,8] :cg_effect[sfx_drop:AVG_XXS_kick] :se[] /audio/se/RunStep.m4a
 
-:sprites[SP9/3/shake] :remote[] :narrator[莫娜] :color[#fff] <p>等等！九号！</p>
+:sprites[SP9/3/shake=0.1] :remote[] :narrator[莫娜] :color[#fff] <p>等等！九号！</p>
 
 :se[] /audio/se/AVG_20Winter_Knife_Whoosh.m4a
 
@@ -441,7 +441,7 @@ extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/audio/se/AVG_Cloak_Whoos
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>娜希斯聚拢了浮游刃。</p>
 
-:se[] /audio/se/AVG_lifttable.m4a
+:new_shake[Shake] :se[] /audio/se/AVG_lifttable.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>在被莫娜扑倒的九号原本站立的位置，岩石被切出一道光滑的切面，整个掉落下去，摔成了一地碎渣。</p>
 
@@ -457,7 +457,7 @@ extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/audio/se/AVG_Cloak_Whoos
 
 :sprites[Narciss/1/] :remote[] :narrator[娜希斯] :color[#fff] <p>……双倍的夸奖，听起来真不赖啊——</p>
 
-:sprites[Narciss/2/] :remote[] :narrator[娜希斯] :color[#fff] <p><span style="font-size: 1.0em">为了我，乖乖去死吧！！</span></p>
+:new_shake[Shake] :sprites[Narciss/2/] :remote[] :narrator[娜希斯] :color[#fff] <p><span style="font-size: 1.0em">为了我，乖乖去死吧！！</span></p>
 
 :background[] :classes[!night] /images/background/black.png
 
@@ -465,4 +465,4 @@ extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/audio/se/AVG_Cloak_Whoos
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>轰！！</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

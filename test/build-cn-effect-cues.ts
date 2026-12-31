@@ -14,10 +14,8 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
-import { injectBackgroundMoveTags } from '../src/story/backgroundMoves';
-import { injectCgEffectTags, parseCgEffectDirectives } from '../src/story/cgEffects';
+import { parseCgEffectDirectives } from '../src/story/cgEffects';
 import {
-  injectGlobalVisualEffectTags,
   visualDirectiveForCue,
   WHITE_MASK_CLIPS,
   type VisualCue,
@@ -25,10 +23,9 @@ import {
 } from '../src/story/globalVisualEffects';
 import {
   GLOBAL_AVG_TAG_META,
-  injectGlobalAvgEffectTags,
   type GlobalAvgTag,
 } from '../src/story/globalAvgMotionCues';
-import { injectCgDelayTags, parseCgDelayEffect } from '../src/story/cgDelayCues';
+import { parseCgDelayEffect } from '../src/story/cgDelayCues';
 import { EYE_OPEN_RAW_TAG } from '../src/story/eyeOpenEffect';
 import {
   alignCompiledStories,
@@ -64,20 +61,12 @@ function walkStories(root: string, base = root, out: string[] = []): string[] {
   return out;
 }
 
-function extractAnnotations(source: string, rel: string): Record<number, CueEntry> {
-  let annotated = injectBackgroundMoveTags(source, rel);
-  annotated = injectCgEffectTags(annotated, rel);
-  annotated = injectGlobalVisualEffectTags(annotated, rel);
-  annotated = injectGlobalAvgEffectTags(annotated, rel);
-  annotated = injectCgDelayTags(annotated, rel);
-  const sourceLines = source.split('\n');
-  const annotatedLines = annotated.split('\n');
-  if (sourceLines.length !== annotatedLines.length) {
-    throw new Error(`annotation changed line count: ${rel}`);
-  }
+/** Read the effect directives already baked into the mirrored EN script. */
+function extractAnnotations(source: string): Record<number, CueEntry> {
+  const lines = source.split('\n');
   const result: Record<number, CueEntry> = {};
-  sourceLines.forEach((sourceLine, index) => {
-    let rest = annotatedLines[index];
+  lines.forEach((line, index) => {
+    let rest = line;
     const entry: CueEntry = {};
     for (;;) {
       let match = /^:cg_delay\[([^\]]*)\] /.exec(rest);
@@ -105,12 +94,6 @@ function extractAnnotations(source: string, rel: string): Record<number, CueEntr
         continue; // eslint-disable-line no-continue
       }
       break;
-    }
-    // injectCgEffectTags strips inert legacy chapter-43 tags; accept that
-    // documented cleanup without treating it as an annotation change.
-    const cleanedSourceLine = sourceLine.replace(/<\/?(?:下雪|火焰销毁)>/g, '');
-    if (rest !== cleanedSourceLine) {
-      throw new Error(`unexpected annotation content change: ${rel}:${index + 1}`);
     }
     if (entry.delay || entry.avg || entry.cg || entry.bg) {
       result[index + 1] = entry;
@@ -762,7 +745,7 @@ function main() {
   };
   enFiles.forEach((rel) => {
     const source = fs.readFileSync(`public/stories/${rel}`, 'utf8');
-    const annotations = extractAnnotations(source, rel);
+    const annotations = extractAnnotations(source);
     const enLines = Object.keys(annotations).map(Number).sort((a, b) => a - b);
     if (enLines.length === 0) {
       return;

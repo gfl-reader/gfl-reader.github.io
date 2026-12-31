@@ -3,13 +3,13 @@ extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": 
 extern.preloadResources("[\"/audio/bgm/GF_EV4_Map3.m4a\", \"/audio/se/AVG_footsteps_woodfloor.m4a\", \"/images/background/2022summer_joint.png\", \"/audio/se/Stop_AVG_loop.m4a\", \"/audio/se/AVG_Crowd_Run.m4a\", \"/audio/se/AVG_Team_Running.m4a\", \"/audio/se/Select.m4a\", \"/images/background/black.png\", \"/audio/bgm/GF_21summer_avg_SecretAgent.m4a\", \"/audio/bgm/BGM_Empty.m4a\", \"/audio/se/ClothingUp.m4a\", \"/audio/se/AVG_Amb_Rain_0.m4a\", \"/audio/se/AVG_Scene_Transfer.m4a\", \"/images/background/2019summer_3.png\", \"/audio/se/AVG_tele_connect.m4a\", \"/audio/se/AVG_Door_Hit.m4a\"]")
 ```
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask1,10,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[night] /images/background/2019summer_3.png
+:avg_anim[BlackMask2,1,0] :cg_effect[common_fx:CJ_rain:1] :background[] :classes[night] /images/background/2019summer_3.png
 
 :audio[] /audio/bgm/GF_EV4_Map3.m4a
 
@@ -49,13 +49,13 @@ extern.preloadResources("[\"/audio/bgm/GF_EV4_Map3.m4a\", \"/audio/se/AVG_footst
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>每一个人的脚步都异常沉重……</p>
 
-:se[] /audio/se/Stop_AVG_loop.m4a
+:avg_anim[BlackMask1,1,0] :se[] /audio/se/Stop_AVG_loop.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2022summer_joint.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2022summer_joint.png
 
-:classes[fade-in !blank !night] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>“未来号”洲际列车 F09车厢（餐车）附近</p>
+:cg_effect[narrator-mode] :classes[fade-in !blank !night] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>“未来号”洲际列车 F09车厢（餐车）附近</p>
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>9号车厢的情况也好不了多少。</p>
 
@@ -79,9 +79,9 @@ extern.preloadResources("[\"/audio/bgm/GF_EV4_Map3.m4a\", \"/audio/se/AVG_footst
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>藏身掩体后的柳德米拉眉头紧锁，她稍一迟疑便拉动了枪栓。</p>
 
-:sprites[AR18/6/position] :remote[] :narrator[柳德米拉] :color[#fff] <p>不论是交手还是撤退，他们的行为都很奇怪。</p>
+:sprites[AR18/6/position=0:70] :remote[] :narrator[柳德米拉] :color[#fff] <p>不论是交手还是撤退，他们的行为都很奇怪。</p>
 
-:sprites[AR18/6/position] :remote[] :narrator[柳德米拉] :color[#fff] <p>还不到可以放松的时刻。</p>
+:sprites[AR18/6/position=0:70] :remote[] :narrator[柳德米拉] :color[#fff] <p>还不到可以放松的时刻。</p>
 
 :sprites[NPC-TD_Worker/0/] :remote[] :narrator[保尔] :color[#fff] <p>……现在还有作战能力的人形只剩下十个。</p>
 
@@ -99,25 +99,25 @@ extern.preloadResources("[\"/audio/bgm/GF_EV4_Map3.m4a\", \"/audio/se/AVG_footst
 
 :sprites[NPC-TD_Porter/0/] :remote[] :narrator[苏珊娜] :color[#fff] <p>……应急包裹全部用完了，而且这里的食物和水因为撞击和雨水浸泡，基本全部损坏……</p>
 
-:sprites[AR18/6/position|NPC-TD_Porter/0/] :remote[] :narrator[柳德米拉] :color[#fff] <p>去1号车厢。</p>
+:sprites[AR18/6/position=0:70|NPC-TD_Porter/0/] :remote[] :narrator[柳德米拉] :color[#fff] <p>去1号车厢。</p>
 
-:sprites[AR18/6/position|NPC-TD_Porter/0/] :remote[] :narrator[苏珊娜] :color[#fff] <p>哈？</p>
+:sprites[AR18/6/position=0:70|NPC-TD_Porter/0/] :remote[] :narrator[苏珊娜] :color[#fff] <p>哈？</p>
 
-:sprites[AR18/6/position|NPC-TD_Porter/0/] :remote[] :narrator[柳德米拉] :color[#fff] <p>我刚刚收到卢卡斯的通讯。</p>
+:sprites[AR18/6/position=0:70|NPC-TD_Porter/0/] :remote[] :narrator[柳德米拉] :color[#fff] <p>我刚刚收到卢卡斯的通讯。</p>
 
-:sprites[AR18/6/position|NPC-TD_Porter/0/] :remote[] :narrator[柳德米拉] :color[#fff] <p>特等车厢受到的冲击很小，应急电源、水和食物都还足够支撑。</p>
+:sprites[AR18/6/position=0:70|NPC-TD_Porter/0/] :remote[] :narrator[柳德米拉] :color[#fff] <p>特等车厢受到的冲击很小，应急电源、水和食物都还足够支撑。</p>
 
-:sprites[AR18/6/position,同时置暗] :remote[] :narrator[乘客A] :color[#fff] <p>什，真，真的吗！</p>
+:sprites[AR18/6/position=0:70,同时置暗] :remote[] :narrator[乘客A] :color[#fff] <p>什，真，真的吗！</p>
 
-:sprites[AR18/6/position,同时置暗] :remote[] :narrator[乘客B] :color[#fff] <p>……我们，我们赶紧走！</p>
+:sprites[AR18/6/position=0:70,同时置暗] :remote[] :narrator[乘客B] :color[#fff] <p>……我们，我们赶紧走！</p>
 
-:sprites[AR18/6/position,同时置暗] :remote[] :narrator[乘客C] :color[#fff] <p>谢天谢地，上天还算是眷顾我们的……</p>
+:sprites[AR18/6/position=0:70,同时置暗] :remote[] :narrator[乘客C] :color[#fff] <p>谢天谢地，上天还算是眷顾我们的……</p>
 
 :se[] /audio/se/AVG_Crowd_Run.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>柳德米拉的话音落地，原本躲躲藏藏的乘客们纷纷从座位中走出，整个车厢瞬间像炸了锅一样。</p>
 
-:sprites[AR18/6/position] :remote[] :narrator[柳德米拉] :color[#fff] <p>清点剩下的人数和物资，我们要尽快转移。</p>
+:sprites[AR18/6/position=0:70] :remote[] :narrator[柳德米拉] :color[#fff] <p>清点剩下的人数和物资，我们要尽快转移。</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>苏珊娜强撑着身体，面上又打起了一点精神。</p>
 
@@ -237,4 +237,4 @@ extern.preloadResources("[\"/audio/bgm/GF_EV4_Map3.m4a\", \"/audio/se/AVG_footst
 
 :sprites[ColtWalker/4/] :remote[] :narrator[玛姬] :color[#fff] <p>看窗外！</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

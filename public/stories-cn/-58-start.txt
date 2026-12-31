@@ -3,21 +3,21 @@ extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": 
 extern.preloadResources("[\"/audio/se/AVG_2023Slow_Fall_into_water_v2.m4a\", \"/audio/bgm/GF_22W_SFX_chant.m4a\", \"/images/background/2023slow_operation_a.png\", \"/audio/se/Stop_AVG_loop.m4a\", \"/images/background/black.png\", \"/audio/se/AVG_21Winter_Open_Light.m4a\", \"/audio/bgm/BGM_Empty.m4a\", \"/audio/se/AVG_Rain_Heavy.m4a\", \"/audio/se/ClothingUp.m4a\", \"/images/background/2023slow_record.png\", \"/audio/se/Heartbeat.m4a\", \"/images/background/2022saros_seasurface_b.png\"]")
 ```
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask1,10,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
-:se[] /audio/se/Heartbeat.m4a
+:cg_effect[sfx_drop:AVG_2023Slow_Heart_Monitor1] :se[] /audio/se/Heartbeat.m4a
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[阿佛那斯•海拉] :color[#fff] <p>准备校对时间——</p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[night] /images/background/2023slow_operation_a.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[night] /images/background/2023slow_operation_a.png
 
 :classes[fade-in !blank night] :sprites[/0/] :remote[] :narrator[阿佛那斯•海拉] :color[#fff] <p>生命指数 血压105 67，心跳数65，开始体外循环。</p>
 
@@ -27,11 +27,11 @@ extern.preloadResources("[\"/audio/se/AVG_2023Slow_Fall_into_water_v2.m4a\", \"/
 
 :sprites[/0/] :remote[] :narrator[阿佛那斯•海拉] :color[#fff] <p>手术刀。</p>
 
-:se[] /audio/se/AVG_21Winter_Open_Light.m4a
+:cg_effect[sfx_drop:AVG_20Winter_Open_Light] :se[] /audio/se/AVG_21Winter_Open_Light.m4a
 
-:classes[!night] :sprites[/0/] :remote[] :narrator[安洁莉娅] :color[#fff] <p>……</p>
+:cg_delay[0.5] :cg_effect[visual:white-out:0:1:1] :classes[!night] :sprites[/0/] :remote[] :narrator[安洁莉娅] :color[#fff] <p>……</p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[1.5] :cg_effect[common_fx:AVG_zhayan:1] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :background[] :classes[!night] /images/background/black.png
 
@@ -41,11 +41,11 @@ extern.preloadResources("[\"/audio/se/AVG_2023Slow_Fall_into_water_v2.m4a\", \"/
 
 :sprites[/0/] :remote[] :narrator[安洁莉娅] :color[#fff] <p>不……应该是……那个人……</p>
 
-:se[] /audio/se/AVG_2023Slow_Fall_into_water_v2.m4a
+:avg_anim[BlackMask1,1,0] :se[] /audio/se/AVG_2023Slow_Fall_into_water_v2.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2022saros_seasurface_b.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2022saros_seasurface_b.png
 
 :audio[] /audio/bgm/GF_22W_SFX_chant.m4a
 
@@ -115,7 +115,7 @@ extern.preloadResources("[\"/audio/se/AVG_2023Slow_Fall_into_water_v2.m4a\", \"/
 
 :sprites[/0/] :remote[] :narrator[安洁莉娅] :color[#fff] <p>……</p>
 
-:se[] /audio/se/AVG_Rain_Heavy.m4a
+:cg_effect[video:NoiseVideo:overlay:1] :se[] /audio/se/AVG_Rain_Heavy.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
@@ -123,10 +123,10 @@ extern.preloadResources("[\"/audio/se/AVG_2023Slow_Fall_into_water_v2.m4a\", \"/
 
 :se[] /audio/se/Stop_AVG_loop.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>欢迎你的到来——</p>
+:cg_effect[narrator-mode;visual:white-out:0:1:1] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>欢迎你的到来——</p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>安娜•维克多洛夫纳•崔。</p>
+:cg_effect[narrator-mode] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>安娜•维克多洛夫纳•崔。</p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>属于你的一生，才刚刚开始——</p>
+:cg_effect[narrator-mode] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>属于你的一生，才刚刚开始——</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

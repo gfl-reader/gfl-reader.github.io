@@ -3,23 +3,23 @@ extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": 
 extern.preloadResources("[\"/images/background/树林.png\", \"/audio/bgm/BGM_Brain.m4a\", \"/audio/se/Explode.m4a\", \"/audio/bgm/GF_EV6_Motor_Loop.m4a\", \"/images/background/2022summer_vipseat.png\", \"/images/background/2022summer_joint.png\", \"/audio/se/RunStep.m4a\", \"/audio/se/AVG_Cloak_Whoosh.m4a\", \"/images/background/black.png\", \"/audio/se/AVG_21Winter_Open_Light.m4a\", \"/audio/bgm/BGM_Empty.m4a\", \"/audio/bgm/GF_EV9_Story.m4a\", \"/audio/se/AVG_Amb_Rain_0.m4a\", \"/audio/se/ClothingUp.m4a\", \"/audio/se/AVG_tele_disconnect.m4a\", \"/audio/se/Rope.m4a\", \"/audio/se/AVG_tele_connect.m4a\"]")
 ```
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask1,10,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[night] /images/background/2022summer_joint.png
+:avg_anim[BlackMask2,1,0] :new_shake[Shake] :background[] :classes[night] /images/background/2022summer_joint.png
 
 :audio[] /audio/bgm/GF_EV6_Motor_Loop.m4a
 
-:se[] /audio/se/AVG_Amb_Rain_0.m4a
+:cg_effect[sfx_drop:Gunfight] :se[] /audio/se/AVG_Amb_Rain_0.m4a
 
 :classes[fade-in !blank night] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>雨一直在下。</p>
 
 :classes[fade-in !blank night] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>枪声和火光彼此照应，将黑暗的废墟车厢变成了看不到尽头的恐怖长廊。</p>
 
-:se[] /audio/se/RunStep.m4a
+:cg_effect[sfx_drop:AVG_BaseDoor_Open] :se[] /audio/se/RunStep.m4a
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>玛姬死死拽着艾尔玛的手，穿梭着一道又一道车门。</p>
 
@@ -45,17 +45,17 @@ extern.preloadResources("[\"/images/background/树林.png\", \"/audio/bgm/BGM_Br
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>通讯里传来一道信息。</p>
 
-:sprites[AR18/6/position,通讯框] :remote[AR18/6] :narrator[柳德米拉] :color[#fff] <p><span style="color: #00CCFF">你们还有多久到达F02车厢？</span></p>
+:sprites[AR18/6/position=0:70,通讯框] :remote[AR18/6] :narrator[柳德米拉] :color[#fff] <p><span style="color: #00CCFF">你们还有多久到达F02车厢？</span></p>
 
-:sprites[ColtWalker/3/|AR18/6/position] :remote[AR18/6] :narrator[玛姬] :color[#fff] <p>四十秒！</p>
+:sprites[ColtWalker/3/|AR18/6/position=0:70] :remote[AR18/6] :narrator[玛姬] :color[#fff] <p>四十秒！</p>
 
-:sprites[ColtWalker/3/|AR18/6/position] :remote[AR18/6] :narrator[玛姬] :color[#fff] <p>不，最多半分钟！</p>
+:sprites[ColtWalker/3/|AR18/6/position=0:70] :remote[AR18/6] :narrator[玛姬] :color[#fff] <p>不，最多半分钟！</p>
 
-:sprites[ColtWalker/3/|AR18/6/position,通讯框] :remote[AR18/6] :narrator[柳德米拉] :color[#fff] <p><span style="color: #00CCFF">……那么，你们还有疑问吗？</span></p>
+:sprites[ColtWalker/3/|AR18/6/position=0:70,通讯框] :remote[AR18/6] :narrator[柳德米拉] :color[#fff] <p><span style="color: #00CCFF">……那么，你们还有疑问吗？</span></p>
 
-:sprites[ColtWalker/3/|AR18/6/position] :remote[AR18/6] :narrator[玛姬] :color[#fff] <p>只要等待就够了吗？</p>
+:sprites[ColtWalker/3/|AR18/6/position=0:70] :remote[AR18/6] :narrator[玛姬] :color[#fff] <p>只要等待就够了吗？</p>
 
-:sprites[ColtWalker/3/|AR18/6/position,通讯框] :remote[AR18/6] :narrator[柳德米拉] :color[#fff] <p><span style="color: #00CCFF">对，救援已经在路上。</span></p>
+:sprites[ColtWalker/3/|AR18/6/position=0:70,通讯框] :remote[AR18/6] :narrator[柳德米拉] :color[#fff] <p><span style="color: #00CCFF">对，救援已经在路上。</span></p>
 
 :sprites[ColtWalker/3/] :remote[] :narrator[玛姬] :color[#fff] <p>那我没有了。</p>
 
@@ -63,33 +63,33 @@ extern.preloadResources("[\"/images/background/树林.png\", \"/audio/bgm/BGM_Br
 
 :sprites[Erma/6/] :remote[] :narrator[艾尔玛] :color[#fff] <p>你要去做很危险的事情了，对吗？</p>
 
-:sprites[Erma/6/|AR18/6/position,通讯框] :remote[AR18/6] :narrator[柳德米拉] :color[#fff] <p><span style="color: #00CCFF">……嗯，做我应该做的事情。</span></p>
+:sprites[Erma/6/|AR18/6/position=0:70,通讯框] :remote[AR18/6] :narrator[柳德米拉] :color[#fff] <p><span style="color: #00CCFF">……嗯，做我应该做的事情。</span></p>
 
-:sprites[Erma/6/|AR18/6/position] :remote[AR18/6] :narrator[艾尔玛] :color[#fff] <p>……那你不打算跟我解释任何事情了吗？</p>
+:sprites[Erma/6/|AR18/6/position=0:70] :remote[AR18/6] :narrator[艾尔玛] :color[#fff] <p>……那你不打算跟我解释任何事情了吗？</p>
 
-:sprites[Erma/6/|AR18/6/position,通讯框] :remote[AR18/6] :narrator[柳德米拉] :color[#fff] <p><span style="color: #00CCFF">……</span></p>
+:sprites[Erma/6/|AR18/6/position=0:70,通讯框] :remote[AR18/6] :narrator[柳德米拉] :color[#fff] <p><span style="color: #00CCFF">……</span></p>
 
-:sprites[Erma/6/|AR18/6/position,通讯框] :remote[AR18/6] :narrator[柳德米拉] :color[#fff] <p><span style="color: #00CCFF">抱歉，休谟博士是军方机密。</span></p>
+:sprites[Erma/6/|AR18/6/position=0:70,通讯框] :remote[AR18/6] :narrator[柳德米拉] :color[#fff] <p><span style="color: #00CCFF">抱歉，休谟博士是军方机密。</span></p>
 
-:sprites[Erma/7/|AR18/6/position] :remote[AR18/6] :narrator[艾尔玛] :color[#fff] <p>……要不要在我心智里备份？</p>
+:sprites[Erma/7/|AR18/6/position=0:70] :remote[AR18/6] :narrator[艾尔玛] :color[#fff] <p>……要不要在我心智里备份？</p>
 
-:sprites[Erma/7/|AR18/6/position] :remote[AR18/6] :narrator[艾尔玛] :color[#fff] <p>“夏园”——你应该知道是什么。</p>
+:sprites[Erma/7/|AR18/6/position=0:70] :remote[AR18/6] :narrator[艾尔玛] :color[#fff] <p>“夏园”——你应该知道是什么。</p>
 
-:sprites[AR18/6/position,通讯框] :remote[AR18/6] :narrator[柳德米拉] :color[#fff] <p><span style="color: #00CCFF">……不必了。</span></p>
+:sprites[AR18/6/position=0:70,通讯框] :remote[AR18/6] :narrator[柳德米拉] :color[#fff] <p><span style="color: #00CCFF">……不必了。</span></p>
 
-:sprites[AR18/6/position,通讯框] :remote[AR18/6] :narrator[柳德米拉] :color[#fff] <p><span style="color: #00CCFF">我是军方人形。</span></p>
+:sprites[AR18/6/position=0:70,通讯框] :remote[AR18/6] :narrator[柳德米拉] :color[#fff] <p><span style="color: #00CCFF">我是军方人形。</span></p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>一时之间通讯里变得格外沉默。</p>
 
-:sprites[AR18/6/position,通讯框] :remote[AR18/6] :narrator[柳德米拉] :color[#fff] <p><span style="color: #00CCFF">还有十秒。</span></p>
+:sprites[AR18/6/position=0:70,通讯框] :remote[AR18/6] :narrator[柳德米拉] :color[#fff] <p><span style="color: #00CCFF">还有十秒。</span></p>
 
 :sprites[Erma/6/] :remote[] :narrator[艾尔玛] :color[#fff] <p>……你的真名是柳德米拉吗？</p>
 
-:sprites[AR18/6/position,通讯框] :remote[AR18/6] :narrator[柳德米拉] :color[#fff] <p><span style="color: #00CCFF">……这是我给自己取的名字。</span></p>
+:sprites[AR18/6/position=0:70,通讯框] :remote[AR18/6] :narrator[柳德米拉] :color[#fff] <p><span style="color: #00CCFF">……这是我给自己取的名字。</span></p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :se[] /audio/se/AVG_tele_disconnect.m4a
 
@@ -99,27 +99,27 @@ extern.preloadResources("[\"/images/background/树林.png\", \"/audio/bgm/BGM_Br
 
 :classes[fade-in !blank !night] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>她听着门外淅淅沥沥的雨声，低垂着头，叹了口气。</p>
 
-:classes[!fade-in] :sprites[AR18/6/position,同时置暗] :remote[] :narrator[“Я”教官] :color[#fff] <p>……后悔吗？</p>
+:classes[!fade-in] :sprites[AR18/6/position=0:70,同时置暗] :remote[] :narrator[“Я”教官] :color[#fff] <p>……后悔吗？</p>
 
-:sprites[AR18/6/position] :remote[] :narrator[柳德米拉] :color[#fff] <p><span style="color: #66CDAA">你一点也不适合开玩笑。</span></p>
+:sprites[AR18/6/position=0:70] :remote[] :narrator[柳德米拉] :color[#fff] <p><span style="color: #66CDAA">你一点也不适合开玩笑。</span></p>
 
-:sprites[AR18/6/position,同时置暗] :remote[] :narrator[“Я”教官] :color[#fff] <p>现在前线指挥是你，这是你的选择，无论成败。</p>
+:sprites[AR18/6/position=0:70,同时置暗] :remote[] :narrator[“Я”教官] :color[#fff] <p>现在前线指挥是你，这是你的选择，无论成败。</p>
 
-:sprites[AR18/6/position] :remote[] :narrator[柳德米拉] :color[#fff] <p><span style="color: #66CDAA">是“我们”的选择，“Я”教官。</span></p>
+:sprites[AR18/6/position=0:70] :remote[] :narrator[柳德米拉] :color[#fff] <p><span style="color: #66CDAA">是“我们”的选择，“Я”教官。</span></p>
 
-:sprites[AR18/6/position] :remote[] :narrator[柳德米拉] :color[#fff] <p><span style="color: #66CDAA">……我们是一体的。</span></p>
+:sprites[AR18/6/position=0:70] :remote[] :narrator[柳德米拉] :color[#fff] <p><span style="color: #66CDAA">……我们是一体的。</span></p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[night] /images/background/2022summer_vipseat.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[night] /images/background/2022summer_vipseat.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
 :se[] /audio/se/AVG_Amb_Rain_0.m4a
 
-:classes[fade-in !blank night] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>“未来号”洲际列车 F01车厢</p>
+:cg_effect[narrator-mode] :classes[fade-in !blank night] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>“未来号”洲际列车 F01车厢</p>
 
 :audio[] /audio/bgm/GF_EV9_Story.m4a
 
@@ -151,7 +151,7 @@ extern.preloadResources("[\"/images/background/树林.png\", \"/audio/bgm/BGM_Br
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>卢卡斯用毛巾擦拭掉鲁戈萨额头上渗下的汗水。</p>
 
-:se[] /audio/se/Explode.m4a
+:ctrl_shake[2,2,0.1,8] :se[] /audio/se/Explode.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>轰——！</p>
 
@@ -207,15 +207,15 @@ extern.preloadResources("[\"/images/background/树林.png\", \"/audio/bgm/BGM_Br
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>喃喃自语着，医生为萝希塔盖上毛毯，抬起头，目光仿佛穿透了紧闭的车厢大门。</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……剩下的，就交给你了，教官小姐。</p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[night] /images/background/树林.png
+:avg_anim[BlackMask2,1,0] :cg_effect[common_fx:CJ_rain:1] :background[] :classes[night] /images/background/树林.png
 
 :audio[] /audio/bgm/BGM_Brain.m4a
 
@@ -271,12 +271,12 @@ extern.preloadResources("[\"/images/background/树林.png\", \"/audio/bgm/BGM_Br
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>突然，他抬起了头。</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :classes[fade-in !blank !night] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>雨似乎停了。</p>
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

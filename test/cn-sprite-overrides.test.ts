@@ -1,10 +1,7 @@
 import fs from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import cnOverrideData from '../src/data/cn-sprite-overrides.json';
-import {
-  applySpriteScaleOverrides,
-  applySpriteScaleOverridesCn,
-} from '../src/story/spriteTransforms';
+import { applySpriteScaleOverrides } from '../src/story/spriteTransforms';
 
 interface CnStoryOverrides {
   scales: Record<string, (number | null)[]>;
@@ -35,6 +32,14 @@ interface Occurrence {
   ordinal: number;
   line: number;
   raw: string;
+}
+
+function expectNoDuplicateTokenOverrides(tokens: Occurrence[]) {
+  tokens.forEach(({ raw, line }, ordinal) => {
+    expect((raw.match(/scale=/g) ?? []).length, `scale:${ordinal}:${line}`).toBeLessThanOrEqual(1);
+    expect((raw.match(/position=/g) ?? []).length, `position:${ordinal}:${line}`)
+      .toBeLessThanOrEqual(1);
+  });
 }
 
 function occurrences(text: string): Occurrence[] {
@@ -77,43 +82,37 @@ describe('CN sprite scale/position overrides', () => {
     const cnEntry = cnData.stories[story];
     expect(cnEntry.positions['3']).toEqual([[0, 150]]);
     expect(cnEntry.positions['21']).toEqual([[0, 150]]);
-    const cnOcc = occurrences(applySpriteScaleOverridesCn(readCn(story), story));
+    const cnOcc = occurrences(readCn(story));
     expect(cnOcc[3].raw).toBe(':sprites[IWS2000/0/position=0:150]');
+    expectNoDuplicateTokenOverrides(cnOcc);
   });
 
   it('applies both scale and position per portrait on a same-structure CN story and preserves null tokens', () => {
     const story = '-52-e-5.txt';
-    const source = readCn(story);
-    const result = applySpriteScaleOverridesCn(source, story);
-    const sourceLines = source.split('\n');
-    const resultLines = result.split('\n');
-    expect(resultLines.length).toBe(sourceLines.length);
-    const cnOccurrences = occurrences(source);
+    const lines = readCn(story).split('\n');
+    const cnOccurrences = occurrences(lines.join('\n'));
     const entry = cnData.stories[story];
     expect(entry.scales['78']).toEqual([0.9]);
     expect(entry.positions['78']).toEqual([[0, 60]]);
     expect(entry.scales['158']).toEqual([null, 0.9]);
     expect(entry.positions['158']).toEqual([null, [0, 60]]);
-    expect(resultLines[cnOccurrences[78].line - 1])
+    expect(lines[cnOccurrences[78].line - 1])
       .toContain(':sprites[KAC/4/scale=0.9,position=0:60]');
     // The first portrait has null overrides and must keep its original token.
-    expect(resultLines[cnOccurrences[158].line - 1])
+    expect(lines[cnOccurrences[158].line - 1])
       .toContain(':sprites[DP12/4/|KAC/3/scale=0.9,position=0:60]');
-    expect(resultLines[cnOccurrences[263].line - 1])
+    expect(lines[cnOccurrences[263].line - 1])
       .toContain(':sprites[KAC/3/scale=0.9,position=0:60]');
 
-    const mappedLines = new Set(
-      Object.keys(entry.positions).map((key) => cnOccurrences[Number(key)].line - 1),
-    );
-    resultLines.forEach((line, index) => {
-      if (!mappedLines.has(index)) {
-        expect(line).toBe(sourceLines[index]);
-      }
-    });
-    const changed = resultLines.filter((line, index) => line !== sourceLines[index]);
-    expect(changed.length).toBe(mappedLines.size);
-
-    expect(applySpriteScaleOverridesCn(result, story)).toBe(result);
+    const mapped = new Set([
+      ...Object.keys(entry.scales),
+      ...Object.keys(entry.positions),
+    ].map(Number));
+    const enriched = cnOccurrences.flatMap(({ raw }, ordinal) => (
+      raw.includes('scale=') || raw.includes('position=') ? [ordinal] : []
+    ));
+    expect(enriched).toEqual([...mapped].sort((a, b) => a - b));
+    expectNoDuplicateTokenOverrides(cnOccurrences);
   });
 
   it('uses CN occurrence mapping for shifted lines instead of the EN occurrence ordinal', () => {
@@ -126,27 +125,14 @@ describe('CN sprite scale/position overrides', () => {
     expect(entry.positions['52']).toBeUndefined();
     expect(entry.positions['53']).toEqual([[0, 50]]);
 
-    const result = applySpriteScaleOverridesCn(source, story);
     const cnOccurrences = occurrences(source);
-    const resultOccurrences = occurrences(result);
-    expect(resultOccurrences[43].raw).toBe(cnOccurrences[43].raw);
-    expect(resultOccurrences[43].raw).toBe(':sprites[/0/]');
-    expect(resultOccurrences[44].raw)
+    expect(cnOccurrences[43].raw).toBe(':sprites[/0/]');
+    expect(cnOccurrences[52].raw).toBe(':sprites[/0/]');
+    expect(cnOccurrences[44].raw)
       .toBe(':sprites[NytoWhite/0/position=0:50]');
-    expect(resultOccurrences[53].raw)
+    expect(cnOccurrences[53].raw)
       .toBe(':sprites[NytoWhite/0/position=0:50]');
-
-    // Applying the EN table by ordinal to the CN script hits only the
-    // placeholder lines at 43/52 and misses the real portraits at 44/53.
-    const enOrdinalResult = applySpriteScaleOverrides(source, story);
-    const enOrdinalOccurrences = occurrences(enOrdinalResult);
-    expect(enOrdinalOccurrences[43].raw).toBe(':sprites[/0/]');
-    expect(enOrdinalOccurrences[52].raw).toBe(':sprites[/0/]');
-    expect(enOrdinalOccurrences[44].raw).toBe(cnOccurrences[44].raw);
-    expect(enOrdinalOccurrences[53].raw).toBe(cnOccurrences[53].raw);
-    expect(result).not.toBe(source);
-    expect(result.split('\n').length).toBe(source.split('\n').length);
-    expect(applySpriteScaleOverridesCn(result, story)).toBe(result);
+    expectNoDuplicateTokenOverrides(cnOccurrences);
   });
 
   it('relocates moderate divergent counterparts and keeps missing-CN/mismatch untouched', () => {
@@ -155,9 +141,10 @@ describe('CN sprite scale/position overrides', () => {
     expect(Object.keys(cnData.stories['-69-a-4.txt'].positions)).toHaveLength(73);
     expect(cnData.stories['-69-a-4.txt'].unmapped).toEqual([]);
 
-    const marker = ':sprites[KAC/4/scale,position] <p>Line.</p>';
-    expect(applySpriteScaleOverridesCn(marker, '-75-ext-04.txt')).toBe(marker);
-    expect(applySpriteScaleOverridesCn(marker, '-76-ext-02.txt')).toBe(marker);
+    expect(cnData.stories['-75-ext-04.txt'].scales).toEqual({});
+    expect(cnData.stories['-75-ext-04.txt'].positions).toEqual({});
+    expect(cnData.stories['-76-ext-02.txt'].scales).toEqual({});
+    expect(cnData.stories['-76-ext-02.txt'].positions).toEqual({});
     expect(cnData.stories['-75-ext-04.txt'].unmapped).toEqual([
       { enOccurrence: 0, enLine: 6, reason: 'no-cn-counterpart-story' },
     ]);
@@ -171,26 +158,23 @@ describe('CN sprite scale/position overrides', () => {
     const entry = cnData.stories[story];
     expect(entry.unmapped).toEqual([]);
     expect(entry.positions['23']).toEqual([[0, 130]]);
-    const result = applySpriteScaleOverridesCn(readCn(story), story);
-    occurrences(result).forEach((occurrence) => {
+    const result = occurrences(readCn(story));
+    result.forEach((occurrence) => {
       if (occurrence.raw.startsWith(':sprites[/0/')) {
         expect(occurrence.raw).toBe(':sprites[/0/]');
       }
     });
-    expect(occurrences(result)[23].raw)
-      .toBe(':sprites[NPC-HK433/3/position=0:130]');
-    expect(applySpriteScaleOverridesCn(result, story)).toBe(result);
+    expect(result[23].raw).toBe(':sprites[NPC-HK433/3/position=0:130]');
+    expectNoDuplicateTokenOverrides(result);
   });
 
   it('matches CN sprite variant ids for the same character on aligned lines', () => {
     const story = '-35-1-2end.txt';
     const source = readCn(story);
     const cnOccurrences = occurrences(source);
-    expect(cnOccurrences[28].raw).toBe(':sprites[ART556/4/position]');
+    expect(cnOccurrences[28].raw).toBe(':sprites[ART556/4/position=0:150]');
     expect(cnData.stories[story].positions['28']).toEqual([[0, 150]]);
-    const result = applySpriteScaleOverridesCn(source, story);
-    expect(occurrences(result)[28].raw).toBe(':sprites[ART556/4/position=0:150]');
-    expect(occurrences(result).filter((occurrence) => (
+    expect(cnOccurrences.filter((occurrence) => (
       occurrence.raw.includes('scale=')
     ))).toEqual([]);
   });
@@ -201,14 +185,9 @@ describe('CN sprite scale/position overrides', () => {
     const entry = cnData.stories[story];
     expect(entry.positions['45']).toEqual([null, [0, 100]]);
     expect(entry.unmapped).toEqual([]);
-    const result = applySpriteScaleOverridesCn(source, story);
     const sourceOccurrences = occurrences(source);
-    const resultOccurrences = occurrences(result);
-    expect(sourceOccurrences[45].raw).toBe(':sprites[R93/2/|P38/2/position]');
-    expect(resultOccurrences[45].raw)
-      .toBe(':sprites[R93/2/|P38/2/position=0:100]');
-    expect(result.split('\n').length).toBe(source.split('\n').length);
-    expect(applySpriteScaleOverridesCn(result, story)).toBe(result);
+    expect(sourceOccurrences[45].raw).toBe(':sprites[R93/2/|P38/2/position=0:100]');
+    expectNoDuplicateTokenOverrides(sourceOccurrences);
   });
 
   it('never enriches placeholder /0/ tokens even when an override targets them', () => {
@@ -216,24 +195,17 @@ describe('CN sprite scale/position overrides', () => {
     const source = readCn(story);
     expect(cnData.stories[story].scales['34']).toEqual([1.3]);
     expect(cnData.stories[story].positions['34']).toEqual([[0, -180]]);
-    expect(occurrences(source)[34].raw).toBe(':sprites[/0/]');
-    const result = applySpriteScaleOverridesCn(source, story);
-    const sourceLine = source.split('\n')[occurrences(source)[34].line - 1];
-    const resultLine = result.split('\n')[occurrences(source)[34].line - 1];
-    expect(resultLine).toBe(sourceLine);
-    expect(occurrences(result)[34].raw).toBe(':sprites[/0/]');
+    const cnOccurrences = occurrences(source);
+    expect(cnOccurrences[34].raw).toBe(':sprites[/0/]');
+    const sourceLine = source.split('\n')[cnOccurrences[34].line - 1];
+    expect(sourceLine).not.toContain('scale=');
+    expect(sourceLine).not.toContain('position=');
   });
 
   it('leaves non-sprite lines and unknown story keys unchanged', () => {
-    const marker = ':sprites[KAC/4/scale,position] <p>Line.</p>';
-    expect(applySpriteScaleOverridesCn(marker, 'not-a-story.txt')).toBe(marker);
-    const story = '-52-e-5.txt';
-    const source = readCn(story);
-    const result = applySpriteScaleOverridesCn(source, story);
-    source.split('\n').forEach((line, index) => {
-      if (!line.includes(':sprites[')) {
-        expect(result.split('\n')[index]).toBe(line);
-      }
+    expect(cnData.stories['not-a-story.txt']).toBeUndefined();
+    readCn('-52-e-5.txt').split('\n').forEach((line) => {
+      expect(line.replace(/:sprites\[[^\]]*\]/g, '')).not.toMatch(/scale=|position=/);
     });
   });
 });

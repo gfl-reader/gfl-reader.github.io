@@ -3,29 +3,29 @@ extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": 
 extern.preloadResources("[\"/images/background/black.png\", \"/audio/bgm/BGM_Empty.m4a\", \"/images/background/202404_elmo_frankfurt.png\", \"/audio/bgm/GF_21winter_avg_pathfinder.m4a\", \"/audio/se/AVG_tele_connect.m4a\", \"/audio/se/ClothingUp.m4a\", \"/audio/se/Rope.m4a\", \"/audio/se/AVG_tele_disconnect.m4a\", \"/audio/bgm/GF_MAP13_1_BGM.m4a\", \"/audio/se/AVG_Power_Down.m4a\", \"/audio/bgm/BGM_ev2412_tranquility.m4a\", \"/audio/se/AVG_21Winter_Fire_Alarm.m4a\", \"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/se/AVG_AMB_Restaurant.m4a\", \"/audio/se/Stop_AVG_loop.m4a\", \"/images/background/202412_solidarity_a.png\", \"/images/background/202412_solidarity_b.png\", \"/images/background/202412_solidarity_c.png\", \"/images/background/202412_solidarity_d.png\", \"/images/background/202412_solidarity_e.png\", \"/images/background/202412_solidarity_f.png\", \"/images/background/202410_news.png\"]")
 ```
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask1,10,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/202404_elmo_frankfurt.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/202404_elmo_frankfurt.png
 
 :classes[!blank fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...On board the Elmo.</p>
 
-:classes[!fade-in] :sprites[AR18/2/position] :remote[] :narrator[AR-18] :color[#fff] <p>Commander, Styx has escaped. </p>
+:classes[!fade-in] :sprites[AR18/2/position=0:100] :remote[] :narrator[AR-18] :color[#fff] <p>Commander, Styx has escaped. </p>
 
-:classes[!fade-in] :sprites[AR18/2/position] :remote[] :narrator[AR-18] :color[#fff] <p>Just as expected.</p>
+:classes[!fade-in] :sprites[AR18/2/position=0:100] :remote[] :narrator[AR-18] :color[#fff] <p>Just as expected.</p>
 
-:sprites[AR18/2/position,同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>Good. </p>
+:sprites[AR18/2/position=0:100,同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>Good. </p>
 
-:sprites[AR18/2/position,同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>Is the tracking signal clear?</p>
+:sprites[AR18/2/position=0:100,同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>Is the tracking signal clear?</p>
 
-:sprites[AR18/2/position] :remote[] :narrator[AR-18] :color[#fff] <p>Very clear. 404 and DEFY are already on her trail.</p>
+:sprites[AR18/2/position=0:100] :remote[] :narrator[AR-18] :color[#fff] <p>Very clear. 404 and DEFY are already on her trail.</p>
 
-:sprites[AR18/2/position,同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>Tell them to maintain pursuit for now. They mustn't go too deep. Wait for us.</p>
+:sprites[AR18/2/position=0:100,同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>Tell them to maintain pursuit for now. They mustn't go too deep. Wait for us.</p>
 
-:sprites[AR18/2/position] :remote[] :narrator[AR-18] :color[#fff] <p>Yes, Commander.</p>
+:sprites[AR18/2/position=0:100] :remote[] :narrator[AR-18] :color[#fff] <p>Yes, Commander.</p>
 
 :audio[] /audio/bgm/GF_21winter_avg_pathfinder.m4a
 
@@ -33,11 +33,11 @@ extern.preloadResources("[\"/images/background/black.png\", \"/audio/bgm/BGM_Emp
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Beep-beep. An incoming call through an encrypted comms channel.</p>
 
-:sprites[AR18/2/position] :remote[] :narrator[AR-18] :color[#fff] <p>Commander, it's the Earl.</p>
+:sprites[AR18/2/position=0:100] :remote[] :narrator[AR-18] :color[#fff] <p>Commander, it's the Earl.</p>
 
 :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>... </p>
 
-:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Patch it through.</p>
+:cg_delay[0.5] :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Patch it through.</p>
 
 :se[] /audio/se/ClothingUp.m4a
 
@@ -91,7 +91,7 @@ extern.preloadResources("[\"/images/background/black.png\", \"/audio/bgm/BGM_Emp
 
 :sprites[NPC-Griffin/1/同时置暗,通讯框] :remote[NPC-Griffin/1] :narrator[Commander] :color[#fff] <p>To you, they were nothing but necessary, insignificant sacrifices, weren't they? </p>
 
-:sprites[NPC-Griffin/1/同时置暗,通讯框] :remote[NPC-Griffin/1] :narrator[Commander] :color[#fff] <p>William's life is worth more than all of theirs, isn't it?</p>
+:cg_delay[0.5] :sprites[NPC-Griffin/1/同时置暗,通讯框] :remote[NPC-Griffin/1] :narrator[Commander] :color[#fff] <p>William's life is worth more than all of theirs, isn't it?</p>
 
 :sprites[NPC-Griffin/1/通讯框] :remote[NPC-Griffin/1] :narrator[Earl] :color[#fff] <p><span style="color: #00CCFF">I've been on the battlefield far longer than you.</span></p>
 
@@ -133,7 +133,7 @@ extern.preloadResources("[\"/images/background/black.png\", \"/audio/bgm/BGM_Emp
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>AR-18 watches the commander quietly.</p>
 
-:sprites[AR18/2/position] :remote[] :narrator[AR-18] :color[#fff] <p>Commander...</p>
+:sprites[AR18/2/position=0:100] :remote[] :narrator[AR-18] :color[#fff] <p>Commander...</p>
 
 :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>...I'm fine.</p>
 
@@ -143,9 +143,9 @@ extern.preloadResources("[\"/images/background/black.png\", \"/audio/bgm/BGM_Emp
 
 :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>He won't let this go.</p>
 
-:sprites[AR18/2/position] :remote[] :narrator[AR-18] :color[#fff] <p>... </p>
+:sprites[AR18/2/position=0:100] :remote[] :narrator[AR-18] :color[#fff] <p>... </p>
 
-:sprites[AR18/2/position] :remote[] :narrator[AR-18] :color[#fff] <p>Should we take any precautions?</p>
+:sprites[AR18/2/position=0:100] :remote[] :narrator[AR-18] :color[#fff] <p>Should we take any precautions?</p>
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
@@ -153,7 +153,7 @@ extern.preloadResources("[\"/images/background/black.png\", \"/audio/bgm/BGM_Emp
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Before the Commander can respond, another incoming call chimes.</p>
 
-:sprites[AR18/2/position] :remote[] :narrator[AR-18] :color[#fff] <p>It's Mr. Havier.</p>
+:cg_delay[0.5] :sprites[AR18/2/position=0:100] :remote[] :narrator[AR-18] :color[#fff] <p>It's Mr. Havier.</p>
 
 :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Answer the call.</p>
 
@@ -163,7 +163,7 @@ extern.preloadResources("[\"/images/background/black.png\", \"/audio/bgm/BGM_Emp
 
 :sprites[NPC-Havel/0/通讯框,同时置暗] :remote[NPC-Havel/0] :narrator[Commander] :color[#fff] <p>Hello, Mr. Havier.</p>
 
-:sprites[NPC-Havel/0/通讯框] :remote[NPC-Havel/0] :narrator[Havier] :color[#fff] <p><span style="color: #00CCFF">You look terrible. You could use a long vacation.</span></p>
+:cg_delay[0.5] :sprites[NPC-Havel/0/通讯框] :remote[NPC-Havel/0] :narrator[Havier] :color[#fff] <p><span style="color: #00CCFF">You look terrible. You could use a long vacation.</span></p>
 
 :sprites[NPC-Havel/0/通讯框,同时置暗] :remote[NPC-Havel/0] :narrator[Commander] :color[#fff] <p>...Right now, what I need is ammo.</p>
 
@@ -199,7 +199,7 @@ extern.preloadResources("[\"/images/background/black.png\", \"/audio/bgm/BGM_Emp
 
 :sprites[NPC-Havel/1/通讯框,同时置暗] :remote[NPC-Havel/1] :narrator[Commander] :color[#fff] <p>If my medal must be bought with such a choice, that is a true insult to the Gold Star.</p>
 
-:sprites[NPC-Havel/1/通讯框] :remote[NPC-Havel/1] :narrator[Havier] :color[#fff] <p><span style="color: #00CCFF">...</span></p>
+:cg_delay[0.5] :sprites[NPC-Havel/1/通讯框] :remote[NPC-Havel/1] :narrator[Havier] :color[#fff] <p><span style="color: #00CCFF">...</span></p>
 
 :se[] /audio/se/Rope.m4a
 
@@ -257,23 +257,23 @@ extern.preloadResources("[\"/images/background/black.png\", \"/audio/bgm/BGM_Emp
 
 :sprites[NPC-Havel/1/通讯框,同时置暗] :remote[NPC-Havel/1] :narrator[Commander] :color[#fff] <p>...In any case, thank you.</p>
 
-:sprites[NPC-Havel/1/通讯框] :remote[NPC-Havel/1] :narrator[Havier] :color[#fff] <p><span style="color: #00CCFF">Take care, Commander.</span></p>
+:cg_delay[0.5] :sprites[NPC-Havel/1/通讯框] :remote[NPC-Havel/1] :narrator[Havier] :color[#fff] <p><span style="color: #00CCFF">Take care, Commander.</span></p>
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
 :se[] /audio/se/AVG_tele_disconnect.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Havier ends the call.</p>
+:cg_delay[0.5] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Havier ends the call.</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :classes[!blank fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[night] /images/background/202404_elmo_frankfurt.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[night] /images/background/202404_elmo_frankfurt.png
 
 :se[] /audio/se/AVG_Power_Down.m4a
 
@@ -281,7 +281,7 @@ extern.preloadResources("[\"/images/background/black.png\", \"/audio/bgm/BGM_Emp
 
 :classes[!blank night fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Elmo's power shuts off automatically.</p>
 
-:classes[!fade-in] :sprites[AR18/2/position] :remote[] :narrator[AR-18] :color[#fff] <p>Commander, the Elmo has ceased operation.</p>
+:classes[!fade-in] :sprites[AR18/2/position=0:100] :remote[] :narrator[AR-18] :color[#fff] <p>Commander, the Elmo has ceased operation.</p>
 
 :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>...</p>
 
@@ -293,27 +293,27 @@ extern.preloadResources("[\"/images/background/black.png\", \"/audio/bgm/BGM_Emp
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Less than 12 hours remain—for the Commander and the Dolls.</p>
 
-:sprites[AR18/2/position] :remote[] :narrator[AR-18] :color[#fff] <p>Over 98% of the Dolls are manufactured by IOP.</p>
+:sprites[AR18/2/position=0:100] :remote[] :narrator[AR-18] :color[#fff] <p>Over 98% of the Dolls are manufactured by IOP.</p>
 
 :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>...I know.</p>
 
-:sprites[AR18/2/position] :remote[] :narrator[AR-18] :color[#fff] <p>What do we do now?</p>
+:sprites[AR18/2/position=0:100] :remote[] :narrator[AR-18] :color[#fff] <p>What do we do now?</p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.5] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Gather all the Dolls.</p>
+:cg_delay[0.5] :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Gather all the Dolls.</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :se[] /audio/se/AVG_21Winter_Fire_Alarm.m4a
 
 :classes[!blank !night fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[night] /images/background/202404_elmo_frankfurt.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[night] /images/background/202404_elmo_frankfurt.png
 
 :classes[!blank night fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
@@ -321,7 +321,7 @@ extern.preloadResources("[\"/images/background/black.png\", \"/audio/bgm/BGM_Emp
 
 :se[] /audio/se/AVG_keyboardtype_sci.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Commander projects the Nidhogg Protocol countdown into the center of the room.</p>
+:cg_delay[0.5] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Commander projects the Nidhogg Protocol countdown into the center of the room.</p>
 
 :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Everyone, let me explain the situation. </p>
 
@@ -353,7 +353,7 @@ extern.preloadResources("[\"/images/background/black.png\", \"/audio/bgm/BGM_Emp
 
 :sprites[G36CMod/7/] :remote[] :narrator[Gr G36c] :color[#fff] <p>That way, even if I suddenly shut down, I'll still be by your side...</p>
 
-:sprites[AUG/0/] :remote[] :narrator[AUG] :color[#fff] <p>This is our... collective funeral...</p>
+:cg_delay[0.5] :sprites[AUG/0/] :remote[] :narrator[AUG] :color[#fff] <p>This is our... collective funeral...</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Watching the Dolls say their sorrowful farewells, the Commander feels a stabbing pain in their heart.</p>
 
@@ -391,7 +391,7 @@ extern.preloadResources("[\"/images/background/black.png\", \"/audio/bgm/BGM_Emp
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Dolls have quickly accepted the grim reality and begin to discuss their choices. </p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Commander smiles faintly, as if recalling something.</p>
+:cg_delay[0.5] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Commander smiles faintly, as if recalling something.</p>
 
 :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>...This isn't my first time fighting under such brutal circumstances. </p>
 
@@ -411,59 +411,59 @@ extern.preloadResources("[\"/images/background/black.png\", \"/audio/bgm/BGM_Emp
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Swish. A hand extends forward.</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/202412_solidarity_a.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/202412_solidarity_a.png
 
-:classes[!blank !night fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.5] :classes[!blank !night fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:classes[!fade-in] :sprites[/0/] :remote[] :narrator[RO635] :color[#fff] <p>Commander, the AR Team will always fight at your side.</p>
+:cg_delay[0.5] :classes[!fade-in] :sprites[/0/] :remote[] :narrator[RO635] :color[#fff] <p>Commander, the AR Team will always fight at your side.</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/202412_solidarity_b.png
-
-:se[] /audio/se/ClothingUp.m4a
-
-:classes[!blank fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
-
-:classes[!fade-in] :sprites[/0/] :remote[] :narrator[UMP45] :color[#fff] <p>At the very least, we'll make sure you live long enough to settle the bill. So I guess we have no choice but to join your reckless venture.</p>
-
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
-
-:background[] :classes[!night] /images/background/202412_solidarity_c.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/202412_solidarity_b.png
 
 :se[] /audio/se/ClothingUp.m4a
 
-:classes[!blank fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.5] :classes[!blank fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:cg_delay[0.5] :classes[!fade-in] :sprites[/0/] :remote[] :narrator[UMP45] :color[#fff] <p>At the very least, we'll make sure you live long enough to settle the bill. So I guess we have no choice but to join your reckless venture.</p>
+
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/202412_solidarity_c.png
+
+:se[] /audio/se/ClothingUp.m4a
+
+:cg_delay[0.5] :classes[!blank fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[AK-12] :color[#fff] <p>I promised 15 I'd crush Paradeus with her. </p>
 
-:classes[!fade-in] :sprites[/0/] :remote[] :narrator[AK-12] :color[#fff] <p>If I back out now, she'll never forgive me.</p>
+:cg_delay[0.5] :classes[!fade-in] :sprites[/0/] :remote[] :narrator[AK-12] :color[#fff] <p>If I back out now, she'll never forgive me.</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/202412_solidarity_d.png
-
-:se[] /audio/se/ClothingUp.m4a
-
-:classes[!blank fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
-
-:classes[!fade-in] :sprites[/0/] :remote[] :narrator[AR-18] :color[#fff] <p>Whatever your decision is, we stand with you.</p>
-
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
-
-:background[] :classes[!night] /images/background/202412_solidarity_e.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/202412_solidarity_d.png
 
 :se[] /audio/se/ClothingUp.m4a
 
-:classes[!blank fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.5] :classes[!blank fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:cg_delay[0.5] :classes[!fade-in] :sprites[/0/] :remote[] :narrator[AR-18] :color[#fff] <p>Whatever your decision is, we stand with you.</p>
+
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/202412_solidarity_e.png
+
+:se[] /audio/se/ClothingUp.m4a
+
+:cg_delay[0.5] :classes[!blank fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[Stevens M520] :color[#fff] <p>I said I would bear witness to your ending, so I will watch you until the very end. </p>
 
-:classes[!fade-in] :sprites[/0/] :remote[] :narrator[Stevens M520] :color[#fff] <p>But more importantly, I wasn't made by IOP, so they can't do anything to me!</p>
+:cg_delay[0.5] :classes[!fade-in] :sprites[/0/] :remote[] :narrator[Stevens M520] :color[#fff] <p>But more importantly, I wasn't made by IOP, so they can't do anything to me!</p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>More Dolls crowd forward, raising their hands high.</p>
+:cg_delay[0.5] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>More Dolls crowd forward, raising their hands high.</p>
 
 :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>You lot... </p>
 
@@ -481,31 +481,31 @@ extern.preloadResources("[\"/images/background/black.png\", \"/audio/bgm/BGM_Emp
 
 :sprites[/0/] :remote[] :narrator[RO635] :color[#fff] <p>Our answer has never changed.</p>
 
-:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>...</p>
+:cg_delay[0.5] :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>...</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/202412_solidarity_f.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/202412_solidarity_f.png
 
 :se[] /audio/se/ClothingUp.m4a
 
-:classes[!blank fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.5] :classes[!blank fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Commander solemnly lays a hand upon theirs. </p>
 
-:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>They know this hand stack signifies trust—and a vow to live and die together.</p>
+:cg_delay[1] :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>They know this hand stack signifies trust—and a vow to live and die together.</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
-
-:classes[!blank fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
-
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
-
-:background[] :classes[!night] /images/background/202410_news.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :classes[!blank fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/202410_news.png
+
+:cg_delay[0.5] :classes[!blank fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :se[] /audio/se/AVG_tele_connect.m4a
 
@@ -515,6 +515,6 @@ extern.preloadResources("[\"/images/background/black.png\", \"/audio/bgm/BGM_Emp
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[News Anchor] :color[#fff] <p><span style="color: #00CCFF">At present, Moscow is mobilizing forces to suppress Neustadt's remaining troops. Authorities believe the unrest will soon be quelled.</span> </p>
 
-:classes[!fade-in] :sprites[/0/] :remote[] :narrator[News Anchor] :color[#fff] <p><span style="color: #00CCFF">Next, we turn our attention to the reconstruction efforts in Frankfurt...</span></p>
+:cg_delay[0.5] :classes[!fade-in] :sprites[/0/] :remote[] :narrator[News Anchor] :color[#fff] <p><span style="color: #00CCFF">Next, we turn our attention to the reconstruction efforts in Frankfurt...</span></p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

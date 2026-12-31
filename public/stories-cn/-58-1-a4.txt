@@ -3,13 +3,13 @@ extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": 
 extern.preloadResources("[\"/audio/se/Stop_AVG_loop.m4a\", \"/audio/bgm/GF_MAP10_BGM.m4a\", \"/audio/se/AVG_flag.m4a\", \"/audio/se/Rope.m4a\", \"/audio/se/AVG_2022Saros_Gunpast.m4a\", \"/images/background/2023slow_beslan_city_day.png\", \"/audio/se/AVG_brake.m4a\", \"/audio/se/ClothingUp.m4a\", \"/audio/se/AVG_weapon_reload.m4a\", \"/images/background/bg-temporarybase.png\", \"/audio/se/AVG_20Winter_Door_Car_Open.m4a\", \"/audio/se/AVG_rifle_finalshot_n.m4a\", \"/audio/se/RunStep.m4a\", \"/audio/se/AVG_Team_Running.m4a\", \"/audio/se/AVG_XXS_kick.m4a\", \"/images/background/black.png\", \"/audio/bgm/m_19summer_mainenemy_h.m4a\", \"/audio/se/AVG_The_Division_Flash_Bomb_Explosion.m4a\", \"/audio/se/Select.m4a\", \"/audio/bgm/BGM_23S_Winter_Night_Highcut.m4a\", \"/audio/bgm/BGM_Empty.m4a\", \"/images/background/fullwhite.png\", \"/audio/bgm/GF_EV4_Boss2.m4a\"]")
 ```
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask1,10,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/bg-temporarybase.png
+:avg_anim[BlackMask2,1,0] :cg_effect[common_fx:AVG_xiaxue:1] :background[] :classes[!night] /images/background/bg-temporarybase.png
 
 :audio[] /audio/bgm/BGM_23S_Winter_Night_Highcut.m4a
 
@@ -121,13 +121,13 @@ extern.preloadResources("[\"/audio/se/Stop_AVG_loop.m4a\", \"/audio/bgm/GF_MAP10
 
 :sprites[NPC-Pamzan/3/] :remote[] :narrator[拉姆赞] :color[#fff] <p>我……</p>
 
-:se[] /audio/se/AVG_XXS_kick.m4a
+:new_shake[Shake] :se[] /audio/se/AVG_XXS_kick.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>艾赫明将身后的安娜拉出来，狠狠地推了她一把，她趔趄地倒向了拉姆赞的怀里。</p>
 
 :sprites[NPC-Ahmin/0/] :remote[] :narrator[艾赫明] :color[#fff] <p>你带着安娜，给我滚回去！</p>
 
-:sprites[NPC-Ange/33/position] :remote[] :narrator[安娜] :color[#fff] <p>……</p>
+:sprites[NPC-Ange/33/position=0:-50] :remote[] :narrator[安娜] :color[#fff] <p>……</p>
 
 :se[] /audio/se/Rope.m4a
 
@@ -143,7 +143,7 @@ extern.preloadResources("[\"/audio/se/Stop_AVG_loop.m4a\", \"/audio/bgm/GF_MAP10
 
 :sprites[/0/] :remote[] :narrator[警卫团成员] :color[#fff] <p>艾赫明，为了我们的国家，我愿意付出一切。</p>
 
-:se[] /audio/se/AVG_rifle_finalshot_n.m4a
+:new_shake[Shake] :se[] /audio/se/AVG_rifle_finalshot_n.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>砰——</p>
 
@@ -151,9 +151,9 @@ extern.preloadResources("[\"/audio/se/Stop_AVG_loop.m4a\", \"/audio/bgm/GF_MAP10
 
 :sprites[/0/] :remote[] :narrator[警卫团成员] :color[#fff] <p>看清楚你的立场，这是最后警告。</p>
 
-:audio[] /audio/bgm/BGM_Empty.m4a
+:new_shake[Shake] :audio[] /audio/bgm/BGM_Empty.m4a
 
-:se[] /audio/se/AVG_2022Saros_Gunpast.m4a
+:cg_effect[sfx_drop:AVG_pistol_finalshot_n] :se[] /audio/se/AVG_2022Saros_Gunpast.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>砰——这位警卫团成员话音刚落地，他的脸上就留下一道血痕。</p>
 
@@ -199,7 +199,7 @@ extern.preloadResources("[\"/audio/se/Stop_AVG_loop.m4a\", \"/audio/bgm/GF_MAP10
 
 :background[] :classes[!night] /images/background/fullwhite.png
 
-:se[] /audio/se/AVG_The_Division_Flash_Bomb_Explosion.m4a
+:cg_effect[sfx_drop:AVG_Rifle] :se[] /audio/se/AVG_The_Division_Flash_Bomb_Explosion.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>呯——</p>
 
@@ -209,27 +209,27 @@ extern.preloadResources("[\"/audio/se/Stop_AVG_loop.m4a\", \"/audio/bgm/GF_MAP10
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>强光的刺激下，在场所有人在这一刻都闭上了双眼。</p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last;visual:white-in:0:1:1] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/bg-temporarybase.png
+:cg_effect[common_fx:AVG_xiaxue:2] :background[] :classes[!night] /images/background/bg-temporarybase.png
 
 :se[] /audio/se/Rope.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>拉姆赞随手一捞，拎住了安娜的领子。</p>
+:cg_effect[visual:white-out:0:1:1] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>拉姆赞随手一捞，拎住了安娜的领子。</p>
 
 :sprites[NPC-Pamzan/3/] :remote[] :narrator[拉姆赞] :color[#fff] <p>咳……</p>
 
 :sprites[NPC-Pamzan/3/] :remote[] :narrator[拉姆赞] :color[#fff] <p>别乱跑，跟着我和哥……</p>
 
-:sprites[NPC-Ange/37/position,shake] :remote[] :narrator[安娜] :color[#fff] <p>是那个女人……</p>
+:sprites[NPC-Ange/37/position=0:-50,shake=0.1] :remote[] :narrator[安娜] :color[#fff] <p>是那个女人……</p>
 
-:sprites[NPC-Ange/37/position,shake] :remote[] :narrator[安娜] :color[#fff] <p>她又来！</p>
+:sprites[NPC-Ange/37/position=0:-50,shake=0.1] :remote[] :narrator[安娜] :color[#fff] <p>她又来！</p>
 
 :se[] /audio/se/ClothingUp.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>艾赫明正打算说话，突然感觉一个手脚乱舞的孩子被塞入了自己怀里。</p>
 
-:sprites[NPC-Sana/4/position,shake] :remote[] :narrator[惊恐的孩童] :color[#fff] <p>……咳咳咳，妈……妈妈……</p>
+:sprites[NPC-Sana/4/position=0:210,shake=0.1] :remote[] :narrator[惊恐的孩童] :color[#fff] <p>……咳咳咳，妈……妈妈……</p>
 
 :sprites[NPC-Laplace/4/] :remote[] :narrator[玛莎] :color[#fff] <p>你人不坏，但脑子实在太硬。</p>
 
@@ -241,9 +241,9 @@ extern.preloadResources("[\"/audio/se/Stop_AVG_loop.m4a\", \"/audio/bgm/GF_MAP10
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>安娜一边捂着眼睛一边挣扎，却怎么也甩不开身后拉姆赞。</p>
 
-:sprites[NPC-Ange/34/position,shake] :remote[] :narrator[安娜] :color[#fff] <p>咳咳咳，我，我的枪……</p>
+:sprites[NPC-Ange/34/position=0:-50,shake=0.1] :remote[] :narrator[安娜] :color[#fff] <p>咳咳咳，我，我的枪……</p>
 
-:sprites[NPC-Ange/34/position,shake] :remote[] :narrator[安娜] :color[#fff] <p>还给我！</p>
+:sprites[NPC-Ange/34/position=0:-50,shake=0.1] :remote[] :narrator[安娜] :color[#fff] <p>还给我！</p>
 
 :se[] /audio/se/Stop_AVG_loop.m4a
 
@@ -265,15 +265,15 @@ extern.preloadResources("[\"/audio/se/Stop_AVG_loop.m4a\", \"/audio/bgm/GF_MAP10
 
 :sprites[NPC-Laplace/5/] :remote[] :narrator[玛莎] :color[#fff] <p>……一个倒霉的物理老师。</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……</p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2023slow_beslan_city_day.png
+:avg_anim[BlackPoint2,1,0] :cg_effect[common_fx:AVG_xiaxue:3] :background[] :classes[!night] /images/background/2023slow_beslan_city_day.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
@@ -297,7 +297,7 @@ extern.preloadResources("[\"/audio/se/Stop_AVG_loop.m4a\", \"/audio/bgm/GF_MAP10
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>他怀里抱着的小女孩忽然放声大哭。</p>
 
-:sprites[NPC-Sana/4/position,shake] :remote[] :narrator[小女孩] :color[#fff] <p>我妈妈……我妈妈要被他们杀死了……</p>
+:sprites[NPC-Sana/4/position=0:210,shake=0.1] :remote[] :narrator[小女孩] :color[#fff] <p>我妈妈……我妈妈要被他们杀死了……</p>
 
 :sprites[/0/] :remote[] :narrator[别斯兰警察] :color[#fff] <p>我们接到报警电话，说是恐怖袭击？</p>
 
@@ -325,13 +325,13 @@ extern.preloadResources("[\"/audio/se/Stop_AVG_loop.m4a\", \"/audio/bgm/GF_MAP10
 
 :sprites[NPC-Pamzan/1/] :remote[] :narrator[拉姆赞] :color[#fff] <p>大哥人呢？</p>
 
-:sprites[NPC-Ange/37/position] :remote[] :narrator[安娜] :color[#fff] <p>……</p>
+:sprites[NPC-Ange/37/position=0:-50] :remote[] :narrator[安娜] :color[#fff] <p>……</p>
 
-:se[] /audio/se/AVG_XXS_kick.m4a
+:ctrl_shake[2,1,0.1,5] :se[] /audio/se/AVG_XXS_kick.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>安娜把小女孩塞给拉姆赞，一言不发地朝着操场跑去。</p>
 
-:sprites[NPC-Pamzan/2/] :remote[] :narrator[拉姆赞] :color[#fff] <p><span style="font-size: 1.0em">……我*！</span></p>
+:new_shake[Shake] :sprites[NPC-Pamzan/2/] :remote[] :narrator[拉姆赞] :color[#fff] <p><span style="font-size: 1.0em">……我*！</span></p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>他认命地叹了口气。</p>
 
@@ -341,11 +341,11 @@ extern.preloadResources("[\"/audio/se/Stop_AVG_loop.m4a\", \"/audio/bgm/GF_MAP10
 
 :sprites[NPC-Pamzan/2/] :remote[] :narrator[拉姆赞] :color[#fff] <p>你就在这个地方乖乖等着知道吗，不许乱跑！！</p>
 
-:sprites[NPC-Sana/1/position] :remote[] :narrator[小女孩] :color[#fff] <p>……</p>
+:sprites[NPC-Sana/1/position=0:210] :remote[] :narrator[小女孩] :color[#fff] <p>……</p>
 
 :sprites[NPC-Pamzan/2/] :remote[] :narrator[拉姆赞] :color[#fff] <p>哥哥看着你哦，不许动！</p>
 
-:sprites[NPC-Sana/4/position] :remote[] :narrator[小女孩] :color[#fff] <p>……</p>
+:sprites[NPC-Sana/4/position=0:210] :remote[] :narrator[小女孩] :color[#fff] <p>……</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>拉姆赞一边说着一边快速倒退。</p>
 
@@ -361,4 +361,4 @@ extern.preloadResources("[\"/audio/se/Stop_AVG_loop.m4a\", \"/audio/bgm/GF_MAP10
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

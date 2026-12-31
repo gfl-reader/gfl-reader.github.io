@@ -3,13 +3,13 @@ extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": 
 extern.preloadResources("[\"/audio/se/AVG_Punch_Hit.m4a\", \"/audio/se/AVG_Cut_Watermelon.m4a\", \"/audio/se/AVG_The_Division_Machine_Gun_Tower_Shooting.m4a\", \"/audio/se/AVG_Door_Hit.m4a\", \"/audio/se/AVG_gun_silencer.m4a\", \"/audio/bgm/GF_21winter_battle_3.m4a\", \"/audio/se/AVG_footsteps_woodfloor.m4a\", \"/audio/se/AVG_20Winter_Door_Open.m4a\", \"/audio/se/AVG_20Winter_Burnfire_Loop.m4a\", \"/images/background/black.png\", \"/images/background/bg-corridor.png\", \"/audio/se/AVG_weapon_reload.m4a\", \"/audio/se/Select.m4a\", \"/audio/se/Rope.m4a\", \"/audio/bgm/BGM_Empty.m4a\", \"/images/background/2021white_bar.png\", \"/audio/se/AVG_Team_Running.m4a\", \"/audio/se/Stop_AVG_loop.m4a\", \"/audio/bgm/BGM_Brain.m4a\", \"/audio/se/ClothingUp.m4a\", \"/images/background/2021white_safehouse.png\", \"/audio/bgm/GF_21winter_avg_nightbar.m4a\", \"/images/background/bg-slum.png\"]")
 ```
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask1,10,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2021white_safehouse.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2021white_safehouse.png
 
 :audio[] /audio/bgm/BGM_Brain.m4a
 
@@ -51,17 +51,17 @@ extern.preloadResources("[\"/audio/se/AVG_Punch_Hit.m4a\", \"/audio/se/AVG_Cut_W
 
 :sprites[NPC_girill/2/] :remote[] :narrator[Gleb] :color[#fff] <p><span style="font-size: 1.0em">MOVE OUT!</span></p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...</p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/bg-slum.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/bg-slum.png
 
 :audio[] /audio/bgm/GF_21winter_avg_nightbar.m4a
 
@@ -71,7 +71,7 @@ extern.preloadResources("[\"/audio/se/AVG_Punch_Hit.m4a\", \"/audio/se/AVG_Cut_W
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>This is their heaven of intoxication, and also Gleb's current hunting ground.</p>
 
-:se[] /audio/se/AVG_footsteps_woodfloor.m4a
+:cg_effect[sfx_drop:AVG_footsteps_cave] :se[] /audio/se/AVG_footsteps_woodfloor.m4a
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Early in the morning, two men in black walk up to the door of the "Lubyanka" bar, and then they suddenly stop.</p>
 
@@ -79,21 +79,21 @@ extern.preloadResources("[\"/audio/se/AVG_Punch_Hit.m4a\", \"/audio/se/AVG_Cut_W
 
 :sprites[/0/] :remote[] :narrator[Guard] :color[#fff] <p>Please show—</p>
 
-:audio[] /audio/bgm/BGM_Empty.m4a
+:ctrl_shake[2,1,0.1,6] :audio[] /audio/bgm/BGM_Empty.m4a
 
-:se[] /audio/se/AVG_gun_silencer.m4a
+:cg_effect[sfx_drop:AVG_Bullet_Drop] :se[] /audio/se/AVG_gun_silencer.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Bang!</p>
 
-:audio[] /audio/bgm/GF_21winter_battle_3.m4a
+:ctrl_shake[2,1,0.1,6] :audio[] /audio/bgm/GF_21winter_battle_3.m4a
 
-:se[] /audio/se/AVG_gun_silencer.m4a
+:cg_effect[sfx_drop:AVG_Bullet_Drop] :se[] /audio/se/AVG_gun_silencer.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Bang! </p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Before the two guards can finish, they are shot dead by the men in black.</p>
 
-:background[] :classes[!night] /images/background/2021white_bar.png
+:new_shake[Shake] :background[] :classes[!night] /images/background/2021white_bar.png
 
 :se[] /audio/se/AVG_Door_Hit.m4a
 
@@ -107,9 +107,9 @@ extern.preloadResources("[\"/audio/se/AVG_Punch_Hit.m4a\", \"/audio/se/AVG_Cut_W
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>They sweep the counter with withering firepower, like they've rehearsed this before...</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2021white_bar.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/2021white_bar.png
 
 :se[] /audio/se/AVG_Team_Running.m4a
 
@@ -123,19 +123,19 @@ extern.preloadResources("[\"/audio/se/AVG_Punch_Hit.m4a\", \"/audio/se/AVG_Cut_W
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Gleb smiles savagely as he pats Valeriya's shoulder, then pivots on his heel before stepping over the remains of the ruined crystal chandeliers and treading on a bloodstained icon. He raises his gun and head upstairs...</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Inside a certain room on the second floor of the "Lubyanka" bar.</p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :background[] :classes[night] /images/background/bg-corridor.png
 
 :classes[night !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>An important government official lies on a sofa under the flickering candlelight in the darkness. It's clear from the smile on his face that he is still lost in his warm, inebriated dreams.</p>
 
-:se[] /audio/se/AVG_Punch_Hit.m4a
+:new_shake[Shake] :se[] /audio/se/AVG_Punch_Hit.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>With a "thud", a mighty force flings him to the ground and the back of his half-bald head smashes into the ground.</p>
 
@@ -161,7 +161,7 @@ extern.preloadResources("[\"/audio/se/AVG_Punch_Hit.m4a\", \"/audio/se/AVG_Cut_W
 
 :sprites[NPC_girill/2/] :remote[] :narrator[Gleb] :color[#fff] <p>Sweet dreams.</p>
 
-:se[] /audio/se/AVG_gun_silencer.m4a
+:ctrl_shake[2,0.5,0.1,8] :cg_effect[sfx_drop:AVG_Bullet_Drop] :se[] /audio/se/AVG_gun_silencer.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Bang! </p>
 
@@ -181,9 +181,9 @@ extern.preloadResources("[\"/audio/se/AVG_Punch_Hit.m4a\", \"/audio/se/AVG_Cut_W
 
 :classes[!night] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>An arc of silver flashes through the darkness and the ring falls easily from the severed finger. After spinning twice on the ground, it finally comes to a halt by Gleb's foot.</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2021white_bar.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2021white_bar.png
 
 :se[] /audio/se/AVG_footsteps_woodfloor.m4a
 
@@ -193,9 +193,9 @@ extern.preloadResources("[\"/audio/se/AVG_Punch_Hit.m4a\", \"/audio/se/AVG_Cut_W
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Valeriya casts a questioning glance at Gleb, and Gleb smiles triumphantly.</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/bg-slum.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/bg-slum.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The sounds of police sirens can be heard far off in the streets. </p>
 
@@ -205,10 +205,10 @@ extern.preloadResources("[\"/audio/se/AVG_Punch_Hit.m4a\", \"/audio/se/AVG_Cut_W
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>As he exhales a cloud of smoke, he gives the "Lubyanka" bar one last look and then flicks his cigarette through the broken glass like he was tossing a piece of rubbish away.</p>
 
-:se[] /audio/se/AVG_20Winter_Burnfire_Loop.m4a
+:new_shake[Shake] :cg_effect[spark-start,0;sfx_drop:AVG_The_Division_Flash_Bomb_Explosion] :se[] /audio/se/AVG_20Winter_Burnfire_Loop.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Foom— </p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>As the intense flames blaze up, the black van drives away, never to return...</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

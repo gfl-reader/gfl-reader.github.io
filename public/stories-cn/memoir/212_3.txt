@@ -3,13 +3,13 @@ extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": 
 extern.preloadResources("[\"/audio/se/AVG_TearCard.m4a\", \"/audio/se/Stop_AVG_loop.m4a\", \"/audio/bgm/BGM_Scar_Morichongfeng.m4a\", \"/images/background/2022winter_redareab.png\", \"/audio/bgm/GF_2022_Summer_AVG_2.m4a\", \"/audio/se/AVG_Door_Hit.m4a\", \"/audio/se/AVG_lifttable.m4a\", \"/audio/se/GF_Halloween_Wind_loop.m4a\", \"/audio/se/ClothingUp.m4a\", \"/audio/bgm/BGM_Sad.m4a\", \"/audio/se/AVG_Punch_Hit.m4a\", \"/audio/se/DealCards.m4a\", \"/audio/se/RunStep.m4a\", \"/audio/se/AVG_TurnOverCard.m4a\", \"/audio/se/AVG_XXS_kick.m4a\", \"/images/background/black.png\", \"/images/background/2022winter_ruins.png\", \"/audio/se/AVG_File_Put.m4a\", \"/audio/bgm/BGM_Empty.m4a\", \"/audio/se/AVG_Amb_Rain_0.m4a\"]")
 ```
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask1,10,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[night] /images/background/2022winter_redareab.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[night] /images/background/2022winter_redareab.png
 
 :audio[] /audio/bgm/GF_2022_Summer_AVG_2.m4a
 
@@ -71,9 +71,9 @@ extern.preloadResources("[\"/audio/se/AVG_TearCard.m4a\", \"/audio/se/Stop_AVG_l
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>她随手抹掉，突然意识到有些不对劲，周遭开始小幅度地震动——</p>
 
-:sprites[K5/0/] :remote[] :narrator[K5] :color[#fff] <p>小心！</p>
+:new_shake[Shake] :sprites[K5/0/] :remote[] :narrator[K5] :color[#fff] <p>小心！</p>
 
-:se[] /audio/se/AVG_XXS_kick.m4a
+:cg_effect[spark-start,0;sfx_drop:Explode] :se[] /audio/se/AVG_XXS_kick.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>K5扑向女孩，说时迟那时快，上方爆发出一声巨响。</p>
 
@@ -141,11 +141,11 @@ extern.preloadResources("[\"/audio/se/AVG_TearCard.m4a\", \"/audio/se/Stop_AVG_l
 
 :sprites[K5/0/] :remote[] :narrator[K5] :color[#fff] <p><span style="color: #A9A9A9">不……你不知道……</span></p>
 
-:audio[] /audio/bgm/BGM_Empty.m4a
+:avg_anim[BlackMask1,1,0] :cg_effect[spark-stop,0] :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[night] /images/background/2022winter_redareab.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[night] /images/background/2022winter_redareab.png
 
 :classes[fade-in memories !blank night] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>三天前……</p>
 
@@ -189,15 +189,15 @@ extern.preloadResources("[\"/audio/se/AVG_TearCard.m4a\", \"/audio/se/Stop_AVG_l
 
 :sprites[NPC-Lilyan/0/] :remote[] :narrator[女孩] :color[#fff] <p>好……</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :classes[fade-in !blank !memories !night] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[night] /images/background/2022winter_redareab.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[night] /images/background/2022winter_redareab.png
 
 :classes[fade-in !blank night] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>之后的两天，她都为女孩占卜——</p>
 
@@ -259,25 +259,25 @@ extern.preloadResources("[\"/audio/se/AVG_TearCard.m4a\", \"/audio/se/Stop_AVG_l
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>挖开它，挖开它！她以前所未有的效能运转着，不管不顾地向前，向前。</p>
 
-:se[] /audio/se/Stop_AVG_loop.m4a
+:cg_effect[sfx_drop:AVG_Cut_Watermelon] :se[] /audio/se/Stop_AVG_loop.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>一排钢钉割开了表层的肌肤，玻璃碎片嵌进了破损的伤口，上方滚落的管道在她额头擦出一道伤痕，还有后背和左腿的旧伤……</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>但这些都比不上胸腔撕裂般的疼痛。</p>
 
-:classes[blank] :sprites[K5/0/] :remote[] :narrator[K5] :color[#fff] <p>别怕，马上就到出口了，这次是真的……</p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[K5/0/] :remote[] :narrator[K5] :color[#fff] <p>别怕，马上就到出口了，这次是真的……</p>
 
-:background[] :classes[!night] /images/background/2022winter_redareab.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2022winter_redareab.png
 
 :classes[fade-in !blank !night] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>第一缕光线从水泥柱的裂缝中透进来的时候，K5几乎控制不住自己的声线。</p>
 
 :classes[!fade-in] :sprites[K5/0/] :remote[] :narrator[K5] :color[#fff] <p>你看，我们出来了！</p>
 
-:se[] /audio/se/ClothingUp.m4a
+:avg_anim[BlackPoint1,1,0] :se[] /audio/se/ClothingUp.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>她回过头，却见背后的女孩闭眼一动不动，就像睡着了一样。</p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>她回过头，却见背后的女孩闭眼一动不动，就像睡着了一样。</p>
 
-:background[] :classes[!night] /images/background/2022winter_ruins.png
+:avg_anim[BlackPoint2,1,0] :cg_effect[common_fx:CJ_rain:1] :background[] :classes[!night] /images/background/2022winter_ruins.png
 
 :se[] /audio/se/AVG_Amb_Rain_0.m4a
 
@@ -299,14 +299,14 @@ extern.preloadResources("[\"/audio/se/AVG_TearCard.m4a\", \"/audio/se/Stop_AVG_l
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>她的素体，已然逾越了极限。</p>
 
-:se[] /audio/se/AVG_Door_Hit.m4a
+:avg_anim[BlackMask1,1,0] :se[] /audio/se/AVG_Door_Hit.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>K5眼前一黑，头着地，倒在了半个世纪前的广场上。</p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>K5眼前一黑，头着地，倒在了半个世纪前的广场上。</p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[K5] :color[#fff] <p><span style="color: #A9A9A9">要是我升级了素体……</span></p>
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[K5] :color[#fff] <p><span style="color: #A9A9A9">是不是，就能救到你？</span></p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

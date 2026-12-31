@@ -3,17 +3,17 @@ extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": 
 extern.preloadResources("[\"/audio/se/AVG_Bomber_Flying.m4a\", \"/audio/se/Stop_AVG_loop.m4a\", \"/audio/se/AVG_Cloak_Whoosh.m4a\", \"/audio/se/Rope.m4a\", \"/images/background/bg-interrogationroom.png\", \"/audio/se/AVG_Spanner.m4a\", \"/audio/se/ClothingUp.m4a\", \"/audio/se/AVG_tele_disconnect.m4a\", \"/audio/se/AVG_tableware.m4a\", \"/audio/se/AVG_tele_connect.m4a\", \"/images/background/guncglake.png\", \"/audio/se/AVG_NightVision_Start.m4a\", \"/audio/se/AVG_footsteps_woodfloor.m4a\", \"/audio/se/AVG_XXS_kick.m4a\", \"/images/background/black.png\", \"/audio/se/AVG_va_addingredient.m4a\", \"/audio/bgm/BGM_Hume_TheCircularRuins_HarpSolo.m4a\", \"/audio/se/AVG_21Winter_Water_Tap.m4a\", \"/audio/se/AVG_wind_grass.m4a\", \"/images/background/202408_warehouse.png\", \"/audio/bgm/BGM_Empty.m4a\", \"/images/background/2023slow_lastwords_c.png\", \"/audio/bgm/BGM_ev2408_LoveStory.m4a\"]")
 ```
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask1,10,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Hume_TheCircularRuins_HarpSolo.m4a
 
-:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[1] :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :se[] /audio/se/AVG_wind_grass.m4a
 
@@ -23,13 +23,13 @@ extern.preloadResources("[\"/audio/se/AVG_Bomber_Flying.m4a\", \"/audio/se/Stop_
 
 :se[] /audio/se/AVG_Bomber_Flying.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>嗡——似乎是飞机起飞的声音。</p>
+:cg_delay[1] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>嗡——似乎是飞机起飞的声音。</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.5] :avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :background[] :classes[!night] /images/background/guncglake.png
 
-:classes[!blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.5] :cg_effect[eye-open] :classes[!blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>……</p>
 
@@ -63,17 +63,17 @@ extern.preloadResources("[\"/audio/se/AVG_Bomber_Flying.m4a\", \"/audio/se/Stop_
 
 :sprites[NPC-Lunasia/0/] :remote[] :narrator[露尼西亚] :color[#fff] <p>如你所愿。</p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.5] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:cg_effect[common_fx:202407_TVOff:1] :background[] :classes[!night] /images/background/black.png
 
 :se[] /audio/se/AVG_tele_disconnect.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>啪嗒！逼真的全息投影倏忽切断。</p>
+:cg_delay[0.5] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>啪嗒！逼真的全息投影倏忽切断。</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/202408_warehouse.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/202408_warehouse.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>房间的真实面目原形毕露，这是一间看似废弃的仓库，昏暗的屋内零零散散地摆放着一些飞机部件。</p>
 
@@ -93,17 +93,17 @@ extern.preloadResources("[\"/audio/se/AVG_Bomber_Flying.m4a\", \"/audio/se/Stop_
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>指挥官正好借此机会打量起了房间。</p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>不知道是第多少次，指挥官凝视着房间内正对自己的监控探头。</p>
+:cg_delay[0.5] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>不知道是第多少次，指挥官凝视着房间内正对自己的监控探头。</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/bg-interrogationroom.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/bg-interrogationroom.png
 
 :classes[fade-in memories !blank] :sprites[Nyto/0/] :remote[] :narrator[涅托] :color[#fff] <p>我们确信这基本是真实的内容。</p>
 
@@ -123,19 +123,19 @@ extern.preloadResources("[\"/audio/se/AVG_Bomber_Flying.m4a\", \"/audio/se/Stop_
 
 :sprites[/0/] :remote[] :narrator[冷静的人形声音] :color[#fff] <p><span style="color: #00CCFF">我唯一能安慰你的方式，就是希望你能享受其中。</span></p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>她留下一个一点都不好笑的玩笑，就结束了通讯。</p>
+:cg_delay[0.5] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>她留下一个一点都不好笑的玩笑，就结束了通讯。</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :classes[fade-in !blank !memories] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/202408_warehouse.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/202408_warehouse.png
 
-:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>指挥官没有想到，自己有一天竟会如此迫切地希望再听见一次404的声音，哪怕是个冷穿地心的笑话。</p>
+:cg_delay[0.5] :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>指挥官没有想到，自己有一天竟会如此迫切地希望再听见一次404的声音，哪怕是个冷穿地心的笑话。</p>
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>突然，监控探头上的提示灯闪烁了两下，指挥官瞪大了双眼。</p>
 
@@ -145,7 +145,7 @@ extern.preloadResources("[\"/audio/se/AVG_Bomber_Flying.m4a\", \"/audio/se/Stop_
 
 :sprites[NPC-Lunasia/2/] :remote[] :narrator[露尼西亚] :color[#fff] <p>来吃饭吧。</p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>指挥官被拉到餐桌边，背对着监控探头。</p>
+:cg_delay[0.5] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>指挥官被拉到餐桌边，背对着监控探头。</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>也许只是网络波动？指挥官在心里苦笑。</p>
 
@@ -185,17 +185,17 @@ extern.preloadResources("[\"/audio/se/AVG_Bomber_Flying.m4a\", \"/audio/se/Stop_
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>指挥官也不多话，迅速吃起了盘中的食物。</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
-:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.5] :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
 :se[] /audio/se/AVG_21Winter_Water_Tap.m4a
 
-:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[1] :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :se[] /audio/se/Stop_AVG_loop.m4a
 
@@ -203,11 +203,11 @@ extern.preloadResources("[\"/audio/se/AVG_Bomber_Flying.m4a\", \"/audio/se/Stop_
 
 :se[] /audio/se/AVG_Spanner.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.5] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/202408_warehouse.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/202408_warehouse.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>结束淋浴，换上干净衣服的指挥官走回露尼西亚面前。</p>
 
@@ -273,7 +273,7 @@ extern.preloadResources("[\"/audio/se/AVG_Bomber_Flying.m4a\", \"/audio/se/Stop_
 
 :se[] /audio/se/ClothingUp.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>指挥官叹了口气，坐在了露尼西亚对面的椅子上。</p>
+:cg_delay[0.5] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>指挥官叹了口气，坐在了露尼西亚对面的椅子上。</p>
 
 :sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>说吧，你想怎么“约会”？</p>
 
@@ -291,21 +291,21 @@ extern.preloadResources("[\"/audio/se/AVG_Bomber_Flying.m4a\", \"/audio/se/Stop_
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>指挥官环顾四周，这简陋脏乱的仓库，怎么看都不是一个合适的约会场所。</p>
 
-:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>你之前关掉的投影呢？</p>
+:cg_delay[0.5] :sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>你之前关掉的投影呢？</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :se[] /audio/se/AVG_NightVision_Start.m4a
 
-:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[1] :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2023slow_lastwords_c.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2023slow_lastwords_c.png
 
-:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.5] :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>依靠投影的力量，两人仿佛正身处法兰克福的天台。</p>
 
@@ -431,7 +431,7 @@ extern.preloadResources("[\"/audio/se/AVG_Bomber_Flying.m4a\", \"/audio/se/Stop_
 
 :sprites[NPC-Lunasia/1/] :remote[] :narrator[露尼西亚] :color[#fff] <p>我是谁？我也不知道这个问题的答案。</p>
 
-:sprites[NPC-Lunasia/1/] :remote[] :narrator[露尼西亚] :color[#fff] <p>但或许我并不需要去费力寻找答案，我的诞生本身就是回答了，不是吗？</p>
+:cg_delay[0.5] :sprites[NPC-Lunasia/1/] :remote[] :narrator[露尼西亚] :color[#fff] <p>但或许我并不需要去费力寻找答案，我的诞生本身就是回答了，不是吗？</p>
 
 :sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p><span style="color: #A9A9A9">不是！</span></p>
 
@@ -447,4 +447,4 @@ extern.preloadResources("[\"/audio/se/AVG_Bomber_Flying.m4a\", \"/audio/se/Stop_
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>在世界彻底沦陷之前，指挥官拼尽全力抓住了露尼西亚的手……</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>好像是错觉，指挥官最后的意识里，身后的人似乎顿了一下，然后就陷入漫长而微妙的沉默……</p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>好像是错觉，指挥官最后的意识里，身后的人似乎顿了一下，然后就陷入漫长而微妙的沉默……</p>

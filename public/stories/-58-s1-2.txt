@@ -3,15 +3,15 @@ extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": 
 extern.preloadResources("[\"/audio/bgm/GF_EV9_Story.m4a\", \"/images/background/bg-sewer.png\", \"/audio/se/AVG_whitenoise.m4a\", \"/audio/se/AVG_21Winter_Ink_Drop.m4a\", \"/images/background/black.png\", \"/audio/se/AVG_BaseDoor_Open.m4a\", \"/audio/se/AVG_Eurocity_Stop.m4a\", \"/audio/se/AVG_Camera_Focus.m4a\", \"/audio/se/AVG_BaseDoor_Close.m4a\", \"/images/background/2022saros_spotlight.png\", \"/audio/bgm/BGM_Empty.m4a\", \"/audio/se/AVG_Jet_Speedup.m4a\", \"/images/background/19winter_lab.png\", \"/audio/se/AVG_fall_into_water.m4a\", \"/audio/se/Stop_AVG_loop.m4a\", \"/audio/se/AVG_footsteps_cave.m4a\", \"/audio/bgm/BGM_Brain.m4a\", \"/audio/bgm/m_avg_labyrinth.m4a\", \"/audio/se/AVG_20Winter_Gate_Close.m4a\", \"/audio/se/AVG_Steam_Train.m4a\", \"/audio/se/AVG_Button_Click.m4a\", \"/images/background/2022winter_tunnel.png\"]")
 ```
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask1,10,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:audio[] /audio/bgm/BGM_Brain.m4a
+:avg_anim[BlackMask2,1,0] :audio[] /audio/bgm/BGM_Brain.m4a
 
-:se[] /audio/se/AVG_21Winter_Ink_Drop.m4a
+:cg_effect[sfx_drop:AVG_footsteps_cave] :se[] /audio/se/AVG_21Winter_Ink_Drop.m4a
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Drip... Drip... </p>
 
@@ -19,11 +19,11 @@ extern.preloadResources("[\"/audio/bgm/GF_EV9_Story.m4a\", \"/images/background/
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The mist condenses on the surface of the overhead pipes and drips on the ground.</p>
 
-:se[] /audio/se/Stop_AVG_loop.m4a
+:avg_anim[BlackMask1,1,0] :se[] /audio/se/Stop_AVG_loop.m4a
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...</p>
+:cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...</p>
 
-:background[] :classes[!night] /images/background/2022saros_spotlight.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2022saros_spotlight.png
 
 :se[] /audio/se/AVG_Jet_Speedup.m4a
 
@@ -65,9 +65,9 @@ extern.preloadResources("[\"/audio/bgm/GF_EV9_Story.m4a\", \"/images/background/
 
 `branch = 0`
 
-`branch == 0 or branch == 1` :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] `branch == 0 or branch == 1` :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/m_avg_labyrinth.m4a
 
@@ -83,15 +83,15 @@ extern.preloadResources("[\"/audio/bgm/GF_EV9_Story.m4a\", \"/images/background/
 
 `branch == 0 or branch == 1` :sprites[BOSS-6/0/] :remote[] :narrator[Destroyer] :color[#fff] <p>...</p>
 
-`branch == 0 or branch == 1` :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Please enter the code.</p>
+:avg_anim[BlackMask1,1,0] :cg_effect[hide-dialogue;box-gone-last] `branch == 0 or branch == 1` :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Please enter the code.</p>
 
-:se[] /audio/se/AVG_BaseDoor_Open.m4a
+:avg_anim[BlackMask2,1,0] :se[] /audio/se/AVG_BaseDoor_Open.m4a
 
 `branch == 0 or branch == 1` :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Click. The door opens.</p>
 
-`branch == 0 or branch == 1` :classes[blank !fade-in] :sprites[BOSS-11/0/] :remote[] :narrator[Dreamer] :color[#fff] <p>Wait, seriously?! Do these Nytos really have such weak opsec?!</p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] `branch == 0 or branch == 1` :classes[blank !fade-in] :sprites[BOSS-11/0/] :remote[] :narrator[Dreamer] :color[#fff] <p>Wait, seriously?! Do these Nytos really have such weak opsec?!</p>
 
-:background[] :classes[!night] /images/background/2022winter_tunnel.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/2022winter_tunnel.png
 
 `branch == 0 or branch == 1` :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>... </p>
 
@@ -133,27 +133,27 @@ extern.preloadResources("[\"/audio/bgm/GF_EV9_Story.m4a\", \"/images/background/
 
 `branch == 0 or branch == 1` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>However, nothing happens.</p>
 
-`branch == 0 or branch == 1` :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] `branch == 0 or branch == 1` :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2022saros_spotlight.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2022saros_spotlight.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
 `branch == 0 or branch == 1` :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-`branch == 0 or branch == 2` :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] `branch == 0 or branch == 2` :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :se[] /audio/se/AVG_footsteps_cave.m4a
 
 `branch == 0 or branch == 2` :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...</p>
 
-:audio[] /audio/bgm/GF_EV9_Story.m4a
+:avg_anim[BlackMask1,1,0] :audio[] /audio/bgm/GF_EV9_Story.m4a
 
-`branch == 0 or branch == 2` :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The air is getting more chilly and humid. As the lights grow brighter, the lines on the ground also become more distinct.</p>
+:cg_effect[box-gone-last] `branch == 0 or branch == 2` :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The air is getting more chilly and humid. As the lights grow brighter, the lines on the ground also become more distinct.</p>
 
-:background[] :classes[!night] /images/background/bg-sewer.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/bg-sewer.png
 
 :se[] /audio/se/Stop_AVG_loop.m4a
 
@@ -175,7 +175,7 @@ extern.preloadResources("[\"/audio/bgm/GF_EV9_Story.m4a\", \"/images/background/
 
 `branch == 0 or branch == 2` :sprites[/0/] :remote[] :narrator[Judge's Voice] :color[#fff] <p>After that, WWIII broke out, interest in Relics waned, and it became a dump for wartime waste before being completely abandoned.</p>
 
-:se[] /audio/se/AVG_Camera_Focus.m4a
+:ctrl_shake[2,1,0.1,8] :se[] /audio/se/AVG_Camera_Focus.m4a
 
 `branch == 0 or branch == 2` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The camera shifts again, shaking slightly as the Doll doing the filming walks forward.</p>
 
@@ -213,17 +213,17 @@ extern.preloadResources("[\"/audio/bgm/GF_EV9_Story.m4a\", \"/images/background/
 
 `branch == 0 or branch == 2` :sprites[BossJustice/0/] :remote[] :narrator[Judge] :color[#fff] <p>Our mission is to investigate Avernus, so let's go.</p>
 
-`branch == 0 or branch == 2` :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] `branch == 0 or branch == 2` :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2022saros_spotlight.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2022saros_spotlight.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
 `branch == 0 or branch == 2` :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-`branch == 0 or branch == 3` :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] `branch == 0 or branch == 3` :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/m_avg_labyrinth.m4a
 
@@ -233,9 +233,9 @@ extern.preloadResources("[\"/audio/bgm/GF_EV9_Story.m4a\", \"/images/background/
 
 `branch == 0 or branch == 3` :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The hidden door opens without much effort.</p>
 
-`branch == 0 or branch == 3` :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] `branch == 0 or branch == 3` :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/19winter_lab.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/19winter_lab.png
 
 :se[] /audio/se/AVG_fall_into_water.m4a
 
@@ -249,9 +249,9 @@ extern.preloadResources("[\"/audio/bgm/GF_EV9_Story.m4a\", \"/images/background/
 
 `branch == 0 or branch == 3` :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>What cannot be salvaged here is dumped onto a conveyor belt and thrown into a fissure deep beneath the ground.</p>
 
-`branch == 0 or branch == 3` :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] `branch == 0 or branch == 3` :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2022saros_spotlight.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2022saros_spotlight.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
@@ -259,4 +259,4 @@ extern.preloadResources("[\"/audio/bgm/GF_EV9_Story.m4a\", \"/images/background/
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Sensitive site exploitation completed.</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

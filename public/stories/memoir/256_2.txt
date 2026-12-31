@@ -3,13 +3,13 @@ extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": 
 extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/bgm/GF_20HW_Battle1_BPM102_Loop.m4a\", \"/audio/se/AVG_door_storehouse.m4a\", \"/audio/se/AVG_whitenoise.m4a\", \"/audio/se/AVG_2022Saros_button.m4a\", \"/audio/bgm/GF_20HW_Scene_BPM82_loop.m4a\", \"/audio/bgm/m_halloween19_host.m4a\", \"/audio/bgm/GF_EV4_Boss2.m4a\", \"/audio/se/AVG_Cloak_Whoosh.m4a\", \"/images/background/black.png\", \"/images/background/17xh-shootingrange.png\", \"/images/background/bg-ruinedcity.png\", \"/audio/se/AVG_BaseDoor_Open.m4a\", \"/audio/se/AVG_Bullet_Hit_Wall.m4a\", \"/audio/se/Select.m4a\", \"/audio/se/Rope.m4a\", \"/audio/bgm/GF_Daily_01_loop.m4a\", \"/audio/se/AVG_BaseDoor_Close.m4a\", \"/audio/bgm/BGM_War.m4a\", \"/audio/se/AVG_tele_connect.m4a\", \"/audio/bgm/BGM_Empty.m4a\", \"/audio/se/AVG_tele_disconnect.m4a\", \"/audio/se/Gunfight.m4a\", \"/audio/se/AVG_20Winter_Drink_Tea.m4a\", \"/audio/se/AVG_rifle_finalshot_h.m4a\", \"/audio/se/ClothingUp.m4a\", \"/images/background/bg-bar.png\", \"/audio/se/AVG_Explosion.m4a\", \"/audio/se/RunStep.m4a\", \"/audio/se/AVG_Pause.m4a\", \"/audio/se/AVG_flag.m4a\", \"/audio/se/AVG_Grey_Hand_Mech.m4a\", \"/audio/se/Explode.m4a\", \"/audio/bgm/GF_EV4_Map2.m4a\"]")
 ```
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask1,10,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/17xh-shootingrange.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/17xh-shootingrange.png
 
 :audio[] /audio/bgm/m_halloween19_host.m4a
 
@@ -29,7 +29,7 @@ extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/bgm/G
 
 :se[] /audio/se/ClothingUp.m4a
 
-:sprites[CZ2000/0/shake] :remote[] :narrator[CZ2000] :color[#fff] <p>Hush! Hush!</p>
+:sprites[CZ2000/0/shake=0.1] :remote[] :narrator[CZ2000] :color[#fff] <p>Hush! Hush!</p>
 
 :sprites[VZ61/0/] :remote[] :narrator[Skorpion] :color[#fff] <p>Ah...</p>
 
@@ -55,17 +55,17 @@ extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/bgm/G
 
 :sprites[CZ2000/0/] :remote[] :narrator[CZ2000] :color[#fff] <p><span style="color: #A9A9A9">But that saves us lot of trouble.</span></p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
 :classes[fade-in !blank] :sprites[CZ2000/0/] :remote[] :narrator[CZ2000] :color[#fff] <p><span style="color: #A9A9A9">Next up, onto the second phase of the plan— </span></p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/bg-ruinedcity.png
+:ctrl_shake[2,4,0.1,8] :avg_anim[BlackPoint2,1,0] :cg_effect[frame-start] :background[] :classes[!night] /images/background/bg-ruinedcity.png
 
 :se[] /audio/se/AVG_Explosion.m4a
 
@@ -91,13 +91,13 @@ extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/bgm/G
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Bang, bang, bang!</p>
 
-:se[] /audio/se/Explode.m4a
+:new_shake[Shake] :se[] /audio/se/Explode.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Boom—! </p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Under CZ2000 and Skorpion's flanking attacks, the autonomous weapon collapses to the ground with a loud thud.</p>
 
-:se[] /audio/se/Select.m4a
+:cg_effect[sfx_drop:AVG_weapon_reload] :se[] /audio/se/Select.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>And the duo who easily destroyed this behemoth stand proudly.</p>
 
@@ -133,15 +133,15 @@ extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/bgm/G
 
 :sprites[VZ61/0/] :remote[] :narrator[Skorpion] :color[#fff] <p>Hahahaha!</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:cg_effect[frame-stop] :background[] :classes[!night] /images/background/black.png
 
 :classes[!memories !blank] :sprites[/0/] :remote[] :narrator[Skorpion&CZ2000] :color[#fff] <p><span style="font-size: 1.0em">Hahahahaha!</span></p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/bg-ruinedcity.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/bg-ruinedcity.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
@@ -159,7 +159,7 @@ extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/bgm/G
 
 :sprites[CZ2000/0/] :remote[] :narrator[CZ2000] :color[#fff] <p>It's been ready for a good while, see?</p>
 
-:audio[] /audio/bgm/GF_EV4_Boss2.m4a
+:ctrl_shake[2,6,0.1,4] :audio[] /audio/bgm/GF_EV4_Boss2.m4a
 
 :se[] /audio/se/AVG_BaseDoor_Close.m4a
 
@@ -189,7 +189,7 @@ extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/bgm/G
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>She stops in her tracks and watches as the hunk of steel slowly rises from the ground.</p>
 
-:se[] /audio/se/AVG_door_storehouse.m4a
+:ctrl_shake[2,6,0.1,6] :se[] /audio/se/AVG_door_storehouse.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>As the earth trembles, this towering presence, which an entire building is no longer enough to obscure, blocks the path in front of Skorpion with an overwhelming presence.</p>
 
@@ -205,13 +205,13 @@ extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/bgm/G
 
 :sprites[/0/] :remote[] :narrator[Autonomous Weapon] :color[#fff] <p>Target spotted. Begin annihilation!</p>
 
-:se[] /audio/se/Explode.m4a
+:new_shake[Shake] :se[] /audio/se/Explode.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Boom!</p>
 
-:sprites[VZ61/0/shake] :remote[] :narrator[Skorpion] :color[#fff] <p><span style="font-size: 1.0em">Wah—!</span></p>
+:sprites[VZ61/0/shake=0.1] :remote[] :narrator[Skorpion] :color[#fff] <p><span style="font-size: 1.0em">Wah—!</span></p>
 
-:se[] /audio/se/AVG_Cloak_Whoosh.m4a
+:ctrl_shake[2,3,0.1,4] :se[] /audio/se/AVG_Cloak_Whoosh.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The autonomous weapon unleashes its firepower without hesitation—an unrelenting barrage of grenades blooms in shockwaves strong enough to knock Skorpion to the ground.</p>
 
@@ -225,19 +225,19 @@ extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/bgm/G
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Just as this happens, a voice comes through the comms.</p>
 
-:se[] /audio/se/AVG_tele_connect.m4a
+:avg_anim[BlackMask1,1,0] :se[] /audio/se/AVG_tele_connect.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
 :classes[fade-in !blank] :sprites[Falcon/0/通讯框] :remote[Falcon/0] :narrator[Falcon] :color[#fff] <p><span style="color: #00CCFF">Leave it to me.</span></p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/bg-ruinedcity.png
+:new_shake[Shake] :background[] :classes[!night] /images/background/bg-ruinedcity.png
 
 :audio[] /audio/bgm/GF_EV4_Map2.m4a
 
@@ -253,7 +253,7 @@ extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/bgm/G
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>It immediately turns toward the source of the incoming fire, and a second shot quickly follows.</p>
 
-:se[] /audio/se/AVG_rifle_finalshot_h.m4a
+:new_shake[Shake] :se[] /audio/se/AVG_rifle_finalshot_h.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Bang!</p>
 
@@ -263,7 +263,7 @@ extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/bgm/G
 
 :sprites[/0/] :remote[] :narrator[Mechanical Weapon] :color[#fff] <p>Bzzzz—! Thunk...</p>
 
-:se[] /audio/se/Explode.m4a
+:ctrl_shake[2,4,0.1,8] :se[] /audio/se/Explode.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Blam! </p>
 
@@ -279,9 +279,9 @@ extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/bgm/G
 
 :se[] /audio/se/ClothingUp.m4a
 
-:sprites[VZ61/0/shake] :remote[] :narrator[Skorpion] :color[#fff] <p>Ouch, my butt hurts... Huh? </p>
+:sprites[VZ61/0/shake=0.1] :remote[] :narrator[Skorpion] :color[#fff] <p>Ouch, my butt hurts... Huh? </p>
 
-:sprites[VZ61/0/shake] :remote[] :narrator[Skorpion] :color[#fff] <p>CZ2000, you took down the enemy!?</p>
+:sprites[VZ61/0/shake=0.1] :remote[] :narrator[Skorpion] :color[#fff] <p>CZ2000, you took down the enemy!?</p>
 
 :sprites[CZ2000/0/] :remote[] :narrator[CZ2000] :color[#fff] <p>Uh... it wasn't me, it's...</p>
 
@@ -289,9 +289,9 @@ extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/bgm/G
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>CZ2000 shifts her attention towards behind the autonomous weapon— Falcon, with a rifle in hand, waves at them.</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/17xh-shootingrange.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/17xh-shootingrange.png
 
 :audio[] /audio/bgm/GF_Daily_01_loop.m4a
 
@@ -331,11 +331,11 @@ extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/bgm/G
 
 :sprites[CZ2000/0/] :remote[] :narrator[CZ2000] :color[#fff] <p><span style="color: #A9A9A9">Yep, that means——</span></p>
 
-:audio[] /audio/bgm/BGM_Empty.m4a
+:avg_anim[BlackPoint1,1,0] :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/bg-bar.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/bg-bar.png
 
 :audio[] /audio/bgm/GF_20HW_Scene_BPM82_loop.m4a
 
@@ -375,7 +375,7 @@ extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/bgm/G
 
 :se[] /audio/se/Rope.m4a
 
-:sprites[VZ61/0/shake] :remote[] :narrator[Skorpion] :color[#fff] <p><span style="color: #A9A9A9">Wait a second! Didn't you forget about someone else? </span></p>
+:sprites[VZ61/0/shake=0.1] :remote[] :narrator[Skorpion] :color[#fff] <p><span style="color: #A9A9A9">Wait a second! Didn't you forget about someone else? </span></p>
 
 :sprites[CZ2000/0/] :remote[] :narrator[CZ2000] :color[#fff] <p><span style="color: #A9A9A9">In cases like this, whoever's paying for Falcon gets to be remembered~! Besides, aren't you the one who messed up the plan in the simulation? Just let me have it this time! </span></p>
 
@@ -407,7 +407,7 @@ extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/bgm/G
 
 :sprites[CZ2000/0/] :remote[] :narrator[CZ2000] :color[#fff] <p>Miss Gr G36, four egg tarts, and two glasses of juice, please!</p>
 
-:sprites[Falcon/0/shake] :remote[] :narrator[Falcon] :color[#fff] <p>EH!?</p>
+:sprites[Falcon/0/shake=0.1] :remote[] :narrator[Falcon] :color[#fff] <p>EH!?</p>
 
 :sprites[VZ61/0/] :remote[] :narrator[Skorpion] :color[#fff] <p>You think I'll back down?</p>
 
@@ -417,9 +417,9 @@ extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/bgm/G
 
 :sprites[VZ61/0/] :remote[] :narrator[Skorpion] :color[#fff] <p>A large apple pie with triple the stuffing!</p>
 
-:sprites[CZ2000/0/] :remote[] :narrator[CZ2000] :color[#fff] <p><span style="font-size: 1.0em">Caramel pudding! Cream puffs! </span></p>
+:new_shake[Shake] :sprites[CZ2000/0/] :remote[] :narrator[CZ2000] :color[#fff] <p><span style="font-size: 1.0em">Caramel pudding! Cream puffs! </span></p>
 
-:sprites[VZ61/0/] :remote[] :narrator[Skorpion] :color[#fff] <p><span style="font-size: 1.0em">Maple pancakes! Mousse cake! </span></p>
+:new_shake[Shake] :sprites[VZ61/0/] :remote[] :narrator[Skorpion] :color[#fff] <p><span style="font-size: 1.0em">Maple pancakes! Mousse cake! </span></p>
 
 :sprites[Falcon/0/] :remote[] :narrator[Falcon] :color[#fff] <p><span style="font-size: 1.0em">Wait! That's way too much!</span></p>
 
@@ -447,7 +447,7 @@ extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/bgm/G
 
 :se[] /audio/se/AVG_Pause.m4a
 
-:sprites[G36Mod/0/position,scale] :remote[] :narrator[Gr G36] :color[#fff] <p>Can't afford to pay their bill, right?</p>
+:sprites[G36Mod/0/position=0:-330,scale=1.5] :remote[] :narrator[Gr G36] :color[#fff] <p>Can't afford to pay their bill, right?</p>
 
 :sprites[VZ61/0/] :remote[] :narrator[Skorpion] :color[#fff] <p>I-I suddenly remembered that I have something to do, so see you around...!</p>
 
@@ -459,12 +459,12 @@ extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/bgm/G
 
 :se[] /audio/se/AVG_flag.m4a
 
-:sprites[CZ2000/0/shake] :remote[] :narrator[CZ2000] :color[#fff] <p><span style="font-size: 1.0em">He-help—!</span></p>
+:sprites[CZ2000/0/shake=0.1] :remote[] :narrator[CZ2000] :color[#fff] <p><span style="font-size: 1.0em">He-help—!</span></p>
 
-:sprites[VZ61/0/shake] :remote[] :narrator[Skorpion] :color[#fff] <p><span style="font-size: 1.0em">Waaah! Falcon! Help me Falcon! Please, seeing as how I treated you!</span></p>
+:sprites[VZ61/0/shake=0.1] :remote[] :narrator[Skorpion] :color[#fff] <p><span style="font-size: 1.0em">Waaah! Falcon! Help me Falcon! Please, seeing as how I treated you!</span></p>
 
 :sprites[Falcon/0/] :remote[] :narrator[Falcon] :color[#fff] <p>...</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Witnessing the two being dragged into the cafe's kitchen like lambs to the slaughter by Gr G36, Falcon can only close her eyes and silently pray for them...</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

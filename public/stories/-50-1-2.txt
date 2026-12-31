@@ -3,13 +3,13 @@ extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": 
 extern.preloadResources("[\"/audio/se/AVG_Cloak_Whoosh.m4a\", \"/audio/se/ClothingUp.m4a\", \"/audio/bgm/BGM_Empty.m4a\", \"/audio/se/AVG_door_elecport.m4a\", \"/images/background/black.png\", \"/images/background/工厂背景avg.png\", \"/audio/bgm/m_wv_scenario.m4a\", \"/audio/se/RunStep.m4a\", \"/audio/bgm/GF_MAP1_BGM.m4a\", \"/images/background/作战室avg.png\", \"/audio/bgm/m_avg_casual.m4a\", \"/audio/bgm/m_wv_battle.m4a\", \"/audio/se/Rope.m4a\", \"/audio/se/AVG_XXS_kick.m4a\", \"/audio/se/Stop_AVG_loop.m4a\", \"/audio/se/AVG_footsteps_woodfloor.m4a\"]")
 ```
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask1,10,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/GF_MAP1_BGM.m4a
 
@@ -17,9 +17,9 @@ extern.preloadResources("[\"/audio/se/AVG_Cloak_Whoosh.m4a\", \"/audio/se/Clothi
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>March 14, 2am.</p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/作战室avg.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/作战室avg.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Command Center, Griffin Base. </p>
 
@@ -93,9 +93,9 @@ extern.preloadResources("[\"/audio/se/AVG_Cloak_Whoosh.m4a\", \"/audio/se/Clothi
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[night] /images/background/工厂背景avg.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[night] /images/background/工厂背景avg.png
 
 :audio[] /audio/bgm/m_avg_casual.m4a
 
@@ -119,13 +119,13 @@ extern.preloadResources("[\"/audio/se/AVG_Cloak_Whoosh.m4a\", \"/audio/se/Clothi
 
 :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Then where could she be? There's no sign of her anywhere else—</p>
 
-:sprites[/0/] :remote[] :narrator[???] :color[#fff] <p><span style="font-size: 1.0em">OWWWW!!!</span></p>
+:ctrl_shake[2,3,0.1,8] :sprites[/0/] :remote[] :narrator[???] :color[#fff] <p><span style="font-size: 1.0em">OWWWW!!!</span></p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Just as the Commander is feeling puzzled, their foot treads upon something soft.</p>
 
 :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Persica?!</p>
 
-:sprites[NPC-Persica/3/shake] :remote[] :narrator[Persica] :color[#fff] <p>Ow-ow-ow... Argh, that hurt...!</p>
+:sprites[NPC-Persica/3/shake=0.1] :remote[] :narrator[Persica] :color[#fff] <p>Ow-ow-ow... Argh, that hurt...!</p>
 
 :sprites[NPC-Persica/0/同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>Why are you sleeping on the floor?!</p>
 
@@ -135,7 +135,7 @@ extern.preloadResources("[\"/audio/se/AVG_Cloak_Whoosh.m4a\", \"/audio/se/Clothi
 
 :sprites[NPC-Persica/3/] :remote[] :narrator[Persica] :color[#fff] <p>I don't want a newspaper subscription, I don't need a water purifier, and I don't take new commissions, goodbye.</p>
 
-:se[] /audio/se/AVG_XXS_kick.m4a
+:ctrl_shake[2,1,0.1,5] :se[] /audio/se/AVG_XXS_kick.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Thud. </p>
 
@@ -171,11 +171,11 @@ extern.preloadResources("[\"/audio/se/AVG_Cloak_Whoosh.m4a\", \"/audio/se/Clothi
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Persica jerks LWMMG's hand away and lies back down.</p>
 
-:se[] /audio/se/Rope.m4a
+:ctrl_shake[2,2,0.1,5] :se[] /audio/se/Rope.m4a
 
 :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Wait! You're my only hope, Persica!</p>
 
-:se[] /audio/se/Rope.m4a
+:ctrl_shake[2,2,0.1,5] :se[] /audio/se/Rope.m4a
 
 :sprites[/0/] :remote[] :narrator[Persica] :color[#fff] <p>Give me back... my blanket!</p>
 
@@ -195,7 +195,7 @@ extern.preloadResources("[\"/audio/se/AVG_Cloak_Whoosh.m4a\", \"/audio/se/Clothi
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Hunter's remark takes the Commander completely by surprise. They let go of Persica's blanket.</p>
 
-:se[] /audio/se/AVG_XXS_kick.m4a
+:ctrl_shake[2,1,0.1,5] :se[] /audio/se/AVG_XXS_kick.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Having regained her blanket, Persica flops back down and pulls it over her head.</p>
 
@@ -209,7 +209,7 @@ extern.preloadResources("[\"/audio/se/AVG_Cloak_Whoosh.m4a\", \"/audio/se/Clothi
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Commander doesn't quite know what to say. Before they can continue...</p>
 
-:se[] /audio/se/AVG_Cloak_Whoosh.m4a
+:ctrl_shake[2,2,0.1,8] :se[] /audio/se/AVG_Cloak_Whoosh.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Fwup.</p>
 
@@ -227,7 +227,7 @@ extern.preloadResources("[\"/audio/se/AVG_Cloak_Whoosh.m4a\", \"/audio/se/Clothi
 
 :sprites[BOSS-3/0/] :remote[] :narrator[Hunter] :color[#fff] <p>I mean, even you can't possibly do anything in such a short time.</p>
 
-:sprites[NPC-Persica/1/] :remote[] :narrator[Persica] :color[#fff] <p>You think I'm no better than all these amateurs at the Griffin Base?! I'm Persica, for heaven's sake!</p>
+:new_shake[Shake] :sprites[NPC-Persica/1/] :remote[] :narrator[Persica] :color[#fff] <p>You think I'm no better than all these amateurs at the Griffin Base?! I'm Persica, for heaven's sake!</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Persica goes off like a firecracker.</p>
 
@@ -263,4 +263,4 @@ extern.preloadResources("[\"/audio/se/AVG_Cloak_Whoosh.m4a\", \"/audio/se/Clothi
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

@@ -3,13 +3,13 @@ extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": 
 extern.preloadResources("[\"/audio/se/AVG_whitenoise.m4a\", \"/audio/se/AVG_Door_Hit.m4a\", \"/images/background/black.png\", \"/audio/se/AVG_BaseDoor_Open.m4a\", \"/audio/bgm/BGM_21Christmas_Christmas.m4a\", \"/audio/se/Select.m4a\", \"/audio/se/Rope.m4a\", \"/audio/se/AVG_lifttable.m4a\", \"/images/background/bg-barxmas.png\", \"/audio/bgm/BGM_Empty.m4a\", \"/audio/se/AVG_tele_disconnect.m4a\", \"/audio/se/AVG_Crowd_Run.m4a\", \"/images/background/2021_christmas.png\", \"/audio/se/AVG_Combat_Hits.m4a\", \"/audio/se/ClothingUp.m4a\", \"/audio/bgm/m_19christmas_theme.m4a\", \"/audio/se/RunStep.m4a\", \"/audio/se/AVG_Punch.m4a\", \"/audio/bgm/m_19christmas_battle.m4a\"]")
 ```
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask1,10,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/bg-barxmas.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/bg-barxmas.png
 
 :audio[] /audio/bgm/m_19christmas_theme.m4a
 
@@ -55,7 +55,7 @@ extern.preloadResources("[\"/audio/se/AVG_whitenoise.m4a\", \"/audio/se/AVG_Door
 
 :sprites[M1873Mod/0/] :remote[] :narrator[SAA] :color[#fff] <p>I want...!</p>
 
-:se[] /audio/se/AVG_Door_Hit.m4a
+:new_shake[Shake] :se[] /audio/se/AVG_Door_Hit.m4a
 
 :sprites[M1873Mod/0/] :remote[] :narrator[SAA] :color[#fff] <p>100 tons of Cola!!!</p>
 
@@ -63,19 +63,19 @@ extern.preloadResources("[\"/audio/se/AVG_whitenoise.m4a\", \"/audio/se/AVG_Door
 
 :sprites[64typeMod/0/] :remote[] :narrator[Type 64] :color[#fff] <p>Don't even think about it, 56. The Christmas Coin isn't edible!</p>
 
-:se[] /audio/se/Select.m4a
+:new_shake[Shake] :se[] /audio/se/Select.m4a
 
-:sprites[92type/0/shake] :remote[] :narrator[Type 92] :color[#fff] <p>Say it again! Who are you giving yours to?!</p>
+:sprites[92type/0/shake=0.1] :remote[] :narrator[Type 92] :color[#fff] <p>Say it again! Who are you giving yours to?!</p>
 
-:se[] /audio/se/ClothingUp.m4a
+:cg_effect[sfx_drop:AVG_Combat_Hits] :se[] /audio/se/ClothingUp.m4a
 
-:sprites[AAT52/0/shake] :remote[] :narrator[AAT-52] :color[#fff] <p>I-I'm giving mine to STEN! And STEN will also give me hers!</p>
+:sprites[AAT52/0/shake=0.1] :remote[] :narrator[AAT-52] :color[#fff] <p>I-I'm giving mine to STEN! And STEN will also give me hers!</p>
 
-:sprites[StenMK2Mod/0/shake] :remote[] :narrator[STEN MkII] :color[#fff] <p>Stop fighting! <span style="font-size: 0.5em">Also, I've already given mine to Makarov...</span></p>
+:sprites[StenMK2Mod/0/shake=0.1] :remote[] :narrator[STEN MkII] :color[#fff] <p>Stop fighting! <span style="font-size: 0.5em">Also, I've already given mine to Makarov...</span></p>
 
 :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>...</p>
 
-:se[] /audio/se/AVG_lifttable.m4a
+:ctrl_shake[2,4,0.1,5] :se[] /audio/se/AVG_lifttable.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Even in the limited space of the Café, the Dolls have managed to cause an all-out brawl.</p>
 
@@ -87,7 +87,7 @@ extern.preloadResources("[\"/audio/se/AVG_whitenoise.m4a\", \"/audio/se/AVG_Door
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Kalina turns the lights back on, but that has no effect on stopping the commotion.</p>
 
-:se[] /audio/se/AVG_whitenoise.m4a
+:new_shake[Shake] :cg_effect[sfx_drop:AVG_Tinnitus] :se[] /audio/se/AVG_whitenoise.m4a
 
 :sprites[NPC-Kalin/8/] :remote[] :narrator[Kalina] :color[#fff] <p>Wait! I'm not finished yet!</p>
 
@@ -119,9 +119,9 @@ extern.preloadResources("[\"/audio/se/AVG_whitenoise.m4a\", \"/audio/se/AVG_Door
 
 :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Uh... I haven't...</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2021_christmas.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/2021_christmas.png
 
 :audio[] /audio/bgm/m_19christmas_battle.m4a
 
@@ -129,7 +129,7 @@ extern.preloadResources("[\"/audio/se/AVG_whitenoise.m4a\", \"/audio/se/AVG_Door
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[Gr MK23] :color[#fff] <p>Of course you'll be giving to me, right? Darling! ☆</p>
 
-:se[] /audio/se/AVG_Punch.m4a
+:new_shake[Shake] :se[] /audio/se/AVG_Punch.m4a
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[K-PDW] :color[#fff] <p>Don't be so presumptuous! Honey's Christmas Coin is for me, of course! ❤</p>
 
@@ -169,9 +169,9 @@ extern.preloadResources("[\"/audio/se/AVG_whitenoise.m4a\", \"/audio/se/AVG_Door
 
 :sprites[/0/] :remote[] :narrator[Kalina] :color[#fff] <p>Hush... Commander, keep the lid on the surprise for just a little longer.</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/bg-barxmas.png
+:new_shake[Shake] :avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/bg-barxmas.png
 
 :classes[fade-in !blank] :sprites[IDWMod/0/] :remote[] :narrator[IDW] :color[#fff] <p><span style="font-size: 1.0em">Wow, the Commander's Christmas Coin, nya... I want it too, nya!</span></p>
 
@@ -205,12 +205,12 @@ extern.preloadResources("[\"/audio/se/AVG_whitenoise.m4a\", \"/audio/se/AVG_Door
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The menacing crowd closes in on the terrified Commander.</p>
 
-:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>STAY AWAY FROM MEEEEE!!!!</p>
+:ctrl_shake[2,2,0.1,5] :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>STAY AWAY FROM MEEEEE!!!!</p>
 
 :se[] /audio/se/RunStep.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>And so, with the Commander's desperate scream and sprint, the celebrations for this year's Christmas officially begin.</p>
 
-:audio[] /audio/bgm/BGM_Empty.m4a
+:avg_anim[BlackPoint1,1,0] :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

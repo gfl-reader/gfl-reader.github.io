@@ -3,19 +3,19 @@ extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": 
 extern.preloadResources("[\"/audio/bgm/GF_21summer_avg_Demon.m4a\", \"/audio/bgm/GF_EV9_Story.m4a\", \"/images/background/2021summer_office.png\", \"/audio/se/AVG_Door_Hit.m4a\", \"/audio/bgm/GF_EV9_Intermission.m4a\", \"/audio/se/AVG_20Winter_Door_Open.m4a\", \"/images/background/black.png\", \"/images/background/bg-corridor.png\", \"/images/background/17xh-shootingrange.png\", \"/audio/se/AVG_weapon_reload.m4a\", \"/audio/se/Rope.m4a\", \"/audio/se/AVG_XXS_kick.m4a\", \"/audio/se/AVG_tele_connect.m4a\", \"/audio/bgm/BGM_Empty.m4a\", \"/audio/se/AVG_door_elecport.m4a\", \"/audio/se/Gunfight.m4a\", \"/audio/se/AVG_rifle_finalshot_h.m4a\", \"/audio/bgm/BGM_Truth.m4a\", \"/audio/se/ClothingUp.m4a\", \"/audio/se/RunStep.m4a\", \"/audio/se/AVG_20Winter_Door_Close.m4a\", \"/audio/se/AVG_Scene_Transfer.m4a\"]")
 ```
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask1,10,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/17xh-shootingrange.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/17xh-shootingrange.png
 
 :audio[] /audio/bgm/GF_EV9_Story.m4a
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Statesec Training Ground, Neo-Soviet Union.</p>
 
-:se[] /audio/se/Gunfight.m4a
+:new_shake[Shake] :se[] /audio/se/Gunfight.m4a
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Bangbangbang!</p>
 
@@ -75,7 +75,7 @@ extern.preloadResources("[\"/audio/bgm/GF_21summer_avg_Demon.m4a\", \"/audio/bgm
 
 :sprites[AK47/0/] :remote[] :narrator[AK-47] :color[#fff] <p>But your little sister did a pretty good job.</p>
 
-:audio[] /audio/bgm/BGM_Empty.m4a
+:new_shake[Shake] :audio[] /audio/bgm/BGM_Empty.m4a
 
 :se[] /audio/se/AVG_rifle_finalshot_h.m4a
 
@@ -143,7 +143,7 @@ extern.preloadResources("[\"/audio/bgm/GF_21summer_avg_Demon.m4a\", \"/audio/bgm
 
 :sprites[AN94/2/] :remote[] :narrator[AN-94] :color[#fff] <p>So this mission really did take place?</p>
 
-:sprites[AN94/0/] :remote[] :narrator[AN-94] :color[#fff] <p><span style="font-size: 1.1em">—WHY?!</span></p>
+:new_shake[Shake] :sprites[AN94/0/] :remote[] :narrator[AN-94] :color[#fff] <p><span style="font-size: 1.1em">—WHY?!</span></p>
 
 :sprites[AN94/2/|AK47/0/] :remote[] :narrator[AK-47] :color[#fff] <p>Wait—hey, calm down! Why are you shouting all of a sudden?</p>
 
@@ -151,13 +151,13 @@ extern.preloadResources("[\"/audio/bgm/GF_21summer_avg_Demon.m4a\", \"/audio/bgm
 
 :se[] /audio/se/AVG_XXS_kick.m4a
 
-:sprites[AK47/0/shake] :remote[] :narrator[AK-47] :color[#fff] <p>Hold... What's your problem?!</p>
+:sprites[AK47/0/shake=0.1] :remote[] :narrator[AK-47] :color[#fff] <p>Hold... What's your problem?!</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/bg-corridor.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/bg-corridor.png
 
 :se[] /audio/se/RunStep.m4a
 
@@ -201,7 +201,7 @@ extern.preloadResources("[\"/audio/bgm/GF_21summer_avg_Demon.m4a\", \"/audio/bgm
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>AN-94 ignores Nadia's warning and continues on her way.</p>
 
-:background[] :classes[!night] /images/background/2021summer_office.png
+:new_shake[Shake] :background[] :classes[!night] /images/background/2021summer_office.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
@@ -331,11 +331,11 @@ extern.preloadResources("[\"/audio/bgm/GF_21summer_avg_Demon.m4a\", \"/audio/bgm
 
 :sprites[NPC-shaw/0/] :remote[] :narrator[Shaw] :color[#fff] <p>Scientific research is a process of trial and error.</p>
 
-:audio[] /audio/bgm/BGM_Empty.m4a
+:new_shake[Shake] :audio[] /audio/bgm/BGM_Empty.m4a
 
 :se[] /audio/se/AVG_Scene_Transfer.m4a
 
-:sprites[AN94/2/shake] :remote[] :narrator[AN-94] :color[#fff] <p><span style="font-size: 1.0em">So I'm an "error"?!</span></p>
+:sprites[AN94/2/shake=0.1] :remote[] :narrator[AN-94] :color[#fff] <p><span style="font-size: 1.0em">So I'm an "error"?!</span></p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>AN-94 screams furiously.</p>
 
@@ -387,4 +387,4 @@ extern.preloadResources("[\"/audio/bgm/GF_21summer_avg_Demon.m4a\", \"/audio/bgm
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...that this isn't over yet.</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

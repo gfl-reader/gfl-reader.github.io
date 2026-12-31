@@ -3,19 +3,19 @@ extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": 
 extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/audio/se/Stop_AVG_loop.m4a\", \"/audio/se/AVG_Cloak_Whoosh.m4a\", \"/audio/bgm/BGM_23S_Winter_Night.m4a\", \"/audio/se/AVG_door_storehouse.m4a\", \"/images/background/bg-theatre.png\", \"/audio/bgm/BGM_TalesofTheBlackFreighter.m4a\", \"/audio/se/AVG_Button_Click.m4a\", \"/images/background/202407_rpk_tv_b.png\", \"/audio/se/AVG_lifttable.m4a\", \"/audio/se/AVG_pistol_finalshot_n.m4a\", \"/images/background/202407_rpk_tv_a.png\", \"/audio/se/AVG_Gunfire.m4a\", \"/audio/se/ClothingUp.m4a\", \"/audio/bgm/GF_MAP7_BGM.m4a\", \"/audio/se/AVG_tele_disconnect.m4a\", \"/audio/se/AVG_weapon_reload.m4a\", \"/audio/se/AVG_The_Division_Grenade.m4a\", \"/audio/se/AVG_tele_connect.m4a\", \"/images/background/202407_opera_b.png\", \"/audio/bgm/GF_22W_SFX_chant.m4a\", \"/audio/se/Battlefield.m4a\", \"/audio/se/AVG_rifle_finalshot_n.m4a\", \"/audio/se/AVG_footsteps_woodfloor.m4a\", \"/audio/se/AVG_Team_Running.m4a\", \"/audio/se/AVG_Bullet_Hit_Body.m4a\", \"/audio/se/AVG_XXS_kick.m4a\", \"/images/background/black.png\", \"/images/background/2022saros_cybercitystreet.png\", \"/audio/bgm/GF_22W_BGM_3.m4a\", \"/audio/se/AVG_Pause.m4a\", \"/images/background/202407_opera_a.png\", \"/audio/se/AVG_The_Division_Flash_Bomb_Explosion.m4a\", \"/audio/bgm/BGM_Si.m4a\", \"/audio/bgm/m_avg_labyrinth.m4a\", \"/images/background/202407_embla.png\", \"/audio/se/AVG_Water_Drip.m4a\", \"/images/background/202407_rpk_tv_c.png\", \"/images/background/202407_ak12_tv.png\", \"/audio/se/AVG_21Winter_Open_Light.m4a\", \"/audio/bgm/BGM_Empty.m4a\", \"/audio/se/AVG_21Winter_Fire_Alarm.m4a\", \"/audio/bgm/BGM_Hume_ImFutue_Main.m4a\", \"/audio/se/Gunfight.m4a\", \"/audio/se/AVG_whitenoise.m4a\", \"/images/background/19winter_inbg_2.png\"]")
 ```
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask1,10,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/202407_opera_b.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/202407_opera_b.png
 
 :audio[] /audio/bgm/GF_MAP7_BGM.m4a
 
-:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.5] :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:se[] /audio/se/AVG_Gunfire.m4a
+:ctrl_shake[2,5,0.1,4] :se[] /audio/se/AVG_Gunfire.m4a
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>呯呯呯——</p>
 
@@ -35,7 +35,7 @@ extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/audio/se/Stop_AVG_loop.m
 
 :sprites[Nyto/1/通讯框] :remote[Nyto/1] :narrator[“布拉梅德”分队队长] :color[#fff] <p><span style="color: #00CCFF">……格拉芙姐姐。</span></p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.1] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :sprites[Nyto/1/通讯框] :remote[Nyto/1] :narrator[“默莉朵”分队队长] :color[#fff] <p><span style="color: #00CCFF">请尽快下令，我们现在的状况并不好。</span></p>
 
@@ -45,7 +45,7 @@ extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/audio/se/Stop_AVG_loop.m
 
 :sprites[Nyto/1/通讯框] :remote[Nyto/1] :narrator[“布拉梅德”分队队长] :color[#fff] <p><span style="color: #00CCFF">收到。</span></p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.1] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :sprites[Nyto/1/通讯框] :remote[Nyto/1] :narrator[“默莉朵”分队队长] :color[#fff] <p><span style="color: #00CCFF">明白。</span></p>
 
@@ -69,15 +69,15 @@ extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/audio/se/Stop_AVG_loop.m
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>“啪嗒”——</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.7] :avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2022saros_cybercitystreet.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2022saros_cybercitystreet.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>法兰克福街道</p>
 
-:se[] /audio/se/AVG_The_Division_Flash_Bomb_Explosion.m4a
+:ctrl_shake[2,2,0.1,3] :se[] /audio/se/AVG_The_Division_Flash_Bomb_Explosion.m4a
 
-:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>“嘭”——</p>
+:cg_delay[0.4] :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>“嘭”——</p>
 
 :audio[] /audio/bgm/m_avg_labyrinth.m4a
 
@@ -103,13 +103,13 @@ extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/audio/se/Stop_AVG_loop.m
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>几点白色飘落在手中的包装成血袋的果冻上。</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.7] :avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.5] :avg_anim[BlackMask2,1,0] :cg_effect[common_fx:AVG_xiaxue:1] :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[女吸血鬼] :color[#fff] <p>啊，下雪了。</p>
 
-:audio[] /audio/bgm/BGM_Empty.m4a
+:ctrl_shake[2,1,0.1,2] :audio[] /audio/bgm/BGM_Empty.m4a
 
 :se[] /audio/se/AVG_Bullet_Hit_Body.m4a
 
@@ -123,7 +123,7 @@ extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/audio/se/Stop_AVG_loop.m
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>眼前被血色红晕笼罩，剧痛传来——</p>
 
-:se[] /audio/se/AVG_XXS_kick.m4a
+:new_shake[Shake] :se[] /audio/se/AVG_XXS_kick.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>女吸血鬼倒在了地上——</p>
 
@@ -133,9 +133,9 @@ extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/audio/se/Stop_AVG_loop.m
 
 :se[] /audio/se/Gunfight.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.2] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:se[] /audio/se/Battlefield.m4a
+:ctrl_shake[2,5,0.1,4] :se[] /audio/se/Battlefield.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>呯呯呯——</p>
 
@@ -147,45 +147,45 @@ extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/audio/se/Stop_AVG_loop.m
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>中央广场上的巨大屏幕停下了喧哗的播片。</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.7] :avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/GF_22W_SFX_chant.m4a
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>仿佛坏掉一般变成了纯黑的屏幕，上面放出了一段合唱声。</p>
 
-:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……由我进入愁苦之城，</p>
+:cg_effect[narrator-mode] :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……由我进入愁苦之城，</p>
 
-:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……由我进入极乐之塔，</p>
+:cg_effect[narrator-mode] :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……由我进入极乐之塔，</p>
 
-:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……由我进入万劫不复的人群之中。</p>
+:cg_effect[narrator-mode] :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……由我进入万劫不复的人群之中。</p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……正义推动了崇高的造物主，</p>
+:cg_effect[narrator-mode] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……正义推动了崇高的造物主，</p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>它以神圣的力量、最高的智慧、发自本原的爱，</p>
+:cg_effect[narrator-mode] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>它以神圣的力量、最高的智慧、发自本原的爱，</p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>在此间创造了我们。</p>
+:cg_effect[narrator-mode] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>在此间创造了我们。</p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>在我以前未有造物，</p>
+:cg_effect[narrator-mode] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>在我以前未有造物，</p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>而我也将永世长存。</p>
+:cg_effect[narrator-mode] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>而我也将永世长存。</p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>爱引导我们同生。</p>
+:cg_effect[narrator-mode] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>爱引导我们同生。</p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>爱引导我们同死。</p>
+:cg_effect[narrator-mode] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>爱引导我们同死。</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>雪花划落中央广场，和地上的鲜红交织出冰冷残酷的模样。</p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.4] :cg_effect[common_fx:Snowstorm_03:2] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.7] :cg_effect[box-gone-last;visual:white-in:0:1:1] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/bg-theatre.png
+:cg_effect[visual:white-out:0:1:1] :background[] :classes[!night] /images/background/bg-theatre.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.5] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :audio[] /audio/bgm/BGM_23S_Winter_Night.m4a
 
@@ -201,13 +201,13 @@ extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/audio/se/Stop_AVG_loop.m
 
 :sprites[NPC_Embla_RPK/3/] :remote[] :narrator[恩布拉] :color[#fff] <p>是我们强求你，还是你强求我们。</p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last;visual:white-in:0:1:1] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :background[] :classes[!night] /images/background/202407_opera_a.png
 
 :se[] /audio/se/ClothingUp.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>一束追光灯跟随恩布拉的身影。</p>
+:cg_effect[visual:white-out:0:1:1] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>一束追光灯跟随恩布拉的身影。</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>不需要用眼睛去寻找，她已经感受到了AK-12的存在。</p>
 
@@ -221,7 +221,7 @@ extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/audio/se/Stop_AVG_loop.m
 
 :se[] /audio/se/ClothingUp.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.2] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :se[] /audio/se/AVG_weapon_reload.m4a
 
@@ -233,13 +233,13 @@ extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/audio/se/Stop_AVG_loop.m
 
 :sprites[NPC_Embla_RPK/3/] :remote[] :narrator[恩布拉] :color[#fff] <p>请允许我们开始第三幕——墨菲斯托的献祭。</p>
 
-:audio[] /audio/bgm/BGM_Empty.m4a
+:new_shake[Shake] :audio[] /audio/bgm/BGM_Empty.m4a
 
 :se[] /audio/se/AVG_pistol_finalshot_n.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>砰——恩布拉高举MP433扣动扳机，子弹向着观众席深处飞去。</p>
 
-:background[] :classes[!night] /images/background/black.png
+:new_shake[Shake] :background[] :classes[!night] /images/background/black.png
 
 :se[] /audio/se/AVG_21Winter_Open_Light.m4a
 
@@ -251,9 +251,9 @@ extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/audio/se/Stop_AVG_loop.m
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>黑暗无法阻碍AK-12的雪狼之眼。</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[night] /images/background/bg-theatre.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[night] /images/background/bg-theatre.png
 
 :audio[] /audio/bgm/GF_22W_BGM_3.m4a
 
@@ -291,7 +291,7 @@ extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/audio/se/Stop_AVG_loop.m
 
 :se[] /audio/se/Gunfight.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.5] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :sprites[AN94MOD/0/通讯框] :remote[AN94MOD/0] :narrator[AN-94] :color[#fff] <p><span style="color: #00CCFF">12，快出来！</span></p>
 
@@ -315,7 +315,7 @@ extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/audio/se/Stop_AVG_loop.m
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>通讯频道中沉默了短暂而又漫长的几秒。</p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.4] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :sprites[AN94MOD/0/通讯框] :remote[AN94MOD/0] :narrator[AN-94] :color[#fff] <p><span style="color: #00CCFF">我知道了。</span></p>
 
@@ -345,7 +345,7 @@ extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/audio/se/Stop_AVG_loop.m
 
 :sprites[AK15MOD/3/通讯框] :remote[AK15MOD/3] :narrator[AK-15] :color[#fff] <p><span style="color: #00CCFF">……</span></p>
 
-:audio[] /audio/bgm/BGM_Empty.m4a
+:new_shake[Shake] :audio[] /audio/bgm/BGM_Empty.m4a
 
 :se[] /audio/se/Gunfight.m4a
 
@@ -355,9 +355,9 @@ extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/audio/se/Stop_AVG_loop.m
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>AN-94和AK-15开始朝老歌剧院外移动。</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>随着两名忤逆成员的撤走，空旷残破的剧院内，终于寻回了难得的安宁。</p>
+:avg_anim[BlackPoint2,1,0] :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>随着两名忤逆成员的撤走，空旷残破的剧院内，终于寻回了难得的安宁。</p>
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>这里只剩下几面竖立的防火墙，将不知所踪的恩布拉，以及隐入黑暗的AK-12拘束在此。</p>
 
@@ -373,7 +373,7 @@ extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/audio/se/Stop_AVG_loop.m
 
 :se[] /audio/se/AVG_21Winter_Open_Light.m4a
 
-:classes[!night] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>啪嗒——一盏追光灯直射舞台。</p>
+:cg_effect[visual:white-out:0:1:1] :classes[!night] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>啪嗒——一盏追光灯直射舞台。</p>
 
 :classes[!night] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>一束冷冷的光束罩住了恩布拉。</p>
 
@@ -389,7 +389,7 @@ extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/audio/se/Stop_AVG_loop.m
 
 :se[] /audio/se/AVG_The_Division_Grenade.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[1.2] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :se[] /audio/se/Stop_AVG_loop.m4a
 
@@ -397,7 +397,7 @@ extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/audio/se/Stop_AVG_loop.m
 
 :sprites[NPC_Embla_RPK/3/] :remote[] :narrator[恩布拉] :color[#fff] <p>而你，你哪里也去不了，因为这个世界早已没有我们的容身之——</p>
 
-:se[] /audio/se/AVG_rifle_finalshot_n.m4a
+:cg_effect[visual:white-out:0:1:1] :new_shake[Shake] :se[] /audio/se/AVG_rifle_finalshot_n.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
@@ -405,13 +405,13 @@ extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/audio/se/Stop_AVG_loop.m
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>未等恩布拉唱完最后一句的华彩，一枚5.45×39mm子弹破空而至，击中了她的胸腹部，那是心智的位置。</p>
 
+:new_shake[Shake] :se[] /audio/se/AVG_pistol_finalshot_n.m4a
+
+:cg_delay[0.1] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
 :se[] /audio/se/AVG_pistol_finalshot_n.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
-
-:se[] /audio/se/AVG_pistol_finalshot_n.m4a
-
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.2] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :se[] /audio/se/AVG_pistol_finalshot_n.m4a
 
@@ -419,29 +419,29 @@ extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/audio/se/Stop_AVG_loop.m
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>好像打中了什么，又仿佛什么也没打中。</p>
 
-:se[] /audio/se/AVG_lifttable.m4a
+:ctrl_shake[2,5,0.1,4] :se[] /audio/se/AVG_lifttable.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>回应她的枪声，水晶吊灯宛如被暴雨破坏的玫瑰，零落一地的珠串，最终，吊灯再也无力承受，朝着地板坠落——</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>恩布拉仰着头，带着烂漫的笑意等待着，全然不顾裙摆已然染上鲜红——</p>
 
-:background[] :classes[!night] /images/background/black.png
+:ctrl_shake[2,4,0.1,5] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
 :se[] /audio/se/Explode.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>嘭——轰——被扔到台上的若干枚破片手雷此时同时炸响，将整场歌剧送上了高潮。</p>
+:cg_effect[visual:white-out:0:1:1] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>嘭——轰——被扔到台上的若干枚破片手雷此时同时炸响，将整场歌剧送上了高潮。</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.7] :avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:classes[fade-in !blank] :sprites[NPC-AK12Mod/3/gradientshow,stealth] :remote[] :narrator[AK-12] :color[#fff] <p></p>
+:cg_delay[1] :avg_anim[BlackMask2,1,0] :classes[fade-in !blank] :sprites[NPC-AK12Mod/3/gradientshow=2,stealth] :remote[] :narrator[AK-12] :color[#fff] <p></p>
 
 :audio[] /audio/bgm/BGM_TalesofTheBlackFreighter.m4a
 
 :classes[!fade-in] :sprites[NPC-AK12Mod/3/stealth] :remote[] :narrator[AK-12] :color[#fff] <p>你的结局就在今日，就在此时。</p>
 
-:sprites[NPC_Embla_RPK/5/shake] :remote[] :narrator[恩布拉] :color[#fff] <p>我一直在等待着这一刻。</p>
+:cg_delay[0.5] :sprites[NPC_Embla_RPK/5/shake] :remote[] :narrator[恩布拉] :color[#fff] <p>我一直在等待着这一刻。</p>
 
 :background[] :classes[!night] /images/background/black.png
 
@@ -449,13 +449,13 @@ extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/audio/se/Stop_AVG_loop.m
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>轰——</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.7] :avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :cg_effect[common_fx:2024074_RPKDeath:3] :background[] :classes[!night] /images/background/black.png
 
 :se[] /audio/se/AVG_Water_Drip.m4a
 
-:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[7] :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :se[] /audio/se/AVG_footsteps_woodfloor.m4a
 
@@ -529,19 +529,19 @@ extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/audio/se/Stop_AVG_loop.m
 
 :sprites[/0/] :remote[] :narrator[恩布拉] :color[#fff] <p>特别适合这样的舞台，适合这样的演出，适合你我之间的戏码。</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:se[] /audio/se/AVG_weapon_reload.m4a
+:cg_effect[common_fx:202407_AK12:4] :se[] /audio/se/AVG_weapon_reload.m4a
 
-:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[3] :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :sprites[/0/] :remote[] :narrator[恩布拉] :color[#fff] <p>我好像从来没见过前辈这么生气。</p>
 
-:sprites[/0/] :remote[] :narrator[恩布拉] :color[#fff] <p>可惜安洁看不到了。</p>
+:cg_delay[0.6] :sprites[/0/] :remote[] :narrator[恩布拉] :color[#fff] <p>可惜安洁看不到了。</p>
 
 :sprites[/0/] :remote[] :narrator[AK-12] :color[#fff] <p>你当初……为什么要把我的心智带走？</p>
 
@@ -575,47 +575,47 @@ extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/audio/se/Stop_AVG_loop.m
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>《潘多拉》。</p>
+:cg_effect[narrator-mode] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>《潘多拉》。</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.7] :avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2022saros_cybercitystreet.png
+:avg_anim[BlackMask2,1,0] :cg_effect[common_fx:AVG_xiaxue:5] :background[] :classes[!night] /images/background/2022saros_cybercitystreet.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>法兰克福区 罗马广场 大屏幕</p>
 
 :audio[] /audio/bgm/GF_22W_SFX_chant.m4a
 
-:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……由我进入愁苦之城，</p>
+:cg_effect[narrator-mode] :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……由我进入愁苦之城，</p>
 
-:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……由我进入极乐之塔，</p>
+:cg_effect[narrator-mode] :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……由我进入极乐之塔，</p>
 
-:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……由我进入万劫不复的人群之中。</p>
+:cg_effect[narrator-mode] :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……由我进入万劫不复的人群之中。</p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……正义推动了崇高的造物主，</p>
+:cg_effect[narrator-mode] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……正义推动了崇高的造物主，</p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>它以神圣的力量、最高的智慧、发自本原的爱，</p>
+:cg_effect[narrator-mode] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>它以神圣的力量、最高的智慧、发自本原的爱，</p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>在此间创造了我们。</p>
+:cg_effect[narrator-mode] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>在此间创造了我们。</p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>在我以前未有造物，</p>
+:cg_effect[narrator-mode] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>在我以前未有造物，</p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>而我也将永世长存。</p>
+:cg_effect[narrator-mode] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>而我也将永世长存。</p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>爱引导我们同生。</p>
+:cg_effect[narrator-mode] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>爱引导我们同生。</p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>爱引导我们同死。</p>
+:cg_effect[narrator-mode] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>爱引导我们同死。</p>
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>循环的吟唱声结束。</p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.7] :cg_effect[box-gone-last;visual:white-in:0:1:1] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :background[] :classes[!night] /images/background/202407_rpk_tv_b.png
 
 :se[] /audio/se/AVG_whitenoise.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>滋滋滋——大屏幕上传来画面。</p>
+:cg_effect[visual:white-out:0:1:1] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>滋滋滋——大屏幕上传来画面。</p>
 
 :audio[] /audio/bgm/BGM_Hume_ImFutue_Main.m4a
 
@@ -633,45 +633,45 @@ extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/audio/se/Stop_AVG_loop.m
 
 :sprites[/0/] :remote[] :narrator[恩布拉] :color[#fff] <p>也是萨曼莎•肖博士研发的战术人形RPK-16。</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.7] :avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/202407_rpk_tv_c.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/202407_rpk_tv_c.png
 
-:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.3] :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[恩布拉] :color[#fff] <p>但是现在，我决定叫自己恩布拉•彼得罗夫斯卡娅。</p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.5] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.7] :avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/202407_rpk_tv_a.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/202407_rpk_tv_a.png
 
-:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[恩布拉] :color[#fff] <p>因为，我已经获得了新生。</p>
+:cg_delay[0.5] :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[恩布拉] :color[#fff] <p>因为，我已经获得了新生。</p>
 
-:classes[!fade-in] :sprites[/0/] :remote[] :narrator[恩布拉] :color[#fff] <p>同时，也获得了永生。</p>
+:cg_delay[0.5] :classes[!fade-in] :sprites[/0/] :remote[] :narrator[恩布拉] :color[#fff] <p>同时，也获得了永生。</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.7] :avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/19winter_inbg_2.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/19winter_inbg_2.png
 
-:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.5] :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:classes[!fade-in] :sprites[NPC-Nemhran/0/position] :remote[] :narrator[尼梅兰] :color[#fff] <p>……很好，她完成了我们的任务。</p>
+:classes[!fade-in] :sprites[NPC-Nemhran/0/position=80:90] :remote[] :narrator[尼梅兰] :color[#fff] <p>……很好，她完成了我们的任务。</p>
 
-:classes[!fade-in] :sprites[NPC-Nemhran/0/position] :remote[] :narrator[尼梅兰] :color[#fff] <p>这一幕，终于要开始了。</p>
+:classes[!fade-in] :sprites[NPC-Nemhran/0/position=80:90] :remote[] :narrator[尼梅兰] :color[#fff] <p>这一幕，终于要开始了。</p>
 
 :sprites[NPC-MorridowNew/0/] :remote[] :narrator[默莉朵] :color[#fff] <p>不对！你看她身上在流血。</p>
 
-:sprites[NPC-Nemhran/0/position] :remote[] :narrator[尼梅兰] :color[#fff] <p>……不是说已经把忤逆引出去了……</p>
+:sprites[NPC-Nemhran/0/position=80:90] :remote[] :narrator[尼梅兰] :color[#fff] <p>……不是说已经把忤逆引出去了……</p>
 
 :sprites[NPC-MorridowNew/0/] :remote[] :narrator[默莉朵] :color[#fff] <p>现场还有一个人。</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.7] :avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/202407_embla.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/202407_embla.png
 
-:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.3] :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[恩布拉] :color[#fff] <p>我拥有不朽的面容。</p>
 
@@ -703,13 +703,13 @@ extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/audio/se/Stop_AVG_loop.m
 
 :se[] /audio/se/AVG_rifle_finalshot_n.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>呯——</p>
+:cg_delay[0.6] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>呯——</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>枪声响起，名为恩布拉的女人身上血流如注。</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/202407_ak12_tv.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/202407_ak12_tv.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
@@ -723,9 +723,9 @@ extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/audio/se/Stop_AVG_loop.m
 
 :sprites[/0/] :remote[] :narrator[AK-12] :color[#fff] <p>我将公布肖的遗言。</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.7] :avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :se[] /audio/se/AVG_whitenoise.m4a
 
@@ -733,10 +733,10 @@ extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/audio/se/Stop_AVG_loop.m
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>一段录音响起——</p>
 
-:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p><span style="color: #00CCFF">我不同意使用任何遗迹技术，人类必将以此实现自己的终结。</span></p>
+:cg_effect[narrator-mode] :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p><span style="color: #00CCFF">我不同意使用任何遗迹技术，人类必将以此实现自己的终结。</span></p>
 
-:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p><span style="color: #00CCFF">可恨的是，我是一个人类。</span></p>
+:cg_effect[narrator-mode] :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p><span style="color: #00CCFF">可恨的是，我是一个人类。</span></p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.6] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

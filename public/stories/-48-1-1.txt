@@ -3,31 +3,31 @@ extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": 
 extern.preloadResources("[\"/audio/se/AVG_Punch_Hit.m4a\", \"/audio/se/AVG_Water_Drip.m4a\", \"/images/background/white.png\", \"/audio/bgm/BGM_Room.m4a\", \"/images/background/black.png\", \"/audio/se/AVG_20Winter_Door_Car_Open.m4a\", \"/images/background/2021white_galatea_old.png\", \"/images/background/2020white-1.png\", \"/audio/se/Rope.m4a\", \"/audio/se/AVG_tele_connect.m4a\", \"/audio/bgm/BGM_Empty.m4a\", \"/audio/se/AVG_tele_disconnect.m4a\", \"/audio/se/AVG_fall_into_water.m4a\", \"/audio/bgm/BGM_Truth.m4a\", \"/audio/se/AVG_Slime_Movement.m4a\", \"/audio/se/AVG_splash_water.m4a\", \"/audio/se/AVG_Walk.m4a\", \"/audio/se/ClothingUp.m4a\", \"/audio/se/AVG_20Winter_Door_Car_Close.m4a\", \"/audio/se/AVG_20Winter_Knife_Whoosh.m4a\"]")
 ```
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask1,10,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
-:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Two weeks ago.</p>
+:cg_effect[narrator-mode] :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Two weeks ago.</p>
 
-:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...</p>
+:cg_effect[video:DoomsdayClock02:cutscene:1] :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:audio[] /audio/bgm/BGM_Room.m4a
+:avg_anim[BlackMask2,1,0] :audio[] /audio/bgm/BGM_Room.m4a
 
-:se[] /audio/se/AVG_Water_Drip.m4a
+:cg_effect[sfx_drop:AVG_Walk] :se[] /audio/se/AVG_Water_Drip.m4a
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[???] :color[#fff] <p>...</p>
 
 :classes[!fade-in] :sprites[NPC-MrsGray/3/] :remote[] :narrator[Mrs. Gray] :color[#fff] <p>...</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2021white_galatea_old.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2021white_galatea_old.png
 
 :se[] /audio/se/ClothingUp.m4a
 
@@ -65,7 +65,7 @@ extern.preloadResources("[\"/audio/se/AVG_Punch_Hit.m4a\", \"/audio/se/AVG_Water
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The corner of Gray's mouth turns up at a mirthful angle, but the ball of candy between her teeth cracks quietly.</p>
 
-:se[] /audio/se/AVG_splash_water.m4a
+:new_shake[Shake] :se[] /audio/se/AVG_splash_water.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>As the White Nyto picks up the fragment, the filthy water suddenly churns. </p>
 
@@ -73,7 +73,7 @@ extern.preloadResources("[\"/audio/se/AVG_Punch_Hit.m4a\", \"/audio/se/AVG_Water
 
 :se[] /audio/se/AVG_Punch_Hit.m4a
 
-:sprites[NytoWhite/0/shake] :remote[] :narrator[White Nyto] :color[#fff] <p>Urgh—?!</p>
+:sprites[NytoWhite/0/shake=0.1] :remote[] :narrator[White Nyto] :color[#fff] <p>Urgh—?!</p>
 
 :se[] /audio/se/Rope.m4a
 
@@ -85,7 +85,7 @@ extern.preloadResources("[\"/audio/se/AVG_Punch_Hit.m4a\", \"/audio/se/AVG_Water
 
 :se[] /audio/se/Rope.m4a
 
-:sprites[NytoWhite/0/shake] :remote[] :narrator[White Nyto] :color[#fff] <p>Urgh... Guh... Argh...</p>
+:sprites[NytoWhite/0/shake=0.1] :remote[] :narrator[White Nyto] :color[#fff] <p>Urgh... Guh... Argh...</p>
 
 :se[] /audio/se/ClothingUp.m4a
 
@@ -141,9 +141,9 @@ extern.preloadResources("[\"/audio/se/AVG_Punch_Hit.m4a\", \"/audio/se/AVG_Water
 
 :sprites[NytoWhite/0/] :remote[] :narrator[White Nyto] :color[#fff] <p>...</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[night] /images/background/2020white-1.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[night] /images/background/2020white-1.png
 
 :audio[] /audio/bgm/BGM_Truth.m4a
 
@@ -153,7 +153,7 @@ extern.preloadResources("[\"/audio/se/AVG_Punch_Hit.m4a\", \"/audio/se/AVG_Water
 
 :classes[fade-in night !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Stasi agents can be glimpsed standing watch against trespasses by busybody reporters and other individuals.</p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :se[] /audio/se/AVG_tele_connect.m4a
 
@@ -223,7 +223,7 @@ extern.preloadResources("[\"/audio/se/AVG_Punch_Hit.m4a\", \"/audio/se/AVG_Water
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Click—the call ends.</p>
 
-:se[] /audio/se/AVG_Punch_Hit.m4a
+:new_shake[Shake] :se[] /audio/se/AVG_Punch_Hit.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Thud! J squeezes his communicator and pounds the steering wheel.</p>
 
@@ -285,14 +285,14 @@ extern.preloadResources("[\"/audio/se/AVG_Punch_Hit.m4a\", \"/audio/se/AVG_Water
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>J nods, then puts on a cap that covers his face before opening the door and stepping outside.</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :se[] /audio/se/AVG_20Winter_Door_Car_Close.m4a
 
 :classes[!night fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...The death of Light cannot go unanswered.</p>
 
-:background[] :classes[!night] /images/background/white.png
+:avg_anim[BlackPoint1,1,0] :background[] :classes[!night] /images/background/white.png
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

@@ -3,13 +3,13 @@ extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": 
 extern.preloadResources("[\"/images/background/bg-ruinedcity.png\", \"/audio/se/Explode.m4a\", \"/audio/se/AVG_Cloak_Whoosh.m4a\", \"/audio/se/AVG_20Winter_Drink_Tea.m4a\", \"/audio/se/AVG_door_storehouse.m4a\", \"/audio/se/AVG_flag.m4a\", \"/audio/se/Rope.m4a\", \"/audio/bgm/m_halloween19_host.m4a\", \"/images/background/bg-bar.png\", \"/audio/se/ClothingUp.m4a\", \"/audio/se/AVG_tele_disconnect.m4a\", \"/audio/se/AVG_BaseDoor_Close.m4a\", \"/audio/se/AVG_tele_connect.m4a\", \"/audio/se/AVG_Bullet_Hit_Wall.m4a\", \"/audio/se/AVG_Explosion.m4a\", \"/audio/se/AVG_2022Saros_button.m4a\", \"/audio/bgm/GF_Daily_01_loop.m4a\", \"/audio/se/RunStep.m4a\", \"/audio/bgm/GF_20HW_Scene_BPM82_loop.m4a\", \"/images/background/black.png\", \"/audio/se/AVG_rifle_finalshot_h.m4a\", \"/audio/bgm/GF_20HW_Battle1_BPM102_Loop.m4a\", \"/audio/bgm/BGM_War.m4a\", \"/audio/se/AVG_Pause.m4a\", \"/audio/se/AVG_BaseDoor_Open.m4a\", \"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/se/Select.m4a\", \"/images/background/17xh-shootingrange.png\", \"/audio/bgm/BGM_Empty.m4a\", \"/audio/se/AVG_Grey_Hand_Mech.m4a\", \"/audio/bgm/GF_EV4_Boss2.m4a\", \"/audio/bgm/GF_EV4_Map2.m4a\", \"/audio/se/Gunfight.m4a\", \"/audio/se/AVG_whitenoise.m4a\"]")
 ```
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask1,10,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/17xh-shootingrange.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/17xh-shootingrange.png
 
 :audio[] /audio/bgm/m_halloween19_host.m4a
 
@@ -29,7 +29,7 @@ extern.preloadResources("[\"/images/background/bg-ruinedcity.png\", \"/audio/se/
 
 :se[] /audio/se/ClothingUp.m4a
 
-:sprites[CZ2000/0/shake] :remote[] :narrator[CZ2000] :color[#fff] <p>嘘！嘘！</p>
+:sprites[CZ2000/0/shake=0.1] :remote[] :narrator[CZ2000] :color[#fff] <p>嘘！嘘！</p>
 
 :sprites[VZ61/0/] :remote[] :narrator[蝎式] :color[#fff] <p>啊……</p>
 
@@ -55,17 +55,17 @@ extern.preloadResources("[\"/images/background/bg-ruinedcity.png\", \"/audio/se/
 
 :sprites[CZ2000/0/] :remote[] :narrator[CZ2000] :color[#fff] <p><span style="color: #A9A9A9">不过这样就省去了很多麻烦。</span></p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
 :classes[fade-in !blank] :sprites[CZ2000/0/] :remote[] :narrator[CZ2000] :color[#fff] <p><span style="color: #A9A9A9">接下来，开始计划的第二部分——</span></p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/bg-ruinedcity.png
+:ctrl_shake[2,4,0.1,8] :avg_anim[BlackPoint2,1,0] :cg_effect[frame-start] :background[] :classes[!night] /images/background/bg-ruinedcity.png
 
 :se[] /audio/se/AVG_Explosion.m4a
 
@@ -91,13 +91,13 @@ extern.preloadResources("[\"/images/background/bg-ruinedcity.png\", \"/audio/se/
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>砰砰砰！</p>
 
-:se[] /audio/se/Explode.m4a
+:new_shake[Shake] :se[] /audio/se/Explode.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>轰隆——！</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>在CZ2000和蝎式的左右夹击之下，机械兵器轰然倒地。</p>
 
-:se[] /audio/se/Select.m4a
+:cg_effect[sfx_drop:AVG_weapon_reload] :se[] /audio/se/Select.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>而轻松消灭这个庞然大物的两人傲然而立。</p>
 
@@ -133,15 +133,15 @@ extern.preloadResources("[\"/images/background/bg-ruinedcity.png\", \"/audio/se/
 
 :sprites[VZ61/0/] :remote[] :narrator[蝎式] :color[#fff] <p>哈哈哈哈！</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:cg_effect[frame-stop] :background[] :classes[!night] /images/background/black.png
 
 :classes[!blank !memories] :sprites[/0/] :remote[] :narrator[蝎式&CZ2000] :color[#fff] <p><span style="font-size: 1.0em">哈哈哈哈哈哈哈哈！</span></p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/bg-ruinedcity.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/bg-ruinedcity.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
@@ -159,7 +159,7 @@ extern.preloadResources("[\"/images/background/bg-ruinedcity.png\", \"/audio/se/
 
 :sprites[CZ2000/0/] :remote[] :narrator[CZ2000] :color[#fff] <p>早就设置好了，你瞧！</p>
 
-:audio[] /audio/bgm/GF_EV4_Boss2.m4a
+:ctrl_shake[2,6,0.1,4] :audio[] /audio/bgm/GF_EV4_Boss2.m4a
 
 :se[] /audio/se/AVG_BaseDoor_Close.m4a
 
@@ -189,7 +189,7 @@ extern.preloadResources("[\"/images/background/bg-ruinedcity.png\", \"/audio/se/
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>她紧急刹车，视线跟着一个拔地而起的钢铁之物越抬越高。</p>
 
-:se[] /audio/se/AVG_door_storehouse.m4a
+:ctrl_shake[2,6,0.1,6] :se[] /audio/se/AVG_door_storehouse.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>随着大地震颤，这个纵使是楼房也不足以遮挡的身躯充满压迫感地挡在了蝎式面前。</p>
 
@@ -205,13 +205,13 @@ extern.preloadResources("[\"/images/background/bg-ruinedcity.png\", \"/audio/se/
 
 :sprites[/0/] :remote[] :narrator[机械兵器] :color[#fff] <p>发现目标，开始抹杀！</p>
 
-:se[] /audio/se/Explode.m4a
+:new_shake[Shake] :se[] /audio/se/Explode.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>轰！</p>
 
-:sprites[VZ61/0/shake] :remote[] :narrator[蝎式] :color[#fff] <p><span style="font-size: 1.0em">哇——！</span></p>
+:sprites[VZ61/0/shake=0.1] :remote[] :narrator[蝎式] :color[#fff] <p><span style="font-size: 1.0em">哇——！</span></p>
 
-:se[] /audio/se/AVG_Cloak_Whoosh.m4a
+:ctrl_shake[2,3,0.1,4] :se[] /audio/se/AVG_Cloak_Whoosh.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>机械兵器毫不迟疑地开火，榴弹爆炸产生的气浪将蝎式掀倒在地。</p>
 
@@ -225,19 +225,19 @@ extern.preloadResources("[\"/images/background/bg-ruinedcity.png\", \"/audio/se/
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>而正在这时，通讯里却突然传来了声音。</p>
 
-:se[] /audio/se/AVG_tele_connect.m4a
+:avg_anim[BlackMask1,1,0] :se[] /audio/se/AVG_tele_connect.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
 :classes[fade-in !blank] :sprites[Falcon/0/通讯框] :remote[Falcon/0] :narrator[隼] :color[#fff] <p><span style="color: #00CCFF">交给我吧。</span></p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/bg-ruinedcity.png
+:new_shake[Shake] :background[] :classes[!night] /images/background/bg-ruinedcity.png
 
 :audio[] /audio/bgm/GF_EV4_Map2.m4a
 
@@ -253,7 +253,7 @@ extern.preloadResources("[\"/images/background/bg-ruinedcity.png\", \"/audio/se/
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>它立刻转向枪声来源之处，随之而来的又是一声枪响。</p>
 
-:se[] /audio/se/AVG_rifle_finalshot_h.m4a
+:new_shake[Shake] :se[] /audio/se/AVG_rifle_finalshot_h.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>砰！</p>
 
@@ -263,7 +263,7 @@ extern.preloadResources("[\"/images/background/bg-ruinedcity.png\", \"/audio/se/
 
 :sprites[/0/] :remote[] :narrator[机械兵器] :color[#fff] <p>嗞嗞——！嗞……</p>
 
-:se[] /audio/se/Explode.m4a
+:ctrl_shake[2,4,0.1,8] :se[] /audio/se/Explode.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>轰隆！</p>
 
@@ -279,9 +279,9 @@ extern.preloadResources("[\"/images/background/bg-ruinedcity.png\", \"/audio/se/
 
 :se[] /audio/se/ClothingUp.m4a
 
-:sprites[VZ61/0/shake] :remote[] :narrator[蝎式] :color[#fff] <p>哎哟哟，屁股好痛啊……咦？</p>
+:sprites[VZ61/0/shake=0.1] :remote[] :narrator[蝎式] :color[#fff] <p>哎哟哟，屁股好痛啊……咦？</p>
 
-:sprites[VZ61/0/shake] :remote[] :narrator[蝎式] :color[#fff] <p>CZ2000，你把敌人干掉了！？</p>
+:sprites[VZ61/0/shake=0.1] :remote[] :narrator[蝎式] :color[#fff] <p>CZ2000，你把敌人干掉了！？</p>
 
 :sprites[CZ2000/0/] :remote[] :narrator[CZ2000] :color[#fff] <p>呃……不是我，是……</p>
 
@@ -289,9 +289,9 @@ extern.preloadResources("[\"/images/background/bg-ruinedcity.png\", \"/audio/se/
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>CZ2000目光转向机械兵器后方不远处——隼正抱着狙击枪冲她们招手。</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/17xh-shootingrange.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/17xh-shootingrange.png
 
 :audio[] /audio/bgm/GF_Daily_01_loop.m4a
 
@@ -335,11 +335,11 @@ extern.preloadResources("[\"/images/background/bg-ruinedcity.png\", \"/audio/se/
 
 :sprites[CZ2000/0/] :remote[] :narrator[CZ2000] :color[#fff] <p><span style="color: #A9A9A9">没错，那就是——</span></p>
 
-:audio[] /audio/bgm/BGM_Empty.m4a
+:avg_anim[BlackPoint1,1,0] :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/bg-bar.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/bg-bar.png
 
 :audio[] /audio/bgm/GF_20HW_Scene_BPM82_loop.m4a
 
@@ -379,7 +379,7 @@ extern.preloadResources("[\"/images/background/bg-ruinedcity.png\", \"/audio/se/
 
 :se[] /audio/se/Rope.m4a
 
-:sprites[VZ61/0/shake] :remote[] :narrator[蝎式] :color[#fff] <p><span style="color: #A9A9A9">喂喂喂，给我等一下！你是不是把我给忘了？</span></p>
+:sprites[VZ61/0/shake=0.1] :remote[] :narrator[蝎式] :color[#fff] <p><span style="color: #A9A9A9">喂喂喂，给我等一下！你是不是把我给忘了？</span></p>
 
 :sprites[CZ2000/0/] :remote[] :narrator[CZ2000] :color[#fff] <p><span style="color: #A9A9A9">这种时候，当然是谁请客隼就记着谁~！再说了，你刚才不是搅乱了模拟战计划吗？这次就让让我吧！</span></p>
 
@@ -411,7 +411,7 @@ extern.preloadResources("[\"/images/background/bg-ruinedcity.png\", \"/audio/se/
 
 :sprites[CZ2000/0/] :remote[] :narrator[CZ2000] :color[#fff] <p>G36小姐，这边要四个蛋挞，双份果汁！</p>
 
-:sprites[Falcon/0/shake] :remote[] :narrator[隼] :color[#fff] <p>咦！？</p>
+:sprites[Falcon/0/shake=0.1] :remote[] :narrator[隼] :color[#fff] <p>咦！？</p>
 
 :sprites[VZ61/0/] :remote[] :narrator[蝎式] :color[#fff] <p>我还怕你这个？</p>
 
@@ -421,9 +421,9 @@ extern.preloadResources("[\"/images/background/bg-ruinedcity.png\", \"/audio/se/
 
 :sprites[VZ61/0/] :remote[] :narrator[蝎式] :color[#fff] <p>大份苹果派，三倍馅料！</p>
 
-:sprites[CZ2000/0/] :remote[] :narrator[CZ2000] :color[#fff] <p><span style="font-size: 1.0em">焦糖布丁！奶油泡芙！</span></p>
+:new_shake[Shake] :sprites[CZ2000/0/] :remote[] :narrator[CZ2000] :color[#fff] <p><span style="font-size: 1.0em">焦糖布丁！奶油泡芙！</span></p>
 
-:sprites[VZ61/0/] :remote[] :narrator[蝎式] :color[#fff] <p><span style="font-size: 1.0em">枫糖薄饼！慕斯蛋糕！</span></p>
+:new_shake[Shake] :sprites[VZ61/0/] :remote[] :narrator[蝎式] :color[#fff] <p><span style="font-size: 1.0em">枫糖薄饼！慕斯蛋糕！</span></p>
 
 :sprites[Falcon/0/] :remote[] :narrator[隼] :color[#fff] <p><span style="font-size: 1.0em">等等，太多了！太多了！</span></p>
 
@@ -451,7 +451,7 @@ extern.preloadResources("[\"/images/background/bg-ruinedcity.png\", \"/audio/se/
 
 :se[] /audio/se/AVG_Pause.m4a
 
-:sprites[G36Mod/0/position,scale] :remote[] :narrator[G36] :color[#fff] <p>该不会付不起账吧？</p>
+:sprites[G36Mod/0/position=0:-330,scale=1.5] :remote[] :narrator[G36] :color[#fff] <p>该不会付不起账吧？</p>
 
 :sprites[VZ61/0/] :remote[] :narrator[蝎式] :color[#fff] <p>我、我突然想起还有事要做，先走一步……！</p>
 
@@ -463,12 +463,12 @@ extern.preloadResources("[\"/images/background/bg-ruinedcity.png\", \"/audio/se/
 
 :se[] /audio/se/AVG_flag.m4a
 
-:sprites[CZ2000/0/shake] :remote[] :narrator[CZ2000] :color[#fff] <p><span style="font-size: 1.0em">救、救命呀——！！！</span></p>
+:sprites[CZ2000/0/shake=0.1] :remote[] :narrator[CZ2000] :color[#fff] <p><span style="font-size: 1.0em">救、救命呀——！！！</span></p>
 
-:sprites[VZ61/0/shake] :remote[] :narrator[蝎式] :color[#fff] <p><span style="font-size: 1.0em">哇啊啊啊啊！隼！隼！看在我请客的份上救救我！</span></p>
+:sprites[VZ61/0/shake=0.1] :remote[] :narrator[蝎式] :color[#fff] <p><span style="font-size: 1.0em">哇啊啊啊啊！隼！隼！看在我请客的份上救救我！</span></p>
 
 :sprites[Falcon/0/] :remote[] :narrator[隼] :color[#fff] <p>……</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>看着两人被G36像拎羊羔一样拖进咖啡厅里屋，隼只能闭上眼睛，默默地为她们祈祷……</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

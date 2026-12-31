@@ -3,15 +3,15 @@ extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": 
 extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/audio/se/Stop_AVG_loop.m4a\", \"/images/background/2022winter_blackcity.png\", \"/images/background/bg-guildhall.png\", \"/audio/bgm/BGM_IceAndBlood_ED.m4a\", \"/audio/bgm/BGM_TalesofTheBlackFreighter.m4a\", \"/images/background/202407_taskforcedefy_a.png\", \"/images/background/202407_taskforcedefy_d.png\", \"/audio/se/AVG_Crowd_Run.m4a\", \"/audio/se/ClothingUp.m4a\", \"/audio/se/AVG_weapon_reload.m4a\", \"/audio/se/AVG_tele_connect.m4a\", \"/audio/se/AVG_Creep.m4a\", \"/audio/se/AVG_footsteps_woodfloor.m4a\", \"/images/background/black.png\", \"/audio/se/AVG_Explo_Distance.m4a\", \"/images/background/202407_ak12.png\", \"/audio/bgm/BGM_Si.m4a\", \"/images/background/202407_embla.png\", \"/audio/se/Select.m4a\", \"/audio/bgm/BGM_Empty.m4a\", \"/images/background/fullwhite.png\"]")
 ```
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask1,10,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/bg-guildhall.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/bg-guildhall.png
 
-:se[] /audio/se/AVG_Crowd_Run.m4a
+:cg_effect[sfx_drop:AVG_Alarm_Distance] :se[] /audio/se/AVG_Crowd_Run.m4a
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……法兰克福 法兰克福区 老歌剧院</p>
 
@@ -23,7 +23,7 @@ extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/audio/se/Stop_AVG_loop.m
 
 :sprites[AN94MOD/0/] :remote[] :narrator[AN-94] :color[#fff] <p>我们应该先联络12。</p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.5] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :se[] /audio/se/AVG_tele_connect.m4a
 
@@ -35,7 +35,7 @@ extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/audio/se/Stop_AVG_loop.m
 
 :sprites[NPC-AK12Mod/0/通讯框] :remote[NPC-AK12Mod/0] :narrator[AK-12] :color[#fff] <p><span style="color: #00CCFF">剩下的事情交给我。</span></p>
 
-:sprites[AN94MOD/3/] :remote[] :narrator[AN-94] :color[#fff] <p></p>
+:cg_delay[0.5] :sprites[AN94MOD/3/] :remote[] :narrator[AN-94] :color[#fff] <p></p>
 
 :sprites[AN94MOD/3/] :remote[] :narrator[AN-94] :color[#fff] <p>从一开始，你就决定自己解决这一切了吗……</p>
 
@@ -61,21 +61,21 @@ extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/audio/se/Stop_AVG_loop.m
 
 :sprites[AN94MOD/0/] :remote[] :narrator[AN-94] :color[#fff] <p>走吧，15，还有涅托藏身人群之中……我们还没有完成任务。</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/202407_embla.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/202407_embla.png
 
 :audio[] /audio/bgm/BGM_Si.m4a
 
-:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.5] :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :se[] /audio/se/AVG_weapon_reload.m4a
 
@@ -167,11 +167,11 @@ extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/audio/se/Stop_AVG_loop.m
 
 :sprites[/0/] :remote[] :narrator[恩布拉] :color[#fff] <p>幸运的是，我不需要被原谅。</p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.5] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.7] :avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/bg-guildhall.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/bg-guildhall.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
@@ -189,7 +189,7 @@ extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/audio/se/Stop_AVG_loop.m
 
 :sprites[/0/] :remote[] :narrator[法兰克福警察] :color[#fff] <p>里面的情况我们还不清楚，请你们都退后！</p>
 
-:audio[] /audio/bgm/BGM_TalesofTheBlackFreighter.m4a
+:ctrl_shake[2,3,0.1,2] :audio[] /audio/bgm/BGM_TalesofTheBlackFreighter.m4a
 
 :se[] /audio/se/AVG_Explo_Distance.m4a
 
@@ -199,21 +199,21 @@ extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/audio/se/Stop_AVG_loop.m
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>但这反而吸引来越来越多的记者围拢……</p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.4] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.7] :avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/202407_ak12.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/202407_ak12.png
 
-:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.3] :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[恩布拉] :color[#fff] <p>前辈，你会为我流泪吗？</p>
 
 :sprites[/0/] :remote[] :narrator[AK-12] :color[#fff] <p>你没有这种资格。</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/202407_embla.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/202407_embla.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[恩布拉] :color[#fff] <p>真遗憾，不能在前辈脸上看到伤心欲绝的画面呢。</p>
 
@@ -221,23 +221,23 @@ extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/audio/se/Stop_AVG_loop.m
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[恩布拉] :color[#fff] <p>我只好拿走前辈的笑容了。</p>
 
-:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.4] :cg_effect[common_fx:Snowstorm_02:1] :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last;visual:white-in:0:1:1] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/fullwhite.png
+:cg_effect[visual:white-out:0:1:1] :background[] :classes[!night] /images/background/fullwhite.png
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.5] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :sprites[/0/] :remote[] :narrator[恩布拉] :color[#fff] <p>美啊，请为我停留。</p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.5] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.7] :avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/bg-guildhall.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/bg-guildhall.png
 
-:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.5] :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[新闻记者] :color[#fff] <p>……各位观众，我此刻正在老歌剧院门外，为您带来第一时间的现场消息。</p>
 
@@ -251,15 +251,15 @@ extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/audio/se/Stop_AVG_loop.m
 
 :sprites[/0/] :remote[] :narrator[法兰克福警察] :color[#fff] <p>非常危险，都散开！</p>
 
-:audio[] /audio/bgm/BGM_Empty.m4a
+:ctrl_shake[2,3,0.1,2] :audio[] /audio/bgm/BGM_Empty.m4a
 
 :se[] /audio/se/AVG_Explo_Distance.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>轰隆——</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.7] :avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2022winter_blackcity.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2022winter_blackcity.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
@@ -267,7 +267,7 @@ extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/audio/se/Stop_AVG_loop.m
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>搜索到一颗炸弹，AK-15正准备拆除——</p>
 
-:se[] /audio/se/Explode.m4a
+:new_shake[Shake] :se[] /audio/se/Explode.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>轰隆——</p>
 
@@ -287,17 +287,17 @@ extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/audio/se/Stop_AVG_loop.m
 
 :sprites[AN94MOD/3/通讯框] :remote[AN94MOD/3] :narrator[AN-94] :color[#fff] <p><span style="color: #00CCFF">我们能做的，就是等她回来。</span></p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.5] :avg_anim[BlackMask2,1,0] :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.4] :cg_effect[common_fx:Snowstorm_02:2] :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last;visual:white-in:0:1:1] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/202407_taskforcedefy_a.png
+:cg_effect[frame-start;visual:white-out:0:1:1] :background[] :classes[!night] /images/background/202407_taskforcedefy_a.png
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.5] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>暮色西沉，AK-12碾着黑色的雪驾车前行。</p>
 
@@ -313,28 +313,28 @@ extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/audio/se/Stop_AVG_loop.m
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>那也是在一次万圣节。</p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.4] :cg_effect[common_fx:Snowstorm_02:3] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last;visual:white-in:0:1:1] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :background[] :classes[!night] /images/background/202407_taskforcedefy_d.png
 
 :audio[] /audio/bgm/BGM_IceAndBlood_ED.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>那辆开往万圣雪夜的车越走越远，车灯照亮了前方的大雪和白雾。</p>
+:cg_effect[visual:white-out:0:1:1] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>那辆开往万圣雪夜的车越走越远，车灯照亮了前方的大雪和白雾。</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>骄傲的头狼绝不允许别人察觉自己的软弱。</p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>在血色与雪地里，她倔强地仰视着远方。</p>
+:cg_delay[0.5] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>在血色与雪地里，她倔强地仰视着远方。</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :cg_effect[frame-stop] :background[] :classes[!night] /images/background/black.png
 
-:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>【零电荷END】</p>
+:cg_delay[0.5] :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>【零电荷END】</p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

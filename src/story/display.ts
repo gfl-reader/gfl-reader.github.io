@@ -102,7 +102,7 @@ export function readingEntryIsSideBranch(
 
 /**
  * True only for an actual Night Battle side chapter. `nightStage` also marks
- * other optional side entries (Audio Files) that share the blue branch look.
+ * other side entries (Audio Files) that share the blue branch look.
  */
 export function readingEntryIsNightStage(
   entry: Pick<ResolvedReadingEntry, 'nightStage' | 'chapters'>,
@@ -114,9 +114,9 @@ export function readingEntryIsNightStage(
   return !!chapter && /night stage$/i.test(chapter.name);
 }
 
-/** Deep Dive's optional Audio Files chapter shares the night-stage tier of
- * optional side content (blue branch card, skipped by the main next-chapter
- * chain) without being labelled "NIGHT". */
+/** Deep Dive's Audio Files chapter shares the blue branch card of
+ * night-stage entries while staying mandatory in the reading order, without
+ * being labelled "NIGHT". */
 export function readingEntryIsAudioFiles(
   entry: Pick<ResolvedReadingEntry, 'nightStage' | 'chapters'>,
 ): boolean {

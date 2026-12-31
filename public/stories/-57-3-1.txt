@@ -3,13 +3,13 @@ extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": 
 extern.preloadResources("[\"/images/background/2023saga_livehouse.png\", \"/audio/se/ClothingUp.m4a\", \"/audio/bgm/BGM_Empty.m4a\", \"/audio/se/AVG_Punch_Hit.m4a\", \"/images/background/black.png\", \"/audio/se/RunStep.m4a\", \"/images/background/bg_city.png\", \"/audio/se/Rope.m4a\", \"/audio/bgm/GF_21winter_avg_nightbar.m4a\", \"/audio/se/AVG_20Winter_Door_Open.m4a\"]")
 ```
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask1,10,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/bg_city.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/bg_city.png
 
 :audio[] /audio/bgm/GF_21winter_avg_nightbar.m4a
 
@@ -17,9 +17,9 @@ extern.preloadResources("[\"/images/background/2023saga_livehouse.png\", \"/audi
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>You've told Franchouchou that you're here to gather information on their opponents, but you know full well what your real motives are.</p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2023saga_livehouse.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/2023saga_livehouse.png
 
 :se[] /audio/se/AVG_20Winter_Door_Open.m4a
 
@@ -31,7 +31,7 @@ extern.preloadResources("[\"/images/background/2023saga_livehouse.png\", \"/audi
 
 :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>We meet again.</p>
 
-:sprites[NPC-Fans/0/position,scale] :remote[] :narrator[Die-Hard Fan] :color[#fff] <p>I knew you'd come. Here to attend Late Night Café's concert?</p>
+:sprites[NPC-Fans/0/position=0:-250,scale=1.7] :remote[] :narrator[Die-Hard Fan] :color[#fff] <p>I knew you'd come. Here to attend Late Night Café's concert?</p>
 
 :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>...</p>
 
@@ -45,13 +45,13 @@ extern.preloadResources("[\"/images/background/2023saga_livehouse.png\", \"/audi
 
 `branch == 0 or branch == 2` :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Actually, the idol group that I'm a fan of will also be performing here tonight.</p>
 
-`branch == 0 or branch == 2` :sprites[NPC-Fans/0/position,scale] :remote[] :narrator[Die-Hard Fan] :color[#fff] <p>You don't mean... what are they called again? Franchouchou?</p>
+`branch == 0 or branch == 2` :sprites[NPC-Fans/0/position=0:-250,scale=1.7] :remote[] :narrator[Die-Hard Fan] :color[#fff] <p>You don't mean... what are they called again? Franchouchou?</p>
 
-`branch == 0 or branch == 2` :sprites[NPC-Fans/0/position,scale,同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>Indeed.</p>
+`branch == 0 or branch == 2` :sprites[NPC-Fans/0/position=0:-250,scale=1.7,同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>Indeed.</p>
 
-`branch == 0 or branch == 2` :sprites[NPC-Fans/0/position,scale] :remote[] :narrator[Die-Hard Fan] :color[#fff] <p>Then you're in big trouble. </p>
+`branch == 0 or branch == 2` :sprites[NPC-Fans/0/position=0:-250,scale=1.7] :remote[] :narrator[Die-Hard Fan] :color[#fff] <p>Then you're in big trouble. </p>
 
-`branch == 0 or branch == 2` :sprites[NPC-Fans/0/position,scale] :remote[] :narrator[Die-Hard Fan] :color[#fff] <p>You'd better pray that Late Night Café won't leave Franchouchou in the dust, though I doubt they'd even stand a chance!</p>
+`branch == 0 or branch == 2` :sprites[NPC-Fans/0/position=0:-250,scale=1.7] :remote[] :narrator[Die-Hard Fan] :color[#fff] <p>You'd better pray that Late Night Café won't leave Franchouchou in the dust, though I doubt they'd even stand a chance!</p>
 
 `branch == 0 or branch == 2` :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>...We'll see about that.</p>
 
@@ -59,33 +59,33 @@ extern.preloadResources("[\"/images/background/2023saga_livehouse.png\", \"/audi
 
 `branch == 0 or branch == 1` :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Yeah, I'm really looking forward to their performance.</p>
 
-`branch == 0 or branch == 1` :sprites[NPC-Fans/0/position,scale] :remote[] :narrator[Die-Hard Fan] :color[#fff] <p>That's great! They'll definitely live up to your expectation!</p>
+`branch == 0 or branch == 1` :sprites[NPC-Fans/0/position=0:-250,scale=1.7] :remote[] :narrator[Die-Hard Fan] :color[#fff] <p>That's great! They'll definitely live up to your expectation!</p>
 
-`branch == 0 or branch == 1` :sprites[NPC-Fans/0/position,scale,同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>Cool!</p>
+`branch == 0 or branch == 1` :sprites[NPC-Fans/0/position=0:-250,scale=1.7,同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>Cool!</p>
 
-`branch == 0 or branch == 1` :sprites[NPC-Fans/0/position,scale] :remote[] :narrator[Die-Hard Fan] :color[#fff] <p>Oh right, I think some small-time idol group will be the opening act today. </p>
+`branch == 0 or branch == 1` :sprites[NPC-Fans/0/position=0:-250,scale=1.7] :remote[] :narrator[Die-Hard Fan] :color[#fff] <p>Oh right, I think some small-time idol group will be the opening act today. </p>
 
-`branch == 0 or branch == 1` :sprites[NPC-Fans/0/position,scale] :remote[] :narrator[Die-Hard Fan] :color[#fff] <p>What are they called again...?</p>
+`branch == 0 or branch == 1` :sprites[NPC-Fans/0/position=0:-250,scale=1.7] :remote[] :narrator[Die-Hard Fan] :color[#fff] <p>What are they called again...?</p>
 
-`branch == 0 or branch == 1` :sprites[NPC-Fans/0/position,scale,同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>Franchouchou?</p>
+`branch == 0 or branch == 1` :sprites[NPC-Fans/0/position=0:-250,scale=1.7,同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>Franchouchou?</p>
 
-`branch == 0 or branch == 1` :sprites[NPC-Fans/0/position,scale] :remote[] :narrator[Die-Hard Fan] :color[#fff] <p>That's probably the one. I feel sorry for them. Performing right before Late Night Café will make them look so bad in comparison.</p>
+`branch == 0 or branch == 1` :sprites[NPC-Fans/0/position=0:-250,scale=1.7] :remote[] :narrator[Die-Hard Fan] :color[#fff] <p>That's probably the one. I feel sorry for them. Performing right before Late Night Café will make them look so bad in comparison.</p>
 
 `branch == 0 or branch == 1` :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>...</p>
 
-:sprites[NPC-Fans/0/position,scale] :remote[] :narrator[Die-Hard Fan] :color[#fff] <p>Well, I'd better go. Late Night Café has apparently already arrived in Saga and are checking out the city. </p>
+:sprites[NPC-Fans/0/position=0:-250,scale=1.7] :remote[] :narrator[Die-Hard Fan] :color[#fff] <p>Well, I'd better go. Late Night Café has apparently already arrived in Saga and are checking out the city. </p>
 
-:sprites[NPC-Fans/0/position,scale] :remote[] :narrator[Die-Hard Fan] :color[#fff] <p>I'm going to follow them!</p>
+:sprites[NPC-Fans/0/position=0:-250,scale=1.7] :remote[] :narrator[Die-Hard Fan] :color[#fff] <p>I'm going to follow them!</p>
 
-:sprites[NPC-Fans/0/position,scale,同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>What?! </p>
+:sprites[NPC-Fans/0/position=0:-250,scale=1.7,同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>What?! </p>
 
-:sprites[NPC-Fans/0/position,scale,同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>Where can I see them?</p>
+:sprites[NPC-Fans/0/position=0:-250,scale=1.7,同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>Where can I see them?</p>
 
-:sprites[NPC-Fans/0/position,scale] :remote[] :narrator[Die-Hard Fan] :color[#fff] <p>I see you're also a Coffee Lover! I hear that Late Night Café always visit a famous fast food restaurant and karaoke place wherever they go on tour.</p>
+:sprites[NPC-Fans/0/position=0:-250,scale=1.7] :remote[] :narrator[Die-Hard Fan] :color[#fff] <p>I see you're also a Coffee Lover! I hear that Late Night Café always visit a famous fast food restaurant and karaoke place wherever they go on tour.</p>
 
-:sprites[NPC-Fans/0/position,scale,同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>A fast food restaurant and karaoke? Thanks.</p>
+:sprites[NPC-Fans/0/position=0:-250,scale=1.7,同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>A fast food restaurant and karaoke? Thanks.</p>
 
-:sprites[NPC-Fans/0/position,scale] :remote[] :narrator[Die-Hard Fan] :color[#fff] <p>Don't mention it. We Coffee Lovers are always here for each other. See you tonight.</p>
+:sprites[NPC-Fans/0/position=0:-250,scale=1.7] :remote[] :narrator[Die-Hard Fan] :color[#fff] <p>Don't mention it. We Coffee Lovers are always here for each other. See you tonight.</p>
 
 :se[] /audio/se/ClothingUp.m4a
 
@@ -95,9 +95,9 @@ extern.preloadResources("[\"/images/background/2023saga_livehouse.png\", \"/audi
 
 :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Can I see your face under your mask?</p>
 
-:sprites[NPC-Fans/0/position,scale,shake] :remote[] :narrator[Die-Hard Fan] :color[#fff] <p><span style="font-size: 1.0em">What are you doing?!</span></p>
+:sprites[NPC-Fans/0/position=0:-250,scale=1.7,shake=0.1] :remote[] :narrator[Die-Hard Fan] :color[#fff] <p><span style="font-size: 1.0em">What are you doing?!</span></p>
 
-:sprites[NPC-Fans/0/position,scale,shake] :remote[] :narrator[Die-Hard Fan] :color[#fff] <p>Let go of me! Only my aidoru gets to take off my mask!</p>
+:sprites[NPC-Fans/0/position=0:-250,scale=1.7,shake=0.1] :remote[] :narrator[Die-Hard Fan] :color[#fff] <p>Let go of me! Only my aidoru gets to take off my mask!</p>
 
 :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>You look like someone I know...</p>
 
@@ -105,15 +105,15 @@ extern.preloadResources("[\"/images/background/2023saga_livehouse.png\", \"/audi
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>You manage to grab hold of her mask, but the next second—</p>
 
-:se[] /audio/se/AVG_Punch_Hit.m4a
+:new_shake[Shake] :se[] /audio/se/AVG_Punch_Hit.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>You get headbutted squarely in the face.</p>
+:cg_effect[visual:white-out:0:1:1] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>You get headbutted squarely in the face.</p>
 
 :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Owwww!</p>
 
-:sprites[NPC-Fans/0/position,scale] :remote[] :narrator[Die-Hard Fan] :color[#fff] <p><span style="font-size: 1.0em">I was so wrong about you!</span></p>
+:sprites[NPC-Fans/0/position=0:-250,scale=1.7] :remote[] :narrator[Die-Hard Fan] :color[#fff] <p><span style="font-size: 1.0em">I was so wrong about you!</span></p>
 
-:sprites[NPC-Fans/0/position,scale] :remote[] :narrator[Die-Hard Fan] :color[#fff] <p><span style="font-size: 1.0em">I never thought a pervert like you could be a Coffee Lover!</span></p>
+:sprites[NPC-Fans/0/position=0:-250,scale=1.7] :remote[] :narrator[Die-Hard Fan] :color[#fff] <p><span style="font-size: 1.0em">I never thought a pervert like you could be a Coffee Lover!</span></p>
 
 :se[] /audio/se/RunStep.m4a
 
@@ -123,4 +123,4 @@ extern.preloadResources("[\"/images/background/2023saga_livehouse.png\", \"/audi
 
 :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>You might want to try the karaoke box or fast food restaurant in the afternoon.</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

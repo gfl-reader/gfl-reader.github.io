@@ -3,13 +3,13 @@ extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": 
 extern.preloadResources("[\"/audio/se/AVG_Cloak_Whoosh.m4a\", \"/audio/bgm/GF_22W_BGM_2.m4a\", \"/audio/se/AVG_20Winter_Knife_Whoosh.m4a\", \"/audio/se/AVG_Card_Reader.m4a\", \"/audio/se/ClothingUp.m4a\", \"/audio/se/AVG_tele_disconnect.m4a\", \"/audio/se/AVG_tele_connect.m4a\", \"/audio/bgm/GF_21summer_avg_Crisis.m4a\", \"/audio/se/AVG_Bullte_Ricochet.m4a\", \"/audio/se/RunStep.m4a\", \"/audio/se/AVG_Team_Running.m4a\", \"/audio/se/AVG_Bullet_Hit_Body.m4a\", \"/audio/se/AVG_21Winter_OperatingDisc_Drop.m4a\", \"/images/background/black.png\", \"/audio/se/AVG_Sword_Scope.m4a\", \"/images/background/bg_inner.png\", \"/audio/se/Select.m4a\", \"/audio/bgm/BGM_Empty.m4a\", \"/audio/se/Gunfight.m4a\", \"/images/background/2022winter_town.png\"]")
 ```
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask1,10,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2022winter_town.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/2022winter_town.png
 
 :audio[] /audio/bgm/GF_21summer_avg_Crisis.m4a
 
@@ -31,7 +31,7 @@ extern.preloadResources("[\"/audio/se/AVG_Cloak_Whoosh.m4a\", \"/audio/bgm/GF_22
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>在缇停顿的脚步将要再一次抬起之前，九号端起枪口，毫不迟疑地扣下了扳机。</p>
 
-:se[] /audio/se/Gunfight.m4a
+:new_shake[Shake] :se[] /audio/se/Gunfight.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>砰砰砰——！！！</p>
 
@@ -41,7 +41,7 @@ extern.preloadResources("[\"/audio/se/AVG_Cloak_Whoosh.m4a\", \"/audio/bgm/GF_22
 
 :se[] /audio/se/AVG_Bullet_Hit_Body.m4a
 
-:sprites[NPC-grig/0/shake] :remote[] :narrator[缇] :color[#fff] <p>……</p>
+:sprites[NPC-grig/0/shake=0.1] :remote[] :narrator[缇] :color[#fff] <p>……</p>
 
 :se[] /audio/se/AVG_20Winter_Knife_Whoosh.m4a
 
@@ -83,11 +83,11 @@ extern.preloadResources("[\"/audio/se/AVG_Cloak_Whoosh.m4a\", \"/audio/bgm/GF_22
 
 :se[] /audio/se/ClothingUp.m4a
 
-:sprites[Rhino/0/shake] :remote[] :narrator[芮诺] :color[#fff] <p>唔哇——</p>
+:sprites[Rhino/0/shake=0.1] :remote[] :narrator[芮诺] :color[#fff] <p>唔哇——</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>即使都是训练有素的人形，面对突如其来的猛袭还是多少有些招架不住。</p>
 
-:se[] /audio/se/Gunfight.m4a
+:new_shake[Shake] :se[] /audio/se/Gunfight.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>呯呯呯——</p>
 
@@ -97,7 +97,7 @@ extern.preloadResources("[\"/audio/se/AVG_Cloak_Whoosh.m4a\", \"/audio/bgm/GF_22
 
 :sprites[NPC-grig/0/] :remote[] :narrator[缇] :color[#fff] <p>……</p>
 
-:se[] /audio/se/AVG_Cloak_Whoosh.m4a
+:ctrl_shake[2,2,0.1,8] :se[] /audio/se/AVG_Cloak_Whoosh.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>眼见对手队形大破，正是冲锋乱杀的好时机，但她并没有回首继续，而是借着突刺的冲势直接跃下山丘。</p>
 
@@ -133,9 +133,9 @@ extern.preloadResources("[\"/audio/se/AVG_Cloak_Whoosh.m4a\", \"/audio/bgm/GF_22
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>将视线从无法预知的远方抽回，三个人形重新整装出发。</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/bg_inner.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/bg_inner.png
 
 :audio[] /audio/bgm/GF_22W_BGM_2.m4a
 
@@ -167,7 +167,7 @@ extern.preloadResources("[\"/audio/se/AVG_Cloak_Whoosh.m4a\", \"/audio/bgm/GF_22
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>埃涅阿斯行动小组已签到: 棋王。</p>
 
-:se[] /audio/se/AVG_21Winter_OperatingDisc_Drop.m4a
+:new_shake[Shake] :se[] /audio/se/AVG_21Winter_OperatingDisc_Drop.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>人形狂喜着打翻棋盘，然后咋咋呼呼地对着会议室频道狂喊起来。</p>
 
@@ -177,9 +177,9 @@ extern.preloadResources("[\"/audio/se/AVG_Cloak_Whoosh.m4a\", \"/audio/bgm/GF_22
 
 :sprites[/0/] :remote[] :narrator[RO635] :color[#fff] <p><span style="color: #00CCFF">发生什么事了？</span></p>
 
-:sprites[XM8MOD/0/gradientshow] :remote[] :narrator[XM8] :color[#fff] <p>喔！“棋王”向你报告！队长。</p>
+:sprites[XM8MOD/0/gradientshow=1] :remote[] :narrator[XM8] :color[#fff] <p>喔！“棋王”向你报告！队长。</p>
 
-:sprites[XM8MOD/0/gradientshow] :remote[] :narrator[XM8] :color[#fff] <p>我找到她们汇合的点了。</p>
+:sprites[XM8MOD/0/gradientshow=1] :remote[] :narrator[XM8] :color[#fff] <p>我找到她们汇合的点了。</p>
 
 :sprites[XM8MOD/0/同时置暗] :remote[] :narrator[RO635] :color[#fff] <p><span style="color: #00CCFF">呃……在哪里？</span></p>
 
@@ -199,4 +199,4 @@ extern.preloadResources("[\"/audio/se/AVG_Cloak_Whoosh.m4a\", \"/audio/bgm/GF_22
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>通讯挂断，手握棋子的人形再度陷入思考，在不觉间露出了微笑。</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

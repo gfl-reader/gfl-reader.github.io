@@ -3,31 +3,31 @@ extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": 
 extern.preloadResources("[\"/audio/se/AVG_Punch_Hit.m4a\", \"/audio/se/AVG_whitenoise.m4a\", \"/images/background/作战室avg.png\", \"/audio/se/AVG_ElecSpace.m4a\", \"/audio/se/AVG_Door_Hit.m4a\", \"/audio/bgm/GF_EV6_G&K_pt1.m4a\", \"/audio/bgm/m_19summer_mainenemy_h.m4a\", \"/audio/se/AVG_Cloak_Whoosh.m4a\", \"/images/background/black.png\", \"/audio/se/AVG_20Winter_Door_Car_Open.m4a\", \"/audio/se/AVG_Bullet_Hit_Wall.m4a\", \"/audio/se/Select.m4a\", \"/audio/se/AVG_weapon_reload.m4a\", \"/audio/se/Rope.m4a\", \"/audio/se/AVG_lifttable.m4a\", \"/audio/bgm/GF_EV6_90w_pt1.m4a\", \"/audio/se/AVG_XXS_kick.m4a\", \"/audio/se/AVG_tele_connect.m4a\", \"/audio/bgm/BGM_Empty.m4a\", \"/images/background/2022winter_redarea.png\", \"/audio/se/AVG_Creep.m4a\", \"/audio/se/AVG_tele_disconnect.m4a\", \"/audio/se/Gunfight.m4a\", \"/audio/bgm/BGM_Truth.m4a\", \"/audio/se/AVG_rifle_finalshot_n.m4a\", \"/audio/se/ClothingUp.m4a\", \"/audio/se/RunStep.m4a\", \"/audio/se/AVG_Alarm_Distance.m4a\", \"/audio/bgm/GF_EV6_SF_pt1.m4a\", \"/audio/se/AVG_Grey_Hand_Mech.m4a\", \"/audio/se/Explode.m4a\"]")
 ```
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask1,10,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/GF_EV6_90w_pt1.m4a
 
-:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[M99] :color[#fff] <p><span style="color: #00CCFF">79?</span></p>
+:cg_delay[0.5] :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[M99] :color[#fff] <p><span style="color: #00CCFF">79?</span></p>
 
-:classes[!fade-in] :sprites[/0/] :remote[] :narrator[M99] :color[#fff] <p><span style="color: #00CCFF">79?!</span></p>
+:cg_delay[0.7] :classes[!fade-in] :sprites[/0/] :remote[] :narrator[M99] :color[#fff] <p><span style="color: #00CCFF">79?!</span></p>
 
 :sprites[/0/] :remote[] :narrator[Type 79] :color[#fff] <p>Uh... Ugh...</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :background[] :classes[!night] /images/background/2022winter_redarea.png
 
-:classes[!blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[1] :cg_effect[eye-open] :classes[!blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :sprites[79type/0/] :remote[] :narrator[Type 79] :color[#fff] <p>W-What happened...</p>
 
-:sprites[M99/0/position,通讯框] :remote[M99/0] :narrator[M99] :color[#fff] <p><span style="color: #00CCFF">79? What's going on?!</span></p>
+:sprites[M99/0/position=0:150,通讯框] :remote[M99/0] :narrator[M99] :color[#fff] <p><span style="color: #00CCFF">79? What's going on?!</span></p>
 
 :sprites[79type/0/] :remote[] :narrator[Type 79] :color[#fff] <p>Captain...?</p>
 
@@ -51,7 +51,7 @@ extern.preloadResources("[\"/audio/se/AVG_Punch_Hit.m4a\", \"/audio/se/AVG_white
 
 :sprites[NPC-PasserbyM/0/] :remote[] :narrator[Thug] :color[#fff] <p>Damn it!</p>
 
-:audio[] /audio/bgm/BGM_Empty.m4a
+:new_shake[Shake] :audio[] /audio/bgm/BGM_Empty.m4a
 
 :se[] /audio/se/Gunfight.m4a
 
@@ -59,13 +59,13 @@ extern.preloadResources("[\"/audio/se/AVG_Punch_Hit.m4a\", \"/audio/se/AVG_white
 
 :audio[] /audio/bgm/GF_EV6_G&K_pt1.m4a
 
-:sprites[M99/0/position,通讯框] :remote[M99/0] :narrator[M99] :color[#fff] <p><span style="color: #00CCFF">79, are those gunshots I'm hearing?!</span></p>
+:sprites[M99/0/position=0:150,通讯框] :remote[M99/0] :narrator[M99] :color[#fff] <p><span style="color: #00CCFF">79, are those gunshots I'm hearing?!</span></p>
 
 :sprites[79type/0/] :remote[] :narrator[Type 79] :color[#fff] <p>I—</p>
 
 :sprites[/0/] :remote[] :narrator[Clerk] :color[#fff] <p><span style="font-size: 1.0em">H-help—!!!!</span></p>
 
-:se[] /audio/se/AVG_Punch_Hit.m4a
+:new_shake[Shake] :se[] /audio/se/AVG_Punch_Hit.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The previously slacking clerk is terrified by the situation unfolding right in front of his eyes. He screams and tries to make a run for the employee's lounge, only to be yanked back by the automaton whilst on the way there.</p>
 
@@ -73,19 +73,19 @@ extern.preloadResources("[\"/audio/se/AVG_Punch_Hit.m4a\", \"/audio/se/AVG_white
 
 :sprites[79type/0/] :remote[] :narrator[Type 79] :color[#fff] <p>Captain, I'll call you later!</p>
 
-:sprites[M99/0/position,通讯框] :remote[M99/0] :narrator[M99] :color[#fff] <p><span style="color: #00CCFF">Wait, you're not thinking—</span></p>
+:sprites[M99/0/position=0:150,通讯框] :remote[M99/0] :narrator[M99] :color[#fff] <p><span style="color: #00CCFF">Wait, you're not thinking—</span></p>
 
 :se[] /audio/se/AVG_tele_disconnect.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.4] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :se[] /audio/se/AVG_Creep.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Hanging up on the comms link, Type 79 circles around the collapsed shelves until she finds herself behind the thug and the automaton. She then trains her weapon on the power core of the automaton.</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>A single well-placed shot suffices to eliminate the greatest threat here. As for the thug, dealing with him is but a piece of cake for Type 79. </p>
 
@@ -93,19 +93,19 @@ extern.preloadResources("[\"/audio/se/AVG_Punch_Hit.m4a\", \"/audio/se/AVG_white
 
 :classes[!fade-in] :sprites[79type/0/] :remote[] :narrator[Type 79] :color[#fff] <p>...Eh?</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2022winter_redarea.png
+:ctrl_shake[2,500,0.1,3] :avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2022winter_redarea.png
 
-:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:bg_move[1] :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Type 79 realizes that she can't stop her sights from fluttering uncontrollably, thus making accurately pointing her muzzle at the target impossible.</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:ctrl_shake[2,0.1,0.1,0] :avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2022winter_redarea.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/2022winter_redarea.png
 
-:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:bg_move[2] :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :classes[!fade-in] :sprites[79type/0/] :remote[] :narrator[Type 79] :color[#fff] <p>Right! I'm...!</p>
 
@@ -113,17 +113,17 @@ extern.preloadResources("[\"/audio/se/AVG_Punch_Hit.m4a\", \"/audio/se/AVG_white
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Type 79 looks down at her hands, her fingers already trembling after simply clenching them.</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/作战室avg.png
+:avg_anim[BlackMask2,1,0] :cg_effect[frame-start] :background[] :classes[!night] /images/background/作战室avg.png
 
 :classes[fade-in memories !blank] :sprites[NPC-Kalin/3/] :remote[] :narrator[Kalina] :color[#fff] <p>This might be the last working body you'll get for a while, and it's rife with problems. </p>
 
 :classes[fade-in memories !blank] :sprites[NPC-Kalin/3/] :remote[] :narrator[Kalina] :color[#fff] <p>If you force yourself into combat, setting aside the fact that we can't afford to replace your body right now, even your neural cloud is likely to overload under the stress and put you at risk of a meltdown.</p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2022winter_redarea.png
+:avg_anim[BlackMask2,1,0] :cg_effect[frame-stop] :background[] :classes[!night] /images/background/2022winter_redarea.png
 
 :classes[fade-in !memories !blank] :sprites[79type/0/] :remote[] :narrator[Type 79] :color[#fff] <p>... </p>
 
@@ -131,7 +131,7 @@ extern.preloadResources("[\"/audio/se/AVG_Punch_Hit.m4a\", \"/audio/se/AVG_white
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The firefight surrounding the store gradually subsides. Due to the presence of the automaton, the police shift their tactic from assault into a stand-off due to suffering losses, constantly shouting at the thug to surrender.</p>
 
-:se[] /audio/se/Gunfight.m4a
+:new_shake[Shake] :se[] /audio/se/Gunfight.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Naturally, such futile efforts are only met with gunfire from the automaton.</p>
 
@@ -173,7 +173,7 @@ extern.preloadResources("[\"/audio/se/AVG_Punch_Hit.m4a\", \"/audio/se/AVG_white
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Facing the dark muzzle of the automaton, Type 79 subconsciously grabs a bag of coffee scattered on the ground and throws it out—</p>
 
-:se[] /audio/se/Gunfight.m4a
+:new_shake[Shake] :se[] /audio/se/Gunfight.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Bang, bang, bang!</p>
 
@@ -187,9 +187,9 @@ extern.preloadResources("[\"/audio/se/AVG_Punch_Hit.m4a\", \"/audio/se/AVG_white
 
 :sprites[79type/0/] :remote[] :narrator[Type 79] :color[#fff] <p><span style="color: #A9A9A9">A chance!</span></p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2022winter_redarea.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/2022winter_redarea.png
 
 :se[] /audio/se/RunStep.m4a
 
@@ -201,7 +201,7 @@ extern.preloadResources("[\"/audio/se/AVG_Punch_Hit.m4a\", \"/audio/se/AVG_white
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Having made up her mind, Type 79 closes in on the automaton and pulls the trigger—</p>
 
-:se[] /audio/se/Gunfight.m4a
+:new_shake[Shake] :se[] /audio/se/Gunfight.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Bang, bang, bang—!</p>
 
@@ -211,11 +211,11 @@ extern.preloadResources("[\"/audio/se/AVG_Punch_Hit.m4a\", \"/audio/se/AVG_white
 
 :sprites[79type/0/] :remote[] :narrator[Type 79] :color[#fff] <p>Wha...</p>
 
-:se[] /audio/se/Rope.m4a
+:cg_effect[sfx_drop:AVG_Punch] :se[] /audio/se/Rope.m4a
 
-:sprites[79type/0/shake,scale,position] :remote[] :narrator[Type 79] :color[#fff] <p>Ugh—!!!</p>
+:sprites[79type/0/shake,scale=1.3,position=0:-250] :remote[] :narrator[Type 79] :color[#fff] <p>Ugh—!!!</p>
 
-:se[] /audio/se/AVG_Cloak_Whoosh.m4a
+:ctrl_shake[2,5,0.1,6] :se[] /audio/se/AVG_Cloak_Whoosh.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Before she can fire again, the automaton grabs Type 79 by the neck. A whirling motion follows, and she is slammed violently against the roof of the police car.</p>
 
@@ -227,9 +227,9 @@ extern.preloadResources("[\"/audio/se/AVG_Punch_Hit.m4a\", \"/audio/se/AVG_white
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Bam!</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2022winter_redarea.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2022winter_redarea.png
 
 :audio[] /audio/bgm/GF_EV6_SF_pt1.m4a
 
@@ -263,11 +263,11 @@ extern.preloadResources("[\"/audio/se/AVG_Punch_Hit.m4a\", \"/audio/se/AVG_white
 
 :sprites[79type/0/] :remote[] :narrator[Type 79] :color[#fff] <p>Possibly... lose to you!</p>
 
-:se[] /audio/se/RunStep.m4a
+:cg_effect[sfx_drop:AVG_Cloak_Whoosh] :se[] /audio/se/RunStep.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Type 79 ducks out of the way of the automaton's grab before mustering all her remaining strength to slam the breaching ram right into the power core of the automaton.</p>
 
-:audio[] /audio/bgm/BGM_Empty.m4a
+:new_shake[Shake] :audio[] /audio/bgm/BGM_Empty.m4a
 
 :se[] /audio/se/AVG_Door_Hit.m4a
 
@@ -279,7 +279,7 @@ extern.preloadResources("[\"/audio/se/AVG_Punch_Hit.m4a\", \"/audio/se/AVG_white
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The breaching ram cracks the outer casing of the power core, allowing water from the fire sprinkler to seep inside, causing a short circuit.</p>
 
-:se[] /audio/se/AVG_lifttable.m4a
+:ctrl_shake[2,4,0.1,5] :se[] /audio/se/AVG_lifttable.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The menacing automaton freezes in place and then promptly collapses to the ground.</p>
 
@@ -289,17 +289,17 @@ extern.preloadResources("[\"/audio/se/AVG_Punch_Hit.m4a\", \"/audio/se/AVG_white
 
 :se[] /audio/se/ClothingUp.m4a
 
-:sprites[79type/0/shake] :remote[] :narrator[Type 79] :color[#fff] <p>...Cough, cough!</p>
+:cg_effect[visual:white-out:0:1:1] :sprites[79type/0/shake] :remote[] :narrator[Type 79] :color[#fff] <p>...Cough, cough!</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :se[] /audio/se/AVG_ElecSpace.m4a
 
-:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p><span style="color: #00CCFF">System>></span> Warning—neural cloud overload! </p>
+:cg_effect[narrator-mode] :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p><span style="color: #00CCFF">System>></span> Warning—neural cloud overload! </p>
 
-:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p><span style="color: #00CCFF">System>></span> Warning—neural cloud overload!</p>
+:cg_effect[narrator-mode] :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p><span style="color: #00CCFF">System>></span> Warning—neural cloud overload!</p>
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>With the constant alarm ringing in her ears, Type 79 knows that her body has reached its limit.</p>
 
@@ -309,15 +309,15 @@ extern.preloadResources("[\"/audio/se/AVG_Punch_Hit.m4a\", \"/audio/se/AVG_white
 
 :sprites[/0/] :remote[] :narrator[Thug] :color[#fff] <p>Damn it...!</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :background[] :classes[!night] /images/background/2022winter_redarea.png
 
-:classes[!blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.5] :cg_effect[eye-open] :bg_move[3] :classes[!blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :se[] /audio/se/ClothingUp.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.5] :bg_move[4] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Seeing his automaton knocked out and Type 79 losing power, the thug who has been hiding jumps out.</p>
 
@@ -329,14 +329,14 @@ extern.preloadResources("[\"/audio/se/AVG_Punch_Hit.m4a\", \"/audio/se/AVG_white
 
 :sprites[NPC-PasserbyM/0/] :remote[] :narrator[Thug] :color[#fff] <p>Die...!</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
-:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>It's... over...</p>
+:cg_effect[narrator-mode] :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>It's... over...</p>
 
 :se[] /audio/se/AVG_rifle_finalshot_n.m4a
 
-:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[1] :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

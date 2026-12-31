@@ -3,13 +3,13 @@ extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": 
 extern.preloadResources("[\"/audio/bgm/BGM_Brain.m4a\", \"/images/background/单挑.png\", \"/images/background/bg-warehouseon.png\", \"/audio/se/AVG_Punch.m4a\", \"/images/background/black.png\", \"/audio/bgm/BGM_Empty.m4a\", \"/audio/se/ClothingUp.m4a\", \"/audio/se/AVG_door_elecport.m4a\", \"/audio/se/Rope.m4a\", \"/audio/se/AVG_Combat_Hits.m4a\", \"/audio/bgm/BGM_Room.m4a\", \"/audio/se/AVG_Door_Hit.m4a\"]")
 ```
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask1,10,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/bg-warehouseon.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/bg-warehouseon.png
 
 :audio[] /audio/bgm/BGM_Room.m4a
 
@@ -79,11 +79,11 @@ extern.preloadResources("[\"/audio/bgm/BGM_Brain.m4a\", \"/images/background/单
 
 :sprites[Px4Storm/2/] :remote[] :narrator[Px4 风暴] :color[#fff] <p>明白。</p>
 
-:audio[] /audio/bgm/BGM_Empty.m4a
+:avg_anim[BlackPoint1,1,0] :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/单挑.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/单挑.png
 
 :audio[] /audio/bgm/BGM_Brain.m4a
 
@@ -99,7 +99,7 @@ extern.preloadResources("[\"/audio/bgm/BGM_Brain.m4a\", \"/images/background/单
 
 :sprites[hkcaws/2/|Px4Storm/6/] :remote[] :narrator[Px4 风暴] :color[#fff] <p>我们的圣诞币不是一直都放在你那里保管吗？</p>
 
-:sprites[hkcaws/2/shake|Px4Storm/6/] :remote[] :narrator[CAWS] :color[#fff] <p><span style="font-size: 1.0em">什么？！</span></p>
+:sprites[hkcaws/2/shake=0.1|Px4Storm/6/] :remote[] :narrator[CAWS] :color[#fff] <p><span style="font-size: 1.0em">什么？！</span></p>
 
 :sprites[hkcaws/2/|Px4Storm/2/] :remote[] :narrator[Px4 风暴] :color[#fff] <p>虽然我们的作战失败了，但是谢谢你付出的努力哦。</p>
 
@@ -123,7 +123,7 @@ extern.preloadResources("[\"/audio/bgm/BGM_Brain.m4a\", \"/images/background/单
 
 :sprites[Px4Storm/2/] :remote[] :narrator[Px4 风暴] :color[#fff] <p>我也一样啊，这就是获得快乐需要付出的代价。</p>
 
-:se[] /audio/se/AVG_Punch.m4a
+:new_shake[Shake] :se[] /audio/se/AVG_Punch.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Px4风暴漫不经心的笑容让CAWS怒不可遏，她一拳抡在了Px4风暴的腹部。</p>
 
@@ -137,13 +137,13 @@ extern.preloadResources("[\"/audio/bgm/BGM_Brain.m4a\", \"/images/background/单
 
 :sprites[hkcaws/5/] :remote[] :narrator[CAWS] :color[#fff] <p>奸商，看招。</p>
 
-:se[] /audio/se/AVG_Combat_Hits.m4a
+:new_shake[Shake] :se[] /audio/se/AVG_Combat_Hits.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>CAWS积攒起的怒火全部向着Px4风暴倾泻而来……</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……片刻后。</p>
+:avg_anim[BlackPoint2,1,0] :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……片刻后。</p>
 
 :classes[!fade-in] :sprites[hkcaws/5/] :remote[] :narrator[CAWS] :color[#fff] <p>你就这点能耐？</p>
 
@@ -155,7 +155,7 @@ extern.preloadResources("[\"/audio/bgm/BGM_Brain.m4a\", \"/images/background/单
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Px4风暴理了理捆在CAWS身上的礼物包装带。</p>
 
-:sprites[hkcaws/5/shake] :remote[] :narrator[CAWS] :color[#fff] <p>把我放开。</p>
+:sprites[hkcaws/5/shake=0.1] :remote[] :narrator[CAWS] :color[#fff] <p>把我放开。</p>
 
 :sprites[Px4Storm/2/] :remote[] :narrator[Px4 风暴] :color[#fff] <p>我相信凭你的能力，十分钟之内就能挣脱出来。</p>
 
@@ -181,15 +181,15 @@ extern.preloadResources("[\"/audio/bgm/BGM_Brain.m4a\", \"/images/background/单
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>CAWS气得咬牙切齿，但她绝不是最愤怒的人形。</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/bg-warehouseon.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/bg-warehouseon.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>同一时间，仓库。</p>
 
-:se[] /audio/se/AVG_Door_Hit.m4a
+:new_shake[Shake] :se[] /audio/se/AVG_Door_Hit.m4a
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>砰——FP6愤怒地捶在桌子上。</p>
 
@@ -201,4 +201,4 @@ extern.preloadResources("[\"/audio/bgm/BGM_Brain.m4a\", \"/images/background/单
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>一个罪恶的秘密似乎就此掩埋……</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

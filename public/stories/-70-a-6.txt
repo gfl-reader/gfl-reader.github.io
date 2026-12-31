@@ -3,23 +3,23 @@ extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": 
 extern.preloadResources("[\"/images/background/202407_bridge_near_b.png\", \"/audio/bgm/GF_EV9_Story.m4a\", \"/audio/bgm/BGM_23S_Crossroads_Warrior.m4a\", \"/audio/se/AVG_ElecSpace.m4a\", \"/audio/se/AVG_20Winter_Chains_Break.m4a\", \"/audio/se/AVG_Cloak_Whoosh.m4a\", \"/audio/se/AVG_The_Division_Flash_Bomb_Explosion.m4a\", \"/images/background/black.png\", \"/audio/se/AVG_weapon_reload.m4a\", \"/audio/se/Select.m4a\", \"/images/background/202407_dark01.png\", \"/images/background/202407_dark03.png\", \"/audio/se/Rope.m4a\", \"/audio/se/AVG_tele_connect.m4a\", \"/audio/bgm/BGM_Empty.m4a\", \"/images/background/2022winter_bedroom.png\", \"/audio/se/AVG_pistol_finalshot_n.m4a\", \"/audio/se/Gunfight.m4a\", \"/audio/se/AVG_tele_disconnect.m4a\", \"/images/background/202407_dark04.png\", \"/images/background/202407_dark02.png\", \"/audio/bgm/GF_21summer_avg_SecretAgent.m4a\", \"/audio/bgm/BGM_Pharos.m4a\", \"/audio/se/ClothingUp.m4a\", \"/audio/bgm/2022_white_valentine_BGM2.m4a\", \"/audio/se/AVG_Alarm_Distance.m4a\", \"/images/background/202407_dark05.png\", \"/images/background/2021white_safehouse.png\", \"/audio/se/AVG_21Winter_Open_Light.m4a\", \"/images/background/bg-interrogationroom.png\", \"/audio/se/AVG_20Winter_Prison_Door.m4a\"]")
 ```
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask1,10,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/202407_bridge_near_b.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/202407_bridge_near_b.png
 
 :audio[] /audio/bgm/BGM_Pharos.m4a
 
-:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Eiserner Steg, Frankfurt District, Frankfurt.</p>
+:cg_delay[0.5] :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Eiserner Steg, Frankfurt District, Frankfurt.</p>
 
-:background[] :classes[!night] /images/background/202407_dark01.png
+:new_shake[Shake] :background[] :classes[!night] /images/background/202407_dark01.png
 
 :se[] /audio/se/Gunfight.m4a
 
-:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>A dim street lamp on the bridge explodes at the sound of the gunshot, further reducing the amount of light in this already gloomy night. </p>
+:cg_effect[visual:flicker:0:5:0:1] :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>A dim street lamp on the bridge explodes at the sound of the gunshot, further reducing the amount of light in this already gloomy night. </p>
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The statuesque Doll stands on the sturdy bridge, almost blending into the night.</p>
 
@@ -69,25 +69,25 @@ extern.preloadResources("[\"/images/background/202407_bridge_near_b.png\", \"/au
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Embla smiles again. A smile so very familiar, and so very irksome.</p>
 
-:se[] /audio/se/Gunfight.m4a
+:new_shake[Shake] :se[] /audio/se/Gunfight.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Bang-bang-bang!!! </p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>In the night, metal and bullets collide, creating a symphony of crisp and sharp plinks.</p>
 
+:ctrl_shake[2,4,0.1,4] :se[] /audio/se/AVG_pistol_finalshot_n.m4a
+
+:cg_delay[0.1] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
 :se[] /audio/se/AVG_pistol_finalshot_n.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
-
-:se[] /audio/se/AVG_pistol_finalshot_n.m4a
-
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.2] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :background[] :classes[!night] /images/background/202407_dark02.png
 
 :se[] /audio/se/AVG_pistol_finalshot_n.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Bullets fired from the MP-443 in Embla's hand put out three street lamps on the bridge. </p>
+:cg_effect[visual:flicker:0:5:0:1] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Bullets fired from the MP-443 in Embla's hand put out three street lamps on the bridge. </p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Seeing that pistol fills AK-15 with rage.</p>
 
@@ -99,17 +99,17 @@ extern.preloadResources("[\"/images/background/202407_bridge_near_b.png\", \"/au
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>She takes aim at Embla again.</p>
 
-:se[] /audio/se/AVG_Cloak_Whoosh.m4a
+:avg_anim[BlackPoint1,1,0] :se[] /audio/se/AVG_Cloak_Whoosh.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/black.png
 
-:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Without any hesitation, Embla grabs the railing of the bridge and vaults over it, leaping off the bridge in one smooth movement.</p>
+:bg_move[1] :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Without any hesitation, Embla grabs the railing of the bridge and vaults over it, leaping off the bridge in one smooth movement.</p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/202407_dark04.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/202407_dark04.png
 
 :se[] /audio/se/Rope.m4a
 
@@ -137,23 +137,23 @@ extern.preloadResources("[\"/images/background/202407_bridge_near_b.png\", \"/au
 
 :se[] /audio/se/AVG_weapon_reload.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.5] :bg_move[2] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:se[] /audio/se/AVG_pistol_finalshot_n.m4a
+:ctrl_shake[2,2,0.1,4] :se[] /audio/se/AVG_pistol_finalshot_n.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.2] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :background[] :classes[!night] /images/background/202407_dark05.png
 
 :se[] /audio/se/AVG_pistol_finalshot_n.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Bang! Bang!</p>
+:cg_effect[visual:flicker:0:5:0:1] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Bang! Bang!</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Two gunshots ring out simultaneously. Embla fires at yet another street lamp, while AK-15's bullet is headed straight for Embla. </p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Darkness engulfs the light, but AK-15's sight is not the least bit affected. Even though the bridge is now plunged in darkness, if RPK-16 vaults back onto the bridge, she will be able to see her perfectly.</p>
 
-:se[] /audio/se/ClothingUp.m4a
+:ctrl_shake[3,2,0.1,5] :se[] /audio/se/ClothingUp.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>AK-15 suddenly dashes across the bridge like a flash of lightning and makes a beeline for Embla.</p>
 
@@ -161,9 +161,9 @@ extern.preloadResources("[\"/images/background/202407_bridge_near_b.png\", \"/au
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Embla launches herself lightly off to the left, but her human body has no hope of matching AK-15's speed. In just the blink of an eye, the White Mastiff is already pouncing on her prey with her sharp fangs bared.</p>
 
-:se[] /audio/se/ClothingUp.m4a
+:new_shake[Shake] :cg_effect[sfx_drop:AVG_Punch_Hit] :se[] /audio/se/ClothingUp.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Embla tries to brace herself against the oncoming attack, but she is still sent flying, as if she has been hit by a tank.</p>
+:cg_effect[visual:white-out:0:1:1] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Embla tries to brace herself against the oncoming attack, but she is still sent flying, as if she has been hit by a tank.</p>
 
 :sprites[NPC_Embla_RPK/0/shake] :remote[] :narrator[Embla] :color[#fff] <p>Ugh!</p>
 
@@ -189,13 +189,13 @@ extern.preloadResources("[\"/images/background/202407_bridge_near_b.png\", \"/au
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>An alarm is immediately triggered.</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/202407_dark03.png
+:ctrl_shake[2,3,0.1,4] :avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/202407_dark03.png
 
 :se[] /audio/se/AVG_Cloak_Whoosh.m4a
 
-:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:bg_move[3] :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :classes[!fade-in] :sprites[AK15MOD/6/] :remote[] :narrator[AK-15] :color[#fff] <p>...!</p>
 
@@ -209,15 +209,15 @@ extern.preloadResources("[\"/images/background/202407_bridge_near_b.png\", \"/au
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>That is the last thing Embla said before disappearing.</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.7] :avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/202407_dark05.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/202407_dark05.png
 
 :audio[] /audio/bgm/BGM_23S_Crossroads_Warrior.m4a
 
 :se[] /audio/se/AVG_Alarm_Distance.m4a
 
-:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[1.4] :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :se[] /audio/se/AVG_tele_connect.m4a
 
@@ -255,7 +255,7 @@ extern.preloadResources("[\"/images/background/202407_bridge_near_b.png\", \"/au
 
 :sprites[AK15MOD/0/] :remote[] :narrator[AK-15] :color[#fff] <p>Right.</p>
 
-:sprites[AK15MOD/3/] :remote[] :narrator[AK-15] :color[#fff] <p></p>
+:cg_delay[0.6] :sprites[AK15MOD/3/] :remote[] :narrator[AK-15] :color[#fff] <p></p>
 
 :sprites[AK15MOD/5/] :remote[] :narrator[AK-15] :color[#fff] <p>She's changed a lot.</p>
 
@@ -271,11 +271,11 @@ extern.preloadResources("[\"/images/background/202407_bridge_near_b.png\", \"/au
 
 :sprites[AK15MOD/5/] :remote[] :narrator[AK-15] :color[#fff] <p>...</p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.6] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.7] :avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[night] /images/background/2021white_safehouse.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[night] /images/background/2021white_safehouse.png
 
 :classes[fade-in night !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>In a safe house on the outskirts of Frankfurt.</p>
 
@@ -369,7 +369,7 @@ extern.preloadResources("[\"/images/background/202407_bridge_near_b.png\", \"/au
 
 :sprites[AN94MOD/0/] :remote[] :narrator[AN-94] :color[#fff] <p>12?</p>
 
-:sprites[NPC-AK12Mod/11/gradientshow] :remote[] :narrator[AK-12] :color[#fff] <p>...</p>
+:sprites[NPC-AK12Mod/11/gradientshow=2] :remote[] :narrator[AK-12] :color[#fff] <p>...</p>
 
 :sprites[AN94MOD/0/] :remote[] :narrator[AN-94] :color[#fff] <p>Someday, you will get used to this frame.</p>
 
@@ -415,9 +415,9 @@ extern.preloadResources("[\"/images/background/202407_bridge_near_b.png\", \"/au
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>No one speaks again in the darkness.</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.7] :avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
@@ -427,11 +427,11 @@ extern.preloadResources("[\"/images/background/202407_bridge_near_b.png\", \"/au
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>In the gloomy interrogation room, someone's low, labored breathing can be heard. A pair of hands struggle to break free from the cuffs restraining them, making the metal jiggle.</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :background[] :classes[night] /images/background/bg-interrogationroom.png
 
-:classes[night !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The blond man opens his eyes and finds himself shackled to a metal chair fixed to the floor.</p>
+:cg_effect[eye-open] :classes[night !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The blond man opens his eyes and finds himself shackled to a metal chair fixed to the floor.</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>After spending a long time unconscious with his head tilted back, his neck is incredibly stiff. </p>
 
@@ -443,7 +443,7 @@ extern.preloadResources("[\"/images/background/202407_bridge_near_b.png\", \"/au
 
 :se[] /audio/se/AVG_21Winter_Open_Light.m4a
 
-:classes[!night] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Snap. </p>
+:cg_effect[visual:white-out:0:1:1] :classes[!night] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Snap. </p>
 
 :classes[!night] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The room is instantly awash with blinding white light. Dupieux squints as his eyes water. </p>
 
@@ -637,9 +637,9 @@ extern.preloadResources("[\"/images/background/202407_bridge_near_b.png\", \"/au
 
 :sprites[NPC-maya/2/] :remote[] :narrator[Q] :color[#fff] <p>I wish you a happy new life in the Democratic Republic of Germany.</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[1] :avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
@@ -647,9 +647,9 @@ extern.preloadResources("[\"/images/background/202407_bridge_near_b.png\", \"/au
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2022winter_bedroom.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2022winter_bedroom.png
 
 :audio[] /audio/bgm/GF_EV9_Story.m4a
 
@@ -785,8 +785,8 @@ extern.preloadResources("[\"/images/background/202407_bridge_near_b.png\", \"/au
 
 :sprites[NPC-Kyruger/0/] :remote[] :narrator[Kryuger] :color[#fff] <p>I hope you're right...</p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.5] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Dawn breaks in Berlin, but the sky does not brighten. Everything is shrouded in a layer of gray fog.</p>
+:cg_delay[0.6] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Dawn breaks in Berlin, but the sky does not brighten. Everything is shrouded in a layer of gray fog.</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

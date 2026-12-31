@@ -3,17 +3,17 @@ extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": 
 extern.preloadResources("[\"/images/background/树林.png\", \"/audio/se/Stop_AVG_loop.m4a\", \"/audio/bgm/GF_EV9_Story.m4a\", \"/audio/se/Rope.m4a\", \"/images/background/bg_base.png\", \"/audio/se/AVG_lifttable.m4a\", \"/audio/se/ClothingUp.m4a\", \"/audio/bgm/GF_EV9_Intermission.m4a\", \"/audio/se/AVG_tele_connect.m4a\", \"/audio/se/AVG_Punch_Hit.m4a\", \"/audio/se/AVG_Door_Open_Close.m4a\", \"/audio/se/AVG_footsteps_woodfloor.m4a\", \"/audio/se/RunStep.m4a\", \"/images/background/black.png\", \"/audio/se/AVG_Combat_Hits.m4a\", \"/images/background/2022winter_snowmountain.png\", \"/audio/se/AVG_wind_grass.m4a\", \"/audio/bgm/BGM_Empty.m4a\", \"/audio/bgm/BGM_TK_face.m4a\"]")
 ```
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask1,10,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/树林.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/树林.png
 
 :audio[] /audio/bgm/BGM_TK_face.m4a
 
-:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.5] :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :se[] /audio/se/AVG_tele_connect.m4a
 
@@ -31,25 +31,25 @@ extern.preloadResources("[\"/images/background/树林.png\", \"/audio/se/Stop_AV
 
 :sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>可是以我的了解，黑卡蒂不像是会暗下杀手的样子……</p>
 
-:sprites[/0/] :remote[] :narrator[索尔] :color[#fff] <p><span style="color: #00CCFF">你不知道出了什么事！</span></p>
+:cg_delay[0.5] :sprites[/0/] :remote[] :narrator[索尔] :color[#fff] <p><span style="color: #00CCFF">你不知道出了什么事！</span></p>
 
-:sprites[/0/] :remote[] :narrator[索尔] :color[#fff] <p><span style="color: #00CCFF">那是三个月前了……</span></p>
+:cg_delay[0.5] :sprites[/0/] :remote[] :narrator[索尔] :color[#fff] <p><span style="color: #00CCFF">那是三个月前了……</span></p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/bg_base.png
+:avg_anim[BlackMask2,1,0] :new_shake[Shake] :background[] :classes[!night] /images/background/bg_base.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
 :se[] /audio/se/AVG_Combat_Hits.m4a
 
-:classes[fade-in memories !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.5] :classes[fade-in memories !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>“好！”</p>
 
@@ -61,7 +61,7 @@ extern.preloadResources("[\"/images/background/树林.png\", \"/audio/se/Stop_AV
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>其中一个红色卷发、脱了外套只穿着紧身背心的，正是休伯特。</p>
 
-:se[] /audio/se/AVG_lifttable.m4a
+:ctrl_shake[2,4,0,3] :se[] /audio/se/AVG_lifttable.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>他正用一个轻巧的闪身，借力打力，将对手摔在了地上。</p>
 
@@ -79,7 +79,7 @@ extern.preloadResources("[\"/images/background/树林.png\", \"/audio/se/Stop_AV
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>原本松散地坐在地上的黑金队员们慌忙站了起来，整齐划一地面向黑卡蒂立正站直。</p>
 
-:sprites[/0/] :remote[] :narrator[黑金队员们] :color[#fff] <p><span style="font-size: 1.0em">长官好！</span></p>
+:new_shake[Shake] :sprites[/0/] :remote[] :narrator[黑金队员们] :color[#fff] <p><span style="font-size: 1.0em">长官好！</span></p>
 
 :se[] /audio/se/AVG_footsteps_woodfloor.m4a
 
@@ -117,21 +117,21 @@ extern.preloadResources("[\"/images/background/树林.png\", \"/audio/se/Stop_AV
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>见此，原本一直站着的黑金队员们才陆续坐了下来；索尔在休伯特恳求的目光下站了出来。</p>
 
-:sprites[/0/] :remote[] :narrator[休伯特] :color[#fff] <p>……来吧。</p>
+:cg_delay[0.5] :sprites[/0/] :remote[] :narrator[休伯特] :color[#fff] <p>……来吧。</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/bg_base.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/bg_base.png
 
-:classes[fade-in memories !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.5] :classes[fade-in memories !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:se[] /audio/se/AVG_Combat_Hits.m4a
+:new_shake[Shake] :se[] /audio/se/AVG_Combat_Hits.m4a
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>已经一来一回地打了一阵，对战的双方出手都十分谨慎，完全不见之前的酣畅淋漓。</p>
 
@@ -139,7 +139,7 @@ extern.preloadResources("[\"/images/background/树林.png\", \"/audio/se/Stop_AV
 
 :sprites[/0/] :remote[] :narrator[休伯特] :color[#fff] <p><span style="font-size: 0.5em">平手？</span></p>
 
-:se[] /audio/se/AVG_Punch_Hit.m4a
+:new_shake[Shake] :se[] /audio/se/AVG_Punch_Hit.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>趁着一次短暂的近距离僵持，两人小声进行了沟通，随后同时松手后撤，结束了格斗。</p>
 
@@ -161,21 +161,21 @@ extern.preloadResources("[\"/images/background/树林.png\", \"/audio/se/Stop_AV
 
 :se[] /audio/se/ClothingUp.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>黑卡蒂拍掉了手中的碎草叶，站起了身。</p>
+:cg_delay[0.5] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>黑卡蒂拍掉了手中的碎草叶，站起了身。</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/树林.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/树林.png
 
 :audio[] /audio/bgm/GF_EV9_Story.m4a
 
-:classes[fade-in !blank !memories] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.5] :classes[fade-in !blank !memories] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>休伯特当众把黑卡蒂打败了？！？！</p>
 
@@ -197,19 +197,19 @@ extern.preloadResources("[\"/images/background/树林.png\", \"/audio/se/Stop_AV
 
 :sprites[/0/] :remote[] :narrator[索尔] :color[#fff] <p><span style="color: #00CCFF">在这件事之后，休伯特被恶意针对了。</span></p>
 
-:sprites[/0/] :remote[] :narrator[索尔] :color[#fff] <p><span style="color: #00CCFF">有很多的迹象……</span></p>
+:cg_delay[0.5] :sprites[/0/] :remote[] :narrator[索尔] :color[#fff] <p><span style="color: #00CCFF">有很多的迹象……</span></p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/bg_base.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/bg_base.png
 
-:classes[fade-in memories !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.5] :classes[fade-in memories !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :classes[!fade-in] :sprites[NPC-Hecate_AB/0/] :remote[] :narrator[黑卡蒂] :color[#fff] <p>这次潜入任务的分组都清楚了吗？</p>
 
@@ -255,25 +255,25 @@ extern.preloadResources("[\"/images/background/树林.png\", \"/audio/se/Stop_AV
 
 :se[] /audio/se/AVG_Door_Open_Close.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.5] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>看着黑卡蒂走进了自己的作战室，索尔拍了拍休伯特的肩。</p>
 
-:sprites[/0/] :remote[] :narrator[索尔] :color[#fff] <p>总之小心一点儿。</p>
+:cg_delay[0.5] :sprites[/0/] :remote[] :narrator[索尔] :color[#fff] <p>总之小心一点儿。</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2022winter_snowmountain.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2022winter_snowmountain.png
 
 :se[] /audio/se/AVG_wind_grass.m4a
 
-:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.5] :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :classes[!fade-in] :sprites[NPC-Hecate_AB/0/] :remote[] :narrator[黑卡蒂] :color[#fff] <p>都跟上，刚刚20公里，才到一半。</p>
 
@@ -301,19 +301,19 @@ extern.preloadResources("[\"/images/background/树林.png\", \"/audio/se/Stop_AV
 
 :se[] /audio/se/ClothingUp.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>休伯特拍了拍索尔的肩，从一旁折了一根树枝当做登山杖，跟上了队伍。</p>
+:cg_delay[0.5] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>休伯特拍了拍索尔的肩，从一旁折了一根树枝当做登山杖，跟上了队伍。</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/树林.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/树林.png
 
-:classes[fade-in !blank !memories] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.5] :classes[fade-in !blank !memories] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[索尔] :color[#fff] <p><span style="color: #00CCFF">危险的任务、苛刻的训练……像这样的事，还有很多。</span></p>
 
@@ -333,6 +333,6 @@ extern.preloadResources("[\"/images/background/树林.png\", \"/audio/se/Stop_AV
 
 :sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>只有一起出去，老板并没有看到休伯特被枪杀……</p>
 
-:sprites[/0/] :remote[] :narrator[索尔] :color[#fff] <p><span style="color: #00CCFF">总之，那个刀疤脸的光头叫做斯通，我知道他在哪儿。</span></p>
+:cg_delay[0.5] :sprites[/0/] :remote[] :narrator[索尔] :color[#fff] <p><span style="color: #00CCFF">总之，那个刀疤脸的光头叫做斯通，我知道他在哪儿。</span></p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

@@ -3,13 +3,13 @@ extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": 
 extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/bgm/GF_21summer_avg_Demon.m4a\", \"/audio/se/AVG_whitenoise.m4a\", \"/audio/se/AVG_NightVision_Start.m4a\", \"/audio/se/AVG_Door_Hit.m4a\", \"/audio/se/AVG_The_Division_Grenade.m4a\", \"/audio/se/AVG_Cloak_Whoosh.m4a\", \"/audio/bgm/GF_22W_BGM_2.m4a\", \"/images/background/black.png\", \"/audio/se/AVG_Rifle.m4a\", \"/audio/se/Select.m4a\", \"/audio/se/AVG_The_Division_Baggage_bomb_Activation.m4a\", \"/audio/se/Rope.m4a\", \"/audio/se/AVG_PPT_Switch.m4a\", \"/audio/se/AVG_XXS_kick.m4a\", \"/images/background/2021white_griffinspawar.png\", \"/audio/se/AVG_tele_connect.m4a\", \"/images/background/2022winter_tower_inside_e.png\", \"/audio/se/AVG_tinnitus_0.m4a\", \"/audio/bgm/BGM_Empty.m4a\", \"/audio/bgm/GF_22W_BGM_1.m4a\", \"/audio/se/AVG_tele_disconnect.m4a\", \"/audio/se/Gunfight.m4a\", \"/audio/se/AVG_Team_Running.m4a\", \"/audio/se/AVG_Combat_Hits.m4a\", \"/images/background/2022winter_onway.png\", \"/audio/bgm/GF_21summer_intro_DemonVariation.m4a\", \"/audio/se/ClothingUp.m4a\", \"/audio/se/RunStep.m4a\", \"/audio/bgm/GF_EV6_Motor_Loop.m4a\", \"/audio/se/Explode.m4a\", \"/audio/bgm/GF_EV9_Intermission.m4a\"]")
 ```
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask1,10,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :se[] /audio/se/AVG_PPT_Switch.m4a
 
@@ -35,9 +35,9 @@ extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/bgm/G
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Target—Anna Viktorovna Tsoi.</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2022winter_tower_inside_e.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2022winter_tower_inside_e.png
 
 :audio[] /audio/bgm/GF_EV6_Motor_Loop.m4a
 
@@ -49,7 +49,7 @@ extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/bgm/G
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>RO635, now utterly alone, dashes up the spiral staircase while keeping close to the wall.</p>
 
-:se[] /audio/se/AVG_Door_Hit.m4a
+:new_shake[Shake] :se[] /audio/se/AVG_Door_Hit.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>She is incredibly fast. When she reaches a floor, she'd kick open the door and rush in without even bothering to check if it's safe. </p>
 
@@ -61,7 +61,7 @@ extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/bgm/G
 
 :sprites[NPC-Koleda/0/] :remote[] :narrator[???] :color[#fff] <p>...</p>
 
-:se[] /audio/se/AVG_XXS_kick.m4a
+:new_shake[Shake] :se[] /audio/se/AVG_XXS_kick.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Bang! </p>
 
@@ -71,11 +71,11 @@ extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/bgm/G
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>RO635 lifts her gun without pause and is about to pull the trigger when her opponent grabs it by the barrel—</p>
 
-:se[] /audio/se/AVG_Rifle.m4a
+:cg_effect[sfx_drop:AVG_Bullte_Ricochet] :se[] /audio/se/AVG_Rifle.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The shot misses its mark and smashes the light on the ceiling instead.</p>
 
-:se[] /audio/se/AVG_Combat_Hits.m4a
+:new_shake[Shake] :se[] /audio/se/AVG_Combat_Hits.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Thud! </p>
 
@@ -107,13 +107,13 @@ extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/bgm/G
 
 :sprites[RO635Mod/0/] :remote[] :narrator[RO635] :color[#fff] <p>...</p>
 
-:se[] /audio/se/AVG_Cloak_Whoosh.m4a
+:ctrl_shake[2,1,0.1,8] :se[] /audio/se/AVG_Cloak_Whoosh.m4a
 
-:sprites[NPC-Koleda/0/shake] :remote[] :narrator[???] :color[#fff] <p>...?!</p>
+:sprites[NPC-Koleda/0/shake=0.1] :remote[] :narrator[???] :color[#fff] <p>...?!</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Nyto can barely finish her sentence when a force suddenly knocks her off her feet.</p>
 
-:se[] /audio/se/AVG_Door_Hit.m4a
+:new_shake[Shake] :se[] /audio/se/AVG_Door_Hit.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Thunk!</p>
 
@@ -131,7 +131,7 @@ extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/bgm/G
 
 :sprites[NPC-Koleda/0/] :remote[] :narrator[Koleda] :color[#fff] <p>As I said, Ange won't be going with you.</p>
 
-:se[] /audio/se/Rope.m4a
+:new_shake[Shake] :se[] /audio/se/Rope.m4a
 
 :sprites[RO635Mod/4/] :remote[] :narrator[RO635] :color[#fff] <p><span style="font-size: 1.0em">I'm asking you one more time—where the hell is Ange?!</span></p>
 
@@ -149,9 +149,9 @@ extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/bgm/G
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>She has no choice but to keep her hands high up in the air and lead RO635 to Ange's room.</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2022winter_onway.png
+:new_shake[Shake] :avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/2022winter_onway.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
@@ -163,7 +163,7 @@ extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/bgm/G
 
 :classes[!fade-in] :sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>Tsk...!</p>
 
-:sprites[UMP9Mod/4/position] :remote[] :narrator[UMP9] :color[#fff] <p>45!</p>
+:sprites[UMP9Mod/4/position=0:-50] :remote[] :narrator[UMP9] :color[#fff] <p>45!</p>
 
 :se[] /audio/se/AVG_The_Division_Grenade.m4a
 
@@ -175,7 +175,7 @@ extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/bgm/G
 
 :sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>...I'm going to try and get the comms back up.</p>
 
-:sprites[UMP9Mod/2/position] :remote[] :narrator[UMP9] :color[#fff] <p>45...</p>
+:sprites[UMP9Mod/2/position=0:-50] :remote[] :narrator[UMP9] :color[#fff] <p>45...</p>
 
 :se[] /audio/se/Gunfight.m4a
 
@@ -197,9 +197,9 @@ extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/bgm/G
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:sprites[UMP9Mod/2/position] :remote[] :narrator[UMP9] :color[#fff] <p>Say, 45. </p>
+:sprites[UMP9Mod/2/position=0:-50] :remote[] :narrator[UMP9] :color[#fff] <p>Say, 45. </p>
 
-:sprites[UMP9Mod/2/position] :remote[] :narrator[UMP9] :color[#fff] <p>Your neural cloud has a lot of storage, right?</p>
+:sprites[UMP9Mod/2/position=0:-50] :remote[] :narrator[UMP9] :color[#fff] <p>Your neural cloud has a lot of storage, right?</p>
 
 :sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>...I suppose. </p>
 
@@ -221,7 +221,7 @@ extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/bgm/G
 
 :sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p><span style="font-size: 1.0em">What are you doing, 9?!</span></p>
 
-:sprites[UMP9Mod/3/position] :remote[] :narrator[UMP9] :color[#fff] <p>Stay safe, 45.</p>
+:sprites[UMP9Mod/3/position=0:-50] :remote[] :narrator[UMP9] :color[#fff] <p>Stay safe, 45.</p>
 
 :se[] /audio/se/ClothingUp.m4a
 
@@ -289,9 +289,9 @@ extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/bgm/G
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Comm signals connected...</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :se[] /audio/se/AVG_whitenoise.m4a
 
@@ -309,9 +309,9 @@ extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/bgm/G
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2021white_griffinspawar.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2021white_griffinspawar.png
 
 :audio[] /audio/bgm/GF_EV9_Intermission.m4a
 
@@ -339,7 +339,7 @@ extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/bgm/G
 
 :sprites[NytoIsomer/3/] :remote[] :narrator[Dandelion] :color[#fff] <p>What if they're already...</p>
 
-:se[] /audio/se/AVG_Door_Hit.m4a
+:new_shake[Shake] :se[] /audio/se/AVG_Door_Hit.m4a
 
 :sprites[AR15Mod/5/] :remote[] :narrator[ST AR-15] :color[#fff] <p><span style="font-size: 1.0em">Just shut the fuck up if you have jack shit to say!</span></p>
 
@@ -395,19 +395,19 @@ extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/bgm/G
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The three of them all stare at the screen. Both the Commander and ST AR-15 are rendered speechless as they read through the list of users.</p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Umbrella - Offline. </p>
+:cg_effect[narrator-mode] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Umbrella - Offline. </p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Ferrum - Offline. </p>
+:cg_effect[narrator-mode] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Ferrum - Offline. </p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Unicorn - Offline. </p>
+:cg_effect[narrator-mode] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Unicorn - Offline. </p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Nitrogen - Offline. </p>
+:cg_effect[narrator-mode] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Nitrogen - Offline. </p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Chessmaster - Logged Out. </p>
+:cg_effect[narrator-mode] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Chessmaster - Logged Out. </p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Wolf Pack - Extracted. </p>
+:cg_effect[narrator-mode] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Wolf Pack - Extracted. </p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Black Box - Logged Out.</p>
+:cg_effect[narrator-mode] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Black Box - Logged Out.</p>
 
 :sprites[AR15Mod/2/] :remote[] :narrator[ST AR-15] :color[#fff] <p>Have they all...</p>
 
@@ -423,9 +423,9 @@ extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/bgm/G
 
 :sprites[NytoIsomer/3/] :remote[] :narrator[Dandelion] :color[#fff] <p>Extracting... It's a video clip. I'm opening it now.</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Analyzing format... </p>
 
@@ -437,9 +437,9 @@ extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/bgm/G
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Commander stops breathing for a second.</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2021white_griffinspawar.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2021white_griffinspawar.png
 
 :classes[fade-in !blank] :sprites[NPC-AngeDamage/0/通讯框] :remote[NPC-AngeDamage/0] :narrator[Angelia] :color[#fff] <p><span style="color: #00CCFF">...Long time no see, Commander.</span></p>
 
@@ -495,9 +495,9 @@ extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/bgm/G
 
 :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>...</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Ange... I believe the answer you're looking for is... </p>
 
@@ -561,9 +561,9 @@ extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/bgm/G
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>It's the present.</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2021white_griffinspawar.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/2021white_griffinspawar.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The present...</p>
 
@@ -641,10 +641,10 @@ extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/bgm/G
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Click.</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The screen goes dark.</p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

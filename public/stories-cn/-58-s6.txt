@@ -3,13 +3,13 @@ extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": 
 extern.preloadResources("[\"/audio/se/AVG_whitenoise.m4a\", \"/audio/bgm/m_avg_labyrinth.m4a\", \"/audio/se/Stop_AVG_loop.m4a\", \"/audio/se/AVG_2022Saros_SCARL2.m4a\", \"/images/background/black.png\", \"/images/background/2022winter_bridge.png\", \"/audio/bgm/BGM_Empty.m4a\", \"/images/background/fullwhite.png\", \"/audio/bgm/GF_EV9_Story.m4a\", \"/audio/se/AVG_Rain_Heavy.m4a\", \"/audio/se/AVG_door_elecport.m4a\", \"/images/background/rednet.png\"]")
 ```
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask1,10,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2022winter_bridge.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2022winter_bridge.png
 
 :audio[] /audio/bgm/GF_EV9_Story.m4a
 
@@ -23,7 +23,7 @@ extern.preloadResources("[\"/audio/se/AVG_whitenoise.m4a\", \"/audio/bgm/m_avg_l
 
 `branch = 0`
 
-:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>点击放大镜，进行敏感信息挖掘</p>
+:cg_effect[hide-dialogue;tips:Click%20the%20magnifying%20glass%20to%20perform%20Sensitive%20Intel%20Extraction] :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>点击放大镜，进行敏感信息挖掘</p>
 
 `branch == 0 or branch == 1` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……</p>
 
@@ -49,9 +49,9 @@ extern.preloadResources("[\"/audio/se/AVG_whitenoise.m4a\", \"/audio/bgm/m_avg_l
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>但没想到，里面还特意留下了一份礼物。</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/rednet.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/rednet.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
@@ -61,7 +61,7 @@ extern.preloadResources("[\"/audio/se/AVG_whitenoise.m4a\", \"/audio/bgm/m_avg_l
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>这是一段监控录像——</p>
 
-:background[] :classes[!night] /images/background/fullwhite.png
+:cg_effect[video:NoiseVideo:overlay:1] :background[] :classes[!night] /images/background/fullwhite.png
 
 :se[] /audio/se/AVG_Rain_Heavy.m4a
 
@@ -73,7 +73,7 @@ extern.preloadResources("[\"/audio/se/AVG_whitenoise.m4a\", \"/audio/bgm/m_avg_l
 
 :se[] /audio/se/Stop_AVG_loop.m4a
 
-:classes[memories] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>监控探头完整地容纳了实验室大门的视野。</p>
+:cg_effect[visual:white-out:0:1:1] :classes[memories] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>监控探头完整地容纳了实验室大门的视野。</p>
 
 :classes[memories] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>以及附近的声音。</p>
 
@@ -109,13 +109,13 @@ extern.preloadResources("[\"/audio/se/AVG_whitenoise.m4a\", \"/audio/bgm/m_avg_l
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>手指在发尾卷了一个圈，她似乎定了定神，而后才从容离去。</p>
 
-:background[] :classes[!night] /images/background/fullwhite.png
+:cg_effect[video:NoiseVideo:overlay:1] :background[] :classes[!night] /images/background/fullwhite.png
 
 :se[] /audio/se/AVG_Rain_Heavy.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2022winter_bridge.png
+:cg_effect[visual:white-out:0:1:1] :background[] :classes[!night] /images/background/2022winter_bridge.png
 
 :se[] /audio/se/Stop_AVG_loop.m4a
 
@@ -123,7 +123,7 @@ extern.preloadResources("[\"/audio/se/AVG_whitenoise.m4a\", \"/audio/bgm/m_avg_l
 
 :background[] :classes[!night] /images/background/black.png
 
-:se[] /audio/se/AVG_2022Saros_SCARL2.m4a
+:cg_effect[sfx_drop:AVG_21Winter_Phone_Crash] :se[] /audio/se/AVG_2022Saros_SCARL2.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>啪——</p>
 
@@ -141,4 +141,4 @@ extern.preloadResources("[\"/audio/se/AVG_whitenoise.m4a\", \"/audio/bgm/m_avg_l
 
 :sprites[/0/] :remote[] :narrator[？？？] :color[#fff] <p>走吧，我早就想见见你们那位——指挥官。</p>
 
-:classes[blank !memories] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……</p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank !memories] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……</p>

@@ -3,13 +3,13 @@ extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": 
 extern.preloadResources("[\"/images/background/作战室avg.png\", \"/audio/se/AVG_The_Division_Machine_Gun_Tower_Shooting.m4a\", \"/audio/se/AVG_Door_Hit.m4a\", \"/audio/se/AVG_The_Division_Flash_Bomb_Explosion.m4a\", \"/images/background/black.png\", \"/images/background/bg-corridor.png\", \"/audio/se/AVG_weapon_reload.m4a\", \"/audio/se/Rope.m4a\", \"/audio/bgm/GF_Daily_01_loop.m4a\", \"/audio/bgm/BGM_Danger.m4a\", \"/audio/se/Alarm.m4a\", \"/audio/se/AVG_doorknock_wood.m4a\", \"/audio/bgm/BGM_Empty.m4a\", \"/audio/se/AVG_door_elecport.m4a\", \"/images/background/fullwhite.png\", \"/images/background/bg-dorm.png\", \"/audio/se/AVG_Slime_Movement.m4a\", \"/audio/se/AVG_splash_water.m4a\", \"/audio/se/ClothingUp.m4a\"]")
 ```
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask1,10,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/bg-dorm.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/bg-dorm.png
 
 :audio[] /audio/bgm/GF_Daily_01_loop.m4a
 
@@ -101,9 +101,9 @@ extern.preloadResources("[\"/images/background/作战室avg.png\", \"/audio/se/A
 
 :sprites[59type/0/|80type/4/] :remote[] :narrator[Type 80] :color[#fff] <p>...Well?</p>
 
-:sprites[59type/0/shake|80type/4/] :remote[] :narrator[Type 59] :color[#fff] <p>Urgh... It-it's not too bad. At least I'm getting used to it now. </p>
+:sprites[59type/0/shake=0.1|80type/4/] :remote[] :narrator[Type 59] :color[#fff] <p>Urgh... It-it's not too bad. At least I'm getting used to it now. </p>
 
-:sprites[59type/0/shake|80type/4/] :remote[] :narrator[Type 59] :color[#fff] <p>...</p>
+:sprites[59type/0/shake=0.1|80type/4/] :remote[] :narrator[Type 59] :color[#fff] <p>...</p>
 
 :sprites[59type/0/|80type/4/] :remote[] :narrator[Type 80] :color[#fff] <p>Miss 59, why are you looking away?</p>
 
@@ -129,7 +129,7 @@ extern.preloadResources("[\"/images/background/作战室avg.png\", \"/audio/se/A
 
 :sprites[59type/0/|80type/4/] :remote[] :narrator[Type 80] :color[#fff] <p>Oh yeah... I said it was going to be my treat yesterday, but I haven't paid up yet.</p>
 
-:sprites[59type/0/|80type/4/] :remote[] :narrator[Type 59] :color[#fff] <p>That was all YOUR fault!</p>
+:new_shake[Shake] :sprites[59type/0/|80type/4/] :remote[] :narrator[Type 59] :color[#fff] <p>That was all YOUR fault!</p>
 
 :sprites[59type/0/|80type/4/] :remote[] :narrator[Type 80] :color[#fff] <p>Don't worry, I'll go settle the bill right now.</p>
 
@@ -139,7 +139,7 @@ extern.preloadResources("[\"/images/background/作战室avg.png\", \"/audio/se/A
 
 :sprites[80type/4/] :remote[] :narrator[Type 80] :color[#fff] <p>Is that Type 63? I'm going to go pay the bill...</p>
 
-:sprites[63type/1/] :remote[] :narrator[Type 63] :color[#fff] <p>Ahhhhhhh it's a ghost—!</p>
+:new_shake[Shake] :sprites[63type/1/] :remote[] :narrator[Type 63] :color[#fff] <p>Ahhhhhhh it's a ghost—!</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Before Type 80 can even make sure who she's talking to, Type 63 has already fled without a trace.</p>
 
@@ -163,17 +163,17 @@ extern.preloadResources("[\"/images/background/作战室avg.png\", \"/audio/se/A
 
 :sprites[59type/0/|80type/4/] :remote[] :narrator[Type 80] :color[#fff] <p>Alright, got it.</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...</p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/bg-corridor.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/bg-corridor.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...</p>
 
@@ -187,11 +187,11 @@ extern.preloadResources("[\"/images/background/作战室avg.png\", \"/audio/se/A
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Soon, a petite figure steps into the corridor, and upon seeing P7, she suddenly rushes over.</p>
 
-:audio[] /audio/bgm/BGM_Danger.m4a
+:new_shake[Shake] :audio[] /audio/bgm/BGM_Danger.m4a
 
 :sprites[80type/4/] :remote[] :narrator[Type 80] :color[#fff] <p><span style="font-size: 1.1em">Good afternoon, P7—!!! How are you today—???</span></p>
 
-:sprites[P7/0/] :remote[] :narrator[P7] :color[#fff] <p><span style="font-size: 1.1em">AHHHHHHHHHHHHHHHHHH!</span></p>
+:new_shake[Shake] :sprites[P7/0/] :remote[] :narrator[P7] :color[#fff] <p><span style="font-size: 1.1em">AHHHHHHHHHHHHHHHHHH!</span></p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>P7 tries to run, but she can't beat Type 80 in a full sprint. </p>
 
@@ -215,7 +215,7 @@ extern.preloadResources("[\"/images/background/作战室avg.png\", \"/audio/se/A
 
 :background[] :classes[!night] /images/background/bg-corridor.png
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>As the smoke clears, Type 80 finds that the only thing in her hands is P7's clothing. </p>
+:cg_effect[visual:white-out:0:1:1] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>As the smoke clears, Type 80 finds that the only thing in her hands is P7's clothing. </p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>P7 herself has vanished in a puff of smoke and run into the control room.</p>
 
@@ -291,9 +291,9 @@ extern.preloadResources("[\"/images/background/作战室avg.png\", \"/audio/se/A
 
 :sprites[80type/4/] :remote[] :narrator[Type 80] :color[#fff] <p>...</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :se[] /audio/se/AVG_weapon_reload.m4a
 
@@ -303,9 +303,9 @@ extern.preloadResources("[\"/images/background/作战室avg.png\", \"/audio/se/A
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[Type 80] :color[#fff] <p><span style="font-size: 1.1em">BUB—BLE—GUM——!!!</span></p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/作战室avg.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/作战室avg.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>In the Commander's office—</p>
 
@@ -355,9 +355,9 @@ extern.preloadResources("[\"/images/background/作战室avg.png\", \"/audio/se/A
 
 :sprites[59type/0/] :remote[] :narrator[Type 59] :color[#fff] <p>Wow...</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
@@ -365,4 +365,4 @@ extern.preloadResources("[\"/images/background/作战室avg.png\", \"/audio/se/A
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[Type 59] :color[#fff] <p>At this moment, Type 80's eyes have an adorable childlike gleam in them.</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

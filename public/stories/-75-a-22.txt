@@ -3,17 +3,17 @@ extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": 
 extern.preloadResources("[\"/audio/se/Stop_AVG_loop.m4a\", \"/audio/se/AVG_Creep.m4a\", \"/audio/se/AVG_2023Slow_Keyboard_Enter.m4a\", \"/audio/bgm/BGM_DescartesInTheTheatre.m4a\", \"/audio/se/AVG_20Winter_Prison_Door.m4a\", \"/audio/se/AVG_tele_disconnect.m4a\", \"/audio/se/AVG_20Winter_Gate_Close.m4a\", \"/audio/se/AVG_Pause.m4a\", \"/images/background/black.png\", \"/audio/se/AVG_whitenoise.m4a\", \"/audio/bgm/BGM_23S_Crossroads_Warrior.m4a\", \"/audio/se/AVG_Wheelchair.m4a\", \"/audio/se/AVG_tele_connect.m4a\", \"/audio/se/AVG_door_storehouse.m4a\", \"/images/background/bg-theatre.png\", \"/audio/bgm/BGM_ev2408_StungtotheMorrow.m4a\", \"/audio/se/AVG_20Winter_Metal_Break.m4a\", \"/audio/se/Rope.m4a\", \"/audio/se/AVG_Spanner.m4a\", \"/audio/se/AVG_XXS_kick.m4a\", \"/audio/bgm/GF_EV6_SF_pt1.m4a\", \"/audio/bgm/GF_EV9_Story.m4a\", \"/audio/se/Heartbeat.m4a\", \"/images/background/202407_institute_b.png\", \"/audio/se/AVG_21Winter_FT_Heel.m4a\", \"/audio/se/AVG_20Winter_Chains_Break.m4a\", \"/audio/se/AVG_doorknock_wood.m4a\", \"/audio/se/ClothingUp.m4a\", \"/audio/bgm/BGM_Empty.m4a\", \"/audio/se/AVG_keyboardtype_sci.m4a\", \"/images/background/202412_hospital_b.png\"]")
 ```
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask1,10,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/202412_hospital_b.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/202412_hospital_b.png
 
 :audio[] /audio/bgm/BGM_DescartesInTheTheatre.m4a
 
-:classes[!blank fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.5] :classes[!blank fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The night sky is pitch-black, yet the busy hospital remains brightly lit. Several doctors move through the corridors with furrowed brows, arguing heatedly. Their voices are sharp with the manic edge and anxiety born of exhaustion.</p>
 
@@ -33,13 +33,13 @@ extern.preloadResources("[\"/audio/se/Stop_AVG_loop.m4a\", \"/audio/se/AVG_Creep
 
 :sprites[NPC_TT33/0/] :remote[] :narrator[Tokarev] :color[#fff] <p>Miss Kalina, I've approached the target according to plan.</p>
 
-:sprites[NPC_Kalina_OL/0/position,通讯框] :remote[NPC_Kalina_OL/0] :narrator[Kalina] :color[#fff] <p><span style="color: #00CCFF">Acknowledged. Proceed carefully. Do not expose your identity.</span></p>
+:sprites[NPC_Kalina_OL/0/position=0:-90,通讯框] :remote[NPC_Kalina_OL/0] :narrator[Kalina] :color[#fff] <p><span style="color: #00CCFF">Acknowledged. Proceed carefully. Do not expose your identity.</span></p>
 
 :sprites[NPC_TT33/0/] :remote[] :narrator[Tokarev] :color[#fff] <p>Understood.</p>
 
-:se[] /audio/se/AVG_20Winter_Metal_Break.m4a
+:cg_effect[sfx_drop:AVG_Spanner] :se[] /audio/se/AVG_20Winter_Metal_Break.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.7] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Tokarev pries open the lock and pushes against the heavy iron door.</p>
 
@@ -55,13 +55,13 @@ extern.preloadResources("[\"/audio/se/Stop_AVG_loop.m4a\", \"/audio/se/AVG_Creep
 
 :sprites[NPC_TT33/1/] :remote[] :narrator[Tokarev] :color[#fff] <p>So much excitement on just the first infiltration... Ugh...</p>
 
-:se[] /audio/se/AVG_Creep.m4a
+:avg_anim[BlackPoint1,1,0] :se[] /audio/se/AVG_Creep.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[night] /images/background/202407_institute_b.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[night] /images/background/202407_institute_b.png
 
-:classes[night !blank fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.5] :classes[night !blank fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :classes[!fade-in] :sprites[NPC_TT33/2/] :remote[] :narrator[Tokarev] :color[#fff] <p>For a supply management warehouse, this room is ridiculously small...</p>
 
@@ -77,9 +77,9 @@ extern.preloadResources("[\"/audio/se/Stop_AVG_loop.m4a\", \"/audio/se/AVG_Creep
 
 :sprites[NPC_TT33/0/] :remote[] :narrator[Tokarev] :color[#fff] <p>Initial review shows a large volume of records. There should be clues we need.</p>
 
-:sprites[NPC_TT33/0/|NPC_Kalina_OL/0/position,通讯框] :remote[NPC_Kalina_OL/0] :narrator[Kalina] :color[#fff] <p><span style="color: #00CCFF">Prioritize reviewing pharmaceutical inventory first. Everything else can wait.</span> </p>
+:sprites[NPC_TT33/0/|NPC_Kalina_OL/0/position=0:-90,通讯框] :remote[NPC_Kalina_OL/0] :narrator[Kalina] :color[#fff] <p><span style="color: #00CCFF">Prioritize reviewing pharmaceutical inventory first. Everything else can wait.</span> </p>
 
-:sprites[NPC_TT33/0/|NPC_Kalina_OL/0/position,通讯框] :remote[NPC_Kalina_OL/0] :narrator[Kalina] :color[#fff] <p><span style="color: #00CCFF">Given the Commander's injuries, tracking medication movement is more likely to give us a lead.</span></p>
+:sprites[NPC_TT33/0/|NPC_Kalina_OL/0/position=0:-90,通讯框] :remote[NPC_Kalina_OL/0] :narrator[Kalina] :color[#fff] <p><span style="color: #00CCFF">Given the Commander's injuries, tracking medication movement is more likely to give us a lead.</span></p>
 
 :sprites[NPC_TT33/1/] :remote[] :narrator[Tokarev] :color[#fff] <p>Understood.</p>
 
@@ -109,21 +109,21 @@ extern.preloadResources("[\"/audio/se/Stop_AVG_loop.m4a\", \"/audio/se/AVG_Creep
 
 :sprites[NPC_TT33/2/] :remote[] :narrator[Tokarev] :color[#fff] <p>Losing an entire transport vehicle should be a serious incident, shouldn't it? Why is the priority set so low?</p>
 
-:sprites[NPC_TT33/2/|NPC_Kalina_OL/0/position,通讯框] :remote[NPC_Kalina_OL/0] :narrator[Kalina] :color[#fff] <p><span style="color: #00CCFF">Mm... you're right.</span> </p>
+:sprites[NPC_TT33/2/|NPC_Kalina_OL/0/position=0:-90,通讯框] :remote[NPC_Kalina_OL/0] :narrator[Kalina] :color[#fff] <p><span style="color: #00CCFF">Mm... you're right.</span> </p>
 
-:sprites[NPC_TT33/2/|NPC_Kalina_OL/0/position,通讯框] :remote[NPC_Kalina_OL/0] :narrator[Kalina] :color[#fff] <p><span style="color: #00CCFF">But the reason isn't hard to guess. Once the war broke out, frontline hospitals everywhere faced severe manpower shortages.</span> </p>
+:sprites[NPC_TT33/2/|NPC_Kalina_OL/0/position=0:-90,通讯框] :remote[NPC_Kalina_OL/0] :narrator[Kalina] :color[#fff] <p><span style="color: #00CCFF">But the reason isn't hard to guess. Once the war broke out, frontline hospitals everywhere faced severe manpower shortages.</span> </p>
 
-:sprites[NPC_TT33/2/|NPC_Kalina_OL/0/position,通讯框] :remote[NPC_Kalina_OL/0] :narrator[Kalina] :color[#fff] <p><span style="color: #00CCFF">Treating the wounded already overwhelms them. Even if a theft is discovered, it's difficult to pursue the culprit immediately.</span> </p>
+:sprites[NPC_TT33/2/|NPC_Kalina_OL/0/position=0:-90,通讯框] :remote[NPC_Kalina_OL/0] :narrator[Kalina] :color[#fff] <p><span style="color: #00CCFF">Treating the wounded already overwhelms them. Even if a theft is discovered, it's difficult to pursue the culprit immediately.</span> </p>
 
-:sprites[NPC_TT33/2/|NPC_Kalina_OL/0/position,通讯框] :remote[NPC_Kalina_OL/0] :narrator[Kalina] :color[#fff] <p><span style="color: #00CCFF">And this priority is likely internal scheduling. Recovery efforts were probably handed over to the police.</span> </p>
+:sprites[NPC_TT33/2/|NPC_Kalina_OL/0/position=0:-90,通讯框] :remote[NPC_Kalina_OL/0] :narrator[Kalina] :color[#fff] <p><span style="color: #00CCFF">And this priority is likely internal scheduling. Recovery efforts were probably handed over to the police.</span> </p>
 
-:sprites[NPC_TT33/2/|NPC_Kalina_OL/0/position,通讯框] :remote[NPC_Kalina_OL/0] :narrator[Kalina] :color[#fff] <p><span style="color: #00CCFF">Say, what exactly was stolen?</span></p>
+:sprites[NPC_TT33/2/|NPC_Kalina_OL/0/position=0:-90,通讯框] :remote[NPC_Kalina_OL/0] :narrator[Kalina] :color[#fff] <p><span style="color: #00CCFF">Say, what exactly was stolen?</span></p>
 
 :se[] /audio/se/AVG_2023Slow_Keyboard_Enter.m4a
 
-:sprites[NPC_TT33/1/|NPC_Kalina_OL/0/position] :remote[NPC_Kalina_OL/0] :narrator[Tokarev] :color[#fff] <p>Let me check... </p>
+:sprites[NPC_TT33/1/|NPC_Kalina_OL/0/position=0:-90] :remote[NPC_Kalina_OL/0] :narrator[Tokarev] :color[#fff] <p>Let me check... </p>
 
-:sprites[NPC_TT33/1/|NPC_Kalina_OL/0/position] :remote[NPC_Kalina_OL/0] :narrator[Tokarev] :color[#fff] <p>Tranexamic acid injections, vancomycin, and Group O Rh-negative packed red cell suspension...</p>
+:sprites[NPC_TT33/1/|NPC_Kalina_OL/0/position=0:-90] :remote[NPC_Kalina_OL/0] :narrator[Tokarev] :color[#fff] <p>Tranexamic acid injections, vancomycin, and Group O Rh-negative packed red cell suspension...</p>
 
 :sprites[NPC_TT33/0/] :remote[] :narrator[Tokarev] :color[#fff] <p>The exact quantities aren't listed, but it must have been a large amount. </p>
 
@@ -195,7 +195,7 @@ extern.preloadResources("[\"/audio/se/Stop_AVG_loop.m4a\", \"/audio/se/AVG_Creep
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The lock finally gives. The heavy iron door cracks open, light spilling in like a bone-chilling blade. </p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Tokarev steels herself, poised to activate the reset code—</p>
+:cg_delay[0.5] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Tokarev steels herself, poised to activate the reset code—</p>
 
 :se[] /audio/se/AVG_21Winter_FT_Heel.m4a
 
@@ -209,9 +209,9 @@ extern.preloadResources("[\"/audio/se/Stop_AVG_loop.m4a\", \"/audio/se/AVG_Creep
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Just before she commits, a familiar voice cuts through the air.</p>
 
-:sprites[NPC_Kalina_OL/4/position] :remote[] :narrator[Kalina] :color[#fff] <p>What are you two doing here? </p>
+:sprites[NPC_Kalina_OL/4/position=0:-90] :remote[] :narrator[Kalina] :color[#fff] <p>What are you two doing here? </p>
 
-:sprites[NPC_Kalina_OL/4/position] :remote[] :narrator[Kalina] :color[#fff] <p>Entry to the Supply Management Department requires authorization. Do you have the proper paperwork?</p>
+:sprites[NPC_Kalina_OL/4/position=0:-90] :remote[] :narrator[Kalina] :color[#fff] <p>Entry to the Supply Management Department requires authorization. Do you have the proper paperwork?</p>
 
 :sprites[NPC_TT33/2/] :remote[] :narrator[Tokarev] :color[#fff] <p>Miss Kalina?! Why are you here?!</p>
 
@@ -221,9 +221,9 @@ extern.preloadResources("[\"/audio/se/Stop_AVG_loop.m4a\", \"/audio/se/AVG_Creep
 
 :sprites[/0/] :remote[] :narrator[???] :color[#fff] <p>W-we were just—</p>
 
-:sprites[NPC_Kalina_OL/4/position] :remote[] :narrator[Kalina] :color[#fff] <p>You must be the newly assigned residents. Don't you know this department has suffered repeated thefts recently? </p>
+:sprites[NPC_Kalina_OL/4/position=0:-90] :remote[] :narrator[Kalina] :color[#fff] <p>You must be the newly assigned residents. Don't you know this department has suffered repeated thefts recently? </p>
 
-:sprites[NPC_Kalina_OL/4/position] :remote[] :narrator[Kalina] :color[#fff] <p>Forcing entry at this hour... I can't help but question your conduct.</p>
+:sprites[NPC_Kalina_OL/4/position=0:-90] :remote[] :narrator[Kalina] :color[#fff] <p>Forcing entry at this hour... I can't help but question your conduct.</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Tokarev is gobsmacked. Miss Kalina is impersonating a hospital administrator? </p>
 
@@ -241,7 +241,7 @@ extern.preloadResources("[\"/audio/se/Stop_AVG_loop.m4a\", \"/audio/se/AVG_Creep
 
 :sprites[/0/] :remote[] :narrator[Self-Righteous Resident Physician] :color[#fff] <p>Ma'am, since you're here, I formally request anesthetics. I'll complete the paperwork afterward.</p>
 
-:sprites[NPC_Kalina_OL/0/position] :remote[] :narrator[Kalina] :color[#fff] <p>...</p>
+:sprites[NPC_Kalina_OL/0/position=0:-90] :remote[] :narrator[Kalina] :color[#fff] <p>...</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The situation outside grows messy. One of the resident doctors starts arguing stubbornly. </p>
 
@@ -257,11 +257,11 @@ extern.preloadResources("[\"/audio/se/Stop_AVG_loop.m4a\", \"/audio/se/AVG_Creep
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Kalina doesn't answer. After a brief silence, her clear voice rings out.</p>
 
-:sprites[NPC_Kalina_OL/3/position] :remote[] :narrator[Kalina] :color[#fff] <p>I see. I understand. </p>
+:sprites[NPC_Kalina_OL/3/position=0:-90] :remote[] :narrator[Kalina] :color[#fff] <p>I see. I understand. </p>
 
-:sprites[NPC_Kalina_OL/3/position] :remote[] :narrator[Kalina] :color[#fff] <p>However, goodwill must be practiced intelligently. Forcing open Supply Management's door is not the way to go. </p>
+:sprites[NPC_Kalina_OL/3/position=0:-90] :remote[] :narrator[Kalina] :color[#fff] <p>However, goodwill must be practiced intelligently. Forcing open Supply Management's door is not the way to go. </p>
 
-:sprites[NPC_Kalina_OL/3/position] :remote[] :narrator[Kalina] :color[#fff] <p>Wait here. I'll personally handle the inventory registration. You can complete the paperwork afterward.</p>
+:sprites[NPC_Kalina_OL/3/position=0:-90] :remote[] :narrator[Kalina] :color[#fff] <p>Wait here. I'll personally handle the inventory registration. You can complete the paperwork afterward.</p>
 
 :sprites[/0/] :remote[] :narrator[Timid Resident Physician] :color[#fff] <p>Oh... sure! Thank you, ma'am!</p>
 
@@ -289,7 +289,7 @@ extern.preloadResources("[\"/audio/se/Stop_AVG_loop.m4a\", \"/audio/se/AVG_Creep
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Kalina eases the door shut carefully until the latch clicks into place.</p>
 
-:sprites[NPC_Kalina_OL/0/position] :remote[] :narrator[Kalina] :color[#fff] <p>Phew...</p>
+:sprites[NPC_Kalina_OL/0/position=0:-90] :remote[] :narrator[Kalina] :color[#fff] <p>Phew...</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Only then does she let out a long exhale. Her once-upright posture sags visibly.</p>
 
@@ -313,7 +313,7 @@ extern.preloadResources("[\"/audio/se/Stop_AVG_loop.m4a\", \"/audio/se/AVG_Creep
 
 :sprites[NPC_TT33/1/] :remote[] :narrator[Tokarev] :color[#fff] <p>Dammit...!</p>
 
-:se[] /audio/se/AVG_tele_disconnect.m4a
+:cg_effect[sfx_drop:RunStep] :se[] /audio/se/AVG_tele_disconnect.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Tokarev instantly disconnects from the terminal and lunges toward her with all her strength.</p>
 
@@ -321,31 +321,31 @@ extern.preloadResources("[\"/audio/se/Stop_AVG_loop.m4a\", \"/audio/se/AVG_Creep
 
 :se[] /audio/se/AVG_Pause.m4a
 
-:classes[!night] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Thunk!</p>
+:cg_delay[0.7] :classes[!night] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Thunk!</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[night] /images/background/202407_institute_b.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[night] /images/background/202407_institute_b.png
 
-:classes[night !blank fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.4] :classes[night !blank fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:classes[!fade-in] :sprites[NPC_Kalina_OL/2/position] :remote[] :narrator[Kalina] :color[#fff] <p>Huh...?</p>
+:classes[!fade-in] :sprites[NPC_Kalina_OL/2/position=0:-90] :remote[] :narrator[Kalina] :color[#fff] <p>Huh...?</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Kalina snaps back to her senses and sees Tokarev using her own frame to block the collapsing iron door. She gasps in delayed shock.</p>
 
-:sprites[NPC_Kalina_OL/2/position] :remote[] :narrator[Kalina] :color[#fff] <p>Tokarev, are you alright?</p>
+:sprites[NPC_Kalina_OL/2/position=0:-90] :remote[] :narrator[Kalina] :color[#fff] <p>Tokarev, are you alright?</p>
 
 :sprites[NPC_TT33/0/] :remote[] :narrator[Tokarev] :color[#fff] <p>Heheh... piece of cake. The only problem is we can't make any more noise right now... Miss Kalina, please step back a little. I need to set it down gently—</p>
 
 :se[] /audio/se/AVG_whitenoise.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Pzzzt—!</p>
+:cg_effect[visual:white-out:0:1:1] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Pzzzt—!</p>
 
 :sprites[NPC_TT33/3/shake] :remote[] :narrator[Tokarev] :color[#fff] <p>Ugh...!</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>At the worst possible moment, that familiar stab of pain surges up from deep within her neural cloud. Tokarev's strength buckles in an instant, and the iron door on her shoulder suddenly feels less like metal and more like the crushing weight of the situation itself, pinning her down.</p>
 
-:sprites[NPC_Kalina_OL/2/position] :remote[] :narrator[Kalina] :color[#fff] <p>Tokarev?! What's wrong?!</p>
+:sprites[NPC_Kalina_OL/2/position=0:-90] :remote[] :narrator[Kalina] :color[#fff] <p>Tokarev?! What's wrong?!</p>
 
 :sprites[NPC_TT33/3/shake] :remote[] :narrator[Tokarev] :color[#fff] <p>...My neural... cloud...</p>
 
@@ -361,13 +361,13 @@ extern.preloadResources("[\"/audio/se/Stop_AVG_loop.m4a\", \"/audio/se/AVG_Creep
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Kalina understands at once. She steadies her breathing and forces her voice to sound normal.</p>
 
-:sprites[NPC_Kalina_OL/0/position] :remote[] :narrator[Kalina] :color[#fff] <p>It's nothing. I just tripped a little. No need to worry.</p>
+:sprites[NPC_Kalina_OL/0/position=0:-90] :remote[] :narrator[Kalina] :color[#fff] <p>It's nothing. I just tripped a little. No need to worry.</p>
 
 :sprites[/0/] :remote[] :narrator[Timid Resident Physician] :color[#fff] <p>Oh, okay! Just call if you need anything.</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The voices outside fall silent. Tokarev feels her strength continuing to drain.</p>
 
-:se[] /audio/se/AVG_XXS_kick.m4a
+:new_shake[Shake] :se[] /audio/se/AVG_XXS_kick.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The pain in her neural cloud drives her down onto one knee, leaving her to rely purely on her frame's structural integrity to bear the weight on her shoulder.</p>
 
@@ -377,17 +377,17 @@ extern.preloadResources("[\"/audio/se/Stop_AVG_loop.m4a\", \"/audio/se/AVG_Creep
 
 :sprites[NPC_TT33/3/] :remote[] :narrator[Tokarev] :color[#fff] <p>Miss Kalina...? P-please move away, your body—</p>
 
-:se[] /audio/se/AVG_whitenoise.m4a
+:cg_effect[visual:white-out:0:1:1] :se[] /audio/se/AVG_whitenoise.m4a
 
 :sprites[NPC_TT33/0/shake] :remote[] :narrator[Tokarev] :color[#fff] <p>Ugh...!</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Even now, the pain in Tokarev's neural cloud refuses to ease.</p>
 
-:sprites[NPC_Kalina_OL/0/position] :remote[] :narrator[Kalina] :color[#fff] <p>Now's not the time to worry about that. Hold on, we'll move it together...!</p>
+:sprites[NPC_Kalina_OL/0/position=0:-90] :remote[] :narrator[Kalina] :color[#fff] <p>Now's not the time to worry about that. Hold on, we'll move it together...!</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Ignoring her own condition, Kalina pours everything she has into it, easing Tokarev's burden considerably.</p>
 
-:sprites[NPC_Kalina_OL/0/position] :remote[] :narrator[Kalina] :color[#fff] <p>On my count... One... two...</p>
+:sprites[NPC_Kalina_OL/0/position=0:-90] :remote[] :narrator[Kalina] :color[#fff] <p>On my count... One... two...</p>
 
 :se[] /audio/se/AVG_Creep.m4a
 
@@ -395,7 +395,7 @@ extern.preloadResources("[\"/audio/se/Stop_AVG_loop.m4a\", \"/audio/se/AVG_Creep
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:sprites[NPC_Kalina_OL/3/position] :remote[] :narrator[Kalina] :color[#fff] <p>F-finally...</p>
+:sprites[NPC_Kalina_OL/3/position=0:-90] :remote[] :narrator[Kalina] :color[#fff] <p>F-finally...</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>With the crushing weight gone, the pain in Tokarev's neural cloud gradually subsides as well.</p>
 
@@ -403,23 +403,23 @@ extern.preloadResources("[\"/audio/se/Stop_AVG_loop.m4a\", \"/audio/se/AVG_Creep
 
 :sprites[NPC_TT33/3/] :remote[] :narrator[Tokarev] :color[#fff] <p>I'm sorry, Miss Kalina... I should have been able to handle it myself...</p>
 
-:sprites[NPC_Kalina_OL/3/position] :remote[] :narrator[Kalina] :color[#fff] <p>Heheh...</p>
+:sprites[NPC_Kalina_OL/3/position=0:-90] :remote[] :narrator[Kalina] :color[#fff] <p>Heheh...</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Even in complete exhaustion, Kalina still flashes her a warm, reassuring smile.</p>
 
 :audio[] /audio/bgm/BGM_23S_Crossroads_Warrior.m4a
 
-:sprites[NPC_Kalina_OL/3/position] :remote[] :narrator[Kalina] :color[#fff] <p>We're partners, aren't we...? When a partner's in danger, of course we help each other... Don't be such a stranger...</p>
+:sprites[NPC_Kalina_OL/3/position=0:-90] :remote[] :narrator[Kalina] :color[#fff] <p>We're partners, aren't we...? When a partner's in danger, of course we help each other... Don't be such a stranger...</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>After a short rest, Kalina recovers a little.</p>
 
-:sprites[NPC_Kalina_OL/0/position] :remote[] :narrator[Kalina] :color[#fff] <p>...Alright, let's get down to business... </p>
+:sprites[NPC_Kalina_OL/0/position=0:-90] :remote[] :narrator[Kalina] :color[#fff] <p>...Alright, let's get down to business... </p>
 
-:sprites[NPC_Kalina_OL/0/position] :remote[] :narrator[Kalina] :color[#fff] <p>I didn't have time to reply earlier, but the stolen medical supplies record you found perfectly matches a medical contingency plan... </p>
+:sprites[NPC_Kalina_OL/0/position=0:-90] :remote[] :narrator[Kalina] :color[#fff] <p>I didn't have time to reply earlier, but the stolen medical supplies record you found perfectly matches a medical contingency plan... </p>
 
-:sprites[NPC_Kalina_OL/0/position] :remote[] :narrator[Kalina] :color[#fff] <p>A plan the Commander and I drafted back at the submarine base. The Commander was injured in an explosion back then too. I personally treated them... so only the two of us know the details of that contingency plan... </p>
+:sprites[NPC_Kalina_OL/0/position=0:-90] :remote[] :narrator[Kalina] :color[#fff] <p>A plan the Commander and I drafted back at the submarine base. The Commander was injured in an explosion back then too. I personally treated them... so only the two of us know the details of that contingency plan... </p>
 
-:sprites[NPC_Kalina_OL/0/position] :remote[] :narrator[Kalina] :color[#fff] <p>Tokarev, please hack into the system again and trace that medical supply truck...</p>
+:sprites[NPC_Kalina_OL/0/position=0:-90] :remote[] :narrator[Kalina] :color[#fff] <p>Tokarev, please hack into the system again and trace that medical supply truck...</p>
 
 :sprites[NPC_TT33/1/] :remote[] :narrator[Tokarev] :color[#fff] <p>Right... leave it to me!</p>
 
@@ -459,7 +459,7 @@ extern.preloadResources("[\"/audio/se/Stop_AVG_loop.m4a\", \"/audio/se/AVG_Creep
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>She's felt inferior before. She's even given up on herself at times...</p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>So why does she keep going?</p>
+:cg_delay[0.5] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>So why does she keep going?</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Just then, the doctors' voices drift in from outside.</p>
 
@@ -477,7 +477,7 @@ extern.preloadResources("[\"/audio/se/Stop_AVG_loop.m4a\", \"/audio/se/AVG_Creep
 
 :sprites[/0/] :remote[] :narrator[Self-Righteous Resident Physician] :color[#fff] <p>How naive do you have to be to treat war like a joke? There's a limit to wishful thinking.</p>
 
-:sprites[NPC_Kalina_OL/0/position] :remote[] :narrator[Kalina] :color[#fff] <p>...</p>
+:sprites[NPC_Kalina_OL/0/position=0:-90] :remote[] :narrator[Kalina] :color[#fff] <p>...</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>In the darkness, Tokarev hears Kalina's breathing grow heavier. She can't help sneaking a glance upward. </p>
 
@@ -505,23 +505,23 @@ extern.preloadResources("[\"/audio/se/Stop_AVG_loop.m4a\", \"/audio/se/AVG_Creep
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Her hands stop moving. Her neural cloud is overloaded. Her fingers tremble uncontrollably...</p>
 
-:sprites[NPC_Kalina_OL/2/position] :remote[] :narrator[Kalina] :color[#fff] <p>Tokarev... are you alright?</p>
+:sprites[NPC_Kalina_OL/2/position=0:-90] :remote[] :narrator[Kalina] :color[#fff] <p>Tokarev... are you alright?</p>
 
-:sprites[NPC_TT33/2/|NPC_Kalina_OL/2/position] :remote[] :narrator[Tokarev] :color[#fff] <p>M-Miss Kalina, I... I'm fine, I just...</p>
+:sprites[NPC_TT33/2/|NPC_Kalina_OL/2/position=0:-90] :remote[] :narrator[Tokarev] :color[#fff] <p>M-Miss Kalina, I... I'm fine, I just...</p>
 
-:sprites[NPC_TT33/2/|NPC_Kalina_OL/0/position] :remote[] :narrator[Kalina] :color[#fff] <p>It's okay, Tokarev. Don't put so much pressure on yourself. </p>
+:sprites[NPC_TT33/2/|NPC_Kalina_OL/0/position=0:-90] :remote[] :narrator[Kalina] :color[#fff] <p>It's okay, Tokarev. Don't put so much pressure on yourself. </p>
 
-:sprites[NPC_TT33/2/|NPC_Kalina_OL/0/position] :remote[] :narrator[Kalina] :color[#fff] <p>I know hacking the system isn't easy. If every problem could be solved easily, there must be a carefully crafted lie behind it all. </p>
+:sprites[NPC_TT33/2/|NPC_Kalina_OL/0/position=0:-90] :remote[] :narrator[Kalina] :color[#fff] <p>I know hacking the system isn't easy. If every problem could be solved easily, there must be a carefully crafted lie behind it all. </p>
 
-:sprites[NPC_TT33/2/|NPC_Kalina_OL/0/position] :remote[] :narrator[Kalina] :color[#fff] <p>That's why I believe we're on the right track... and I believe the Commander is safe...</p>
+:sprites[NPC_TT33/2/|NPC_Kalina_OL/0/position=0:-90] :remote[] :narrator[Kalina] :color[#fff] <p>That's why I believe we're on the right track... and I believe the Commander is safe...</p>
 
-:sprites[NPC_TT33/1/|NPC_Kalina_OL/0/position] :remote[] :narrator[Tokarev] :color[#fff] <p>...Right.</p>
+:sprites[NPC_TT33/1/|NPC_Kalina_OL/0/position=0:-90] :remote[] :narrator[Tokarev] :color[#fff] <p>...Right.</p>
 
-:sprites[NPC_Kalina_OL/0/position] :remote[] :narrator[Kalina] :color[#fff] <p>... </p>
+:sprites[NPC_Kalina_OL/0/position=0:-90] :remote[] :narrator[Kalina] :color[#fff] <p>... </p>
 
-:sprites[NPC_Kalina_OL/0/position] :remote[] :narrator[Kalina] :color[#fff] <p>From the very beginning, the Commander trusted us unconditionally. </p>
+:sprites[NPC_Kalina_OL/0/position=0:-90] :remote[] :narrator[Kalina] :color[#fff] <p>From the very beginning, the Commander trusted us unconditionally. </p>
 
-:sprites[NPC_Kalina_OL/0/position] :remote[] :narrator[Kalina] :color[#fff] <p>Now, it's our turn to trust the Commander.</p>
+:sprites[NPC_Kalina_OL/0/position=0:-90] :remote[] :narrator[Kalina] :color[#fff] <p>Now, it's our turn to trust the Commander.</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>In the darkness, Tokarev seems to see a warm ray of light—Kalina's unwavering gaze, a gaze full of trust. </p>
 
@@ -529,27 +529,27 @@ extern.preloadResources("[\"/audio/se/Stop_AVG_loop.m4a\", \"/audio/se/AVG_Creep
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>She remembers something from the past...</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/bg-theatre.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/bg-theatre.png
 
 :classes[!night memories !blank fade-in] :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>To me, Area S09 isn't just a military outpost. </p>
 
 :classes[!night memories !blank fade-in] :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>I hope it can become... even temporarily... a place that's as safe as possible. A "home". </p>
 
-:classes[!night memories !blank fade-in] :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>And in this home, every member—whether carbon-based or silicon-based—deserves respect.</p>
+:cg_delay[0.4] :classes[!night memories !blank fade-in] :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>And in this home, every member—whether carbon-based or silicon-based—deserves respect.</p>
 
-:classes[!fade-in blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[!fade-in blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :classes[!memories !blank fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:classes[!fade-in blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[!fade-in blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[night] /images/background/202407_institute_b.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[night] /images/background/202407_institute_b.png
 
-:classes[night !blank fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.4] :classes[night !blank fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>So this was never wishful thinking, nor about whether or not she's worthy.</p>
 
@@ -569,15 +569,15 @@ extern.preloadResources("[\"/audio/se/Stop_AVG_loop.m4a\", \"/audio/se/AVG_Creep
 
 :sprites[NPC_TT33/1/] :remote[] :narrator[Tokarev] :color[#fff] <p>Thank you. I know what I have to do.</p>
 
-:sprites[NPC_Kalina_OL/0/position] :remote[] :narrator[Kalina] :color[#fff] <p>Great! You've got this. It'll be fine.</p>
+:sprites[NPC_Kalina_OL/0/position=0:-90] :remote[] :narrator[Kalina] :color[#fff] <p>Great! You've got this. It'll be fine.</p>
 
 :se[] /audio/se/ClothingUp.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Tokarev's hands return to the keyboard as she launches another assault on the vast information matrix.</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
@@ -585,11 +585,11 @@ extern.preloadResources("[\"/audio/se/Stop_AVG_loop.m4a\", \"/audio/se/AVG_Creep
 
 :classes[!night !blank fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:classes[!fade-in blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[!fade-in blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[night] /images/background/202407_institute_b.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[night] /images/background/202407_institute_b.png
 
-:classes[night !blank fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.5] :classes[night !blank fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :classes[!fade-in] :sprites[NPC_TT33/2/] :remote[] :narrator[Tokarev] :color[#fff] <p>...Huh? What's this?</p>
 
@@ -613,27 +613,27 @@ extern.preloadResources("[\"/audio/se/Stop_AVG_loop.m4a\", \"/audio/se/AVG_Creep
 
 :sprites[NPC_TT33/0/] :remote[] :narrator[Tokarev] :color[#fff] <p>Miss Kalina, I've found the medical supply truck!</p>
 
-:sprites[NPC_TT33/0/|NPC_Kalina_OL/0/position] :remote[] :narrator[Kalina] :color[#fff] <p>Do the vehicle records match?</p>
+:sprites[NPC_TT33/0/|NPC_Kalina_OL/0/position=0:-90] :remote[] :narrator[Kalina] :color[#fff] <p>Do the vehicle records match?</p>
 
-:sprites[NPC_TT33/0/|NPC_Kalina_OL/0/position] :remote[] :narrator[Tokarev] :color[#fff] <p>No, but I found a lead. </p>
+:sprites[NPC_TT33/0/|NPC_Kalina_OL/0/position=0:-90] :remote[] :narrator[Tokarev] :color[#fff] <p>No, but I found a lead. </p>
 
-:sprites[NPC_TT33/0/|NPC_Kalina_OL/0/position] :remote[] :narrator[Tokarev] :color[#fff] <p>On the night that truck was dispatched, another medical supply truck received a temporary assignment. </p>
+:sprites[NPC_TT33/0/|NPC_Kalina_OL/0/position=0:-90] :remote[] :narrator[Tokarev] :color[#fff] <p>On the night that truck was dispatched, another medical supply truck received a temporary assignment. </p>
 
-:sprites[NPC_TT33/0/|NPC_Kalina_OL/0/position] :remote[] :narrator[Tokarev] :color[#fff] <p>I think someone hacked the hospital's task system and took advantage of the chaos.</p>
+:sprites[NPC_TT33/0/|NPC_Kalina_OL/0/position=0:-90] :remote[] :narrator[Tokarev] :color[#fff] <p>I think someone hacked the hospital's task system and took advantage of the chaos.</p>
 
-:sprites[NPC_TT33/0/|NPC_Kalina_OL/4/position] :remote[] :narrator[Kalina] :color[#fff] <p>Drug consumption on the frontlines is intense, so nighttime resupply runs aren't unusual. </p>
+:sprites[NPC_TT33/0/|NPC_Kalina_OL/4/position=0:-90] :remote[] :narrator[Kalina] :color[#fff] <p>Drug consumption on the frontlines is intense, so nighttime resupply runs aren't unusual. </p>
 
-:sprites[NPC_TT33/0/|NPC_Kalina_OL/4/position] :remote[] :narrator[Kalina] :color[#fff] <p>Multiple dispatches could simply be routine and not necessarily the work of a hacker. </p>
+:sprites[NPC_TT33/0/|NPC_Kalina_OL/4/position=0:-90] :remote[] :narrator[Kalina] :color[#fff] <p>Multiple dispatches could simply be routine and not necessarily the work of a hacker. </p>
 
-:sprites[NPC_TT33/0/|NPC_Kalina_OL/4/position] :remote[] :narrator[Kalina] :color[#fff] <p>We need to keep a cool head in urgent situations, Tokarev.</p>
+:sprites[NPC_TT33/0/|NPC_Kalina_OL/4/position=0:-90] :remote[] :narrator[Kalina] :color[#fff] <p>We need to keep a cool head in urgent situations, Tokarev.</p>
 
-:sprites[NPC_TT33/0/|NPC_Kalina_OL/4/position] :remote[] :narrator[Tokarev] :color[#fff] <p>Yes, you're right. The dispatch itself isn't the issue. But if there was no hacking, there'd be no reason for this record to be deleted from the main system. </p>
+:sprites[NPC_TT33/0/|NPC_Kalina_OL/4/position=0:-90] :remote[] :narrator[Tokarev] :color[#fff] <p>Yes, you're right. The dispatch itself isn't the issue. But if there was no hacking, there'd be no reason for this record to be deleted from the main system. </p>
 
-:sprites[NPC_TT33/0/|NPC_Kalina_OL/4/position] :remote[] :narrator[Tokarev] :color[#fff] <p>A normal assignment wouldn't exist only in the backup data. </p>
+:sprites[NPC_TT33/0/|NPC_Kalina_OL/4/position=0:-90] :remote[] :narrator[Tokarev] :color[#fff] <p>A normal assignment wouldn't exist only in the backup data. </p>
 
-:sprites[NPC_TT33/0/|NPC_Kalina_OL/4/position] :remote[] :narrator[Tokarev] :color[#fff] <p>And don't you think the act of deleting it is strange in itself?</p>
+:sprites[NPC_TT33/0/|NPC_Kalina_OL/4/position=0:-90] :remote[] :narrator[Tokarev] :color[#fff] <p>And don't you think the act of deleting it is strange in itself?</p>
 
-:sprites[NPC_TT33/0/|NPC_Kalina_OL/2/position] :remote[] :narrator[Kalina] :color[#fff] <p>You mean...?</p>
+:sprites[NPC_TT33/0/|NPC_Kalina_OL/2/position=0:-90] :remote[] :narrator[Kalina] :color[#fff] <p>You mean...?</p>
 
 :sprites[NPC_TT33/0/] :remote[] :narrator[Tokarev] :color[#fff] <p>Yes, I think this is very closely connected to the Commander.</p>
 
@@ -661,6 +661,6 @@ extern.preloadResources("[\"/audio/se/Stop_AVG_loop.m4a\", \"/audio/se/AVG_Creep
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>That radiant smile reminds Tokarev of the afternoon when the Commander and Kalina invited everyone to install gastral modules. </p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>She remembers only the sunlight and the weather of that day—warm like Kalina's smile, calm like the Commander's eyes.</p>
+:cg_delay[0.6] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>She remembers only the sunlight and the weather of that day—warm like Kalina's smile, calm like the Commander's eyes.</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

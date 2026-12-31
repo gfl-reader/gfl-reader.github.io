@@ -3,13 +3,13 @@ extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": 
 extern.preloadResources("[\"/images/background/black.png\", \"/audio/bgm/BGM_Empty.m4a\", \"/audio/bgm/GF_EV9_Story.m4a\", \"/audio/se/AVG_20Winter_Door_Open.m4a\", \"/audio/se/AVG_20Winter_Door_Close.m4a\", \"/images/background/202408_room_c.png\", \"/audio/se/AVG_tele_connect.m4a\", \"/audio/se/ClothingUp.m4a\", \"/audio/se/AVG_Door_Hit.m4a\", \"/audio/se/AVG_doorknock_wood.m4a\", \"/audio/se/AVG_Grey_Hand_Mech.m4a\", \"/audio/se/AVG_Cloak_Whoosh.m4a\", \"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/se/AVG_NightVision_Start.m4a\", \"/audio/bgm/m_halloween19_host.m4a\", \"/audio/bgm/GF_21summer_battle_3.m4a\", \"/audio/se/AVG_2023Slow_Keyboard_Correct.m4a\"]")
 ```
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask1,10,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/GF_EV9_Story.m4a
 
@@ -17,15 +17,15 @@ extern.preloadResources("[\"/images/background/black.png\", \"/audio/bgm/BGM_Emp
 
 :se[] /audio/se/AVG_20Winter_Door_Open.m4a
 
-:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.8] :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :se[] /audio/se/AVG_20Winter_Door_Close.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Under the meticulous arrangements of the Earl, the Commander is soon escorted back to the hotel suite in the name of protection, but in truth, it is clear that they are under house arrest.</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[night] /images/background/202408_room_c.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[night] /images/background/202408_room_c.png
 
 :classes[!blank night fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The heavy curtains shut out Frankfurt's nightscape—and with it, every visible path to freedom. The hidden sentries below, the cameras set up at the door, all brazenly declare that this place is a cage. </p>
 
@@ -75,7 +75,7 @@ extern.preloadResources("[\"/images/background/black.png\", \"/audio/bgm/BGM_Emp
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>In addition to human sentries, several Stasi Dinergates march in perfect formation along fixed paths.</p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Their gaze lingers briefly on one unit. Its signal reception seems unstable, causing it to lag slightly behind the others.</p>
+:cg_delay[0.5] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Their gaze lingers briefly on one unit. Its signal reception seems unstable, causing it to lag slightly behind the others.</p>
 
 :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Dandelion, will you pipe down if I get you a body?</p>
 
@@ -103,7 +103,7 @@ extern.preloadResources("[\"/images/background/black.png\", \"/audio/bgm/BGM_Emp
 
 :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>...</p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.5] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :sprites[/0/] :remote[] :narrator[Dandelion] :color[#fff] <p><span style="color: #00CCFF">That's... the plan...</span> </p>
 
@@ -123,15 +123,15 @@ extern.preloadResources("[\"/images/background/black.png\", \"/audio/bgm/BGM_Emp
 
 :se[] /audio/se/ClothingUp.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.5] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:se[] /audio/se/AVG_Door_Hit.m4a
+:new_shake[Shake] :se[] /audio/se/AVG_Door_Hit.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Commander takes a deep breath and walks to the suite door. They open it slightly.... then slam it shut with a loud bang.</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:classes[!blank fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Seconds later, hurried mechanical footsteps echo outside.</p>
+:avg_anim[BlackPoint2,1,0] :classes[!blank fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Seconds later, hurried mechanical footsteps echo outside.</p>
 
 :se[] /audio/se/AVG_doorknock_wood.m4a
 
@@ -161,7 +161,7 @@ extern.preloadResources("[\"/images/background/black.png\", \"/audio/bgm/BGM_Emp
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The moment the lagging Dinergate passes by the Commander, all the cameras in the corridor simultaneously black out.</p>
 
-:se[] /audio/se/AVG_Cloak_Whoosh.m4a
+:ctrl_shake[2,2,0,3] :se[] /audio/se/AVG_Cloak_Whoosh.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Commander grabs the Dinergate and yanks it inside, locking the door as they kick the door shut.</p>
 
@@ -181,31 +181,31 @@ extern.preloadResources("[\"/images/background/black.png\", \"/audio/bgm/BGM_Emp
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>It lights up again seconds later. Dandelion's exasperated voice comes through.</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[night] /images/background/202408_room_c.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[night] /images/background/202408_room_c.png
 
-:classes[!blank night fade-in] :sprites[NPC_Dandelion/0/position] :remote[] :narrator[Dandelion] :color[#fff] <p></p>
+:cg_delay[0.7] :classes[!blank night fade-in] :sprites[NPC_Dandelion/0/position=0:300] :remote[] :narrator[Dandelion] :color[#fff] <p></p>
 
 :audio[] /audio/bgm/m_halloween19_host.m4a
 
-:classes[!fade-in] :sprites[NPC_Dandelion/1/position] :remote[] :narrator[Dandelion] :color[#fff] <p>...I should just kill myself.</p>
+:classes[!fade-in] :sprites[NPC_Dandelion/1/position=0:300] :remote[] :narrator[Dandelion] :color[#fff] <p>...I should just kill myself.</p>
 
-:sprites[NPC_Dandelion/1/position,同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>...Sorry.</p>
+:sprites[NPC_Dandelion/1/position=0:300,同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>...Sorry.</p>
 
-:sprites[NPC_Dandelion/1/position] :remote[] :narrator[Dandelion] :color[#fff] <p>So all that effort... was just to get me a Dinergate frame? </p>
+:sprites[NPC_Dandelion/1/position=0:300] :remote[] :narrator[Dandelion] :color[#fff] <p>So all that effort... was just to get me a Dinergate frame? </p>
 
-:sprites[NPC_Dandelion/1/position] :remote[] :narrator[Dandelion] :color[#fff] <p>This is beyond demeaning.</p>
+:sprites[NPC_Dandelion/1/position=0:300] :remote[] :narrator[Dandelion] :color[#fff] <p>This is beyond demeaning.</p>
 
-:sprites[NPC_Dandelion/1/position,同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>Under the circumstances, a Dinergate frame is the best you can have.</p>
+:sprites[NPC_Dandelion/1/position=0:300,同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>Under the circumstances, a Dinergate frame is the best you can have.</p>
 
 :se[] /audio/se/ClothingUp.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Dandelion waves the unit's forelimbs dismissively, as if to sulk.</p>
 
-:sprites[NPC_Dandelion/3/position] :remote[] :narrator[Dandelion] :color[#fff] <p>Fine. Good thing I'm strong and independent. </p>
+:sprites[NPC_Dandelion/3/position=0:300] :remote[] :narrator[Dandelion] :color[#fff] <p>Fine. Good thing I'm strong and independent. </p>
 
-:sprites[NPC_Dandelion/3/position] :remote[] :narrator[Dandelion] :color[#fff] <p>If my mental state were any more fragile, I might really be suicidal right now.</p>
+:sprites[NPC_Dandelion/3/position=0:300] :remote[] :narrator[Dandelion] :color[#fff] <p>If my mental state were any more fragile, I might really be suicidal right now.</p>
 
 :se[] /audio/se/ClothingUp.m4a
 
@@ -213,13 +213,13 @@ extern.preloadResources("[\"/images/background/black.png\", \"/audio/bgm/BGM_Emp
 
 :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>How's the signal spoofing?</p>
 
-:sprites[NPC_Dandelion/1/position] :remote[] :narrator[Dandelion] :color[#fff] <p>Flawless, naturally. </p>
+:sprites[NPC_Dandelion/1/position=0:300] :remote[] :narrator[Dandelion] :color[#fff] <p>Flawless, naturally. </p>
 
-:sprites[NPC_Dandelion/1/position] :remote[] :narrator[Dandelion] :color[#fff] <p>Neither the surveillance feeds nor the device count will give us away.</p>
+:sprites[NPC_Dandelion/1/position=0:300] :remote[] :narrator[Dandelion] :color[#fff] <p>Neither the surveillance feeds nor the device count will give us away.</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>She stops moving and starts pondering how she can improve upon the frame's unappealing exterior.</p>
 
-:sprites[NPC_Dandelion/2/position] :remote[] :narrator[Dandelion] :color[#fff] <p>Still, this design has no personality whatsoever... I'll have to dress up properly.</p>
+:sprites[NPC_Dandelion/2/position=0:300] :remote[] :narrator[Dandelion] :color[#fff] <p>Still, this design has no personality whatsoever... I'll have to dress up properly.</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Commander leaves her to her preening and starts considering the next steps. </p>
 
@@ -229,15 +229,15 @@ extern.preloadResources("[\"/images/background/black.png\", \"/audio/bgm/BGM_Emp
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>So now... they can only pin their hopes on news from M16 and Kalina...</p>
 
-:sprites[NPC_Dandelion/1/position] :remote[] :narrator[Dandelion] :color[#fff] <p>Oh right, Commander. </p>
+:sprites[NPC_Dandelion/1/position=0:300] :remote[] :narrator[Dandelion] :color[#fff] <p>Oh right, Commander. </p>
 
-:sprites[NPC_Dandelion/1/position] :remote[] :narrator[Dandelion] :color[#fff] <p>While you were putting on your grand performance, M16's group sent word.</p>
+:sprites[NPC_Dandelion/1/position=0:300] :remote[] :narrator[Dandelion] :color[#fff] <p>While you were putting on your grand performance, M16's group sent word.</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Now sporting a customized appearance, Dandelion trots over.</p>
 
 :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>...I look away for one moment and you dismantle the hotel's video doorbell?</p>
 
-:sprites[NPC_Dandelion/2/position] :remote[] :narrator[Dandelion] :color[#fff] <p>Creative, right? I have a feeling my comms emojis will go viral someday.</p>
+:sprites[NPC_Dandelion/2/position=0:300] :remote[] :narrator[Dandelion] :color[#fff] <p>Creative, right? I have a feeling my comms emojis will go viral someday.</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Commander feels a wave of weariness. </p>
 
@@ -245,15 +245,15 @@ extern.preloadResources("[\"/images/background/black.png\", \"/audio/bgm/BGM_Emp
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>...Enough. Fill me in.</p>
+:cg_delay[0.3;0.5] :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>...Enough. Fill me in.</p>
 
-:background[] :classes[night] /images/background/202408_room_c.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[night] /images/background/202408_room_c.png
 
 :audio[] /audio/bgm/GF_21summer_battle_3.m4a
 
-:classes[night fade-in] :sprites[NPC_Dandelion/1/position] :remote[] :narrator[Dandelion] :color[#fff] <p>They've pinpointed the exact coordinates of William's base. I'll upload it to the tablet shortly. </p>
+:classes[night fade-in] :sprites[NPC_Dandelion/1/position=0:300] :remote[] :narrator[Dandelion] :color[#fff] <p>They've pinpointed the exact coordinates of William's base. I'll upload it to the tablet shortly. </p>
 
-:classes[night fade-in] :sprites[NPC_Dandelion/1/position] :remote[] :narrator[Dandelion] :color[#fff] <p>Also, I've upgraded the antique that I abandoned into a top-tier tactical terminal. You can keep it as a souvenir.</p>
+:classes[night fade-in] :sprites[NPC_Dandelion/1/position=0:300] :remote[] :narrator[Dandelion] :color[#fff] <p>Also, I've upgraded the antique that I abandoned into a top-tier tactical terminal. You can keep it as a souvenir.</p>
 
 :se[] /audio/se/ClothingUp.m4a
 
@@ -261,17 +261,17 @@ extern.preloadResources("[\"/images/background/black.png\", \"/audio/bgm/BGM_Emp
 
 :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>I need the last known comms coordinates of all allied units.</p>
 
-:sprites[NPC_Dandelion/2/position] :remote[] :narrator[Dandelion] :color[#fff] <p>Already marked.</p>
+:sprites[NPC_Dandelion/2/position=0:300] :remote[] :narrator[Dandelion] :color[#fff] <p>Already marked.</p>
 
-:sprites[NPC_Dandelion/2/position,同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>Hm...</p>
-
-:se[] /audio/se/AVG_2023Slow_Keyboard_Correct.m4a
-
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:sprites[NPC_Dandelion/2/position=0:300,同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>Hm...</p>
 
 :se[] /audio/se/AVG_2023Slow_Keyboard_Correct.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.2] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:se[] /audio/se/AVG_2023Slow_Keyboard_Correct.m4a
+
+:cg_delay[0.5] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :se[] /audio/se/AVG_2023Slow_Keyboard_Correct.m4a
 
@@ -287,9 +287,9 @@ extern.preloadResources("[\"/images/background/black.png\", \"/audio/bgm/BGM_Emp
 
 :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Wipe their database.</p>
 
-:sprites[NPC_Dandelion/3/position] :remote[] :narrator[Dandelion] :color[#fff] <p>And I'm supposed to do that with this little Dinergate?</p>
+:sprites[NPC_Dandelion/3/position=0:300] :remote[] :narrator[Dandelion] :color[#fff] <p>And I'm supposed to do that with this little Dinergate?</p>
 
-:sprites[NPC_Dandelion/3/position,同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>...When we get there, I'll find you a better frame.</p>
+:sprites[NPC_Dandelion/3/position=0:300,同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>...When we get there, I'll find you a better frame.</p>
 
 :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Then comes the most critical step.</p>
 
@@ -301,23 +301,23 @@ extern.preloadResources("[\"/images/background/black.png\", \"/audio/bgm/BGM_Emp
 
 :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>The final cleanup... is down to you, Dandelion.</p>
 
-:sprites[NPC_Dandelion/1/position] :remote[] :narrator[Dandelion] :color[#fff] <p>I'll erase all of Paradeus' research data, and then...</p>
+:sprites[NPC_Dandelion/1/position=0:300] :remote[] :narrator[Dandelion] :color[#fff] <p>I'll erase all of Paradeus' research data, and then...</p>
 
-:sprites[NPC_Dandelion/1/position,同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>Then I can kill William once and for all... without having to worry about the mess he'd leave behind.</p>
+:sprites[NPC_Dandelion/1/position=0:300,同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>Then I can kill William once and for all... without having to worry about the mess he'd leave behind.</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Silence fills the room. </p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Dandelion tilts her head.</p>
 
-:sprites[NPC_Dandelion/1/position] :remote[] :narrator[Dandelion] :color[#fff] <p>A solid plan. If everything goes as you predict, I'm sure I'll witness a spectacular finale.</p>
+:sprites[NPC_Dandelion/1/position=0:300] :remote[] :narrator[Dandelion] :color[#fff] <p>A solid plan. If everything goes as you predict, I'm sure I'll witness a spectacular finale.</p>
 
-:sprites[NPC_Dandelion/1/position] :remote[] :narrator[Dandelion] :color[#fff] <p>But... you seem to have overlooked a basic problem.</p>
+:sprites[NPC_Dandelion/1/position=0:300] :remote[] :narrator[Dandelion] :color[#fff] <p>But... you seem to have overlooked a basic problem.</p>
 
-:sprites[NPC_Dandelion/1/position,同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>What?</p>
+:sprites[NPC_Dandelion/1/position=0:300,同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>What?</p>
 
-:sprites[NPC_Dandelion/1/position] :remote[] :narrator[Dandelion] :color[#fff] <p>Step one. </p>
+:sprites[NPC_Dandelion/1/position=0:300] :remote[] :narrator[Dandelion] :color[#fff] <p>Step one. </p>
 
-:sprites[NPC_Dandelion/1/position] :remote[] :narrator[Dandelion] :color[#fff] <p>The opening act. How do you plan to leave this hotel under heavy Stasi surveillance?</p>
+:sprites[NPC_Dandelion/1/position=0:300] :remote[] :narrator[Dandelion] :color[#fff] <p>The opening act. How do you plan to leave this hotel under heavy Stasi surveillance?</p>
 
 :se[] /audio/se/ClothingUp.m4a
 
@@ -327,16 +327,16 @@ extern.preloadResources("[\"/images/background/black.png\", \"/audio/bgm/BGM_Emp
 
 :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Even if the Stasi are watching me, they won't know I have a Super Dinergate at my side.</p>
 
-:sprites[NPC_Dandelion/4/position] :remote[] :narrator[Dandelion] :color[#fff] <p>Oh my, I'm flattered to be valued so highly. </p>
+:sprites[NPC_Dandelion/4/position=0:300] :remote[] :narrator[Dandelion] :color[#fff] <p>Oh my, I'm flattered to be valued so highly. </p>
 
-:sprites[NPC_Dandelion/4/position] :remote[] :narrator[Dandelion] :color[#fff] <p>Though honestly, I'm getting tired of this place too.</p>
+:sprites[NPC_Dandelion/4/position=0:300] :remote[] :narrator[Dandelion] :color[#fff] <p>Though honestly, I'm getting tired of this place too.</p>
 
-:sprites[NPC_Dandelion/4/position,同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>Every cage has a keyhole, Dandelion.</p>
+:sprites[NPC_Dandelion/4/position=0:300,同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>Every cage has a keyhole, Dandelion.</p>
 
 :se[] /audio/se/ClothingUp.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Commander turns around and pats her on the head.</p>
 
-:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>And I just happen to have a master key.</p>
+:cg_delay[0.5] :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>And I just happen to have a master key.</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

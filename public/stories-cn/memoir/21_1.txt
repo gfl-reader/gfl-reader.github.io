@@ -3,13 +3,13 @@ extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": 
 extern.preloadResources("[\"/images/background/bg-ruinedcity.png\", \"/audio/bgm/m_avg_casual.m4a\", \"/audio/se/Battlefield.m4a\", \"/audio/se/Explode.m4a\", \"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/se/RunStep.m4a\", \"/audio/bgm/BGM_Danger.m4a\", \"/audio/se/AVG_The_Division_Machine_Gun_Tower_Shooting.m4a\", \"/images/background/black.png\", \"/images/background/作战室avg.png\", \"/audio/bgm/BGM_Empty.m4a\", \"/audio/se/AVG_Gunfire.m4a\", \"/audio/se/ClothingUp.m4a\", \"/images/background/bg-burncity.png\", \"/audio/se/Gunfight.m4a\", \"/images/background/cg4n.png\", \"/audio/bgm/BGM_Room.m4a\"]")
 ```
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask1,10,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/cg4n.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/cg4n.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……冬季。</p>
 
@@ -27,7 +27,7 @@ extern.preloadResources("[\"/images/background/bg-ruinedcity.png\", \"/audio/bgm
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>波波沙从一片废墟中摸清了方向。</p>
 
-:se[] /audio/se/Battlefield.m4a
+:ctrl_shake[2,1,0.1,5] :se[] /audio/se/Battlefield.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>城里各处不时有爆炸发生，就连大地也为之颤抖。</p>
 
@@ -35,9 +35,9 @@ extern.preloadResources("[\"/images/background/bg-ruinedcity.png\", \"/audio/bgm
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>看着眼前的景象，波波沙的思绪回到了两天以前。</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/作战室avg.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/作战室avg.png
 
 :audio[] /audio/bgm/BGM_Room.m4a
 
@@ -79,9 +79,9 @@ extern.preloadResources("[\"/images/background/bg-ruinedcity.png\", \"/audio/bgm
 
 :sprites[PPSh41/0/] :remote[] :narrator[波波沙] :color[#fff] <p>明白！</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
@@ -89,9 +89,9 @@ extern.preloadResources("[\"/images/background/bg-ruinedcity.png\", \"/audio/bgm
 
 :classes[fade-in !blank !memories] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>砰砰砰——！</p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/bg-ruinedcity.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/bg-ruinedcity.png
 
 :audio[] /audio/bgm/BGM_Danger.m4a
 
@@ -113,9 +113,9 @@ extern.preloadResources("[\"/images/background/bg-ruinedcity.png\", \"/audio/bgm
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>想到这里，波波沙加快了前进的脚步。</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/bg-burncity.png
+:avg_anim[BlackPoint2,1,0] :new_shake[Shake] :background[] :classes[!night] /images/background/bg-burncity.png
 
 :se[] /audio/se/AVG_Gunfire.m4a
 
@@ -139,7 +139,7 @@ extern.preloadResources("[\"/images/background/bg-ruinedcity.png\", \"/audio/bgm
 
 :sprites[PPSh41/0/] :remote[] :narrator[波波沙] :color[#fff] <p><span style="color: #A9A9A9">就是现在！</span></p>
 
-:se[] /audio/se/AVG_The_Division_Machine_Gun_Tower_Shooting.m4a
+:ctrl_shake[2,3,0.1,10] :new_shake[Shake] :se[] /audio/se/AVG_The_Division_Machine_Gun_Tower_Shooting.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>波波沙抓准了军用人形离开掩体的机会，瞄准了它们的侧后方，然后扣下了扳机。</p>
 
@@ -147,7 +147,7 @@ extern.preloadResources("[\"/images/background/bg-ruinedcity.png\", \"/audio/bgm
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>看到身边的队友被身后袭来的火力击倒，另一个军用人形立刻转身想要反击，而波波沙早已将手雷准确地扔到了它的脚下……</p>
 
-:audio[] /audio/bgm/BGM_Empty.m4a
+:new_shake[Shake] :audio[] /audio/bgm/BGM_Empty.m4a
 
 :se[] /audio/se/Explode.m4a
 
@@ -165,9 +165,9 @@ extern.preloadResources("[\"/images/background/bg-ruinedcity.png\", \"/audio/bgm
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:audio[] /audio/bgm/m_avg_casual.m4a
+:avg_anim[BlackPoint2,1,0] :audio[] /audio/bgm/m_avg_casual.m4a
 
 :classes[fade-in !blank] :sprites[PPSh41/0/] :remote[] :narrator[波波沙] :color[#fff] <p>你们好，我是格里芬战术人形——波波沙。</p>
 
@@ -219,4 +219,4 @@ extern.preloadResources("[\"/images/background/bg-ruinedcity.png\", \"/audio/bgm
 
 :sprites[PPSh41/0/] :remote[] :narrator[波波沙] :color[#fff] <p>哎！？</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

@@ -3,13 +3,13 @@ extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": 
 extern.preloadResources("[\"/audio/se/AVG_The_Division_Grenade.m4a\", \"/audio/bgm/GF_xDivision_Scene3.m4a\", \"/audio/bgm/GF_xDivision_Battle1.m4a\", \"/images/background/black.png\", \"/images/background/bg-ruinedcity.png\", \"/audio/se/AVG_weapon_reload.m4a\", \"/audio/se/Select.m4a\", \"/audio/se/AVG_The_Division_Baggage_bomb_Activation.m4a\", \"/audio/se/AVG_The_Division_Landmine_Explosion.m4a\", \"/images/background/2020tctdkalin1.png\", \"/audio/bgm/GF_Daily_01_loop.m4a\", \"/images/background/2020tctdnight1.png\", \"/audio/se/AVG_tele_connect.m4a\", \"/audio/se/AVG_tinnitus_0.m4a\", \"/audio/bgm/BGM_Empty.m4a\", \"/audio/se/AVG_The_Division_ISAC_On.m4a\", \"/audio/se/AVG_The_Division_Landmine_Movement.m4a\", \"/audio/se/AVG_tele_disconnect.m4a\", \"/audio/se/Gunfight.m4a\", \"/audio/se/AVG_The_Division_ISAC_Off.m4a\", \"/images/background/2020tctdkalin.png\", \"/images/background/2020tctdnight3.png\", \"/audio/se/Explode.m4a\", \"/images/background/2020tctdnight2.png\", \"/audio/se/AVG_The_Division_Baggage_bomb.m4a\"]")
 ```
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask1,10,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2020tctdnight2.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2020tctdnight2.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...Slightly earlier.</p>
 
@@ -17,17 +17,17 @@ extern.preloadResources("[\"/audio/se/AVG_The_Division_Grenade.m4a\", \"/audio/b
 
 :se[] /audio/se/Gunfight.m4a
 
-:classes[!fade-in] :sprites[K5/0/shake] :remote[] :narrator[K5] :color[#fff] <p>Ahhhhh, dammit, where are they even shooting from?</p>
+:classes[!fade-in] :sprites[K5/0/shake=0.1] :remote[] :narrator[K5] :color[#fff] <p>Ahhhhh, dammit, where are they even shooting from?</p>
 
-:sprites[K5/0/|R93/0/position] :remote[] :narrator[R93] :color[#fff] <p>It's not like they'll answer even if you ask... Ah! Take cover!</p>
+:sprites[K5/0/|R93/0/position=0:-100] :remote[] :narrator[R93] :color[#fff] <p>It's not like they'll answer even if you ask... Ah! Take cover!</p>
 
-:sprites[K5/0/|R93/0/position] :remote[] :narrator[K5] :color[#fff] <p>Take what cover? I'm going over there to put a bullet up their butts!</p>
+:sprites[K5/0/|R93/0/position=0:-100] :remote[] :narrator[K5] :color[#fff] <p>Take what cover? I'm going over there to put a bullet up their butts!</p>
 
-:sprites[R93/0/position] :remote[] :narrator[R93] :color[#fff] <p>Quit saying unlucky things like that! Now be a good girl and stay still!</p>
+:sprites[R93/0/position=0:-100] :remote[] :narrator[R93] :color[#fff] <p>Quit saying unlucky things like that! Now be a good girl and stay still!</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2020tctdnight1.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2020tctdnight1.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Meanwhile...</p>
 
@@ -75,19 +75,19 @@ extern.preloadResources("[\"/audio/se/AVG_The_Division_Grenade.m4a\", \"/audio/b
 
 :sprites[UMP45Mod/0/通讯框] :remote[UMP45Mod/0] :narrator[UMP45] :color[#fff] <p><span style="color: #00CCFF">Is it? I can hear gunfire from your end, you know?</span></p>
 
-:sprites[HK416Mod/0/shake] :remote[] :narrator[416] :color[#fff] <p>What?!</p>
+:sprites[HK416Mod/0/shake=0.1] :remote[] :narrator[416] :color[#fff] <p>What?!</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>416 nearly trips in her haste to get back to UMP9's position so she can survey the scene.</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>R93 and K5 are being attacked in the street by LMB forces and are on the verge of going down when the seeker mine 416 threw changes course at the last moment—</p>
 
-:se[] /audio/se/AVG_The_Division_Landmine_Explosion.m4a
+:new_shake[Shake] :se[] /audio/se/AVG_The_Division_Landmine_Explosion.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Boom!</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2020tctdnight2.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2020tctdnight2.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The seeker mine detonates with 100% effectiveness, blasting the attacking enemies sky high. Meanwhile, R93 and K5 manage to get behind cover in time and are unharmed, though stunned by the sight of aftermath.</p>
 
@@ -97,11 +97,11 @@ extern.preloadResources("[\"/audio/se/AVG_The_Division_Grenade.m4a\", \"/audio/b
 
 :classes[!fade-in] :sprites[K5/0/] :remote[] :narrator[K5] :color[#fff] <p>...I don't believe it, you got them all in a single mine. Well done, R93!</p>
 
-:sprites[K5/0/|R93/0/position] :remote[] :narrator[R93] :color[#fff] <p>No, it wasn't me.</p>
+:sprites[K5/0/|R93/0/position=0:-100] :remote[] :narrator[R93] :color[#fff] <p>No, it wasn't me.</p>
 
-:sprites[K5/0/|R93/0/position] :remote[] :narrator[K5] :color[#fff] <p>Eh?! Then what's going on?</p>
+:sprites[K5/0/|R93/0/position=0:-100] :remote[] :narrator[K5] :color[#fff] <p>Eh?! Then what's going on?</p>
 
-:sprites[K5/0/|R93/0/position] :remote[] :narrator[R93] :color[#fff] <p>Maybe they accidentally hit a propane tank by the side of the road. Aren't the streets usually littered with those things?</p>
+:sprites[K5/0/|R93/0/position=0:-100] :remote[] :narrator[R93] :color[#fff] <p>Maybe they accidentally hit a propane tank by the side of the road. Aren't the streets usually littered with those things?</p>
 
 :sprites[K5/0/] :remote[] :narrator[K5] :color[#fff] <p>Maybe...?</p>
 
@@ -113,15 +113,15 @@ extern.preloadResources("[\"/audio/se/AVG_The_Division_Grenade.m4a\", \"/audio/b
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...</p>
 
-:sprites[R93/0/position] :remote[] :narrator[R93] :color[#fff] <p>Were you...hearing things?</p>
+:sprites[R93/0/position=0:-100] :remote[] :narrator[R93] :color[#fff] <p>Were you...hearing things?</p>
 
-:sprites[R93/0/position] :remote[] :narrator[R93] :color[#fff] <p>Aw, it doesn't matter. Come, let's see what the enemies dropped, then we'll wait somewhere else.</p>
+:sprites[R93/0/position=0:-100] :remote[] :narrator[R93] :color[#fff] <p>Aw, it doesn't matter. Come, let's see what the enemies dropped, then we'll wait somewhere else.</p>
 
 :sprites[K5/0/] :remote[] :narrator[K5] :color[#fff] <p>Sure!</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2020tctdnight2.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2020tctdnight2.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>After watching the incredibly fortunate duo depart, 416 and UMP9 arrive at the location where the LMB troopers were wiped out.</p>
 
@@ -141,29 +141,29 @@ extern.preloadResources("[\"/audio/se/AVG_The_Division_Grenade.m4a\", \"/audio/b
 
 :sprites[UMP9Mod/0/] :remote[] :narrator[UMP9] :color[#fff] <p>Got it, 45!</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2020tctdnight2.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2020tctdnight2.png
 
 :se[] /audio/se/Gunfight.m4a
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...</p>
 
-:classes[!fade-in] :sprites[K5/0/shake] :remote[] :narrator[K5] :color[#fff] <p>Uwah! Not again?!</p>
+:classes[!fade-in] :sprites[K5/0/shake=0.1] :remote[] :narrator[K5] :color[#fff] <p>Uwah! Not again?!</p>
 
-:sprites[K5/0/|R93/0/position] :remote[] :narrator[R93] :color[#fff] <p>It might be the same bunch from before! What a pain!</p>
+:sprites[K5/0/|R93/0/position=0:-100] :remote[] :narrator[R93] :color[#fff] <p>It might be the same bunch from before! What a pain!</p>
 
-:sprites[K5/0/shake|R93/0/position] :remote[] :narrator[K5] :color[#fff] <p>Let's just charge at them!</p>
+:sprites[K5/0/shake=0.1|R93/0/position=0:-100] :remote[] :narrator[K5] :color[#fff] <p>Let's just charge at them!</p>
 
-:sprites[R93/0/position] :remote[] :narrator[R93] :color[#fff] <p>Nonono, Vivi told us to protect ourselves. If we can shake them off, we should.</p>
+:sprites[R93/0/position=0:-100] :remote[] :narrator[R93] :color[#fff] <p>Nonono, Vivi told us to protect ourselves. If we can shake them off, we should.</p>
 
-:se[] /audio/se/AVG_The_Division_Grenade.m4a
+:new_shake[Shake] :se[] /audio/se/AVG_The_Division_Grenade.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Boom—!</p>
 
 :sprites[K5/0/] :remote[] :narrator[K5] :color[#fff] <p>Come on, they're even using grenades! They aren't going to let us escape, you know!</p>
 
-:sprites[K5/0/|R93/0/position] :remote[] :narrator[R93] :color[#fff] <p>Right! There's a cross junction up ahead. You go left, I'll go right, we'll shake them off and meet again up ahead!</p>
+:sprites[K5/0/|R93/0/position=0:-100] :remote[] :narrator[R93] :color[#fff] <p>Right! There's a cross junction up ahead. You go left, I'll go right, we'll shake them off and meet again up ahead!</p>
 
 :sprites[K5/0/] :remote[] :narrator[K5] :color[#fff] <p>I hope this works. See you around!</p>
 
@@ -173,9 +173,9 @@ extern.preloadResources("[\"/audio/se/AVG_The_Division_Grenade.m4a\", \"/audio/b
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The sound of gunfire ringing in her ears tells her that the enemy is headed her way. As she thinks about how to handle this, another grenade goes off nearby, and the white vapor it throws up starts to blur her vision.</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :se[] /audio/se/AVG_tinnitus_0.m4a
 
@@ -191,9 +191,9 @@ extern.preloadResources("[\"/audio/se/AVG_The_Division_Grenade.m4a\", \"/audio/b
 
 :sprites[/0/] :remote[] :narrator[Smug Voice] :color[#fff] <p>Unfortunately, I'm not a member of your company. You'd better savor your last moments in the game.</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2020tctdnight3.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2020tctdnight3.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...</p>
 
@@ -203,7 +203,7 @@ extern.preloadResources("[\"/audio/se/AVG_The_Division_Grenade.m4a\", \"/audio/b
 
 :sprites[HK416Mod/0/] :remote[] :narrator[416] :color[#fff] <p>She ran too fast... In any case, even taking out one of them will be enough. I'm pretty sure they're both carrying lots of good items.</p>
 
-:sprites[R93/0/position] :remote[] :narrator[R93] :color[#fff] <p><span style="font-size: 1.1em">There's only mineral water here!</span></p>
+:sprites[R93/0/position=0:-100] :remote[] :narrator[R93] :color[#fff] <p><span style="font-size: 1.1em">There's only mineral water here!</span></p>
 
 :sprites[UMP9Mod/0/] :remote[] :narrator[UMP9] :color[#fff] <p>Well, we'll find out what she exactly has when we search her!</p>
 
@@ -247,7 +247,7 @@ extern.preloadResources("[\"/audio/se/AVG_The_Division_Grenade.m4a\", \"/audio/b
 
 :se[] /audio/se/AVG_The_Division_Baggage_bomb.m4a
 
-:sprites[UMP9Mod/0/shake] :remote[] :narrator[UMP9] :color[#fff] <p>Don't worry, this kind of thing only needs a dodge roll to...</p>
+:sprites[UMP9Mod/0/shake=0.1] :remote[] :narrator[UMP9] :color[#fff] <p>Don't worry, this kind of thing only needs a dodge roll to...</p>
 
 :se[] /audio/se/AVG_The_Division_Baggage_bomb_Activation.m4a
 
@@ -289,9 +289,9 @@ extern.preloadResources("[\"/audio/se/AVG_The_Division_Grenade.m4a\", \"/audio/b
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>After picking up the supplies that 9 dropped, 416 leaves the street, griping as she goes.</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
@@ -317,9 +317,9 @@ extern.preloadResources("[\"/audio/se/AVG_The_Division_Grenade.m4a\", \"/audio/b
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[night] /images/background/bg-ruinedcity.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[night] /images/background/bg-ruinedcity.png
 
 :classes[fade-in night !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>—On the other side.</p>
 
@@ -387,17 +387,17 @@ extern.preloadResources("[\"/audio/se/AVG_The_Division_Grenade.m4a\", \"/audio/b
 
 :sprites[K5/0/通讯框|Vector/0/] :remote[K5/0] :narrator[K5] :color[#fff] <p><span style="color: #00CCFF">You won't believe how pathetic she looked while being chased by the enemy, it was hilarious!</span></p>
 
-:sprites[R93/0/通讯框,position|Vector/0/] :remote[R93/0] :narrator[R93] :color[#fff] <p><span style="color: #00CCFF">Shut up! I've had enough bad luck for one day!</span></p>
+:sprites[R93/0/通讯框,position=0:-100|Vector/0/] :remote[R93/0] :narrator[R93] :color[#fff] <p><span style="color: #00CCFF">Shut up! I've had enough bad luck for one day!</span></p>
 
-:sprites[R93/0/position|Vector/0/] :remote[R93/0] :narrator[Vector] :color[#fff] <p>Thank goodness, it seems you're both alright.</p>
+:sprites[R93/0/position=0:-100|Vector/0/] :remote[R93/0] :narrator[Vector] :color[#fff] <p>Thank goodness, it seems you're both alright.</p>
 
-:sprites[R93/0/position|Vector/0/] :remote[R93/0] :narrator[Vector] :color[#fff] <p>Were you attacked just now? Who was the enemy?</p>
+:sprites[R93/0/position=0:-100|Vector/0/] :remote[R93/0] :narrator[Vector] :color[#fff] <p>Were you attacked just now? Who was the enemy?</p>
 
-:sprites[R93/0/position,通讯框|Vector/0/] :remote[R93/0] :narrator[R93] :color[#fff] <p><span style="color: #00CCFF">They're long gone, probably because they lost one of their people.</span></p>
+:sprites[R93/0/position=0:-100,通讯框|Vector/0/] :remote[R93/0] :narrator[R93] :color[#fff] <p><span style="color: #00CCFF">They're long gone, probably because they lost one of their people.</span></p>
 
-:sprites[R93/0/position|Vector/0/] :remote[R93/0] :narrator[Vector] :color[#fff] <p>I see... Was your opponent from Griffin too?</p>
+:sprites[R93/0/position=0:-100|Vector/0/] :remote[R93/0] :narrator[Vector] :color[#fff] <p>I see... Was your opponent from Griffin too?</p>
 
-:sprites[R93/0/position|Vector/0/] :remote[R93/0] :narrator[R93] :color[#fff] <p><span style="color: #00CCFF">Sorry, I got flashbanged before I could see them...</span></p>
+:sprites[R93/0/position=0:-100|Vector/0/] :remote[R93/0] :narrator[R93] :color[#fff] <p><span style="color: #00CCFF">Sorry, I got flashbanged before I could see them...</span></p>
 
 :sprites[K5/0/通讯框|Vector/0/] :remote[K5/0] :narrator[K5] :color[#fff] <p><span style="color: #00CCFF">I did I did! I saw her!</span></p>
 
@@ -415,11 +415,11 @@ extern.preloadResources("[\"/audio/se/AVG_The_Division_Grenade.m4a\", \"/audio/b
 
 :se[] /audio/se/Gunfight.m4a
 
-:sprites[R93/0/position,通讯框] :remote[R93/0] :narrator[R93] :color[#fff] <p><span style="color: #00CCFF">Don't worry, at least there won't be anyone else coming...</span></p>
+:sprites[R93/0/position=0:-100,通讯框] :remote[R93/0] :narrator[R93] :color[#fff] <p><span style="color: #00CCFF">Don't worry, at least there won't be anyone else coming...</span></p>
 
 :sprites[K5/0/通讯框] :remote[K5/0] :narrator[K5] :color[#fff] <p><span style="color: #00CCFF">R93!!!</span></p>
 
-:sprites[R93/0/position,通讯框] :remote[R93/0] :narrator[R93] :color[#fff] <p><span style="color: #00CCFF">Ehhh?!</span></p>
+:sprites[R93/0/position=0:-100,通讯框] :remote[R93/0] :narrator[R93] :color[#fff] <p><span style="color: #00CCFF">Ehhh?!</span></p>
 
 :sprites[Vector/0/] :remote[] :narrator[Vector] :color[#fff] <p>Those gunshots, is it her again?!</p>
 
@@ -433,11 +433,11 @@ extern.preloadResources("[\"/audio/se/AVG_The_Division_Grenade.m4a\", \"/audio/b
 
 :sprites[K5/0/] :remote[K5/0] :narrator[K5] :color[#fff] <p><span style="color: #00CCFF">Whoa!</span></p>
 
-:sprites[R93/0/position,通讯框] :remote[R93/0] :narrator[R93] :color[#fff] <p><span style="color: #00CCFF">V-Vivi! You—</span></p>
+:sprites[R93/0/position=0:-100,通讯框] :remote[R93/0] :narrator[R93] :color[#fff] <p><span style="color: #00CCFF">V-Vivi! You—</span></p>
 
 :se[] /audio/se/Gunfight.m4a
 
-:sprites[R93/0/position] :remote[R93/0] :narrator[R93] :color[#fff] <p><span style="color: #00CCFF">Aaaahhhh—!</span></p>
+:sprites[R93/0/position=0:-100] :remote[R93/0] :narrator[R93] :color[#fff] <p><span style="color: #00CCFF">Aaaahhhh—!</span></p>
 
 :sprites[Vector/0/] :remote[] :narrator[Vector] :color[#fff] <p>K5! R93!</p>
 
@@ -461,17 +461,17 @@ extern.preloadResources("[\"/audio/se/AVG_The_Division_Grenade.m4a\", \"/audio/b
 
 :sprites[Vector/0/] :remote[] :narrator[Vector] :color[#fff] <p>Still, just you wait.</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :classes[!night fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...</p>
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[Kalina] :color[#fff] <p>...What an unexpected development!</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2020tctdkalin1.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2020tctdkalin1.png
 
 :audio[] /audio/bgm/GF_Daily_01_loop.m4a
 
@@ -525,9 +525,9 @@ extern.preloadResources("[\"/audio/se/AVG_The_Division_Grenade.m4a\", \"/audio/b
 
 :sprites[/0/] :remote[] :narrator[K5] :color[#fff] <p>Thanks for your patronage~</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
@@ -537,4 +537,4 @@ extern.preloadResources("[\"/audio/se/AVG_The_Division_Grenade.m4a\", \"/audio/b
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[System] :color[#fff] <p>10 Agents remaining.</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

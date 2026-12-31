@@ -3,13 +3,13 @@ extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": 
 extern.preloadResources("[\"/images/background/bg9-dinner.png\", \"/audio/se/Stop_AVG_loop.m4a\", \"/audio/se/AVG_20Winter_People_Panic.m4a\", \"/audio/se/AVG_Button_Click.m4a\", \"/images/background/2021white_berlin.png\", \"/audio/se/AVG_Crowd.m4a\", \"/audio/se/AVG_Card_Reader.m4a\", \"/audio/se/AVG_amb_wilderness.m4a\", \"/audio/se/ClothingUp.m4a\", \"/audio/se/AVG_2022Saros_SCARH2.m4a\", \"/images/background/2022winter_bedroom.png\", \"/images/background/black.png\", \"/audio/se/AVG_2022Saros_SCARH4.m4a\", \"/audio/se/AVG_The_Division_Flash_Bomb_Explosion.m4a\", \"/audio/se/AVG_BaseDoor_Open.m4a\", \"/audio/se/AVG_AMB_Restaurant.m4a\", \"/audio/bgm/m_avg_labyrinth.m4a\", \"/images/background/2022saros_spotlight.png\", \"/audio/se/AVG_keyboardtype_sci.m4a\", \"/images/background/2022saros_dawnphotov1.png\", \"/images/background/17xh-shootingrange.png\", \"/audio/se/AVG_21Winter_Open_Light.m4a\", \"/audio/bgm/BGM_Empty.m4a\", \"/audio/bgm/GF_2022_Summer_Main_1.m4a\", \"/audio/se/AVG_whitenoise.m4a\", \"/audio/bgm/2022_white_valentine_BGM2.m4a\", \"/audio/bgm/BGM_Room.m4a\"]")
 ```
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask1,10,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2022saros_spotlight.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2022saros_spotlight.png
 
 :audio[] /audio/bgm/GF_2022_Summer_Main_1.m4a
 
@@ -37,9 +37,9 @@ extern.preloadResources("[\"/images/background/bg9-dinner.png\", \"/audio/se/Sto
 
 :sprites[NPC-SCAR-H/5/同时置暗] :remote[] :narrator[妮可] :color[#fff] <p>别伤心，我们是你过去的见证。</p>
 
-:sprites[NPC-SCAR-H/5/shake] :remote[] :narrator[阿玛瑞丝] :color[#fff] <p>奥莉维亚……妮可……！</p>
+:sprites[NPC-SCAR-H/5/shake=0.1] :remote[] :narrator[阿玛瑞丝] :color[#fff] <p>奥莉维亚……妮可……！</p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>阿玛瑞丝试图伸手去抓，却只握住了一片空气。</p>
+:new_shake[Shake] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>阿玛瑞丝试图伸手去抓，却只握住了一片空气。</p>
 
 :sprites[/0/] :remote[] :narrator[系统] :color[#fff] <p><span style="color: #FFFF00">冗余数据清除中……</span></p>
 
@@ -57,7 +57,7 @@ extern.preloadResources("[\"/images/background/bg9-dinner.png\", \"/audio/se/Sto
 
 :sprites[/0/] :remote[] :narrator[珂瑞斯朵] :color[#fff] <p>下一个是我。</p>
 
-:sprites[NPC-SCAR-H/5/shake] :remote[] :narrator[阿玛瑞丝] :color[#fff] <p>珂瑞斯朵……！</p>
+:sprites[NPC-SCAR-H/5/shake=0.1] :remote[] :narrator[阿玛瑞丝] :color[#fff] <p>珂瑞斯朵……！</p>
 
 :sprites[NPC-SCR/0/] :remote[] :narrator[优拉] :color[#fff] <p>阿玛瑞丝。</p>
 
@@ -91,9 +91,9 @@ extern.preloadResources("[\"/images/background/bg9-dinner.png\", \"/audio/se/Sto
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>泪水淌过优拉的面庞，她向阿玛瑞丝挥了挥手，最终也投入了那无尽的数据洪流。</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[阿玛瑞丝] :color[#fff] <p>……</p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[阿玛瑞丝] :color[#fff] <p>……</p>
 
-:background[] :classes[!night] /images/background/bg9-dinner.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/bg9-dinner.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
@@ -117,9 +117,9 @@ extern.preloadResources("[\"/images/background/bg9-dinner.png\", \"/audio/se/Sto
 
 :sprites[PPQ/0/通讯框] :remote[PPQ/0] :narrator[布里吉特] :color[#fff] <p><span style="color: #00CCFF">“惊吓盒子”布置完毕。</span></p>
 
-:classes[blank] :sprites[TFQ/0/position] :remote[] :narrator[达格玛] :color[#fff] <p><span style="color: #00CCFF">我，我也就位了，请下命令吧。</span></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[TFQ/0/position=0:100] :remote[] :narrator[达格玛] :color[#fff] <p><span style="color: #00CCFF">我，我也就位了，请下命令吧。</span></p>
 
-:background[] :classes[!night] /images/background/2021white_berlin.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/2021white_berlin.png
 
 :se[] /audio/se/AVG_amb_wilderness.m4a
 
@@ -129,17 +129,17 @@ extern.preloadResources("[\"/images/background/bg9-dinner.png\", \"/audio/se/Sto
 
 :se[] /audio/se/Stop_AVG_loop.m4a
 
-:sprites[LS26/0/position] :remote[] :narrator[伊迪斯] :color[#fff] <p><span style="color: #00CCFF">目标12点钟，距离1400米，半速风，湿度……</span></p>
+:sprites[LS26/0/position=0:-60] :remote[] :narrator[伊迪斯] :color[#fff] <p><span style="color: #00CCFF">目标12点钟，距离1400米，半速风，湿度……</span></p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>在她的身旁，趴在地面上，已经架好狙击姿势的阿玛瑞丝闭着一只眼，食指轻轻敲了敲扳机。</p>
 
 :sprites[NPC-SCAR-H/5/] :remote[] :narrator[阿玛瑞丝] :color[#fff] <p>3……</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>通过狙镜，她看着弹道上，目前依然空空荡荡的紧急出口。</p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>通过狙镜，她看着弹道上，目前依然空空荡荡的紧急出口。</p>
 
-:background[] :classes[!night] /images/background/bg9-dinner.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/bg9-dinner.png
 
-:classes[fade-in !blank] :sprites[TFQ/0/position] :remote[] :narrator[达格玛] :color[#fff] <p><span style="color: #00CCFF">……</span></p>
+:classes[fade-in !blank] :sprites[TFQ/0/position=0:100] :remote[] :narrator[达格玛] :color[#fff] <p><span style="color: #00CCFF">……</span></p>
 
 :se[] /audio/se/AVG_21Winter_Open_Light.m4a
 
@@ -165,11 +165,11 @@ extern.preloadResources("[\"/images/background/bg9-dinner.png\", \"/audio/se/Sto
 
 :sprites[PPQ/0/] :remote[] :narrator[布里吉特] :color[#fff] <p><span style="color: #00CCFF">……</span></p>
 
-:se[] /audio/se/AVG_The_Division_Flash_Bomb_Explosion.m4a
+:ctrl_shake[2,1,0.1,8] :se[] /audio/se/AVG_The_Division_Flash_Bomb_Explosion.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>轰——！！</p>
 
-:se[] /audio/se/AVG_Crowd.m4a
+:cg_effect[common_fx:AVG_chuxian_yan:1] :se[] /audio/se/AVG_Crowd.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>布里吉特引爆了设置好的烟雾弹，瞬间，会场内喷薄而出的烟雾触发了报警器。</p>
 
@@ -185,7 +185,7 @@ extern.preloadResources("[\"/images/background/bg9-dinner.png\", \"/audio/se/Sto
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>她扣下了扳机。</p>
 
-:background[] :classes[!night] /images/background/bg9-dinner.png
+:new_shake[Shake] :background[] :classes[!night] /images/background/bg9-dinner.png
 
 :se[] /audio/se/AVG_2022Saros_SCARH4.m4a
 
@@ -199,9 +199,9 @@ extern.preloadResources("[\"/images/background/bg9-dinner.png\", \"/audio/se/Sto
 
 :sprites[/0/] :remote[] :narrator[惊慌的女人] :color[#fff] <p>呀——！！！</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……</p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……</p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
@@ -211,9 +211,9 @@ extern.preloadResources("[\"/images/background/bg9-dinner.png\", \"/audio/se/Sto
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……模拟结束。</p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……</p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……</p>
 
-:background[] :classes[!night] /images/background/17xh-shootingrange.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/17xh-shootingrange.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……</p>
 
@@ -245,11 +245,11 @@ extern.preloadResources("[\"/images/background/bg9-dinner.png\", \"/audio/se/Sto
 
 :sprites[NPC-Romy/0/] :remote[] :narrator[罗密] :color[#fff] <p>……</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>但不知为何，罗密仿佛感觉到，她的视线，无疑是看着自己。</p>
+:avg_anim[BlackPoint1,1,0] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>但不知为何，罗密仿佛感觉到，她的视线，无疑是看着自己。</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>在这错觉产生的下一刻，阿玛瑞丝收回了目光，转而直直地离开了训练场。</p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>在这错觉产生的下一刻，阿玛瑞丝收回了目光，转而直直地离开了训练场。</p>
 
-:background[] :classes[night] /images/background/2022winter_bedroom.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[night] /images/background/2022winter_bedroom.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
@@ -301,9 +301,9 @@ extern.preloadResources("[\"/images/background/bg9-dinner.png\", \"/audio/se/Sto
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>发送之后，阿玛瑞丝心满意足地关上了电脑。</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>这时，她的目光又一次被桌面上，她拼了一晚上的两张碎片所吸引。</p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>这时，她的目光又一次被桌面上，她拼了一晚上的两张碎片所吸引。</p>
 
-:background[] :classes[!night] /images/background/2022saros_dawnphotov1.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2022saros_dawnphotov1.png
 
 :classes[fade-in !blank !night] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>那里有一块怎么也无法清理干净的污迹。</p>
 
@@ -317,15 +317,15 @@ extern.preloadResources("[\"/images/background/bg9-dinner.png\", \"/audio/se/Sto
 
 :sprites[/0/] :remote[] :narrator[阿玛瑞丝] :color[#fff] <p>……算了。</p>
 
-:se[] /audio/se/AVG_Button_Click.m4a
+:avg_anim[BlackMask1,1,0] :se[] /audio/se/AVG_Button_Click.m4a
 
 :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>啪嗒。</p>
 
 :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>她灭掉了打火机，带着照片又躺回到床上。</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>照片上，那些熟悉的面孔每一张都洋溢着她最喜欢的笑容。</p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>照片上，那些熟悉的面孔每一张都洋溢着她最喜欢的笑容。</p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :se[] /audio/se/ClothingUp.m4a
 
@@ -333,12 +333,12 @@ extern.preloadResources("[\"/images/background/bg9-dinner.png\", \"/audio/se/Sto
 
 :classes[!fade-in] :sprites[NPC-SCAR-H/5/] :remote[] :narrator[阿玛瑞丝] :color[#fff] <p>……我会好好活下去，连同你们的份一起。</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>月光一如既往，温柔地照亮前行的路。</p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>月光一如既往，温柔地照亮前行的路。</p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……</p>
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>沙罗蚀相【END】</p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

@@ -3,7 +3,7 @@ extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": 
 extern.preloadResources("[\"/audio/se/Battlefield.m4a\", \"/audio/se/Heartbeat.m4a\", \"/audio/se/RunStep.m4a\", \"/images/background/打海猫.png\", \"/audio/se/Select.m4a\", \"/audio/bgm/BGM_Danger.m4a\", \"/images/background/black.png\", \"/audio/se/MachineGunBurst.m4a\", \"/images/background/storycg5.png\", \"/audio/bgm/BGM_Empty.m4a\", \"/audio/bgm/BGM_Sad.m4a\", \"/audio/se/Rope.m4a\", \"/images/background/室内战斗.png\", \"/audio/se/m4a1_015.m4a\", \"/images/background/掐脖子.png\", \"/images/background/m16开枪.png\"]")
 ```
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask1,1,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
@@ -17,33 +17,33 @@ extern.preloadResources("[\"/audio/se/Battlefield.m4a\", \"/audio/se/Heartbeat.m
 
 :se[] /audio/se/m4a1_015.m4a
 
-:classes[!blank] :sprites[/0/] :remote[] :narrator[代理人] :color[#fff] <p>……看着我，战术人形M4A1，看着我。</p>
+:cg_effect[spark-start,1.7;eye-open] :classes[!blank] :sprites[/0/] :remote[] :narrator[代理人] :color[#fff] <p>……看着我，战术人形M4A1，看着我。</p>
 
 :audio[] /audio/bgm/BGM_Sad.m4a
 
 :sprites[/0/] :remote[] :narrator[代理人] :color[#fff] <p>谢幕时间到了，我要你全程在场。</p>
 
-:se[] /audio/se/Rope.m4a
+:avg_anim[Shake,1,0;BlackMask1,1,0] :se[] /audio/se/Rope.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[M4A1] :color[#fff] <p>咳…… </p>
+:cg_effect[se:m4a1_013a;clip:Shake:1] :classes[blank] :sprites[/0/] :remote[] :narrator[M4A1] :color[#fff] <p>咳…… </p>
 
 :classes[blank] :sprites[/0/] :remote[] :narrator[M4A1] :color[#fff] <p> 代理……人……</p>
 
-:background[] :classes[!night] /images/background/打海猫.png
+:avg_anim[BlackScale,1,0] :background[] :classes[!night] /images/background/打海猫.png
 
-:classes[!blank] :sprites[/0/] :remote[] :narrator[代理人] :color[#fff] <p>真有趣。你连临死时的眼神，都和她们不一样。</p>
+:cg_effect[clip:BlackScale:1] :classes[!blank] :sprites[/0/] :remote[] :narrator[代理人] :color[#fff] <p>真有趣。你连临死时的眼神，都和她们不一样。</p>
 
 :classes[!blank] :sprites[/0/] :remote[] :narrator[代理人] :color[#fff] <p>不过，就是这种眼神。再惊讶一点，再不甘心一点，再痛恨我一点！</p>
 
-:se[] /audio/se/Rope.m4a
+:avg_anim[Shake,1,0;BlackMask1,1,0] :se[] /audio/se/Rope.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[M4A1] :color[#fff] <p>咳……咳……</p>
+:cg_effect[spark-stop,0;se:m4a1_013b;clip:Shake:1] :classes[blank] :sprites[/0/] :remote[] :narrator[M4A1] :color[#fff] <p>咳……咳……</p>
 
-:background[] :classes[!night] /images/background/storycg5.png
+:avg_anim[BlackMask2,1,0;BlackMask1,1,0] :cg_effect[scratch-start,0;frame-start,0;pan-start,0] :background[] :classes[!night] /images/background/storycg5.png
 
 :se[] /audio/se/Battlefield.m4a
 
-:classes[fade-in blank !blank] :sprites[/0/] :remote[] :narrator[代理人] :color[#fff] <p>你们偷走了主人那么重要的东西，还以为能一走了之？</p>
+:cg_effect[clip:BlackMask2:1] :classes[fade-in blank !blank] :sprites[/0/] :remote[] :narrator[代理人] :color[#fff] <p>你们偷走了主人那么重要的东西，还以为能一走了之？</p>
 
 :classes[fade-in blank !blank] :sprites[/0/] :remote[] :narrator[代理人] :color[#fff] <p>先是你，然后是你的AR小组，还有那些还在为你卖命的格里芬人形。</p>
 
@@ -51,39 +51,39 @@ extern.preloadResources("[\"/audio/se/Battlefield.m4a\", \"/audio/se/Heartbeat.m
 
 :classes[fade-in blank !blank] :sprites[/0/] :remote[] :narrator[代理人] :color[#fff] <p>她们会在战场上盲目地挣扎，然后成为我们的猎物……</p>
 
-:background[] :classes[!night] /images/background/打海猫.png
+:avg_anim[BlackMask2,1,0] :cg_effect[scratch-stop,0;spark-start,0;frame-stop,0] :background[] :classes[!night] /images/background/打海猫.png
 
 :se[] /audio/se/Rope.m4a
 
-:classes[fade-in] :sprites[/0/] :remote[] :narrator[代理人] :color[#fff] <p>只要你死了……只要再过几秒钟，你死在这里！</p>
+:cg_effect[clip:BlackMask2:1] :classes[fade-in] :sprites[/0/] :remote[] :narrator[代理人] :color[#fff] <p>只要你死了……只要再过几秒钟，你死在这里！</p>
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
 :se[] /audio/se/Select.m4a
 
-:classes[!fade-in] :sprites[/0/] :remote[] :narrator[M16A1] :color[#fff] <p>……抱歉，她可不会死在这里。</p>
+:cg_effect[hit-sea-cat] :classes[!fade-in] :sprites[/0/] :remote[] :narrator[M16A1] :color[#fff] <p>……抱歉，她可不会死在这里。</p>
 
 :sprites[/0/] :remote[] :narrator[代理人] :color[#fff] <p>…………！</p>
 
-:se[] /audio/se/RunStep.m4a
+:avg_anim[RunFast,1,0] :cg_effect[spark-stop,0] :se[] /audio/se/RunStep.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[clip:RunFast:1] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/m16开枪.png
+:avg_anim[BlackMask2,4,0;Fire,1,0] :background[] :classes[!night] /images/background/m16开枪.png
 
 :audio[] /audio/bgm/BGM_Danger.m4a
 
 :se[] /audio/se/MachineGunBurst.m4a
 
-:classes[fade-in] :sprites[/0/] :remote[] :narrator[M16A1] :color[#fff] <p>也没什么几秒钟了，现在就下地狱吧—— </p>
+:cg_effect[clip:BlackMask2:4;clip:Fire:1] :classes[fade-in] :sprites[/0/] :remote[] :narrator[M16A1] :color[#fff] <p>也没什么几秒钟了，现在就下地狱吧—— </p>
 
 :classes[fade-in] :sprites[/0/] :remote[] :narrator[M16A1] :color[#fff] <p> 铁血的渣滓！</p>
 
-:se[] /audio/se/MachineGunBurst.m4a
+:avg_anim[BlackPoint1,1,0;Fire,1,0] :se[] /audio/se/MachineGunBurst.m4a
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[se:TiexueDie;clip:Fire:1;clip:BlackPoint1:1] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/室内战斗.png
+:avg_anim[BlackPoint2,1,0] :cg_effect[clip:BlackPoint2:1] :background[] :classes[!night] /images/background/室内战斗.png
 
 :classes[fade-in !blank] :sprites[M4A1/1/] :remote[] :narrator[M4A1] :color[#fff] <p>咳……咳……</p>
 

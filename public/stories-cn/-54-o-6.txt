@@ -3,13 +3,13 @@ extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": 
 extern.preloadResources("[\"/audio/se/AVG_Eurocity.m4a\", \"/audio/se/AVG_The_Division_Baggage_bomb_Activation.m4a\", \"/audio/se/AVG_Cloak_Whoosh.m4a\", \"/audio/se/AVG_doorknock_wood.m4a\", \"/audio/se/Rope.m4a\", \"/audio/se/AVG_Button_Click.m4a\", \"/audio/se/AVG_Door_Hit.m4a\", \"/audio/se/AVG_20Winter_Knife_Whoosh.m4a\", \"/audio/se/AVG_Card_Reader.m4a\", \"/audio/bgm/GF_EV6_G&K_pt1.m4a\", \"/audio/se/ClothingUp.m4a\", \"/audio/se/AVG_tele_disconnect.m4a\", \"/audio/se/AVG_21Winter_Click_Keyboard.m4a\", \"/audio/se/AVG_weapon_reload.m4a\", \"/audio/se/AVG_tele_connect.m4a\", \"/audio/se/AVG_rifle_finalshot_3h.m4a\", \"/audio/se/AVG_Creep.m4a\", \"/audio/se/AVG_20Winter_Door_Car_Open.m4a\", \"/audio/se/AVG_Team_Running.m4a\", \"/audio/se/AVG_Bullet_Hit_Body.m4a\", \"/audio/se/AVG_XXS_kick.m4a\", \"/images/background/black.png\", \"/audio/se/AVG_rifle_finalshot_h.m4a\", \"/audio/bgm/GF_EV6_SF_pt1.m4a\", \"/audio/se/AVG_BaseDoor_Open.m4a\", \"/audio/se/AVG_keyboardtype_sci.m4a\", \"/images/background/2022summer_joint.png\", \"/audio/se/Select.m4a\", \"/images/background/2022summer_firstclass.png\", \"/audio/bgm/BGM_Empty.m4a\", \"/audio/se/AVG_Grey_Hand_Mech.m4a\", \"/audio/bgm/GF_EV4_Map2.m4a\", \"/audio/se/AVG_whitenoise.m4a\", \"/audio/se/Heartbeat.m4a\"]")
 ```
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask1,10,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :se[] /audio/se/AVG_Eurocity.m4a
 
@@ -21,13 +21,13 @@ extern.preloadResources("[\"/audio/se/AVG_Eurocity.m4a\", \"/audio/se/AVG_The_Di
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>正在对这趟“猎物”进行着一场惨无人道的抢劫……</p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2022summer_firstclass.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2022summer_firstclass.png
 
 :audio[] /audio/bgm/GF_EV6_SF_pt1.m4a
 
-:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>“未来号”洲际列车 F02车厢</p>
+:cg_effect[narrator-mode] :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>“未来号”洲际列车 F02车厢</p>
 
 :se[] /audio/se/ClothingUp.m4a
 
@@ -37,7 +37,7 @@ extern.preloadResources("[\"/audio/se/AVG_Eurocity.m4a\", \"/audio/se/AVG_The_Di
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>乘客们各自坐在自己的位置上，带着恐惧而憎恶的眼神看着突然冲进来的不速之客们。</p>
 
-:se[] /audio/se/AVG_Door_Hit.m4a
+:new_shake[Shake] :se[] /audio/se/AVG_Door_Hit.m4a
 
 :sprites[/0/] :remote[] :narrator[律贼成员] :color[#fff] <p>于勒先生……这个保险箱还是打不开。</p>
 
@@ -99,7 +99,7 @@ extern.preloadResources("[\"/audio/se/AVG_Eurocity.m4a\", \"/audio/se/AVG_The_Di
 
 :sprites[/0/] :remote[] :narrator[？？？] :color[#fff] <p>妈妈——我要妈妈——！！</p>
 
-:sprites[/0/] :remote[] :narrator[俄洛伊夫人] :color[#fff] <p><span style="font-size: 1.0em">住手！你们这群混蛋！放过我女儿！</span></p>
+:new_shake[Shake] :sprites[/0/] :remote[] :narrator[俄洛伊夫人] :color[#fff] <p><span style="font-size: 1.0em">住手！你们这群混蛋！放过我女儿！</span></p>
 
 :sprites[NPC-Bodyguard2/0/] :remote[] :narrator[于勒] :color[#fff] <p>不不不，夫人，是我们求求你，千万放过你的女儿才对。</p>
 
@@ -181,7 +181,7 @@ extern.preloadResources("[\"/audio/se/AVG_Eurocity.m4a\", \"/audio/se/AVG_The_Di
 
 :audio[] /audio/bgm/GF_EV6_SF_pt1.m4a
 
-:se[] /audio/se/ClothingUp.m4a
+:cg_effect[sfx_drop:AVG_keyboardtype_sci] :se[] /audio/se/ClothingUp.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>于勒蹲下身子，用通讯器拨通了德国警方的电话，然后把通讯器塞到男人的手里，用枪管拍了拍他的脸。</p>
 
@@ -209,7 +209,7 @@ extern.preloadResources("[\"/audio/se/AVG_Eurocity.m4a\", \"/audio/se/AVG_The_Di
 
 :sprites[/0/] :remote[] :narrator[德国警方] :color[#fff] <p><span style="color: #00CCFF">……请您冷静一下，详细说明情况。</span></p>
 
-:sprites[/0/] :remote[] :narrator[俄洛伊夫人] :color[#fff] <p><span style="font-size: 1.0em">还要怎么详细！劫匪！抢劫！听不懂吗！</span></p>
+:new_shake[Shake] :sprites[/0/] :remote[] :narrator[俄洛伊夫人] :color[#fff] <p><span style="font-size: 1.0em">还要怎么详细！劫匪！抢劫！听不懂吗！</span></p>
 
 :sprites[/0/] :remote[] :narrator[中年男人] :color[#fff] <p>……我们是华沙上车的EN440 13M次未来号……乘客，这里，这里有人抢劫。</p>
 
@@ -223,7 +223,7 @@ extern.preloadResources("[\"/audio/se/AVG_Eurocity.m4a\", \"/audio/se/AVG_The_Di
 
 :sprites[/0/] :remote[] :narrator[德国警方] :color[#fff] <p><span style="color: #00CCFF">发生了肢体冲突吗？</span></p>
 
-:se[] /audio/se/AVG_XXS_kick.m4a
+:new_shake[Shake] :se[] /audio/se/AVG_XXS_kick.m4a
 
 :sprites[/0/] :remote[] :narrator[中年男人] :color[#fff] <p><span style="font-size: 1.0em">救命啊是抢劫！抢劫你说有没有肢体冲突！！</span></p>
 
@@ -281,7 +281,7 @@ extern.preloadResources("[\"/audio/se/AVG_Eurocity.m4a\", \"/audio/se/AVG_The_Di
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>那把巨大的“蟒蛇”的枪口直接塞进了男人的嘴里。</p>
 
-:se[] /audio/se/AVG_Cloak_Whoosh.m4a
+:ctrl_shake[2,3,0.1,5] :se[] /audio/se/AVG_Cloak_Whoosh.m4a
 
 :sprites[/0/] :remote[] :narrator[中年男人] :color[#fff] <p><span style="font-size: 1.0em">呜——！？呜——！！呜呜呜呜——！！！</span></p>
 
@@ -303,7 +303,7 @@ extern.preloadResources("[\"/audio/se/AVG_Eurocity.m4a\", \"/audio/se/AVG_The_Di
 
 :sprites[NPC-Doctor/2/] :remote[] :narrator[？？？] :color[#fff] <p>……你们会付出代价。</p>
 
-:audio[] /audio/bgm/BGM_Empty.m4a
+:new_shake[Shake] :audio[] /audio/bgm/BGM_Empty.m4a
 
 :se[] /audio/se/AVG_rifle_finalshot_h.m4a
 
@@ -313,13 +313,13 @@ extern.preloadResources("[\"/audio/se/AVG_Eurocity.m4a\", \"/audio/se/AVG_The_Di
 
 :sprites[NPC-Bodyguard2/0/] :remote[] :narrator[于勒] :color[#fff] <p><span style="font-size: 1.0em">没有我的命令，谁敢开枪？！</span></p>
 
-:se[] /audio/se/AVG_rifle_finalshot_h.m4a
+:new_shake[Shake] :se[] /audio/se/AVG_rifle_finalshot_h.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>话音刚落，一阵剧痛传来。</p>
 
-:sprites[NPC-Bodyguard2/0/shake] :remote[] :narrator[于勒] :color[#fff] <p>呃……</p>
+:sprites[NPC-Bodyguard2/0/shake=0.1] :remote[] :narrator[于勒] :color[#fff] <p>呃……</p>
 
-:audio[] /audio/bgm/GF_EV4_Map2.m4a
+:ctrl_shake[2,1,0.1,8] :audio[] /audio/bgm/GF_EV4_Map2.m4a
 
 :se[] /audio/se/AVG_XXS_kick.m4a
 
@@ -335,29 +335,29 @@ extern.preloadResources("[\"/audio/se/AVG_Eurocity.m4a\", \"/audio/se/AVG_The_Di
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>不知何时打开的车门后，飞出的子弹在他们调转枪口前便精准地命中他们的膝盖。</p>
 
-:sprites[/0/] :remote[] :narrator[律贼成员们] :color[#fff] <p>什——啊！！！</p>
+:ctrl_shake[2,3,0.1,8] :sprites[/0/] :remote[] :narrator[律贼成员们] :color[#fff] <p>什——啊！！！</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>哀嚎声中，律贼们纷纷倒在地上，捂着自己的腿已无暇顾及其他。</p>
 
 :se[] /audio/se/AVG_weapon_reload.m4a
 
-:sprites[AR18/4/position] :remote[] :narrator[柳德米拉] :color[#fff] <p>呼……</p>
+:sprites[AR18/4/position=0:70] :remote[] :narrator[柳德米拉] :color[#fff] <p>呼……</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>柳德米拉放下了手里的枪，看着车厢内的乘客。</p>
 
-:sprites[AR18/2/position] :remote[] :narrator[柳德米拉] :color[#fff] <p>……匪徒已静默。</p>
+:sprites[AR18/2/position=0:70] :remote[] :narrator[柳德米拉] :color[#fff] <p>……匪徒已静默。</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2022summer_joint.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2022summer_joint.png
 
-:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>“未来号”洲际列车 F06/F07车厢连接处</p>
+:cg_effect[narrator-mode] :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>“未来号”洲际列车 F06/F07车厢连接处</p>
 
-:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>几分钟前。</p>
+:cg_effect[narrator-mode] :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>几分钟前。</p>
 
-:se[] /audio/se/AVG_Door_Hit.m4a
+:new_shake[Shake] :se[] /audio/se/AVG_Door_Hit.m4a
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>咚！</p>
 
@@ -371,7 +371,7 @@ extern.preloadResources("[\"/audio/se/AVG_Eurocity.m4a\", \"/audio/se/AVG_The_Di
 
 :se[] /audio/se/Select.m4a
 
-:sprites[AR18/4/position] :remote[] :narrator[柳德米拉] :color[#fff] <p>……！</p>
+:sprites[AR18/4/position=0:70] :remote[] :narrator[柳德米拉] :color[#fff] <p>……！</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>嗅到狭小的空间内存在的其他气息，柳德米拉迅速转过身来——</p>
 
@@ -383,7 +383,7 @@ extern.preloadResources("[\"/audio/se/AVG_Eurocity.m4a\", \"/audio/se/AVG_The_Di
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>柳德米拉打量了对方一眼。</p>
 
-:sprites[AR18/4/position] :remote[] :narrator[柳德米拉] :color[#fff] <p>红桃Q小姐，我们可从来不是自己人。</p>
+:sprites[AR18/4/position=0:70] :remote[] :narrator[柳德米拉] :color[#fff] <p>红桃Q小姐，我们可从来不是自己人。</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>玛姬眨了眨眼睛。</p>
 
@@ -391,7 +391,7 @@ extern.preloadResources("[\"/audio/se/AVG_Eurocity.m4a\", \"/audio/se/AVG_The_Di
 
 :sprites[ColtWalker/2/] :remote[] :narrator[玛姬] :color[#fff] <p>比如现在，在对待律贼这件事上，我们应该是朋友而非敌人。</p>
 
-:sprites[AR18/4/position] :remote[] :narrator[柳德米拉] :color[#fff] <p>我不需要你这样的朋友。</p>
+:sprites[AR18/4/position=0:70] :remote[] :narrator[柳德米拉] :color[#fff] <p>我不需要你这样的朋友。</p>
 
 :sprites[ColtWalker/2/] :remote[] :narrator[玛姬] :color[#fff] <p>你会需要的。</p>
 
@@ -417,23 +417,23 @@ extern.preloadResources("[\"/audio/se/AVG_Eurocity.m4a\", \"/audio/se/AVG_The_Di
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>柳德米拉犹豫了几秒，随即放下了枪。</p>
 
-:sprites[AR18/2/position] :remote[] :narrator[柳德米拉] :color[#fff] <p>我要进2号车厢。</p>
+:sprites[AR18/2/position=0:70] :remote[] :narrator[柳德米拉] :color[#fff] <p>我要进2号车厢。</p>
 
 :sprites[ColtWalker/2/] :remote[] :narrator[玛姬] :color[#fff] <p>成交！</p>
 
 :sprites[ColtWalker/1/] :remote[] :narrator[玛姬] :color[#fff] <p>哦对了，比起红桃Q，你还是叫我玛姬好了。</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :se[] /audio/se/AVG_Team_Running.m4a
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……</p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>从未合作过的两人，第一次合作却默契无比。</p>
+:avg_anim[BlackPoint2,1,0] :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>从未合作过的两人，第一次合作却默契无比。</p>
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>身后甚至跟着几个人形和人类，一同朝着她们开拓的道路狂奔。</p>
 
@@ -461,9 +461,9 @@ extern.preloadResources("[\"/audio/se/AVG_Eurocity.m4a\", \"/audio/se/AVG_The_Di
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>滴。</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :se[] /audio/se/AVG_BaseDoor_Open.m4a
 
@@ -475,23 +475,23 @@ extern.preloadResources("[\"/audio/se/AVG_Eurocity.m4a\", \"/audio/se/AVG_The_Di
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2022summer_firstclass.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2022summer_firstclass.png
 
 :audio[] /audio/bgm/GF_EV6_G&K_pt1.m4a
 
-:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>“未来号”洲际列车 F02车厢</p>
+:cg_effect[narrator-mode] :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>“未来号”洲际列车 F02车厢</p>
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>在玛姬将门打开的瞬间，柳德米拉恐怖的动态视力便捕捉到了车厢内的情况。</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>基于这一原因，她果断地选择了击毙于勒——而其余的帮凶，则仅仅是被解除了行动能力和武装。</p>
 
-:se[] /audio/se/AVG_20Winter_Knife_Whoosh.m4a
+:ctrl_shake[2,1,0.1,8] :se[] /audio/se/AVG_20Winter_Knife_Whoosh.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>柳德米拉用随身携带的小刀为椅子上的客人们切断了束缚。</p>
 
-:sprites[AR18/2/position] :remote[] :narrator[柳德米拉] :color[#fff] <p>鲁戈萨医生，这里什么情况？</p>
+:sprites[AR18/2/position=0:70] :remote[] :narrator[柳德米拉] :color[#fff] <p>鲁戈萨医生，这里什么情况？</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>被称作鲁戈萨的正是之前发生的富态西装男子。</p>
 
@@ -517,7 +517,7 @@ extern.preloadResources("[\"/audio/se/AVG_Eurocity.m4a\", \"/audio/se/AVG_The_Di
 
 :sprites[NPC-Doctor/0/] :remote[] :narrator[鲁戈萨医生] :color[#fff] <p>由你带领大家。</p>
 
-:sprites[/0/] :remote[] :narrator[男性乘客] :color[#fff] <p><span style="font-size: 1.0em">你疯了吗？</span></p>
+:new_shake[Shake] :sprites[/0/] :remote[] :narrator[男性乘客] :color[#fff] <p><span style="font-size: 1.0em">你疯了吗？</span></p>
 
 :sprites[/0/] :remote[] :narrator[男性乘客] :color[#fff] <p>律贼最经常干的事是走私武器和抢劫……</p>
 
@@ -557,7 +557,7 @@ extern.preloadResources("[\"/audio/se/AVG_Eurocity.m4a\", \"/audio/se/AVG_The_Di
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>众人的目光不约而同地转向了柳德米拉。</p>
 
-:sprites[AR18/2/position] :remote[] :narrator[柳德米拉] :color[#fff] <p>……</p>
+:sprites[AR18/2/position=0:70] :remote[] :narrator[柳德米拉] :color[#fff] <p>……</p>
 
 :se[] /audio/se/AVG_20Winter_Door_Car_Open.m4a
 
@@ -567,12 +567,12 @@ extern.preloadResources("[\"/audio/se/AVG_Eurocity.m4a\", \"/audio/se/AVG_The_Di
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>她检查的动作非常熟练，飒爽中带着强烈的可靠感。</p>
 
-:sprites[AR18/6/position] :remote[] :narrator[柳德米拉] :color[#fff] <p>我接受。</p>
+:sprites[AR18/6/position=0:70] :remote[] :narrator[柳德米拉] :color[#fff] <p>我接受。</p>
 
-:sprites[AR18/6/position] :remote[] :narrator[柳德米拉] :color[#fff] <p>但前提是，全部人听从我的指挥。</p>
+:sprites[AR18/6/position=0:70] :remote[] :narrator[柳德米拉] :color[#fff] <p>但前提是，全部人听从我的指挥。</p>
 
 :se[] /audio/se/Select.m4a
 
-:sprites[AR18/6/position] :remote[] :narrator[柳德米拉] :color[#fff] <p>包括人类。</p>
+:sprites[AR18/6/position=0:70] :remote[] :narrator[柳德米拉] :color[#fff] <p>包括人类。</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

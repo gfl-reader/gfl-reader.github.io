@@ -3,11 +3,11 @@ extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": 
 extern.preloadResources("[\"/images/background/bg-ruinedcity.png\", \"/audio/se/Explode.m4a\", \"/images/background/white.png\", \"/audio/bgm/BGM_Danger.m4a\", \"/images/background/black.png\", \"/audio/bgm/BGM_Empty.m4a\", \"/audio/bgm/BGM_War.m4a\"]")
 ```
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask1,10,0] :background[] :classes[!night] /images/background/black.png
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/bg-ruinedcity.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/bg-ruinedcity.png
 
 :audio[] /audio/bgm/BGM_Danger.m4a
 
@@ -71,7 +71,7 @@ extern.preloadResources("[\"/images/background/bg-ruinedcity.png\", \"/audio/se/
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……轰！轰轰！</p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>又是一轮剧烈的爆炸。</p>
+:cg_delay[0.5] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>又是一轮剧烈的爆炸。</p>
 
 :audio[] /audio/bgm/BGM_War.m4a
 
@@ -111,11 +111,11 @@ extern.preloadResources("[\"/images/background/bg-ruinedcity.png\", \"/audio/se/
 
 :sprites[NPC-Kalin/8/] :remote[NPC-Kalin/8] :narrator[格琳娜] :color[#fff] <p><span style="color: #00CCFF">不行，那边的敌人源源不断，而且出现了头目。</span></p>
 
-:classes[blank] :sprites[AK74U/0/] :remote[] :narrator[AK74U] :color[#fff] <p>那我们快走吧。</p>
+:avg_anim[BlackMask1,1,0] :classes[blank] :sprites[AK74U/0/] :remote[] :narrator[AK74U] :color[#fff] <p>那我们快走吧。</p>
 
-:classes[blank] :sprites[AK74U/0/] :remote[] :narrator[AK74U] :color[#fff] <p>房间不清理干净，我们就没法出门了。</p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[AK74U/0/] :remote[] :narrator[AK74U] :color[#fff] <p>房间不清理干净，我们就没法出门了。</p>
 
-:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……十分钟后，防御据点。</p>
+:avg_anim[BlackMask2,1,0] :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……十分钟后，防御据点。</p>
 
 :classes[!fade-in] :sprites[Python/0/] :remote[] :narrator[蟒蛇] :color[#fff] <p>74U，你们来得太晚了！</p>
 
@@ -147,7 +147,7 @@ extern.preloadResources("[\"/images/background/bg-ruinedcity.png\", \"/audio/se/
 
 :sprites[Nyto/1/] :remote[] :narrator[HK416] :color[#fff] <p>（这张脸……总觉得……）</p>
 
-:sprites[Nyto/1/] :remote[] :narrator[蟒蛇] :color[#fff] <p>我们现在连它会不会说话都不知道。</p>
+:cg_delay[0.4] :sprites[Nyto/1/] :remote[] :narrator[蟒蛇] :color[#fff] <p>我们现在连它会不会说话都不知道。</p>
 
 :sprites[HK416/0/] :remote[] :narrator[HK416] :color[#fff] <p>指挥官刚刚上线，我去联系。</p>
 
@@ -159,9 +159,9 @@ extern.preloadResources("[\"/images/background/bg-ruinedcity.png\", \"/audio/se/
 
 :sprites[AK74U/0/] :remote[] :narrator[AK74U] :color[#fff] <p>你被盯上了哦，416。</p>
 
-:classes[blank] :sprites[HK416/0/] :remote[] :narrator[HK416] :color[#fff] <p>……不关我事。</p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[HK416/0/] :remote[] :narrator[HK416] :color[#fff] <p>……不关我事。</p>
 
-:background[] :classes[!night] /images/background/white.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/white.png
 
 :classes[fade-in !blank] :sprites[HK416/0/通讯框] :remote[HK416/0] :narrator[HK416] :color[#fff] <p><span style="color: #00CCFF">指挥官，如你所见，敌人针对据点的袭击还在继续。</span></p>
 
@@ -193,12 +193,12 @@ extern.preloadResources("[\"/images/background/bg-ruinedcity.png\", \"/audio/se/
 
 `branch == 0 or branch == 3` :sprites[HK416/0/] :remote[HK416/0] :narrator[HK416] :color[#fff] <p><span style="color: #00CCFF">……你很快会发现我是必不可少的。</span></p>
 
-:classes[blank] :sprites[HK416/0/] :remote[HK416/0] :narrator[HK416] :color[#fff] <p><span style="color: #00CCFF">指挥官，虽然不知道你从哪里获得的这些重火力人形单位。</span></p>
+:avg_anim[BlackPoint1,1,0] :classes[blank] :sprites[HK416/0/] :remote[HK416/0] :narrator[HK416] :color[#fff] <p><span style="color: #00CCFF">指挥官，虽然不知道你从哪里获得的这些重火力人形单位。</span></p>
 
 :classes[blank] :sprites[HK416/0/] :remote[HK416/0] :narrator[HK416] :color[#fff] <p><span style="color: #00CCFF">但是后面的战斗，这是不可或缺的。</span></p>
 
-:classes[blank] :sprites[HK416/0/] :remote[HK416/0] :narrator[HK416] :color[#fff] <p><span style="color: #00CCFF">善加利用，彻底消灭安全点里的敌人吧。</span></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[HK416/0/] :remote[HK416/0] :narrator[HK416] :color[#fff] <p><span style="color: #00CCFF">善加利用，彻底消灭安全点里的敌人吧。</span></p>
 
-:background[] :classes[!night] /images/background/white.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/white.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

@@ -3,15 +3,15 @@ extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": 
 extern.preloadResources("[\"/audio/bgm/BGM_TalesofTheBlackFreighter.m4a\", \"/audio/se/Rope.m4a\", \"/images/background/2022winter_confinementroom.png\", \"/audio/bgm/GF_21winter_avg_pathfinder.m4a\", \"/audio/se/ClothingUp.m4a\", \"/audio/se/AVG_tele_disconnect.m4a\", \"/audio/se/AVG_tele_connect.m4a\", \"/audio/se/AVG_magic_circle_start.m4a\", \"/images/background/black.png\", \"/audio/se/AVG_door_elecport.m4a\", \"/audio/bgm/BGM_23S_Winter_Night_Bayan_Version.m4a\", \"/audio/se/AVG_Power_Down.m4a\", \"/audio/bgm/BGM_23S_Winter_Night_Slow_3.m4a\", \"/images/background/2021white_bar.png\", \"/audio/se/AVG_BaseDoor_Open.m4a\", \"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/bgm/BGM_Empty.m4a\", \"/audio/se/AVG_Grey_Hand_Mech.m4a\", \"/audio/se/AVG_2023Slow_Keyboard_Correct.m4a\", \"/images/background/2021white_factory_old.png\"]")
 ```
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask1,10,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[night] /images/background/2021white_bar.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[night] /images/background/2021white_bar.png
 
-:classes[fade-in !blank night] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.3] :classes[fade-in !blank night] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :se[] /audio/se/AVG_tele_connect.m4a
 
@@ -77,17 +77,17 @@ extern.preloadResources("[\"/audio/bgm/BGM_TalesofTheBlackFreighter.m4a\", \"/au
 
 :sprites[NPC-AK12Mod/10/] :remote[] :narrator[AK-12] :color[#fff] <p>你只是她留在世上最后的遗物。</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :classes[fade-in !blank !night] :sprites[/0/] :remote[] :narrator[AK-12] :color[#fff] <p>而且马上就要和她本人一样从这世上消失了……</p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.7] :avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2021white_factory_old.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2021white_factory_old.png
 
-:classes[fade-in memories !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.5] :classes[fade-in memories !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :se[] /audio/se/AVG_BaseDoor_Open.m4a
 
@@ -127,7 +127,7 @@ extern.preloadResources("[\"/audio/bgm/BGM_TalesofTheBlackFreighter.m4a\", \"/au
 
 :sprites[NPC-MorridowNew/0/] :remote[] :narrator[默莉朵] :color[#fff] <p>所以，克莱妲小姐的回答是？</p>
 
-:sprites[NPC-Koleda/0/] :remote[] :narrator[克莱妲] :color[#fff] <p></p>
+:cg_delay[0.5] :sprites[NPC-Koleda/0/] :remote[] :narrator[克莱妲] :color[#fff] <p></p>
 
 :sprites[NPC-Koleda/0/] :remote[] :narrator[克莱妲] :color[#fff] <p>……我接受。</p>
 
@@ -139,7 +139,7 @@ extern.preloadResources("[\"/audio/bgm/BGM_TalesofTheBlackFreighter.m4a\", \"/au
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>克莱妲躺上了冰冷的手术台，感受着来自四面八方的震动和轰鸣。</p>
 
-:se[] /audio/se/AVG_Grey_Hand_Mech.m4a
+:cg_effect[sfx_drop:AVG_Shield_Startup] :se[] /audio/se/AVG_Grey_Hand_Mech.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>固定装置和连接仪器搭上了身体，接着是默莉朵令人厌恶的笑脸凑上来。</p>
 
@@ -157,21 +157,21 @@ extern.preloadResources("[\"/audio/bgm/BGM_TalesofTheBlackFreighter.m4a\", \"/au
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>赶在克莱妲宣泄前，黑暗抢先降临了。</p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.5] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :classes[fade-in !blank !memories] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[night] /images/background/2021white_bar.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[night] /images/background/2021white_bar.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[fade-in !blank night] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.5] :classes[fade-in !blank night] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :se[] /audio/se/AVG_magic_circle_start.m4a
 
@@ -203,7 +203,7 @@ extern.preloadResources("[\"/audio/bgm/BGM_TalesofTheBlackFreighter.m4a\", \"/au
 
 :sprites[NPC-AK12Mod/4/同时置暗] :remote[] :narrator[娜迦] :color[#fff] <p><span style="color: #00CCFF">……肖博士曾经跟我讨论过你们和其他科学家哦。</span></p>
 
-:sprites[NPC-AK12Mod/10/] :remote[] :narrator[AK-12] :color[#fff] <p>……讨论我们？是什么内容？</p>
+:cg_delay[0.8] :sprites[NPC-AK12Mod/10/] :remote[] :narrator[AK-12] :color[#fff] <p>……讨论我们？是什么内容？</p>
 
 :sprites[NPC-AK12Mod/4/] :remote[] :narrator[AK-12] :color[#fff] <p>不……娜迦，我不会再被你欺骗。</p>
 
@@ -217,13 +217,13 @@ extern.preloadResources("[\"/audio/bgm/BGM_TalesofTheBlackFreighter.m4a\", \"/au
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>这句话让AK-12回想起了某段不愿重现的记忆。</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.7] :avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2022winter_confinementroom.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2022winter_confinementroom.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[fade-in memories !blank !night] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.6] :classes[fade-in memories !blank !night] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :audio[] /audio/bgm/BGM_23S_Winter_Night_Bayan_Version.m4a
 
@@ -233,7 +233,7 @@ extern.preloadResources("[\"/audio/bgm/BGM_TalesofTheBlackFreighter.m4a\", \"/au
 
 :se[] /audio/se/ClothingUp.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.2] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :se[] /audio/se/ClothingUp.m4a
 
@@ -245,7 +245,7 @@ extern.preloadResources("[\"/audio/bgm/BGM_TalesofTheBlackFreighter.m4a\", \"/au
 
 :sprites[NPC-Koleda/0/] :remote[] :narrator[克莱妲] :color[#fff] <p>……</p>
 
-:sprites[NPC-AngeDamage/3/scale] :remote[] :narrator[安洁莉娅] :color[#fff] <p>你到底是谁？</p>
+:sprites[NPC-AngeDamage/3/scale=1.07] :remote[] :narrator[安洁莉娅] :color[#fff] <p>你到底是谁？</p>
 
 :sprites[NPC-Koleda/0/] :remote[] :narrator[克莱妲] :color[#fff] <p>……</p>
 
@@ -259,55 +259,55 @@ extern.preloadResources("[\"/audio/bgm/BGM_TalesofTheBlackFreighter.m4a\", \"/au
 
 :sprites[NPC-Koleda/0/] :remote[] :narrator[克莱妲] :color[#fff] <p>你觉得我是谁？</p>
 
-:sprites[NPC-AngeDamage/0/scale] :remote[] :narrator[安洁莉娅] :color[#fff] <p>……</p>
+:sprites[NPC-AngeDamage/0/scale=1.07] :remote[] :narrator[安洁莉娅] :color[#fff] <p>……</p>
 
-:sprites[NPC-AngeDamage/0/scale] :remote[] :narrator[安洁莉娅] :color[#fff] <p>12，你为什么在这里？</p>
+:sprites[NPC-AngeDamage/0/scale=1.07] :remote[] :narrator[安洁莉娅] :color[#fff] <p>12，你为什么在这里？</p>
 
-:sprites[NPC-AngeDamage/0/scale|NPC-Koleda/0/] :remote[] :narrator[克莱妲] :color[#fff] <p>……</p>
+:sprites[NPC-AngeDamage/0/scale=1.07|NPC-Koleda/0/] :remote[] :narrator[克莱妲] :color[#fff] <p>……</p>
 
-:sprites[NPC-AngeDamage/0/scale|NPC-Koleda/0/] :remote[] :narrator[安洁莉娅] :color[#fff] <p>是16把你带进来的吗？</p>
+:sprites[NPC-AngeDamage/0/scale=1.07|NPC-Koleda/0/] :remote[] :narrator[安洁莉娅] :color[#fff] <p>是16把你带进来的吗？</p>
 
-:sprites[NPC-AngeDamage/0/scale|NPC-Koleda/0/] :remote[] :narrator[克莱妲] :color[#fff] <p>……</p>
+:sprites[NPC-AngeDamage/0/scale=1.07|NPC-Koleda/0/] :remote[] :narrator[克莱妲] :color[#fff] <p>……</p>
 
-:sprites[NPC-AngeDamage/0/scale|NPC-Koleda/0/] :remote[] :narrator[克莱妲] :color[#fff] <p>安洁，我是克莱妲。</p>
+:sprites[NPC-AngeDamage/0/scale=1.07|NPC-Koleda/0/] :remote[] :narrator[克莱妲] :color[#fff] <p>安洁，我是克莱妲。</p>
 
-:sprites[NPC-AngeDamage/3/scale|NPC-Koleda/0/] :remote[] :narrator[安洁莉娅] :color[#fff] <p>我是挨了很多天揍，不是脑子被灌水了。</p>
+:sprites[NPC-AngeDamage/3/scale=1.07|NPC-Koleda/0/] :remote[] :narrator[安洁莉娅] :color[#fff] <p>我是挨了很多天揍，不是脑子被灌水了。</p>
 
-:sprites[NPC-AngeDamage/3/scale|NPC-Koleda/0/] :remote[] :narrator[安洁莉娅] :color[#fff] <p>你化成灰我也认得你，AK-12。</p>
+:sprites[NPC-AngeDamage/3/scale=1.07|NPC-Koleda/0/] :remote[] :narrator[安洁莉娅] :color[#fff] <p>你化成灰我也认得你，AK-12。</p>
 
-:sprites[NPC-AngeDamage/3/scale|NPC-Koleda/0/] :remote[] :narrator[克莱妲] :color[#fff] <p>……</p>
+:sprites[NPC-AngeDamage/3/scale=1.07|NPC-Koleda/0/] :remote[] :narrator[克莱妲] :color[#fff] <p>……</p>
 
-:sprites[NPC-AngeDamage/0/scale|NPC-Koleda/0/] :remote[] :narrator[安洁莉娅] :color[#fff] <p>你让16找个办法安排你出去，帮我带消息给指挥官。</p>
+:sprites[NPC-AngeDamage/0/scale=1.07|NPC-Koleda/0/] :remote[] :narrator[安洁莉娅] :color[#fff] <p>你让16找个办法安排你出去，帮我带消息给指挥官。</p>
 
-:sprites[NPC-AngeDamage/0/scale|NPC-Koleda/0/] :remote[] :narrator[克莱妲] :color[#fff] <p>那你呢？</p>
+:sprites[NPC-AngeDamage/0/scale=1.07|NPC-Koleda/0/] :remote[] :narrator[克莱妲] :color[#fff] <p>那你呢？</p>
 
-:sprites[NPC-AngeDamage/0/scale|NPC-Koleda/0/] :remote[] :narrator[安洁莉娅] :color[#fff] <p>我要留下来。</p>
+:sprites[NPC-AngeDamage/0/scale=1.07|NPC-Koleda/0/] :remote[] :narrator[安洁莉娅] :color[#fff] <p>我要留下来。</p>
 
-:sprites[NPC-AngeDamage/0/scale|NPC-Koleda/0/] :remote[] :narrator[克莱妲] :color[#fff] <p>你真的要和16完成那个计划？</p>
+:sprites[NPC-AngeDamage/0/scale=1.07|NPC-Koleda/0/] :remote[] :narrator[克莱妲] :color[#fff] <p>你真的要和16完成那个计划？</p>
 
-:sprites[NPC-AngeDamage/0/scale|NPC-Koleda/0/] :remote[] :narrator[安洁莉娅] :color[#fff] <p>嗯。</p>
+:sprites[NPC-AngeDamage/0/scale=1.07|NPC-Koleda/0/] :remote[] :narrator[安洁莉娅] :color[#fff] <p>嗯。</p>
 
 :sprites[NPC-Koleda/0/] :remote[] :narrator[克莱妲] :color[#fff] <p>……</p>
 
-:sprites[NPC-AngeDamage/0/scale] :remote[] :narrator[安洁莉娅] :color[#fff] <p>这边的事你别管了，想办法出去，找格里芬的指挥官。</p>
+:sprites[NPC-AngeDamage/0/scale=1.07] :remote[] :narrator[安洁莉娅] :color[#fff] <p>这边的事你别管了，想办法出去，找格里芬的指挥官。</p>
 
-:sprites[NPC-AngeDamage/0/scale|NPC-Koleda/0/] :remote[] :narrator[克莱妲] :color[#fff] <p>……我拒绝。</p>
+:sprites[NPC-AngeDamage/0/scale=1.07|NPC-Koleda/0/] :remote[] :narrator[克莱妲] :color[#fff] <p>……我拒绝。</p>
 
-:sprites[NPC-AngeDamage/0/scale|NPC-Koleda/0/] :remote[] :narrator[克莱妲] :color[#fff] <p>你在哪里，我就在哪里。</p>
+:sprites[NPC-AngeDamage/0/scale=1.07|NPC-Koleda/0/] :remote[] :narrator[克莱妲] :color[#fff] <p>你在哪里，我就在哪里。</p>
 
-:sprites[NPC-AngeDamage/2/scale|NPC-Koleda/0/] :remote[] :narrator[安洁莉娅] :color[#fff] <p>……抱歉，我接下来的路，你无法同行了。</p>
+:sprites[NPC-AngeDamage/2/scale=1.07|NPC-Koleda/0/] :remote[] :narrator[安洁莉娅] :color[#fff] <p>……抱歉，我接下来的路，你无法同行了。</p>
 
-:sprites[NPC-Koleda/0/] :remote[] :narrator[克莱妲] :color[#fff] <p></p>
+:cg_delay[0.5] :sprites[NPC-Koleda/0/] :remote[] :narrator[克莱妲] :color[#fff] <p></p>
 
 :sprites[NPC-Koleda/0/] :remote[] :narrator[克莱妲] :color[#fff] <p>你在哪里，我就在哪里。</p>
 
-:sprites[NPC-AngeDamage/0/scale] :remote[] :narrator[安洁莉娅] :color[#fff] <p>忤逆……这个名字真是取得贴切。</p>
+:sprites[NPC-AngeDamage/0/scale=1.07] :remote[] :narrator[安洁莉娅] :color[#fff] <p>忤逆……这个名字真是取得贴切。</p>
 
-:sprites[NPC-AngeDamage/0/scale] :remote[] :narrator[安洁莉娅] :color[#fff] <p>你们没有一个听我指挥做事……</p>
+:sprites[NPC-AngeDamage/0/scale=1.07] :remote[] :narrator[安洁莉娅] :color[#fff] <p>你们没有一个听我指挥做事……</p>
 
 :sprites[NPC-Koleda/0/] :remote[] :narrator[克莱妲] :color[#fff] <p>我留下来不代表我支持你们的计划。</p>
 
-:sprites[NPC-AngeDamage/0/scale] :remote[] :narrator[安洁莉娅] :color[#fff] <p>你现在的状态，支不支持有什么用？</p>
+:sprites[NPC-AngeDamage/0/scale=1.07] :remote[] :narrator[安洁莉娅] :color[#fff] <p>你现在的状态，支不支持有什么用？</p>
 
 :sprites[NPC-Koleda/0/] :remote[] :narrator[克莱妲] :color[#fff] <p>……</p>
 
@@ -315,35 +315,35 @@ extern.preloadResources("[\"/audio/bgm/BGM_TalesofTheBlackFreighter.m4a\", \"/au
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>克莱妲收拾着用过的纱布和包扎带。</p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.5] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :sprites[NPC-Koleda/0/] :remote[] :narrator[克莱妲] :color[#fff] <p>安洁，等出去了，我们再喝一次酒。</p>
 
-:sprites[NPC-AngeDamage/0/scale] :remote[] :narrator[安洁莉娅] :color[#fff] <p>肖的保险柜，你撬开了吗？</p>
+:sprites[NPC-AngeDamage/0/scale=1.07] :remote[] :narrator[安洁莉娅] :color[#fff] <p>肖的保险柜，你撬开了吗？</p>
 
 :sprites[NPC-Koleda/0/] :remote[] :narrator[克莱妲] :color[#fff] <p>我永远不会忘记的，安洁。</p>
 
-:sprites[NPC-Koleda/0/] :remote[] :narrator[克莱妲] :color[#fff] <p></p>
+:cg_delay[0.5] :sprites[NPC-Koleda/0/] :remote[] :narrator[克莱妲] :color[#fff] <p></p>
 
 :se[] /audio/se/AVG_door_elecport.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>克莱妲慢慢走出了房间。</p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.5] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.7] :avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :classes[fade-in !blank !memories] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[night] /images/background/2021white_bar.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[night] /images/background/2021white_bar.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[fade-in !blank night] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.5] :classes[fade-in !blank night] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :audio[] /audio/bgm/BGM_TalesofTheBlackFreighter.m4a
 
@@ -351,7 +351,7 @@ extern.preloadResources("[\"/audio/bgm/BGM_TalesofTheBlackFreighter.m4a\", \"/au
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[娜迦] :color[#fff] <p><span style="color: #00CCFF">才是束缚人形自由的人类。</span></p>
 
-:sprites[NPC-AK12Mod/4/] :remote[] :narrator[AK-12] :color[#fff] <p></p>
+:cg_delay[0.3] :sprites[NPC-AK12Mod/4/] :remote[] :narrator[AK-12] :color[#fff] <p></p>
 
 :sprites[NPC-AK12Mod/4/] :remote[] :narrator[AK-12] :color[#fff] <p>……你说完了？</p>
 
@@ -395,17 +395,17 @@ extern.preloadResources("[\"/audio/bgm/BGM_TalesofTheBlackFreighter.m4a\", \"/au
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>娜迦将一段留言转给了AK-12。</p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.2] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>我用安洁的身体品尝了伏特加的味道。</p>
+:cg_effect[narrator-mode] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>我用安洁的身体品尝了伏特加的味道。</p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>就像在喉咙里点燃了一把火，对飞蛾来说，这是无上的美味。</p>
+:cg_effect[narrator-mode] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>就像在喉咙里点燃了一把火，对飞蛾来说，这是无上的美味。</p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>它不甜也不苦，不薄也不涩。</p>
+:cg_effect[narrator-mode] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>它不甜也不苦，不薄也不涩。</p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>纯粹且热烈。</p>
+:cg_effect[narrator-mode] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>纯粹且热烈。</p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>在我心里，你们都是伏特加哦。</p>
+:cg_effect[narrator-mode] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>在我心里，你们都是伏特加哦。</p>
 
 :sprites[NPC-AK12Mod/4/] :remote[] :narrator[AK-12] :color[#fff] <p>……</p>
 
@@ -413,7 +413,7 @@ extern.preloadResources("[\"/audio/bgm/BGM_TalesofTheBlackFreighter.m4a\", \"/au
 
 :sprites[NPC-AK12Mod/10/] :remote[] :narrator[AK-12] :color[#fff] <p>……娜迦，你应该去死。</p>
 
-:sprites[NPC-AK12Mod/10/] :remote[] :narrator[AK-12] :color[#fff] <p></p>
+:cg_delay[0.5] :sprites[NPC-AK12Mod/10/] :remote[] :narrator[AK-12] :color[#fff] <p></p>
 
 :sprites[NPC-AK12Mod/7/] :remote[] :narrator[AK-12] :color[#fff] <p>无论是为了肖，还是为了安洁。</p>
 
@@ -423,16 +423,16 @@ extern.preloadResources("[\"/audio/bgm/BGM_TalesofTheBlackFreighter.m4a\", \"/au
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>没有丝毫的犹豫，AK-12选择了执行删除。</p>
 
-:background[] :classes[!night] /images/background/black.png
+:cg_effect[common_fx:202407_TVOff:1] :background[] :classes[!night] /images/background/black.png
 
 :se[] /audio/se/AVG_tele_disconnect.m4a
 
-:classes[!night] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.8] :classes[!night] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :background[] :classes[!night] /images/background/black.png
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>名为“娜迦”的AI和它的全部数据彻底消失在了这个世界上。</p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.5] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

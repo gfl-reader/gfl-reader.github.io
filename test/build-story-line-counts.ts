@@ -2,8 +2,8 @@
  * Build src/data/story-line-counts.json: the number of displayed prose turns
  * in every mirrored EN and CN story script.
  *
- * A turn counts only when its `<p>...</p>` has visible prose after the same
- * reader-side filters applied while loading a story. Empty paragraphs,
+ * A turn counts only when its `<p>...</p>` has visible prose after the baked
+ * reader-side filters. Empty paragraphs,
  * staging/directive-only lines (sprites, classes, background, audio, choices)
  * and hidden excerpt/spoiler notices do not count. EN and CN are counted
  * separately because the translations have different line breaks/turns.
@@ -13,8 +13,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
-import stripCrossBaseSpoilerText from '../src/story/contentFilters';
-import { stripExcerptAdvisoryText } from '../src/story/excerpts';
 import { countVisibleStoryLines } from '../src/story/storyTextLines';
 
 const OUTPUT = 'src/data/story-line-counts.json';
@@ -43,8 +41,7 @@ function countLanguage(root: string): Record<string, number> {
   const counts: Record<string, number> = {};
   listStories(root).forEach((key) => {
     const raw = fs.readFileSync(path.join(root, key), 'utf-8');
-    const readable = stripExcerptAdvisoryText(stripCrossBaseSpoilerText(raw, key));
-    counts[key] = countVisibleStoryLines(readable);
+    counts[key] = countVisibleStoryLines(raw);
   });
   return counts;
 }

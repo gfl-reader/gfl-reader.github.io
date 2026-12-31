@@ -3,7 +3,7 @@ extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": 
 extern.preloadResources("[\"/audio/bgm/BGM_Battle.m4a\", \"/audio/se/MachineGunBurst.m4a\", \"/images/background/black.png\", \"/audio/bgm/GF_Emotional_Normal_loop.m4a\", \"/audio/se/TiexueDie.m4a\", \"/audio/bgm/BGM_Empty.m4a\", \"/images/background/作战室avg.png\", \"/audio/bgm/home_formation_factory.m4a\", \"/images/background/17xh-butterflyfactory.png\", \"/audio/bgm/BGM_Room.m4a\"]")
 ```
 
-:background[] :classes[!night] /images/background/17xh-butterflyfactory.png
+:avg_anim[BlackMask2,1,0] :cg_effect[spark-start,0] :background[] :classes[!night] /images/background/17xh-butterflyfactory.png
 
 :audio[] /audio/bgm/BGM_Battle.m4a
 
@@ -101,7 +101,7 @@ extern.preloadResources("[\"/audio/bgm/BGM_Battle.m4a\", \"/audio/se/MachineGunB
 
 :sprites[NEGEV/0/] :remote[] :narrator[梦想家的傀儡] :color[#fff] <p>你只是个下贱的格里芬人形，按照人类的意图而随便摆动的玩具！</p>
 
-:se[] /audio/se/MachineGunBurst.m4a
+:avg_anim[Shake,1,0] :se[] /audio/se/MachineGunBurst.m4a
 
 :sprites[NEGEV/0/] :remote[] :narrator[] :color[#fff] <p>……砰砰！</p>
 
@@ -127,17 +127,17 @@ extern.preloadResources("[\"/audio/bgm/BGM_Battle.m4a\", \"/audio/se/MachineGunB
 
 :sprites[NEGEV/0/] :remote[] :narrator[梦想家的傀儡] :color[#fff] <p>模仿人类……难道就不是你们的全部吗！</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……内格夫走出营地的大门，留下嘲讽的笑脸。</p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……内格夫走出营地的大门，留下嘲讽的笑脸。</p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[内格夫] :color[#fff] <p>至少……我知道自己是谁。</p>
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[内格夫] :color[#fff] <p>你呢？你算什么东西？</p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……内格夫关上了门，走开了。</p>
+:avg_anim[BlackMask1,1,0] :cg_effect[spark-stop,0;box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……内格夫关上了门，走开了。</p>
 
-:audio[] /audio/bgm/BGM_Empty.m4a
+:avg_anim[BlackMask2,1,0] :audio[] /audio/bgm/BGM_Empty.m4a
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……</p>
 
@@ -171,19 +171,19 @@ extern.preloadResources("[\"/audio/bgm/BGM_Battle.m4a\", \"/audio/se/MachineGunB
 
 :sprites[/0/] :remote[] :narrator[杰里科] :color[#fff] <p>是什么让格里芬要你不惜潜入到那种地方，也要拿到它？</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[内格夫] :color[#fff] <p>……我会想起来的。</p>
+:avg_anim[BlackMask1,1,0] :classes[blank] :sprites[/0/] :remote[] :narrator[内格夫] :color[#fff] <p>……我会想起来的。</p>
 
 :classes[blank] :sprites[/0/] :remote[] :narrator[内格夫] :color[#fff] <p>我会想起来的，一定会的……</p>
 
 :classes[blank] :sprites[/0/] :remote[] :narrator[内格夫] :color[#fff] <p>首先，我对大家说……</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[内格夫] :color[#fff] <p>全都活着，这次成绩很完美。</p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[内格夫] :color[#fff] <p>全都活着，这次成绩很完美。</p>
 
-:audio[] /audio/bgm/BGM_Empty.m4a
+:avg_anim[BlackMask2,1,0;BlackMask1,1,0] :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[fade-in blank !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>…………</p>
+:cg_effect[box-gone-last] :classes[fade-in blank !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>…………</p>
 
-:background[] :classes[!night] /images/background/作战室avg.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/作战室avg.png
 
 :audio[] /audio/bgm/home_formation_factory.m4a
 
@@ -261,9 +261,9 @@ extern.preloadResources("[\"/audio/bgm/BGM_Battle.m4a\", \"/audio/se/MachineGunB
 
 :sprites[NEGEV/0/|AR/0/] :remote[] :narrator[加利尔] :color[#fff] <p>内格夫，这个箱子里，到底是什么？</p>
 
-:classes[blank] :sprites[NEGEV/0/|AR/0/] :remote[] :narrator[内格夫] :color[#fff] <p>这里面的东西啊……</p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[NEGEV/0/|AR/0/] :remote[] :narrator[内格夫] :color[#fff] <p>这里面的东西啊……</p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
@@ -431,11 +431,11 @@ extern.preloadResources("[\"/audio/bgm/BGM_Battle.m4a\", \"/audio/se/MachineGunB
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[内格夫] :color[#fff] <p>啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊——！！</p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[内格夫] :color[#fff] <p>啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊——！！</p>
 
-:classes[fade-in blank !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>…………</p>
+:avg_anim[BlackMask2,1,0;BlackMask1,1,0] :cg_effect[box-gone-last] :classes[fade-in blank !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>…………</p>
 
-:classes[fade-in blank !blank] :sprites[/0/] :remote[] :narrator[杰里科] :color[#fff] <p>当这个故事……这个糟糕的谎言有了结局的时候……</p>
+:avg_anim[BlackMask2,1,0;BlackMask1,1,0] :classes[fade-in blank !blank] :sprites[/0/] :remote[] :narrator[杰里科] :color[#fff] <p>当这个故事……这个糟糕的谎言有了结局的时候……</p>
 
 :classes[fade-in blank !blank] :sprites[/0/] :remote[] :narrator[杰里科] :color[#fff] <p>你就会记起我……</p>
 
@@ -443,11 +443,11 @@ extern.preloadResources("[\"/audio/bgm/BGM_Battle.m4a\", \"/audio/se/MachineGunB
 
 :classes[fade-in blank !blank] :sprites[/0/] :remote[] :narrator[杰里科] :color[#fff] <p>去吧，内格夫。</p>
 
-:classes[fade-in blank !blank] :sprites[/0/] :remote[] :narrator[杰里科] :color[#fff] <p>成为你自己，然后活下去，直到下一次，我们真正的见面吧……</p>
+:cg_effect[box-gone-last] :classes[fade-in blank !blank] :sprites[/0/] :remote[] :narrator[杰里科] :color[#fff] <p>成为你自己，然后活下去，直到下一次，我们真正的见面吧……</p>
 
-:classes[fade-in blank !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>…………</p>
+:avg_anim[BlackMask2,1,0;BlackMask1,1,0] :cg_effect[box-gone-last] :classes[fade-in blank !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>…………</p>
 
-:background[] :classes[!night] /images/background/作战室avg.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/作战室avg.png
 
 :classes[fade-in] :sprites[MicroUZI/0/] :remote[] :narrator[乌兹] :color[#fff] <p>喂喂，我们的大流浪家小姐怎么不发言了？</p>
 
@@ -497,15 +497,15 @@ extern.preloadResources("[\"/audio/bgm/BGM_Battle.m4a\", \"/audio/se/MachineGunB
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……内格夫沉默了片刻。</p>
 
-:classes[blank] :sprites[NEGEV/0/] :remote[] :narrator[内格夫] :color[#fff] <p>是啊……我现在是队长了呢……</p>
+:avg_anim[BlackMask1,1,0] :classes[blank] :sprites[NEGEV/0/] :remote[] :narrator[内格夫] :color[#fff] <p>是啊……我现在是队长了呢……</p>
 
 :classes[blank] :sprites[NEGEV/0/] :remote[] :narrator[内格夫] :color[#fff] <p>作为小小的热身，让我先从一个问题开始吧。</p>
 
-:classes[blank] :sprites[NEGEV/0/] :remote[] :narrator[内格夫] :color[#fff] <p>如果今天是你们的最后一天，今天，你们就要完蛋了……</p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[NEGEV/0/] :remote[] :narrator[内格夫] :color[#fff] <p>如果今天是你们的最后一天，今天，你们就要完蛋了……</p>
 
 :classes[blank] :sprites[NEGEV/0/] :remote[] :narrator[内格夫] :color[#fff] <p>你们，会怎么做？</p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……</p>
 
@@ -515,4 +515,4 @@ extern.preloadResources("[\"/audio/bgm/BGM_Battle.m4a\", \"/audio/se/MachineGunB
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[内格夫] :color[#fff] <p>你，喜欢吗？</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>第七战役 夜战模式——片面回忆 END</p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>第七战役 夜战模式——片面回忆 END</p>

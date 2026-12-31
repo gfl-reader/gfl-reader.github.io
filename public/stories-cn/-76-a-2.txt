@@ -3,21 +3,21 @@ extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": 
 extern.preloadResources("[\"/audio/se/AVG_Door_Open_Close.m4a\", \"/audio/se/AVG_lifttable.m4a\", \"/audio/se/Explode.m4a\", \"/images/background/2024ab_operating_room.png\", \"/images/background/black.png\", \"/audio/bgm/BGM_Empty.m4a\", \"/audio/se/AVG_Explo_Close.m4a\", \"/audio/se/ClothingUp.m4a\", \"/audio/se/Gunfight.m4a\", \"/audio/bgm/GF_22W_BGM_3.m4a\", \"/audio/se/Heartbeat.m4a\", \"/audio/se/AVG_Explo_Distance.m4a\"]")
 ```
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask1,10,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
-:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>“强者行其所能为，弱者忍其所必受。”</p>
+:cg_effect[narrator-mode] :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>“强者行其所能为，弱者忍其所必受。”</p>
 
-:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>——《伯罗奔尼撒战争史》修昔底德。</p>
+:cg_delay[0.3] :cg_effect[narrator-mode] :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>——《伯罗奔尼撒战争史》修昔底德。</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2024ab_operating_room.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2024ab_operating_room.png
 
 :audio[] /audio/bgm/GF_22W_BGM_3.m4a
 
@@ -31,7 +31,7 @@ extern.preloadResources("[\"/audio/se/AVG_Door_Open_Close.m4a\", \"/audio/se/AVG
 
 :sprites[NytoWhite/0/] :remote[] :narrator[白涅托] :color[#fff] <p>用具已经清点好了，请您确认。</p>
 
-:sprites[NPC-William/7/position] :remote[] :narrator[威廉] :color[#fff] <p>……</p>
+:sprites[NPC-William/7/position=0:-107] :remote[] :narrator[威廉] :color[#fff] <p>……</p>
 
 :se[] /audio/se/ClothingUp.m4a
 
@@ -41,7 +41,7 @@ extern.preloadResources("[\"/audio/se/AVG_Door_Open_Close.m4a\", \"/audio/se/AVG
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>用具无误。</p>
 
-:sprites[NPC-William/7/position] :remote[] :narrator[威廉] :color[#fff] <p>……很好。</p>
+:sprites[NPC-William/7/position=0:-7] :remote[] :narrator[威廉] :color[#fff] <p>……很好。</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>体征平稳，麻醉代谢预计还有7分钟。</p>
 
@@ -49,23 +49,23 @@ extern.preloadResources("[\"/audio/se/AVG_Door_Open_Close.m4a\", \"/audio/se/AVG
 
 :sprites[NytoWhite/0/] :remote[] :narrator[白涅托] :color[#fff] <p>父亲大人……</p>
 
-:se[] /audio/se/AVG_Explo_Distance.m4a
+:ctrl_shake[2,5,0,2] :se[] /audio/se/AVG_Explo_Distance.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>轰——！！！</p>
 
-:sprites[NPC-William/8/position] :remote[] :narrator[威廉] :color[#fff] <p>……</p>
+:sprites[NPC-William/8/position=0:-107] :remote[] :narrator[威廉] :color[#fff] <p>……</p>
 
 :sprites[NytoWhite/0/] :remote[] :narrator[白涅托] :color[#fff] <p>……姐姐们发来汇报，格里芬的人快到了。</p>
 
-:sprites[NPC-William/7/position] :remote[] :narrator[威廉] :color[#fff] <p>这里没你的事了，出去。</p>
+:sprites[NPC-William/7/position=0:-107] :remote[] :narrator[威廉] :color[#fff] <p>这里没你的事了，出去。</p>
 
 :sprites[NytoWhite/0/] :remote[] :narrator[白涅托] :color[#fff] <p>是。</p>
 
 :se[] /audio/se/AVG_Door_Open_Close.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[1.5] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:se[] /audio/se/AVG_Explo_Close.m4a
+:new_shake[Shake] :se[] /audio/se/AVG_Explo_Close.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>轰——</p>
 
@@ -85,19 +85,19 @@ extern.preloadResources("[\"/audio/se/AVG_Door_Open_Close.m4a\", \"/audio/se/AVG
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>记忆有些模糊，但毫无疑问的是，在法兰克福的这几天，是他人生当中最快乐的时光。</p>
 
-:sprites[NPC-William/2/position] :remote[] :narrator[威廉] :color[#fff] <p>……伟大的奥贝斯坦，那位严苛而雄心勃勃的至尊……如今的下场就像路边暴死的野犬。</p>
+:sprites[NPC-William/2/position=0:-100] :remote[] :narrator[威廉] :color[#fff] <p>……伟大的奥贝斯坦，那位严苛而雄心勃勃的至尊……如今的下场就像路边暴死的野犬。</p>
 
-:sprites[NPC-William/2/position] :remote[] :narrator[威廉] :color[#fff] <p>而这还远不是结局，我会一点一点，将他建立的一切都化成乌有。</p>
+:sprites[NPC-William/2/position=0:-100] :remote[] :narrator[威廉] :color[#fff] <p>而这还远不是结局，我会一点一点，将他建立的一切都化成乌有。</p>
 
-:sprites[NPC-William/2/position] :remote[] :narrator[威廉] :color[#fff] <p>他当年加诸于你的，如今会报应在他所重视的所有……而且十倍、百倍之剧……</p>
+:sprites[NPC-William/2/position=0:-100] :remote[] :narrator[威廉] :color[#fff] <p>他当年加诸于你的，如今会报应在他所重视的所有……而且十倍、百倍之剧……</p>
 
-:sprites[NPC-William/9/position] :remote[] :narrator[威廉] :color[#fff] <p>还有那个喋喋不休，自以为是的老太婆，一辈子都在追逐亡灵背影的可怜虫。</p>
+:sprites[NPC-William/9/position=0:-107] :remote[] :narrator[威廉] :color[#fff] <p>还有那个喋喋不休，自以为是的老太婆，一辈子都在追逐亡灵背影的可怜虫。</p>
 
-:sprites[NPC-William/9/position] :remote[] :narrator[威廉] :color[#fff] <p>她真的以为，她能掌控你，教育我，就像飞虫妄图告诉苍鹰该怎么去翱翔……</p>
+:sprites[NPC-William/9/position=0:-107] :remote[] :narrator[威廉] :color[#fff] <p>她真的以为，她能掌控你，教育我，就像飞虫妄图告诉苍鹰该怎么去翱翔……</p>
 
-:sprites[NPC-William/9/position] :remote[] :narrator[威廉] :color[#fff] <p>……</p>
+:sprites[NPC-William/9/position=0:-107] :remote[] :narrator[威廉] :color[#fff] <p>……</p>
 
-:sprites[NPC-William/7/position] :remote[] :narrator[威廉] :color[#fff] <p>……我们真是，走了好远的路啊，姐姐。</p>
+:sprites[NPC-William/7/position=0:-107] :remote[] :narrator[威廉] :color[#fff] <p>……我们真是，走了好远的路啊，姐姐。</p>
 
 :se[] /audio/se/ClothingUp.m4a
 
@@ -109,13 +109,13 @@ extern.preloadResources("[\"/audio/se/AVG_Door_Open_Close.m4a\", \"/audio/se/AVG
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>这是苏醒的前兆。</p>
 
-:sprites[NPC-William/7/position] :remote[] :narrator[威廉] :color[#fff] <p>我发过誓，我一定会让我们重逢，让真正的你重回人间。</p>
+:sprites[NPC-William/7/position=0:-107] :remote[] :narrator[威廉] :color[#fff] <p>我发过誓，我一定会让我们重逢，让真正的你重回人间。</p>
 
-:sprites[NPC-William/7/position] :remote[] :narrator[威廉] :color[#fff] <p>在彼岸的新世界，我们永远都在一起……成为最重要的家人。</p>
+:sprites[NPC-William/7/position=0:-107] :remote[] :narrator[威廉] :color[#fff] <p>在彼岸的新世界，我们永远都在一起……成为最重要的家人。</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>爆炸声渐近，隔着手术室传来的声音震耳欲聋。</p>
 
-:se[] /audio/se/AVG_lifttable.m4a
+:ctrl_shake[2,5,0,4] :se[] /audio/se/AVG_lifttable.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>一根石柱轰然砸在他身旁的地板上，然而他不为所动，甚至不屑于看一眼。</p>
 
@@ -127,7 +127,7 @@ extern.preloadResources("[\"/audio/se/AVG_Door_Open_Close.m4a\", \"/audio/se/AVG
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>女神，即将降临在这充斥着苦难的旧世界。</p>
 
-:se[] /audio/se/Gunfight.m4a
+:new_shake[Shake] :se[] /audio/se/Gunfight.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>5</p>
 
@@ -147,7 +147,7 @@ extern.preloadResources("[\"/audio/se/AVG_Door_Open_Close.m4a\", \"/audio/se/AVG
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>心脏搏动的声音清晰可闻，现实的倾覆只在瞬息之间。</p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>1——</p>
+:cg_delay[0.3] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>1——</p>
 
 :background[] :classes[!night] /images/background/black.png
 
@@ -157,14 +157,14 @@ extern.preloadResources("[\"/audio/se/AVG_Door_Open_Close.m4a\", \"/audio/se/AVG
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>——轰！！！</p>
 
-:sprites[NPC-William/7/position] :remote[] :narrator[威廉] :color[#fff] <p>……</p>
+:sprites[NPC-William/7/position=0:-107] :remote[] :narrator[威廉] :color[#fff] <p>……</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>爆炸就在近在咫尺的距离，而他没有丝毫动摇。</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>他的目光，被那对圣洁的眼眸吸引，眼中再容不得他物。</p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>世界就在这一瞬戛然而止。</p>
+:cg_delay[0.7] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>世界就在这一瞬戛然而止。</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……未来已至。</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

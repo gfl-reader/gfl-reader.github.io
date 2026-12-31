@@ -3,13 +3,13 @@ extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": 
 extern.preloadResources("[\"/audio/bgm/GF_21summer_avg_Demon.m4a\", \"/audio/bgm/GF_EV9_Story.m4a\", \"/audio/se/AVG_whitenoise.m4a\", \"/audio/se/AVG_Cut_Watermelon.m4a\", \"/images/background/black.png\", \"/audio/bgm/BGM_Room.m4a\", \"/audio/se/AVG_BaseDoor_Open.m4a\", \"/audio/se/AVG_20Winter_Book.m4a\", \"/audio/se/AVG_tele_connect.m4a\", \"/audio/se/AVG_doorknock_wood.m4a\", \"/audio/bgm/BGM_Empty.m4a\", \"/images/background/bg_inner.png\", \"/images/background/bg-sanatorium.png\", \"/images/background/fullwhite.png\", \"/audio/se/AVG_Rain_Heavy.m4a\", \"/audio/se/Stop_AVG_loop.m4a\", \"/audio/bgm/m_avg_labyrinth.m4a\", \"/images/background/2022saros_database.png\", \"/images/background/2022saros_corridor.png\", \"/images/background/2021white_safehouse.png\", \"/audio/se/AVG_20Winter_Door_Close.m4a\"]")
 ```
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask1,10,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2022saros_database.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/2022saros_database.png
 
 :audio[] /audio/bgm/GF_EV9_Story.m4a
 
@@ -99,9 +99,9 @@ extern.preloadResources("[\"/audio/bgm/GF_21summer_avg_Demon.m4a\", \"/audio/bgm
 
 `branch == 0 or branch == 1` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...</p>
 
-`branch == 0 or branch == 2` :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] `branch == 0 or branch == 2` :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
@@ -141,9 +141,9 @@ extern.preloadResources("[\"/audio/bgm/GF_21summer_avg_Demon.m4a\", \"/audio/bgm
 
 `branch == 0 or branch == 2` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Now playing...</p>
 
-`branch == 0 or branch == 2` :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] `branch == 0 or branch == 2` :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/bg-sanatorium.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/bg-sanatorium.png
 
 :se[] /audio/se/AVG_whitenoise.m4a
 
@@ -179,9 +179,9 @@ extern.preloadResources("[\"/audio/bgm/GF_21summer_avg_Demon.m4a\", \"/audio/bgm
 
 `branch == 0 or branch == 2` :sprites[NytoWhite/0/] :remote[] :narrator[White Nyto] :color[#fff] <p>Operation is scheduled to begin at 10am.</p>
 
-`branch == 0 or branch == 2` :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The camera shifts up and down as if it's doing a nod. Then the door closes.</p>
+:ctrl_shake[2,1,0.1,8] :avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] `branch == 0 or branch == 2` :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The camera shifts up and down as if it's doing a nod. Then the door closes.</p>
 
-:background[] :classes[!night] /images/background/2022saros_corridor.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/2022saros_corridor.png
 
 :se[] /audio/se/AVG_20Winter_Door_Close.m4a
 
@@ -193,9 +193,9 @@ extern.preloadResources("[\"/audio/bgm/GF_21summer_avg_Demon.m4a\", \"/audio/bgm
 
 `branch == 0 or branch == 2` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Knock, knock.</p>
 
-`branch == 0 or branch == 2` :classes[blank] :sprites[/0/] :remote[] :narrator[Kalina's Voice] :color[#fff] <p>Please come in!</p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] `branch == 0 or branch == 2` :classes[blank] :sprites[/0/] :remote[] :narrator[Kalina's Voice] :color[#fff] <p>Please come in!</p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
@@ -217,11 +217,11 @@ extern.preloadResources("[\"/audio/bgm/GF_21summer_avg_Demon.m4a\", \"/audio/bgm
 
 `branch == 0 or branch == 2` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Subject - "Ráðgríðr".</p>
 
-`branch == 0 or branch == 2` :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Loading video file... </p>
+:avg_anim[BlackPoint1,1,0] `branch == 0 or branch == 2` :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Loading video file... </p>
 
-`branch == 0 or branch == 2` :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Now playing...</p>
+:cg_effect[box-gone-last] `branch == 0 or branch == 2` :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Now playing...</p>
 
-:background[] :classes[!night] /images/background/2021white_safehouse.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/2021white_safehouse.png
 
 `branch == 0 or branch == 2` :classes[fade-in memories !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Pzzt...</p>
 
@@ -245,7 +245,7 @@ extern.preloadResources("[\"/audio/bgm/GF_21summer_avg_Demon.m4a\", \"/audio/bgm
 
 `branch == 0 or branch == 2` :sprites[NPC-Shadowless/8/] :remote[] :narrator[Shadowless] :color[#fff] <p>Now, about the previous murder...</p>
 
-:background[] :classes[!night] /images/background/fullwhite.png
+:cg_effect[video:NoiseVideo:overlay:1] :background[] :classes[!night] /images/background/fullwhite.png
 
 :se[] /audio/se/AVG_Rain_Heavy.m4a
 
@@ -255,19 +255,19 @@ extern.preloadResources("[\"/audio/bgm/GF_21summer_avg_Demon.m4a\", \"/audio/bgm
 
 :se[] /audio/se/Stop_AVG_loop.m4a
 
-`branch == 0 or branch == 2` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...Pzzzt.</p>
+:cg_effect[visual:white-out:0:1:1] `branch == 0 or branch == 2` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...Pzzzt.</p>
 
 `branch == 0 or branch == 2` :sprites[NPC-Shadowless/8/] :remote[] :narrator[Shadowless] :color[#fff] <p>...Public opinion surrounding Dr. Alecia's death is being censored... </p>
 
 `branch == 0 or branch == 2` :sprites[NPC-Shadowless/8/] :remote[] :narrator[Shadowless] :color[#fff] <p>The public will not know the role Galatea played in this incident.</p>
 
-:background[] :classes[!night] /images/background/fullwhite.png
+:cg_effect[video:NoiseVideo:overlay:1] :background[] :classes[!night] /images/background/fullwhite.png
 
 :se[] /audio/se/AVG_Rain_Heavy.m4a
 
 `branch == 0 or branch == 2` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2021white_safehouse.png
+:cg_effect[visual:white-out:0:1:1] :background[] :classes[!night] /images/background/2021white_safehouse.png
 
 :se[] /audio/se/Stop_AVG_loop.m4a
 
@@ -281,9 +281,9 @@ extern.preloadResources("[\"/audio/bgm/GF_21summer_avg_Demon.m4a\", \"/audio/bgm
 
 `branch == 0 or branch == 2` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...Pzzzt.</p>
 
-`branch == 0 or branch == 2` :classes[blank] :sprites[NPC-Shadowless/8/] :remote[] :narrator[Shadowless] :color[#fff] <p>...Report ends.</p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] `branch == 0 or branch == 2` :classes[blank] :sprites[NPC-Shadowless/8/] :remote[] :narrator[Shadowless] :color[#fff] <p>...Report ends.</p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :se[] /audio/se/AVG_whitenoise.m4a
 
@@ -291,17 +291,17 @@ extern.preloadResources("[\"/audio/bgm/GF_21summer_avg_Demon.m4a\", \"/audio/bgm
 
 `branch == 0 or branch == 2` :classes[fade-in !memories !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The video ends.</p>
 
-`branch == 0 or branch == 2` :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...</p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] `branch == 0 or branch == 2` :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...</p>
 
-:background[] :classes[!night] /images/background/2022saros_database.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/2022saros_database.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
 `branch == 0 or branch == 2` :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-`branch == 0 or branch == 3` :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] `branch == 0 or branch == 3` :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
@@ -329,7 +329,7 @@ extern.preloadResources("[\"/audio/bgm/GF_21summer_avg_Demon.m4a\", \"/audio/bgm
 
 `branch == 0 or branch == 3` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Now playing...</p>
 
-:background[] :classes[!night] /images/background/fullwhite.png
+:cg_effect[video:NoiseVideo:overlay:1] :background[] :classes[!night] /images/background/fullwhite.png
 
 :se[] /audio/se/AVG_Rain_Heavy.m4a
 
@@ -341,7 +341,7 @@ extern.preloadResources("[\"/audio/bgm/GF_21summer_avg_Demon.m4a\", \"/audio/bgm
 
 :se[] /audio/se/Stop_AVG_loop.m4a
 
-`branch == 0 or branch == 3` :classes[memories] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...Pzzztpzzzt.</p>
+:cg_effect[visual:white-out:0:1:1] `branch == 0 or branch == 3` :classes[memories] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...Pzzztpzzzt.</p>
 
 `branch == 0 or branch == 3` :sprites[NytoIsomer/10/] :remote[] :narrator[M4A1] :color[#fff] <p>...Morridow, I once told you I needed a proper moment. </p>
 
@@ -349,13 +349,13 @@ extern.preloadResources("[\"/audio/bgm/GF_21summer_avg_Demon.m4a\", \"/audio/bgm
 
 `branch == 0 or branch == 3` :sprites[NPC-Morridow/11/] :remote[] :narrator[Morridow] :color[#fff] <p>...Are you for real?</p>
 
-:background[] :classes[!night] /images/background/fullwhite.png
+:cg_effect[video:NoiseVideo:overlay:1] :background[] :classes[!night] /images/background/fullwhite.png
 
 :se[] /audio/se/AVG_Rain_Heavy.m4a
 
 `branch == 0 or branch == 3` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/bg_inner.png
+:cg_effect[visual:white-out:0:1:1] :background[] :classes[!night] /images/background/bg_inner.png
 
 :se[] /audio/se/Stop_AVG_loop.m4a
 
@@ -367,13 +367,13 @@ extern.preloadResources("[\"/audio/bgm/GF_21summer_avg_Demon.m4a\", \"/audio/bgm
 
 `branch == 0 or branch == 3` :sprites[NytoIsomer/10/] :remote[] :narrator[M4A1] :color[#fff] <p>They'll understand my intentions.</p>
 
-:background[] :classes[!night] /images/background/fullwhite.png
+:cg_effect[video:NoiseVideo:overlay:1] :background[] :classes[!night] /images/background/fullwhite.png
 
 :se[] /audio/se/AVG_Rain_Heavy.m4a
 
 `branch == 0 or branch == 3` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/bg_inner.png
+:cg_effect[visual:white-out:0:1:1] :background[] :classes[!night] /images/background/bg_inner.png
 
 :se[] /audio/se/Stop_AVG_loop.m4a
 
@@ -387,21 +387,21 @@ extern.preloadResources("[\"/audio/bgm/GF_21summer_avg_Demon.m4a\", \"/audio/bgm
 
 `branch == 0 or branch == 3` :sprites[NytoIsomer/10/] :remote[] :narrator[M4A1] :color[#fff] <p>...If that's your wish, I can fulfill it.</p>
 
-:background[] :classes[!night] /images/background/fullwhite.png
+:cg_effect[video:NoiseVideo:overlay:1] :background[] :classes[!night] /images/background/fullwhite.png
 
 :se[] /audio/se/AVG_Rain_Heavy.m4a
 
 `branch == 0 or branch == 3` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/bg_inner.png
+:cg_effect[visual:white-out:0:1:1] :background[] :classes[!night] /images/background/bg_inner.png
 
 :se[] /audio/se/Stop_AVG_loop.m4a
 
 `branch == 0 or branch == 3` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...Pzzztpzzzt.</p>
 
-`branch == 0 or branch == 3` :classes[blank] :sprites[NytoIsomer/10/] :remote[] :narrator[M4A1] :color[#fff] <p>You must help them, just like you help yourself.</p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] `branch == 0 or branch == 3` :classes[blank] :sprites[NytoIsomer/10/] :remote[] :narrator[M4A1] :color[#fff] <p>You must help them, just like you help yourself.</p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :se[] /audio/se/AVG_whitenoise.m4a
 
@@ -409,11 +409,11 @@ extern.preloadResources("[\"/audio/bgm/GF_21summer_avg_Demon.m4a\", \"/audio/bgm
 
 `branch == 0 or branch == 3` :classes[fade-in !memories !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The playback ends.</p>
 
-:audio[] /audio/bgm/BGM_Empty.m4a
+:avg_anim[BlackPoint1,1,0] :audio[] /audio/bgm/BGM_Empty.m4a
 
-`branch == 0 or branch == 3` :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] `branch == 0 or branch == 3` :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2022saros_database.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/2022saros_database.png
 
 `branch == 0 or branch == 3` :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
@@ -441,10 +441,10 @@ extern.preloadResources("[\"/audio/bgm/GF_21summer_avg_Demon.m4a\", \"/audio/bgm
 
 `branch == 0 or branch == 3` :sprites[BOSS-11/0/] :remote[] :narrator[Dreamer] :color[#fff] <p>Alright.</p>
 
-`branch == 0 or branch == 3` :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...</p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] `branch == 0 or branch == 3` :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...</p>
 
 :sprites[BOSS-11/0/] :remote[] :narrator[Dreamer] :color[#fff] <p>I don't think there's anything else here. </p>
 
 :sprites[BOSS-11/0/] :remote[] :narrator[Dreamer] :color[#fff] <p>Let's move on.</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

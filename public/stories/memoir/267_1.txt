@@ -3,17 +3,17 @@ extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": 
 extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/se/Battlefield.m4a\", \"/audio/se/ShuffleCards.m4a\", \"/audio/bgm/GF_EV9_Story.m4a\", \"/images/background/2024ab_room.png\", \"/images/background/202407_elevator_b.png\", \"/images/background/17xh-networld.png\", \"/audio/se/AVG_footsteps_woodfloor.m4a\", \"/audio/se/AVG_20Winter_Door_Open.m4a\", \"/images/background/black.png\", \"/images/background/工厂背景avg.png\", \"/audio/bgm/BGM_Hume_FourAdventures.m4a\", \"/images/background/bg-corridor.png\", \"/audio/se/Rope.m4a\", \"/audio/se/AVG_21Winter_Error.m4a\", \"/audio/se/AVG_Jet_Passby.m4a\", \"/audio/se/AVG_Explo_Close.m4a\", \"/audio/se/AVG_Door_Open.m4a\", \"/audio/se/AVG_20Winter_Book.m4a\", \"/audio/se/AVG_tele_connect.m4a\", \"/audio/bgm/GF_2022_Summer_AVG_1.m4a\", \"/audio/bgm/BGM_Empty.m4a\", \"/audio/se/AVG_door_elecport.m4a\", \"/audio/bgm/GF_2022_Summer_AVG_4.m4a\", \"/audio/se/AVG_Creep.m4a\", \"/audio/se/AVG_2023Slow_Keyboard_Correct.m4a\", \"/audio/se/AVG_tele_disconnect.m4a\", \"/audio/se/Stop_AVG_loop.m4a\", \"/audio/se/ClothingUp.m4a\", \"/audio/bgm/GF_EV6_G&K_pt2.m4a\", \"/audio/se/AVG_21Winter_Open_Light.m4a\", \"/audio/se/AVG_20Winter_Door_Close.m4a\", \"/audio/se/AVG_Zipper.m4a\", \"/images/background/bg-wildbattle.png\"]")
 ```
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask1,10,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/bg-wildbattle.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/bg-wildbattle.png
 
-:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.5] :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:se[] /audio/se/Battlefield.m4a
+:ctrl_shake[2,4,0,2] :se[] /audio/se/Battlefield.m4a
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...Rumble.</p>
 
@@ -63,7 +63,7 @@ extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/se/Ba
 
 :sprites[MP41/0/|98KMod/0/scale,position] :remote[98KMod/0] :narrator[MP41] :color[#fff] <p>They must have stayed to defend something important!</p>
 
-:sprites[MP41/0/|98KMod/0/scale,position,通讯框] :remote[98KMod/0] :narrator[Kar98k] :color[#fff] <p><span style="color: #00CCFF">...So?</span></p>
+:sprites[MP41/0/|98KMod/0/scale=1.3,position=0:-150,通讯框] :remote[98KMod/0] :narrator[Kar98k] :color[#fff] <p><span style="color: #00CCFF">...So?</span></p>
 
 :sprites[MP41/0/] :remote[] :narrator[MP41] :color[#fff] <p>Less than two hundred meters from me, there's an abandoned cabin.</p>
 
@@ -79,21 +79,21 @@ extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/se/Ba
 
 :se[] /audio/se/AVG_tele_disconnect.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.5] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>A brilliant grin spread across her lips. MP41 could already picture the Commander excitedly awarding her a medal when she returned to base.</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
-
-:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
-
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
-
-:background[] :classes[!night] /images/background/2024ab_room.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2024ab_room.png
+
+:cg_delay[0.5] :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :se[] /audio/se/AVG_Door_Open.m4a
 
@@ -121,7 +121,7 @@ extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/se/Ba
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>MP41 pulled it out: a hard drive in perfect condition, with a label on its cover reading—</p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>"Catherine 068."</p>
+:cg_effect[narrator-mode] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>"Catherine 068."</p>
 
 :sprites[MP41/0/] :remote[] :narrator[MP41] :color[#fff] <p>...Catherine?</p>
 
@@ -153,7 +153,7 @@ extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/se/Ba
 
 :sprites[MP41/0/] :remote[] :narrator[MP41] :color[#fff] <p>……</p>
 
-:se[] /audio/se/AVG_Jet_Passby.m4a
+:ctrl_shake[2,5,0,3] :se[] /audio/se/AVG_Jet_Passby.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Whirr—</p>
 
@@ -167,17 +167,17 @@ extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/se/Ba
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Boom!</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :background[] :classes[!night] /images/background/工厂背景avg.png
 
-:classes[!blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……</p>
+:cg_effect[eye-open] :classes[!blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……</p>
 
 :classes[!blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Griffin Base.</p>
 
@@ -227,17 +227,17 @@ extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/se/Ba
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Patting the despondent MP41 on the shoulder in comfort, Kar left the repair room.</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
-
-:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
-
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
-
-:background[] :classes[!night] /images/background/bg-wildbattle.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/bg-wildbattle.png
+
+:cg_delay[0.5] :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :se[] /audio/se/AVG_footsteps_woodfloor.m4a
 
@@ -273,17 +273,17 @@ extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/se/Ba
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Trembling with excitement, MP41 read the contents of the hard drive.</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
-
-:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
-
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
-
-:background[] :classes[!night] /images/background/17xh-networld.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/17xh-networld.png
+
+:cg_delay[0.5] :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...MP41's Neural Cloud space.</p>
 
@@ -375,7 +375,7 @@ extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/se/Ba
 
 :sprites[/0/] :remote[] :narrator[Catherine] :color[#fff] <p>Me?</p>
 
-:se[] /audio/se/AVG_21Winter_Open_Light.m4a
+:cg_effect[visual:white-out:0:1:1] :se[] /audio/se/AVG_21Winter_Open_Light.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Ta-da. A beam of light shone down.</p>
 
@@ -391,7 +391,7 @@ extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/se/Ba
 
 :sprites[/0/] :remote[] :narrator[Catherine] :color[#fff] <p><span style="font-size: 1.0em">Catherine Ponzi!</span></p>
 
-:se[] /audio/se/ShuffleCards.m4a
+:new_shake[Shake] :se[] /audio/se/ShuffleCards.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>One business card after another flew into MP41's hands like a dazzling card trick, leaving the latter speechless with amazement.</p>
 
@@ -443,21 +443,21 @@ extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/se/Ba
 
 :sprites[MP41/0/shake] :remote[] :narrator[MP41] :color[#fff] <p><span style="font-size: 1.0em">I accept! I accept!</span></p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>In her haste, MP41 accepted the agreement without thinking.</p>
+:cg_delay[0.5] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>In her haste, MP41 accepted the agreement without thinking.</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :se[] /audio/se/AVG_keyboardtype_sci.m4a
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :background[] :classes[!night] /images/background/bg-wildbattle.png
 
-:classes[!blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.5] :cg_effect[eye-open] :classes[!blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :sprites[NPC-Scalper/0/] :remote[] :narrator[Catherine] :color[#fff] <p>……</p>
 
@@ -479,11 +479,11 @@ extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/se/Ba
 
 :se[] /audio/se/AVG_21Winter_Error.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Disconnected.</p>
+:cg_delay[0.4] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Disconnected.</p>
 
 :se[] /audio/se/AVG_21Winter_Error.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Disconnected.</p>
+:cg_delay[0.4] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Disconnected.</p>
 
 :se[] /audio/se/AVG_21Winter_Error.m4a
 
@@ -567,19 +567,19 @@ extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/se/Ba
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>But the road wouldn't stop here. She couldn't afford to stand still.</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :se[] /audio/se/AVG_door_elecport.m4a
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/202407_elevator_b.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/202407_elevator_b.png
 
-:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.5] :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...Griffin Base.</p>
 
@@ -609,9 +609,9 @@ extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/se/Ba
 
 :sprites[NPC-Scalper/3/] :remote[] :narrator[Catherine] :color[#fff] <p>……</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/bg-corridor.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/bg-corridor.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>In stark contrast to MP41's enthusiasm, Catherine stood outside the command room like a walking corpse, her eyes hollow.</p>
 
@@ -629,7 +629,7 @@ extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/se/Ba
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>A woman with a faint scent of alcohol stepped out.</p>
 
-:sprites[ColtWalker/1/gradientshow] :remote[] :narrator[???] :color[#fff] <p>MP41?</p>
+:sprites[ColtWalker/1/gradientshow=2] :remote[] :narrator[???] :color[#fff] <p>MP41?</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The woman before her was automatically identified as "Colt Walker."</p>
 
@@ -669,6 +669,6 @@ extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/se/Ba
 
 :se[] /audio/se/AVG_20Winter_Door_Close.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.7] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

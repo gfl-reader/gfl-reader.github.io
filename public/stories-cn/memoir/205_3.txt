@@ -3,13 +3,13 @@ extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": 
 extern.preloadResources("[\"/images/background/bg-corridor.png\", \"/audio/se/Stop_AVG_loop.m4a\", \"/audio/se/AVG_Cloak_Whoosh.m4a\", \"/audio/bgm/GF_EV9_Story.m4a\", \"/audio/se/Rope.m4a\", \"/audio/bgm/BGM_Truth.m4a\", \"/images/background/工厂背景avg.png\", \"/audio/se/ClothingUp.m4a\", \"/audio/se/AVG_Scene_Transfer.m4a\", \"/images/background/2021summer_office.png\", \"/audio/se/AVG_tele_connect.m4a\", \"/audio/se/AVG_Punch_Hit.m4a\", \"/audio/se/AVG_footsteps_woodfloor.m4a\", \"/audio/se/RunStep.m4a\", \"/audio/se/AVG_XXS_kick.m4a\", \"/images/background/black.png\", \"/audio/se/AVG_keyboardtype_sci.m4a\", \"/images/background/17xh-shootingrange.png\", \"/audio/bgm/GF_21summer_avg_Demon.m4a\", \"/audio/bgm/BGM_Empty.m4a\", \"/audio/se/AVG_Grey_Hand_Mech.m4a\", \"/audio/se/AVG_whitenoise.m4a\", \"/audio/se/Heartbeat.m4a\", \"/audio/bgm/BGM_Room.m4a\"]")
 ```
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask1,10,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/bg-corridor.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/bg-corridor.png
 
 :se[] /audio/se/AVG_footsteps_woodfloor.m4a
 
@@ -91,19 +91,19 @@ extern.preloadResources("[\"/images/background/bg-corridor.png\", \"/audio/se/St
 
 :sprites[AN94/0/] :remote[] :narrator[AN94] :color[#fff] <p>——求之不得。</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……</p>
 
-:background[] :classes[!night] /images/background/工厂背景avg.png
+:new_shake[Shake] :background[] :classes[!night] /images/background/工厂背景avg.png
 
 :audio[] /audio/bgm/BGM_Truth.m4a
 
-:classes[!fade-in] :sprites[AN94/2/shake] :remote[] :narrator[AN94] :color[#fff] <p><span style="font-size: 1.0em">唔！？</span></p>
+:classes[!fade-in] :sprites[AN94/2/shake=0.1] :remote[] :narrator[AN94] :color[#fff] <p><span style="font-size: 1.0em">唔！？</span></p>
 
 :sprites[NPC-shaw/0/] :remote[] :narrator[肖] :color[#fff] <p>……</p>
 
@@ -131,7 +131,7 @@ extern.preloadResources("[\"/images/background/bg-corridor.png\", \"/audio/se/St
 
 :se[] /audio/se/AVG_whitenoise.m4a
 
-:sprites[AN94/4/shake] :remote[] :narrator[AN94] :color[#fff] <p>呜……！</p>
+:sprites[AN94/4/shake=0.1] :remote[] :narrator[AN94] :color[#fff] <p>呜……！</p>
 
 :sprites[NPC-shaw/4/] :remote[] :narrator[肖] :color[#fff] <p>居然背着我做这种事。</p>
 
@@ -151,9 +151,9 @@ extern.preloadResources("[\"/images/background/bg-corridor.png\", \"/audio/se/St
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>理所当然，毫无余地……她被击败了。</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/17xh-shootingrange.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/17xh-shootingrange.png
 
 :classes[fade-in memories !blank] :sprites[AK15/2/] :remote[] :narrator[AK15] :color[#fff] <p>……</p>
 
@@ -167,7 +167,7 @@ extern.preloadResources("[\"/images/background/bg-corridor.png\", \"/audio/se/St
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>——无法接受。</p>
 
-:se[] /audio/se/RunStep.m4a
+:ctrl_shake[2,1,0.1,8] :se[] /audio/se/RunStep.m4a
 
 :sprites[AN94/2/] :remote[] :narrator[AN94] :color[#fff] <p>绝对，绝对不——</p>
 
@@ -187,11 +187,11 @@ extern.preloadResources("[\"/images/background/bg-corridor.png\", \"/audio/se/St
 
 :se[] /audio/se/AVG_Scene_Transfer.m4a
 
-:sprites[AN94/2/] :remote[] :narrator[AN94] :color[#fff] <p>啊……</p>
+:cg_effect[visual:white-out:0:1:1] :sprites[AN94/2/] :remote[] :narrator[AN94] :color[#fff] <p>啊……</p>
 
-:se[] /audio/se/AVG_Cloak_Whoosh.m4a
+:cg_effect[sfx_drop:AVG_21Winter_OperatingDisc_Drop] :new_shake[Shake] :se[] /audio/se/AVG_Cloak_Whoosh.m4a
 
-:sprites[AN94/2/shake] :remote[] :narrator[AN94] :color[#fff] <p><span style="font-size: 1.0em">啊啊啊啊，啊啊啊啊！！！</span></p>
+:sprites[AN94/2/shake=0.1] :remote[] :narrator[AN94] :color[#fff] <p><span style="font-size: 1.0em">啊啊啊啊，啊啊啊啊！！！</span></p>
 
 :sprites[NPC-shaw/0/] :remote[] :narrator[肖] :color[#fff] <p>……啧。</p>
 
@@ -203,7 +203,7 @@ extern.preloadResources("[\"/images/background/bg-corridor.png\", \"/audio/se/St
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:se[] /audio/se/AVG_keyboardtype_sci.m4a
+:cg_effect[sfx_drop:AVG_Power_Down] :se[] /audio/se/AVG_keyboardtype_sci.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>她想起来了。</p>
 
@@ -211,9 +211,9 @@ extern.preloadResources("[\"/images/background/bg-corridor.png\", \"/audio/se/St
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>最后，被她摧毁了行动能力，只能被迫送入维修厂的事实。</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2021summer_office.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2021summer_office.png
 
 :audio[] /audio/bgm/GF_EV9_Story.m4a
 
@@ -401,9 +401,9 @@ extern.preloadResources("[\"/images/background/bg-corridor.png\", \"/audio/se/St
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>毫不迟疑地，肖直接回绝了这荒诞的提议。</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
@@ -411,9 +411,9 @@ extern.preloadResources("[\"/images/background/bg-corridor.png\", \"/audio/se/St
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>新苏联安全局 实验室内。</p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/工厂背景avg.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/工厂背景avg.png
 
 :se[] /audio/se/ClothingUp.m4a
 
@@ -513,7 +513,7 @@ extern.preloadResources("[\"/images/background/bg-corridor.png\", \"/audio/se/St
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>AN94看着橱窗内的“雪狼”，不甘心地低下了头。</p>
 
-:sprites[AN94/4/shake] :remote[] :narrator[AN94] :color[#fff] <p><span style="font-size: 0.6em">我只是个多余的……</span></p>
+:sprites[AN94/4/shake=0.1] :remote[] :narrator[AN94] :color[#fff] <p><span style="font-size: 0.6em">我只是个多余的……</span></p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>静悄悄地，连娜迦也无法说出任何话来。</p>
 
@@ -525,9 +525,9 @@ extern.preloadResources("[\"/images/background/bg-corridor.png\", \"/audio/se/St
 
 :sprites[AN94/4/] :remote[] :narrator[AN94] :color[#fff] <p><span style="font-size: 0.6em">我是……多余的。</span></p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[AN94] :color[#fff] <p>……</p>
 
@@ -549,4 +549,4 @@ extern.preloadResources("[\"/images/background/bg-corridor.png\", \"/audio/se/St
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

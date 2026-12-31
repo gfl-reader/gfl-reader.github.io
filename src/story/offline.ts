@@ -167,34 +167,21 @@ async function collectChapterUrls(chapters: Chapter[], keys: string[]) {
       }
     }
   });
-  const [{ collectNodeAssetManifest, annotateStoryMarkdown }, texts] = await Promise.all([
-    Promise.all([import('./nodeAssets'), import('./annotateStory')]).then(
-      ([nodeAssets, annotate]) => ({
-        collectNodeAssetManifest: nodeAssets.collectNodeAssetManifest,
-        annotateStoryMarkdown: annotate.annotateStoryMarkdown,
-      }),
-    ),
+  const [{ collectNodeAssetManifest }, texts] = await Promise.all([
+    import('./nodeAssets'),
     Promise.all(keys.map(fetchStoryText)),
   ]);
   for (let i = 0; i < texts.length; i += 1) {
+    // Every effect, shake, BGM delay, video, credits and ED marker cue is
+    // already baked into the mirrored script's directives.
     const text = texts[i];
-    // Reproduce the reader's full cue-injection pipeline so every effect,
-    // shake, BGM delay, video, credits and ED marker asset is downloaded,
-    // not just the raw script's :background/:audio/:se references.
-    // eslint-disable-next-line no-await-in-loop
-    const annotated = await annotateStoryMarkdown(
-      text,
-      keys[i],
-      settings.language,
-      true,
-    );
-    const manifest = collectNodeAssetManifest(annotated);
+    const manifest = collectNodeAssetManifest(text);
     [...manifest.images, ...manifest.audio, ...manifest.videos].forEach((path) => {
       if (isStaticAssetPath(path)) {
         urls.add(resolveMediaUrl(path));
       }
     });
-    extractStaticAssetUrls(annotated).forEach((url) => urls.add(url));
+    extractStaticAssetUrls(text).forEach((url) => urls.add(url));
   }
   return [...urls];
 }

@@ -3,13 +3,13 @@ extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": 
 extern.preloadResources("[\"/audio/bgm/m_19christmas_theme.m4a\", \"/audio/se/AVG_Cloak_Whoosh.m4a\", \"/images/background/bg-theatre.png\", \"/audio/bgm/GF_EV9_Story.m4a\", \"/audio/bgm/BGM_21Christmas_Christmas.m4a\", \"/audio/se/Rope.m4a\", \"/images/background/bg-bar.png\", \"/audio/se/AVG_Door_Hit.m4a\", \"/audio/se/AVG_Thunder_Dry.m4a\", \"/audio/bgm/m_wv_scenario.m4a\", \"/audio/se/ClothingUp.m4a\", \"/audio/se/AVG_tele_disconnect.m4a\", \"/audio/se/AVG_Knock.m4a\", \"/audio/se/AVG_tele_connect.m4a\", \"/images/background/bg-barxmas.png\", \"/audio/se/AVG_20Winter_Cheers_People.m4a\", \"/audio/bgm/m_avg_casual.m4a\", \"/audio/bgm/m_wv_title.m4a\", \"/audio/bgm/GF_Cafe.m4a\", \"/audio/se/AVG_magic_circle_start.m4a\", \"/audio/bgm/GF_Daily02_loop.m4a\", \"/audio/se/AVG_XXS_kick.m4a\", \"/images/background/black.png\", \"/audio/se/AVG_door_elecport.m4a\", \"/images/background/bg-dorm.png\", \"/audio/se/AVG_ElecSpace.m4a\", \"/audio/se/AVG_20Winter_Door_Close.m4a\", \"/audio/bgm/BGM_21Christmas_DeathMetal.m4a\", \"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/bgm/BGM_Empty.m4a\", \"/audio/se/Gunfight.m4a\"]")
 ```
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask1,10,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_21Christmas_Christmas.m4a
 
@@ -19,9 +19,9 @@ extern.preloadResources("[\"/audio/bgm/m_19christmas_theme.m4a\", \"/audio/se/AV
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>但实际上，这个问题并不会随着距离的缩短而变得简单。</p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/bg-barxmas.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/bg-barxmas.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>12月23日晚上8点，热闹的咖啡厅中，距离圣诞节还有2日。</p>
 
@@ -37,11 +37,11 @@ extern.preloadResources("[\"/audio/bgm/m_19christmas_theme.m4a\", \"/audio/se/AV
 
 :sprites[KP31/10/] :remote[] :narrator[索米] :color[#fff] <p>……</p>
 
-:audio[] /audio/bgm/BGM_Empty.m4a
+:avg_anim[BlackPoint1,1,0] :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/bg-bar.png
+:avg_anim[BlackPoint2,1,0] :cg_effect[frame-start] :background[] :classes[!night] /images/background/bg-bar.png
 
 :audio[] /audio/bgm/m_wv_scenario.m4a
 
@@ -59,13 +59,13 @@ extern.preloadResources("[\"/audio/bgm/m_19christmas_theme.m4a\", \"/audio/se/AV
 
 :classes[!fade-in] :sprites[KP31/0/] :remote[] :narrator[索米] :color[#fff] <p>拿到充足的弹药，这些怪物就完全不是问题了！</p>
 
-:se[] /audio/se/Gunfight.m4a
+:ctrl_shake[2,2,0.1,5] :se[] /audio/se/Gunfight.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>屏幕上的角色熟练地在怪物的包围中闪转腾挪，但血条依然清晰可见地下降着。</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>终于，在一波拐角突袭的埋伏中，角色倒在了怪物群里……</p>
 
-:se[] /audio/se/AVG_XXS_kick.m4a
+:ctrl_shake[2,1,0.1,5] :se[] /audio/se/AVG_XXS_kick.m4a
 
 :sprites[KP31/0/] :remote[] :narrator[索米] :color[#fff] <p>就差一点！就一点！明明补给点就在前面！</p>
 
@@ -91,7 +91,7 @@ extern.preloadResources("[\"/audio/bgm/m_19christmas_theme.m4a\", \"/audio/se/AV
 
 :sprites[RFB/0/] :remote[] :narrator[RFB] :color[#fff] <p>那好吧，输出让给你，我来打辅助！</p>
 
-:se[] /audio/se/AVG_Thunder_Dry.m4a
+:ctrl_shake[2,1,0.1,5] :se[] /audio/se/AVG_Thunder_Dry.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>攻辅理论！索米心里轰然一响。</p>
 
@@ -103,9 +103,9 @@ extern.preloadResources("[\"/audio/bgm/m_19christmas_theme.m4a\", \"/audio/se/AV
 
 :sprites[RFB/0/] :remote[] :narrator[RFB] :color[#fff] <p>那我们就开始咯！</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/bg-bar.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/bg-bar.png
 
 :se[] /audio/se/AVG_magic_circle_start.m4a
 
@@ -119,11 +119,11 @@ extern.preloadResources("[\"/audio/bgm/m_19christmas_theme.m4a\", \"/audio/se/AV
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>那之后，虽然索米屡次想要跟RFB分享自己的攻辅理论，但一直没有找到合适的机会。</p>
 
-:audio[] /audio/bgm/BGM_Empty.m4a
+:avg_anim[BlackMask1,1,0] :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/bg-barxmas.png
+:avg_anim[BlackMask2,1,0] :cg_effect[frame-stop] :background[] :classes[!night] /images/background/bg-barxmas.png
 
 :audio[] /audio/bgm/BGM_21Christmas_Christmas.m4a
 
@@ -179,19 +179,19 @@ extern.preloadResources("[\"/audio/bgm/m_19christmas_theme.m4a\", \"/audio/se/AV
 
 :sprites[KP31/8/同时置暗] :remote[] :narrator[] :color[#fff] <p>在格琳娜意味颇深的笑容中，索米熟练地闷掉了面前的3杯温柔枝桠。</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>这是她能记起的12月23日晚上的最后一件事。</p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :background[] :classes[!night] /images/background/bg-dorm.png
 
-:classes[!blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>12月24日下午2点左右，索米的宿舍，距离圣诞节还有1日。</p>
+:cg_effect[eye-open] :classes[!blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>12月24日下午2点左右，索米的宿舍，距离圣诞节还有1日。</p>
 
 :classes[!blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>当索米再次恢复意识时，她已经躺在了自己温暖的被窝里。</p>
 
@@ -215,15 +215,15 @@ extern.preloadResources("[\"/audio/bgm/m_19christmas_theme.m4a\", \"/audio/se/AV
 
 :sprites[KP31/2/] :remote[] :narrator[索米] :color[#fff] <p>……</p>
 
-:audio[] /audio/bgm/m_avg_casual.m4a
+:new_shake[Shake] :audio[] /audio/bgm/m_avg_casual.m4a
 
-:sprites[KP31/8/shake] :remote[] :narrator[索米] :color[#fff] <p><span style="font-size: 1.0em">啊啊啊啊啊啊啊！</span></p>
+:sprites[KP31/8/shake=0.1] :remote[] :narrator[索米] :color[#fff] <p><span style="font-size: 1.0em">啊啊啊啊啊啊啊！</span></p>
 
-:sprites[KP31/8/shake] :remote[] :narrator[索米] :color[#fff] <p>发生了什么？！我的床上怎么还躺着一个女人！</p>
+:sprites[KP31/8/shake=0.1] :remote[] :narrator[索米] :color[#fff] <p>发生了什么？！我的床上怎么还躺着一个女人！</p>
 
-:sprites[KP31/8/shake] :remote[] :narrator[索米] :color[#fff] <p>她是谁？还活着吗……</p>
+:sprites[KP31/8/shake=0.1] :remote[] :narrator[索米] :color[#fff] <p>她是谁？还活着吗……</p>
 
-:sprites[KP31/8/shake] :remote[] :narrator[索米] :color[#fff] <p>我昨晚到底干了什么？！</p>
+:sprites[KP31/8/shake=0.1] :remote[] :narrator[索米] :color[#fff] <p>我昨晚到底干了什么？！</p>
 
 :se[] /audio/se/AVG_tele_connect.m4a
 
@@ -253,9 +253,9 @@ extern.preloadResources("[\"/audio/bgm/m_19christmas_theme.m4a\", \"/audio/se/AV
 
 :sprites[KP31/10/] :remote[] :narrator[索米] :color[#fff] <p>但是心智空间里应该存在昨晚的记忆……</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/bg-dorm.png
+:avg_anim[BlackMask2,1,0] :cg_effect[frame-start] :background[] :classes[!night] /images/background/bg-dorm.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
@@ -287,7 +287,7 @@ extern.preloadResources("[\"/audio/bgm/m_19christmas_theme.m4a\", \"/audio/se/AV
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>啪——</p>
 
-:audio[] /audio/bgm/BGM_21Christmas_DeathMetal.m4a
+:ctrl_shake[2,7,0.1,10] :audio[] /audio/bgm/BGM_21Christmas_DeathMetal.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>强劲的音乐燃起，索米睁开了光芒四射的双眼。</p>
 
@@ -297,21 +297,21 @@ extern.preloadResources("[\"/audio/bgm/m_19christmas_theme.m4a\", \"/audio/se/AV
 
 :sprites[/0/] :remote[] :narrator[索米] :color[#fff] <p>今夜属于——重金属！</p>
 
-:audio[] /audio/bgm/BGM_Empty.m4a
+:new_shake[Shake] :audio[] /audio/bgm/BGM_Empty.m4a
 
 :se[] /audio/se/AVG_Door_Hit.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>狂笑着抱起音响，索米踹开门走了出去。</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/bg-barxmas.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/bg-barxmas.png
 
 :audio[] /audio/bgm/GF_Cafe.m4a
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>12月23日晚上10点30分，已经冷清的咖啡厅，距离圣诞节还有2日。</p>
 
-:se[] /audio/se/AVG_Door_Hit.m4a
+:new_shake[Shake] :se[] /audio/se/AVG_Door_Hit.m4a
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>通过路人得知RFB出现在了咖啡厅后，索米龙卷风一般掀门而入，将屋里的人都吓得一激灵，春田关切地走来。</p>
 
@@ -319,15 +319,15 @@ extern.preloadResources("[\"/audio/bgm/m_19christmas_theme.m4a\", \"/audio/se/AV
 
 :sprites[/0/] :remote[] :narrator[系统] :color[#fff] <p><span style="color: #FFFF00">触发事件: 春田的助攻。</span></p>
 
-:sprites[M1903bar/0/position] :remote[] :narrator[春田] :color[#fff] <p>索米，你刚刚不是被格琳娜小姐送回去了吗？</p>
+:sprites[M1903bar/0/position=0:200] :remote[] :narrator[春田] :color[#fff] <p>索米，你刚刚不是被格琳娜小姐送回去了吗？</p>
 
-:sprites[M1903bar/0/position,同时置暗] :remote[] :narrator[索米] :color[#fff] <p>三杯温柔枝桠。</p>
+:sprites[M1903bar/0/position=0:200,同时置暗] :remote[] :narrator[索米] :color[#fff] <p>三杯温柔枝桠。</p>
 
-:sprites[M1903bar/0/position] :remote[] :narrator[春田] :color[#fff] <p>你确定还要喝吗？</p>
+:sprites[M1903bar/0/position=0:200] :remote[] :narrator[春田] :color[#fff] <p>你确定还要喝吗？</p>
 
-:sprites[M1903bar/0/position,同时置暗] :remote[] :narrator[] :color[#fff] <p>索米指了指正在角落打游戏的RFB和TMP。</p>
+:sprites[M1903bar/0/position=0:200,同时置暗] :remote[] :narrator[] :color[#fff] <p>索米指了指正在角落打游戏的RFB和TMP。</p>
 
-:sprites[M1903bar/0/position] :remote[] :narrator[春田] :color[#fff] <p>我明白了。</p>
+:sprites[M1903bar/0/position=0:200] :remote[] :narrator[春田] :color[#fff] <p>我明白了。</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>春田带着意味不明的笑回到吧台，而索米摇摇晃晃又坚定地走向了角落。</p>
 
@@ -369,7 +369,7 @@ extern.preloadResources("[\"/audio/bgm/m_19christmas_theme.m4a\", \"/audio/se/AV
 
 :sprites[/0/] :remote[] :narrator[索米] :color[#fff] <p>不行，我不准你们不快乐。</p>
 
-:audio[] /audio/bgm/BGM_21Christmas_DeathMetal.m4a
+:ctrl_shake[2,5,0.1,10] :audio[] /audio/bgm/BGM_21Christmas_DeathMetal.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>索米冷酷地打开了随身携带的音响开关，强劲的音乐喷涌而出。</p>
 
@@ -395,15 +395,15 @@ extern.preloadResources("[\"/audio/bgm/m_19christmas_theme.m4a\", \"/audio/se/AV
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>叩叩——春田微笑着敲了敲附近的桌子，示意自己要上前了。</p>
 
-:sprites[M1903bar/0/position] :remote[] :narrator[春田] :color[#fff] <p>这是你们的温柔枝桠。</p>
+:sprites[M1903bar/0/position=0:200] :remote[] :narrator[春田] :color[#fff] <p>这是你们的温柔枝桠。</p>
 
-:sprites[RFB/2/|M1903bar/0/position] :remote[] :narrator[RFB] :color[#fff] <p>我们没有点这个啊？</p>
+:sprites[RFB/2/|M1903bar/0/position=0:200] :remote[] :narrator[RFB] :color[#fff] <p>我们没有点这个啊？</p>
 
-:sprites[RFB/2/|M1903bar/0/position] :remote[] :narrator[春田] :color[#fff] <p>是索米点的。</p>
+:sprites[RFB/2/|M1903bar/0/position=0:200] :remote[] :narrator[春田] :color[#fff] <p>是索米点的。</p>
 
-:sprites[TMP/2/|M1903bar/0/position] :remote[] :narrator[TMP] :color[#fff] <p>谢谢你，索米小姐……</p>
+:sprites[TMP/2/|M1903bar/0/position=0:200] :remote[] :narrator[TMP] :color[#fff] <p>谢谢你，索米小姐……</p>
 
-:sprites[M1903bar/0/position] :remote[] :narrator[春田] :color[#fff] <p>请慢用。</p>
+:sprites[M1903bar/0/position=0:200] :remote[] :narrator[春田] :color[#fff] <p>请慢用。</p>
 
 :se[] /audio/se/ClothingUp.m4a
 
@@ -415,7 +415,7 @@ extern.preloadResources("[\"/audio/bgm/m_19christmas_theme.m4a\", \"/audio/se/AV
 
 :sprites[RFB/2/] :remote[] :narrator[RFB] :color[#fff] <p>我也是。</p>
 
-:audio[] /audio/bgm/BGM_21Christmas_DeathMetal.m4a
+:new_shake[Shake] :audio[] /audio/bgm/BGM_21Christmas_DeathMetal.m4a
 
 :se[] /audio/se/AVG_tele_connect.m4a
 
@@ -429,17 +429,17 @@ extern.preloadResources("[\"/audio/bgm/m_19christmas_theme.m4a\", \"/audio/se/AV
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>在震天撼地的音乐和索米的死亡凝视中，RFB和TMP不得不喝掉了温柔枝桠。</p>
 
-:sprites[RFB/6/shake] :remote[] :narrator[RFB] :color[#fff] <p>……我的血条好像快见底了。</p>
+:sprites[RFB/6/shake=0.1] :remote[] :narrator[RFB] :color[#fff] <p>……我的血条好像快见底了。</p>
 
-:sprites[TMP/2/shake] :remote[] :narrator[TMP] :color[#fff] <p>唔……好晕……</p>
+:sprites[TMP/2/shake=0.1] :remote[] :narrator[TMP] :color[#fff] <p>唔……好晕……</p>
 
-:se[] /audio/se/AVG_XXS_kick.m4a
+:ctrl_shake[2,1,0.1,5] :se[] /audio/se/AVG_XXS_kick.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>TMP一头栽倒在了桌子上。</p>
 
-:sprites[RFB/2/shake] :remote[] :narrator[RFB] :color[#fff] <p>哈哈，你好菜啊。</p>
+:sprites[RFB/2/shake=0.1] :remote[] :narrator[RFB] :color[#fff] <p>哈哈，你好菜啊。</p>
 
-:se[] /audio/se/AVG_XXS_kick.m4a
+:ctrl_shake[2,1,0.1,5] :se[] /audio/se/AVG_XXS_kick.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>RFB紧接着也一头栽倒。</p>
 
@@ -453,23 +453,23 @@ extern.preloadResources("[\"/audio/bgm/m_19christmas_theme.m4a\", \"/audio/se/AV
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>叩叩——春田端着温水走来。</p>
 
-:sprites[M1903bar/0/position] :remote[] :narrator[春田] :color[#fff] <p>需要什么帮助吗？</p>
+:sprites[M1903bar/0/position=0:200] :remote[] :narrator[春田] :color[#fff] <p>需要什么帮助吗？</p>
 
-:sprites[M1903bar/0/position,同时置暗] :remote[] :narrator[索米] :color[#fff] <p>嗯。</p>
+:sprites[M1903bar/0/position=0:200,同时置暗] :remote[] :narrator[索米] :color[#fff] <p>嗯。</p>
 
-:sprites[M1903bar/0/position,同时置暗] :remote[] :narrator[] :color[#fff] <p>索米一口闷掉了面前的温柔枝桠。</p>
+:sprites[M1903bar/0/position=0:200,同时置暗] :remote[] :narrator[] :color[#fff] <p>索米一口闷掉了面前的温柔枝桠。</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :cg_effect[frame-stop] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[索米] :color[#fff] <p>把她们打包带走。</p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/bg-dorm.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/bg-dorm.png
 
 :audio[] /audio/bgm/m_wv_title.m4a
 
@@ -491,9 +491,9 @@ extern.preloadResources("[\"/audio/bgm/m_19christmas_theme.m4a\", \"/audio/se/AV
 
 :sprites[RFB/6/] :remote[] :narrator[RFB] :color[#fff] <p>……索米，给我点水吧。</p>
 
-:sprites[KP31/2/shake] :remote[] :narrator[索米] :color[#fff] <p><span style="font-size: 1.0em">RFB？！</span></p>
+:sprites[KP31/2/shake=0.1] :remote[] :narrator[索米] :color[#fff] <p><span style="font-size: 1.0em">RFB？！</span></p>
 
-:sprites[KP31/2/shake] :remote[] :narrator[索米] :color[#fff] <p><span style="color: #A9A9A9">RFB在桌底，难道床上的是……</span></p>
+:sprites[KP31/2/shake=0.1] :remote[] :narrator[索米] :color[#fff] <p><span style="color: #A9A9A9">RFB在桌底，难道床上的是……</span></p>
 
 :se[] /audio/se/ClothingUp.m4a
 
@@ -505,7 +505,7 @@ extern.preloadResources("[\"/audio/bgm/m_19christmas_theme.m4a\", \"/audio/se/AV
 
 :sprites[RFB/2/] :remote[] :narrator[RFB] :color[#fff] <p>那是TMP啊，你昨晚非要让她戴上棕色假发cos我，说有两个我才能赢得团战，你不记得啦？</p>
 
-:se[] /audio/se/AVG_Thunder_Dry.m4a
+:ctrl_shake[2,1,0.1,5] :se[] /audio/se/AVG_Thunder_Dry.m4a
 
 :sprites[KP31/10/] :remote[] :narrator[索米] :color[#fff] <p>……</p>
 
@@ -549,9 +549,9 @@ extern.preloadResources("[\"/audio/bgm/m_19christmas_theme.m4a\", \"/audio/se/AV
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>正如那天一样，索米给出了同样的回答。</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/bg-theatre.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/bg-theatre.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>12月24日下午4点，格里芬宴会厅，距离圣诞节还有1日。</p>
 
@@ -583,7 +583,7 @@ extern.preloadResources("[\"/audio/bgm/m_19christmas_theme.m4a\", \"/audio/se/AV
 
 :sprites[/0/] :remote[] :narrator[格里芬MUSIC] :color[#fff] <p>已识别身份为索米，欢迎登陆格里芬MUSIC系统，已经接收到您发送的曲目，正在进行播放……</p>
 
-:audio[] /audio/bgm/BGM_21Christmas_DeathMetal.m4a
+:ctrl_shake[2,5,0.1,10] :audio[] /audio/bgm/BGM_21Christmas_DeathMetal.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>狂放的音乐像海浪般涌来。</p>
 
@@ -593,11 +593,11 @@ extern.preloadResources("[\"/audio/bgm/m_19christmas_theme.m4a\", \"/audio/se/AV
 
 :sprites[TMP/2/] :remote[] :narrator[TMP] :color[#fff] <p>我觉得AEK她们一定会喜欢的！</p>
 
-:sprites[RFB/2/shake] :remote[] :narrator[RFB] :color[#fff] <p>一起嗨起来！</p>
+:sprites[RFB/2/shake=0.1] :remote[] :narrator[RFB] :color[#fff] <p>一起嗨起来！</p>
 
-:sprites[KP31/2/shake] :remote[] :narrator[索米] :color[#fff] <p>啊？等——</p>
+:sprites[KP31/2/shake=0.1] :remote[] :narrator[索米] :color[#fff] <p>啊？等——</p>
 
-:se[] /audio/se/AVG_Cloak_Whoosh.m4a
+:new_shake[Shake] :se[] /audio/se/AVG_Cloak_Whoosh.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>RFB的手拽住了索米和TMP，三人形成了一个蹦跳狂舞着的旋涡。</p>
 
@@ -659,17 +659,17 @@ extern.preloadResources("[\"/audio/bgm/m_19christmas_theme.m4a\", \"/audio/se/AV
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>索米的心智炸开一道惊雷。</p>
 
-:audio[] /audio/bgm/BGM_21Christmas_DeathMetal.m4a
+:ctrl_shake[2,5,0.1,10] :audio[] /audio/bgm/BGM_21Christmas_DeathMetal.m4a
 
 :se[] /audio/se/AVG_tele_connect.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>她果断按下了格里芬MUSIC的播放键，在同一瞬间把音量拉到最高。</p>
 
-:sprites[KP31/8/shake] :remote[] :narrator[索米] :color[#fff] <p>不要废话了！今天应该要快乐，让我们好好欣赏音乐！</p>
+:sprites[KP31/8/shake=0.1] :remote[] :narrator[索米] :color[#fff] <p>不要废话了！今天应该要快乐，让我们好好欣赏音乐！</p>
 
-:sprites[RFB/2/shake] :remote[] :narrator[RFB] :color[#fff] <p>哈哈哈，好！</p>
+:sprites[RFB/2/shake=0.1] :remote[] :narrator[RFB] :color[#fff] <p>哈哈哈，好！</p>
 
-:sprites[TMP/2/shake] :remote[] :narrator[TMP] :color[#fff] <p>嗯！</p>
+:sprites[TMP/2/shake=0.1] :remote[] :narrator[TMP] :color[#fff] <p>嗯！</p>
 
 :se[] /audio/se/AVG_Cloak_Whoosh.m4a
 
@@ -717,9 +717,9 @@ extern.preloadResources("[\"/audio/bgm/m_19christmas_theme.m4a\", \"/audio/se/AV
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>没有人注意到，一个佩戴着降噪设备的人形警惕地摸索进了宴会厅。</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:classes[fade-in !blank] :sprites[Type100/0/] :remote[] :narrator[樱花] :color[#fff] <p>里面的人给我听着，你们被包围了！</p>
+:avg_anim[BlackPoint2,1,0] :classes[fade-in !blank] :sprites[Type100/0/] :remote[] :narrator[樱花] :color[#fff] <p>里面的人给我听着，你们被包围了！</p>
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>樱花对着舞台上的三人发出了警告，但她声音并不能穿破音浪抵达。</p>
 
@@ -853,4 +853,4 @@ extern.preloadResources("[\"/audio/bgm/m_19christmas_theme.m4a\", \"/audio/se/AV
 
 :sprites[TMP/2/] :remote[] :narrator[TMP] :color[#fff] <p>出发！</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

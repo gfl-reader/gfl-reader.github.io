@@ -3,41 +3,41 @@ extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": 
 extern.preloadResources("[\"/audio/bgm/BGM_Saga_Song_2.m4a\", \"/audio/se/Stop_AVG_loop.m4a\", \"/audio/se/AVG_Cloak_Whoosh.m4a\", \"/audio/se/AVG_Rromantic.m4a\", \"/audio/se/Rope.m4a\", \"/audio/se/AVG_applause_indoor.m4a\", \"/images/background/2023saga_success_a.png\", \"/audio/se/AVG_Crowd.m4a\", \"/audio/se/AVG_20Winter_Bar_Cheering_V2.m4a\", \"/images/background/2023saga_failure.png\", \"/audio/se/ClothingUp.m4a\", \"/audio/bgm/BGM_Saga_AVG_Live_Good.m4a\", \"/audio/se/AVG_BaseDoor_Close.m4a\", \"/audio/se/AVG_splash_water.m4a\", \"/audio/se/AVG_Door_Open.m4a\", \"/audio/se/AVG_Door_Open_Close.m4a\", \"/audio/se/AVG_Bathhouse.m4a\", \"/audio/se/AVG_20Winter_Book.m4a\", \"/images/background/2023saga_hotspring.png\", \"/images/background/black.png\", \"/audio/bgm/BGM_Saga_AVG_Live_Bad.m4a\", \"/audio/se/AVG_AMB_waves_and_seagulls_oneshot.m4a\", \"/audio/se/AVG_Pause.m4a\", \"/audio/se/AVG_The_Division_Flash_Bomb_Explosion.m4a\", \"/images/background/2023saga_success_s.png\", \"/audio/se/AVG_21Winter_Open_Light.m4a\", \"/audio/bgm/BGM_Empty.m4a\", \"/images/background/2023saga_revengelive_a.png\"]")
 ```
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask1,10,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :cg_effect[frame-start] :background[] :classes[!night] /images/background/black.png
 
-:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>那仿佛是个奇迹。</p>
+:cg_effect[narrator-mode] :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>那仿佛是个奇迹。</p>
 
-:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>注定被佐贺铭记的奇迹——</p>
+:cg_effect[narrator-mode] :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>注定被佐贺铭记的奇迹——</p>
 
-:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p><span style="font-size: 1.1em">法兰秀秀的演唱会。</span></p>
+:cg_effect[narrator-mode] :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p><span style="font-size: 1.1em">法兰秀秀的演唱会。</span></p>
 
 :se[] /audio/se/AVG_20Winter_Bar_Cheering_V2.m4a
 
 :sprites[/0/] :remote[] :narrator[观众] :color[#fff] <p><span style="font-size: 1.0em">啊啊啊啊啊啊啊——！！！</span></p>
 
-:background[] :classes[!night] /images/background/2023saga_success_a.png
+:cg_effect[common_fx:CJ_piaodai:1] :background[] :classes[!night] /images/background/2023saga_success_a.png
 
 :audio[] /audio/bgm/BGM_Saga_AVG_Live_Good.m4a
 
 :se[] /audio/se/AVG_The_Division_Flash_Bomb_Explosion.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>闪亮的丝带和彩片于空中爆裂开，缓缓从人们的惊叹声中飘落。</p>
+:cg_effect[visual:white-out:0:1:1] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>闪亮的丝带和彩片于空中爆裂开，缓缓从人们的惊叹声中飘落。</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>定格在最后一瞬的法兰秀秀抬起了头，她们的眼中也飘落着漫天璀璨的丝带彩片。</p>
 
 :sprites[/0/] :remote[] :narrator[源樱] :color[#fff] <p>谢谢大家，我们是——</p>
 
-:se[] /audio/se/ClothingUp.m4a
+:new_shake[Shake] :se[] /audio/se/ClothingUp.m4a
 
 :sprites[/0/] :remote[] :narrator[二阶堂咲] :color[#fff] <p><span style="font-size: 1.0em">法！兰！秀！秀！！！</span></p>
 
-:se[] /audio/se/AVG_Crowd.m4a
+:ctrl_shake[2,4,0.1,8] :cg_effect[sfx_drop:AVG_applause_indoor] :se[] /audio/se/AVG_Crowd.m4a
 
 :sprites[/0/] :remote[] :narrator[观众] :color[#fff] <p><span style="font-size: 1.0em">法兰秀秀——！！！</span></p>
 
@@ -57,7 +57,7 @@ extern.preloadResources("[\"/audio/bgm/BGM_Saga_Song_2.m4a\", \"/audio/se/Stop_A
 
 :sprites[/0/] :remote[] :narrator[源樱] :color[#fff] <p>今晚的最后一首歌，让我们一起——</p>
 
-:se[] /audio/se/AVG_Cloak_Whoosh.m4a
+:new_shake[Shake] :se[] /audio/se/AVG_Cloak_Whoosh.m4a
 
 :sprites[/0/] :remote[] :narrator[二阶堂咲] :color[#fff] <p><span style="font-size: 1.0em">飞向空中！！！</span></p>
 
@@ -85,15 +85,15 @@ extern.preloadResources("[\"/audio/bgm/BGM_Saga_Song_2.m4a\", \"/audio/se/Stop_A
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>而出现在大屏幕上的是——</p>
 
-:audio[] /audio/bgm/BGM_Saga_Song_2.m4a
+:cg_effect[visual:white-in:0:1:1] :audio[] /audio/bgm/BGM_Saga_Song_2.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2023saga_success_s.png
+:cg_effect[common_fx:CJ_piaodai:2] :background[] :classes[!night] /images/background/2023saga_success_s.png
 
 :se[] /audio/se/AVG_Rromantic.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>正乘着热气球跃上天空的法兰秀秀！</p>
+:cg_effect[visual:white-out:0:1:1] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>正乘着热气球跃上天空的法兰秀秀！</p>
 
 :sprites[/0/] :remote[] :narrator[观众] :color[#fff] <p>哇啊啊啊——她们在热气球上！</p>
 
@@ -113,17 +113,17 @@ extern.preloadResources("[\"/audio/bgm/BGM_Saga_Song_2.m4a\", \"/audio/se/Stop_A
 
 :sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>是啊，她们正在天上……</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :se[] /audio/se/ClothingUp.m4a
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>你也抬起头，犹如在夜空中搜寻星星般，寻找起那遥不可及的身影。</p>
 
-:classes[!fade-in] :sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>嘿嘿……</p>
+:cg_effect[frame-stop] :classes[!fade-in] :sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>嘿嘿……</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :background[] :classes[!night] /images/background/2023saga_hotspring.png
 
@@ -131,17 +131,17 @@ extern.preloadResources("[\"/audio/bgm/BGM_Saga_Song_2.m4a\", \"/audio/se/Stop_A
 
 :se[] /audio/se/AVG_Bathhouse.m4a
 
-:classes[!blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>你控制不住地笑出了声，然后才发现眼前的根本不是夜空中的法兰秀秀，而是熟悉的氤氲着雾气的浴场天花板。</p>
+:cg_effect[eye-open] :classes[!blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>你控制不住地笑出了声，然后才发现眼前的根本不是夜空中的法兰秀秀，而是熟悉的氤氲着雾气的浴场天花板。</p>
 
 :sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>……法兰秀秀？</p>
 
 :se[] /audio/se/AVG_Door_Open_Close.m4a
 
-:sprites[NPC-Ninja/3/position,scale] :remote[] :narrator[浴场小哥] :color[#fff] <p>终于醒了。</p>
+:sprites[NPC-Ninja/3/position=0:-420,scale=1.6] :remote[] :narrator[浴场小哥] :color[#fff] <p>终于醒了。</p>
 
-:sprites[NPC-Ninja/3/position,scale,同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>啊？</p>
+:sprites[NPC-Ninja/3/position=0:-420,scale=1.6,同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>啊？</p>
 
-:sprites[NPC-Ninja/3/position,scale] :remote[] :narrator[浴场小哥] :color[#fff] <p>你该出发了，法兰秀秀已经在演出地等你了。</p>
+:sprites[NPC-Ninja/3/position=0:-420,scale=1.6] :remote[] :narrator[浴场小哥] :color[#fff] <p>你该出发了，法兰秀秀已经在演出地等你了。</p>
 
 :sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>哦……原来演出还没开始啊……</p>
 
@@ -161,13 +161,13 @@ extern.preloadResources("[\"/audio/bgm/BGM_Saga_Song_2.m4a\", \"/audio/se/Stop_A
 
 :sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>来到事业的巅峰！</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
-:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>你是如此坚定不移地想着。</p>
+:cg_delay[0.5] :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>你是如此坚定不移地想着。</p>
 
-:background[] :classes[!night] /images/background/2023saga_failure.png
+:new_shake[Shake] :background[] :classes[!night] /images/background/2023saga_failure.png
 
 :audio[] /audio/bgm/BGM_Saga_AVG_Live_Bad.m4a
 
@@ -203,9 +203,9 @@ extern.preloadResources("[\"/audio/bgm/BGM_Saga_Song_2.m4a\", \"/audio/se/Stop_A
 
 :sprites[/0/] :remote[] :narrator[夕雾] :color[#fff] <p>我们还是先中止演出吧……</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2023saga_revengelive_a.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/2023saga_revengelive_a.png
 
 :se[] /audio/se/AVG_BaseDoor_Close.m4a
 
@@ -225,13 +225,13 @@ extern.preloadResources("[\"/audio/bgm/BGM_Saga_Song_2.m4a\", \"/audio/se/Stop_A
 
 :sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>法兰秀秀……</p>
 
-:se[] /audio/se/AVG_Crowd.m4a
+:ctrl_shake[2,3,0.1,8] :se[] /audio/se/AVG_Crowd.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>在身边愤怒观众的狂吼乱叫中，你呢喃着几个音节，眼前渐渐地黑暗了下去……</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
@@ -259,4 +259,4 @@ extern.preloadResources("[\"/audio/bgm/BGM_Saga_Song_2.m4a\", \"/audio/se/Stop_A
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>冥冥之中，你感知到，你将迎来一次全新的机会。</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

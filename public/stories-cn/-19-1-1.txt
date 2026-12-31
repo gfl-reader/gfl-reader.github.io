@@ -3,7 +3,7 @@ extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": 
 extern.preloadResources("[\"/images/background/bg-corridor.png\", \"/audio/bgm/GF_Daily_01_loop.m4a\", \"/audio/bgm/BGM_Pause.m4a\", \"/audio/se/Explode.m4a\", \"/audio/se/Alarm.m4a\", \"/audio/bgm/BGM_Battle.m4a\", \"/images/background/white.png\", \"/audio/bgm/DJMAX_PlasticMethod.m4a\", \"/audio/se/RunStep.m4a\", \"/audio/se/Select.m4a\", \"/images/background/black.png\", \"/audio/bgm/BGM_UnPause.m4a\", \"/audio/bgm/BGM_Empty.m4a\", \"/images/background/bg-dorm.png\", \"/audio/bgm/BGM_Room.m4a\", \"/images/background/bg_inner.png\", \"/images/background/bg7-3.png\"]")
 ```
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
@@ -19,19 +19,19 @@ extern.preloadResources("[\"/images/background/bg-corridor.png\", \"/audio/bgm/G
 
 :classes[fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>M950A就是这样的人。</p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……咚咚咚！</p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……咚咚咚！</p>
 
-:background[] :classes[!night] /images/background/bg-dorm.png
+:avg_anim[BlackMask2,1,0;BlackMask1,1,0] :background[] :classes[!night] /images/background/bg-dorm.png
 
 :classes[fade-in blank !blank] :sprites[/0/] :remote[] :narrator[M950A] :color[#fff] <p>开门！</p>
 
-:classes[fade-in blank !blank] :sprites[/0/] :remote[] :narrator[M950A] :color[#fff] <p>喂，快开门！</p>
+:cg_effect[box-gone-last] :classes[fade-in blank !blank] :sprites[/0/] :remote[] :narrator[M950A] :color[#fff] <p>喂，快开门！</p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask1,1,0] :background[] :classes[!night] /images/background/black.png
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>我讨厌这样的人。</p>
+:cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>我讨厌这样的人。</p>
 
-:background[] :classes[!night] /images/background/bg-dorm.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/bg-dorm.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[M950A] :color[#fff] <p>开门！查宿舍，快点！</p>
 
@@ -61,27 +61,27 @@ extern.preloadResources("[\"/images/background/bg-corridor.png\", \"/audio/bgm/G
 
 :sprites[M950A/0/|Thunder50/0/] :remote[] :narrator[M950A] :color[#fff] <p>……啊动了。</p>
 
-:se[] /audio/se/Select.m4a
+:avg_anim[BlackMask1,1,3] :se[] /audio/se/Select.m4a
 
-:classes[blank] :sprites[M950A/0/|Thunder50/0/] :remote[] :narrator[] :color[#fff] <p>……雷电突然举起了自己的武器。</p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[M950A/0/|Thunder50/0/] :remote[] :narrator[] :color[#fff] <p>……雷电突然举起了自己的武器。</p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,3,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Pause.m4a
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[M950A] :color[#fff] <p>喂喂，你、你要干什——</p>
 
-:se[] /audio/se/Explode.m4a
+:avg_anim[BlackMask1,1,3] :se[] /audio/se/Explode.m4a
 
 :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……砰！！</p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……雷电面向M950A轰出了一枪，子弹擦过对方的发梢，巨大的声响激荡在宿舍外的回廊中。</p>
+:cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……雷电面向M950A轰出了一枪，子弹擦过对方的发梢，巨大的声响激荡在宿舍外的回廊中。</p>
 
-:background[] :classes[!night] /images/background/bg-dorm.png
+:avg_anim[BlackMask2,3,0] :background[] :classes[!night] /images/background/bg-dorm.png
 
 :classes[fade-in !blank] :sprites[M950A/0/] :remote[] :narrator[M950A] :color[#fff] <p>……</p>
 
-:audio[] /audio/bgm/BGM_UnPause.m4a
+:avg_anim[Shake,1,0] :audio[] /audio/bgm/BGM_UnPause.m4a
 
 :classes[!fade-in] :sprites[M950A/0/] :remote[] :narrator[M950A] :color[#fff] <p>你你你你！你干嘛突然开火啊！</p>
 
@@ -149,9 +149,9 @@ extern.preloadResources("[\"/images/background/bg-corridor.png\", \"/audio/bgm/G
 
 :sprites[M950A/0/|Thunder50/0/] :remote[] :narrator[雷电] :color[#fff] <p>那么，帮你做什么？</p>
 
-:classes[blank] :sprites[M950A/0/|Thunder50/0/] :remote[] :narrator[M950A] :color[#fff] <p>做我一直在做的事情。</p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[M950A/0/|Thunder50/0/] :remote[] :narrator[M950A] :color[#fff] <p>做我一直在做的事情。</p>
 
-:background[] :classes[!night] /images/background/bg-corridor.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/bg-corridor.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……M950和雷电一起行走在回廊中。</p>
 
@@ -197,11 +197,11 @@ extern.preloadResources("[\"/images/background/bg-corridor.png\", \"/audio/bgm/G
 
 :sprites[M950A/0/|Thunder50/0/] :remote[] :narrator[雷电] :color[#fff] <p>搭档？</p>
 
-:classes[blank] :sprites[M950A/0/|Thunder50/0/] :remote[] :narrator[M950A] :color[#fff] <p>没错，携手肃清格里芬风纪的同伴！</p>
+:avg_anim[BlackPoint1,1,0] :classes[blank] :sprites[M950A/0/|Thunder50/0/] :remote[] :narrator[M950A] :color[#fff] <p>没错，携手肃清格里芬风纪的同伴！</p>
 
-:classes[blank] :sprites[M950A/0/|Thunder50/0/] :remote[] :narrator[M950A] :color[#fff] <p>好，我们到了。</p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[M950A/0/|Thunder50/0/] :remote[] :narrator[M950A] :color[#fff] <p>好，我们到了。</p>
 
-:background[] :classes[!night] /images/background/bg7-3.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/bg7-3.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
@@ -239,7 +239,7 @@ extern.preloadResources("[\"/images/background/bg-corridor.png\", \"/audio/bgm/G
 
 :sprites[/0/] :remote[] :narrator[？？] :color[#fff] <p>揪我出来做什么啊。</p>
 
-:sprites[M950A/0/] :remote[] :narrator[M950A] :color[#fff] <p>呜诶……！</p>
+:avg_anim[Shake,1,0] :sprites[M950A/0/] :remote[] :narrator[M950A] :color[#fff] <p>呜诶……！</p>
 
 :sprites[M950A/0/|AEK999/0/] :remote[] :narrator[AEK999] :color[#fff] <p>啊，吓到你了吗？</p>
 
@@ -309,15 +309,15 @@ extern.preloadResources("[\"/images/background/bg-corridor.png\", \"/audio/bgm/G
 
 :sprites[TMP/0/] :remote[] :narrator[TMP] :color[#fff] <p>队长要大家集合，她正在、正在与指挥官联络，寻求指挥支援！</p>
 
-:classes[blank] :sprites[M950A/0/] :remote[] :narrator[M950A] :color[#fff] <p>那就走吧，所有人，跟我来！</p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[M950A/0/] :remote[] :narrator[M950A] :color[#fff] <p>那就走吧，所有人，跟我来！</p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackPoint2,1,0;BlackPoint1,1,0] :background[] :classes[!night] /images/background/black.png
 
 :classes[fade-in blank !blank] :sprites[/0/] :remote[] :narrator[M950A] :color[#fff] <p>终于来了吗……不再是训练，而是真正的战斗！</p>
 
-:classes[fade-in blank !blank] :sprites[/0/] :remote[] :narrator[M950A] :color[#fff] <p>一定要好好在指挥官和大家面前表现！</p>
+:cg_effect[box-gone-last] :classes[fade-in blank !blank] :sprites[/0/] :remote[] :narrator[M950A] :color[#fff] <p>一定要好好在指挥官和大家面前表现！</p>
 
-:background[] :classes[!night] /images/background/bg_inner.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/bg_inner.png
 
 :classes[fade-in] :sprites[K2/0/] :remote[] :narrator[K2] :color[#fff] <p>啊，大家都到齐了吗？好快啊。</p>
 
@@ -375,11 +375,11 @@ extern.preloadResources("[\"/images/background/bg-corridor.png\", \"/audio/bgm/G
 
 :sprites[AEK999/0/] :remote[] :narrator[AEK999] :color[#fff] <p>呿……知道啦，我又不是不喜欢作战。</p>
 
-:classes[blank] :sprites[K2/0/] :remote[] :narrator[K2] :color[#fff] <p>好了，3比2，我们行动吧。</p>
+:avg_anim[BlackMask1,1,0.5] :classes[blank] :sprites[K2/0/] :remote[] :narrator[K2] :color[#fff] <p>好了，3比2，我们行动吧。</p>
 
-:classes[blank] :sprites[K2/0/] :remote[] :narrator[K2] :color[#fff] <p>大家准备一下，难得要好好活动一次了哦。</p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[K2/0/] :remote[] :narrator[K2] :color[#fff] <p>大家准备一下，难得要好好活动一次了哦。</p>
 
-:background[] :classes[!night] /images/background/white.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/white.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
@@ -429,8 +429,8 @@ extern.preloadResources("[\"/images/background/bg-corridor.png\", \"/audio/bgm/G
 
 :sprites[/0/] :remote[] :narrator[M950A] :color[#fff] <p>你们两个，快点跟上啊！要出击了！</p>
 
-:classes[blank] :sprites[AEK999/0/] :remote[] :narrator[AEK999] :color[#fff] <p>知道啦！</p>
+:avg_anim[BlackPoint1,1,0] :classes[blank] :sprites[AEK999/0/] :remote[] :narrator[AEK999] :color[#fff] <p>知道啦！</p>
 
 :classes[blank] :sprites[AEK999/0/] :remote[] :narrator[AEK999] :color[#fff] <p>走吧，TMP。</p>
 
-:classes[blank] :sprites[AEK999/0/] :remote[] :narrator[AEK999] :color[#fff] <p>让我们去搅个天翻地覆吧！</p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[AEK999/0/] :remote[] :narrator[AEK999] :color[#fff] <p>让我们去搅个天翻地覆吧！</p>

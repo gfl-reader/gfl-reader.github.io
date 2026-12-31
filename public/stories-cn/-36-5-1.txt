@@ -3,13 +3,13 @@ extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": 
 extern.preloadResources("[\"/images/background/bg-wildbattle.png\", \"/audio/se/Explode.m4a\", \"/audio/bgm/BGM_Danger.m4a\", \"/audio/se/MachineGunBurst.m4a\", \"/audio/se/AVG_bigglassbreak.m4a\", \"/audio/se/AVG_tele_disconnect.m4a\", \"/audio/se/AVG_weapon_reload.m4a\", \"/audio/se/AVG_tele_connect.m4a\", \"/audio/se/AVG_rifle_finalshot_3h.m4a\", \"/audio/se/AVG_pistol_finalshot_sup.m4a\", \"/audio/se/Battlefield.m4a\", \"/audio/se/AVG_footsteps_woodfloor.m4a\", \"/audio/se/RunStep.m4a\", \"/images/background/black.png\", \"/audio/se/AVG_rifle_finalshot_h.m4a\", \"/audio/bgm/BGM_War.m4a\", \"/audio/se/Alarm.m4a\", \"/audio/bgm/BGM_Battle.m4a\", \"/audio/bgm/BGM_Empty.m4a\", \"/audio/bgm/BGM_Sneak.m4a\", \"/audio/se/Gunfight.m4a\"]")
 ```
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask1,10,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>战场上。</p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>战场上。</p>
 
-:background[] :classes[!night] /images/background/bg-wildbattle.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/bg-wildbattle.png
 
 :audio[] /audio/bgm/BGM_War.m4a
 
@@ -27,7 +27,7 @@ extern.preloadResources("[\"/images/background/bg-wildbattle.png\", \"/audio/se/
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>进入基地的军方部队的编制已经被完全打散，但远处的枪声依然没有停止。剩余的人形不断地对残余的小分队进行干扰，试图拖慢他们和其他分队汇合的速度。</p>
 
-:se[] /audio/se/AVG_tele_connect.m4a
+:cg_effect[sfx_drop:Gunfight] :se[] /audio/se/AVG_tele_connect.m4a
 
 :sprites[NPC-Kalin/4/通讯框] :remote[NPC-Kalin/4] :narrator[格琳娜] :color[#fff] <p><span style="color: #00CCFF">指挥官，听得到么？</span></p>
 
@@ -67,7 +67,7 @@ extern.preloadResources("[\"/images/background/bg-wildbattle.png\", \"/audio/se/
 
 :sprites[NPC-Kalin/4/] :remote[NPC-Kalin/4] :narrator[格琳娜] :color[#fff] <p><span style="color: #00CCFF">是，马上开始。</span></p>
 
-:se[] /audio/se/AVG_tele_disconnect.m4a
+:cg_effect[sfx_drop:Gunfight] :se[] /audio/se/AVG_tele_disconnect.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>枪声立即激烈起来，士兵和自律单位紧张地朝交火点跑去。</p>
 
@@ -161,7 +161,7 @@ extern.preloadResources("[\"/images/background/bg-wildbattle.png\", \"/audio/se/
 
 :sprites[NPC-Yegor/3/] :remote[] :narrator[军方军官] :color[#fff] <p>只要上尉能够到达控制室，我们的同志就没有白白牺牲，快联系其他小——</p>
 
-:audio[] /audio/bgm/BGM_Sneak.m4a
+:avg_anim[BlackPoint1,1,0] :audio[] /audio/bgm/BGM_Sneak.m4a
 
 :se[] /audio/se/AVG_pistol_finalshot_sup.m4a
 
@@ -169,9 +169,9 @@ extern.preloadResources("[\"/images/background/bg-wildbattle.png\", \"/audio/se/
 
 :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>我快速翻进掩体内，又对尸体的头部各补了一枪，然后拿起其中一个人的武器和无线电，向通海阀快速奔去。</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>刚才的枪声混在密集的交火声里，似乎还没有敌人发现他们的指挥官已经被击毙了，这让我争取到了足够的安装时间。</p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>刚才的枪声混在密集的交火声里，似乎还没有敌人发现他们的指挥官已经被击毙了，这让我争取到了足够的安装时间。</p>
 
-:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……</p>
+:avg_anim[BlackPoint2,1,0] :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……</p>
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>炸弹和引爆设备都处于良好状态，现在只需要离开安全距离引爆就可以了。</p>
 
@@ -299,13 +299,13 @@ extern.preloadResources("[\"/images/background/bg-wildbattle.png\", \"/audio/se/
 
 :sprites[NPC-Soldier/0/] :remote[] :narrator[军方士兵] :color[#fff] <p>找到老鼠了，射击！</p>
 
-:se[] /audio/se/RunStep.m4a
+:avg_anim[RunFast,1,0] :cg_effect[sfx_drop:Gunfight] :se[] /audio/se/RunStep.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>落雨般的子弹紧追着脚步而来。</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>我无暇顾及掉落的步枪，只能用尽全速冲过面前的路口。</p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>翻滚着躲避掉最后几颗子弹，我扑进小巷里，再次躲藏起来。</p>
+:cg_effect[box-gone-last] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>翻滚着躲避掉最后几颗子弹，我扑进小巷里，再次躲藏起来。</p>
 
 :se[] /audio/se/AVG_rifle_finalshot_h.m4a
 
@@ -313,17 +313,17 @@ extern.preloadResources("[\"/images/background/bg-wildbattle.png\", \"/audio/se/
 
 :se[] /audio/se/MachineGunBurst.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>士兵以两人一组以蹲姿和站姿贴在一起向我所在的小巷里射击。</p>
+:cg_effect[visual:white-in:0:1:1] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>士兵以两人一组以蹲姿和站姿贴在一起向我所在的小巷里射击。</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>我听得出还有另一个小组一边进行点射一边靠近小巷边缘，但向这里倾泻的火力太过密集，我根本无法探头。</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>咔哒、咕噜噜。什么东西滚进了这条巷子。</p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……是手雷。</p>
+:cg_effect[box-gone-last] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……是手雷。</p>
 
 :se[] /audio/se/Explode.m4a
 
-:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>唔！</p>
+:cg_effect[visual:white-out:0:1:1] :sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>唔！</p>
 
 :se[] /audio/se/AVG_bigglassbreak.m4a
 
@@ -393,6 +393,6 @@ extern.preloadResources("[\"/images/background/bg-wildbattle.png\", \"/audio/se/
 
 :sprites[UMP45Mod/0/|HK416Mod/0/] :remote[UMP45Mod/0|HK416Mod/0] :narrator[指挥官] :color[#fff] <p>我们想办法找到高处的地方，通海阀马上就要引爆了。</p>
 
-:classes[blank] :sprites[UMP45Mod/0/|HK416Mod/0/] :remote[UMP45Mod/0|HK416Mod/0] :narrator[UMP45] :color[#fff] <p><span style="color: #00CCFF">那我们得加快速度了，我们的位置暴露的现在，想离开可没有那么容易。</span></p>
+:avg_anim[BlackMask1,1,0] :classes[blank] :sprites[UMP45Mod/0/|HK416Mod/0/] :remote[UMP45Mod/0|HK416Mod/0] :narrator[UMP45] :color[#fff] <p><span style="color: #00CCFF">那我们得加快速度了，我们的位置暴露的现在，想离开可没有那么容易。</span></p>
 
-:classes[blank] :sprites[UMP45Mod/0/|HK416Mod/0/] :remote[UMP45Mod/0|HK416Mod/0] :narrator[UMP45] :color[#fff] <p><span style="color: #00CCFF">唉……虽然不情愿，但是只能请求她们的支援了。</span></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[UMP45Mod/0/|HK416Mod/0/] :remote[UMP45Mod/0|HK416Mod/0] :narrator[UMP45] :color[#fff] <p><span style="color: #00CCFF">唉……虽然不情愿，但是只能请求她们的支援了。</span></p>

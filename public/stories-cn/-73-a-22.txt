@@ -3,17 +3,17 @@ extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": 
 extern.preloadResources("[\"/audio/se/Stop_AVG_loop.m4a\", \"/audio/se/AVG_Cloak_Whoosh.m4a\", \"/audio/se/AVG_flag.m4a\", \"/images/background/2024ab_hecatec.png\", \"/audio/se/Rope.m4a\", \"/audio/se/AVG_Cut_Watermelon.m4a\", \"/audio/se/AVG_20Winter_Knife_Whoosh.m4a\", \"/audio/se/ClothingUp.m4a\", \"/audio/bgm/m_19summer_zombie_n.m4a\", \"/audio/se/AVG_Creep.m4a\", \"/audio/bgm/m_19summer_elecwar_n.m4a\", \"/audio/se/AVG_rifle_finalshot_n.m4a\", \"/audio/se/AVG_footsteps_woodfloor.m4a\", \"/audio/se/AVG_Bullet_Hit_Body.m4a\", \"/audio/se/AVG_XXS_kick.m4a\", \"/images/background/black.png\", \"/images/background/2024ab_hecate.png\", \"/audio/se/AVG_Slap.m4a\", \"/images/background/2024ab_hecateb.png\", \"/audio/se/AVG_Zipper.m4a\", \"/audio/bgm/BGM_Empty.m4a\", \"/audio/bgm/BGM_carmona.m4a\"]")
 ```
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask1,10,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2024ab_hecatec.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/2024ab_hecatec.png
 
 :audio[] /audio/bgm/m_19summer_elecwar_n.m4a
 
-:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.7] :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>我们赢了。</p>
 
@@ -23,11 +23,11 @@ extern.preloadResources("[\"/audio/se/Stop_AVG_loop.m4a\", \"/audio/se/AVG_Cloak
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>双方息战，箱子被拉了上来，摆在一旁。</p>
 
-:sprites[NPC-P90_AB/0/position] :remote[] :narrator[米蒂尔] :color[#fff] <p>我们真的赢了！</p>
+:sprites[NPC-P90_AB/0/position=0:-50] :remote[] :narrator[米蒂尔] :color[#fff] <p>我们真的赢了！</p>
 
 :sprites[NPC-MDR_AB/0/shake] :remote[] :narrator[卡萝] :color[#fff] <p>哈哈哈哈哈……我就说……咳咳……我就说我们很强吧！</p>
 
-:sprites[NPC-Hecate_AB/0/] :remote[] :narrator[黑卡蒂] :color[#fff] <p></p>
+:cg_delay[0.5] :sprites[NPC-Hecate_AB/0/] :remote[] :narrator[黑卡蒂] :color[#fff] <p></p>
 
 :sprites[NPC-Hecate_AB/0/] :remote[] :narrator[黑卡蒂] :color[#fff] <p>你们走吧。</p>
 
@@ -55,9 +55,9 @@ extern.preloadResources("[\"/audio/se/Stop_AVG_loop.m4a\", \"/audio/se/AVG_Cloak
 
 :sprites[NPC-MDR_AB/0/] :remote[] :narrator[卡萝] :color[#fff] <p>小心！</p>
 
-:se[] /audio/se/AVG_rifle_finalshot_n.m4a
+:new_shake[Shake] :se[] /audio/se/AVG_rifle_finalshot_n.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.2] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :se[] /audio/se/AVG_rifle_finalshot_n.m4a
 
@@ -67,15 +67,15 @@ extern.preloadResources("[\"/audio/se/Stop_AVG_loop.m4a\", \"/audio/se/AVG_Cloak
 
 :sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>！</p>
 
-:se[] /audio/se/AVG_Cloak_Whoosh.m4a
+:new_shake[Shake] :se[] /audio/se/AVG_Cloak_Whoosh.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>由于所站的位置距离悬崖太近，黑金的子弹追着紧咬不放，卡萝被逼到了悬崖边缘，落了下去。</p>
 
-:sprites[NPC-P90_AB/0/position,shake] :remote[] :narrator[米蒂尔] :color[#fff] <p><span style="font-size: 1.0em">啊！</span></p>
+:sprites[NPC-P90_AB/0/position=0:-50,shake] :remote[] :narrator[米蒂尔] :color[#fff] <p><span style="font-size: 1.0em">啊！</span></p>
 
 :sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>抓住！</p>
 
-:se[] /audio/se/Rope.m4a
+:ctrl_shake[2,50000,0,1] :se[] /audio/se/Rope.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>卡萝与米蒂尔、指挥官之间连接的安全绳猛地绷紧，紧接着将两人向悬崖边拽去。</p>
 
@@ -83,7 +83,7 @@ extern.preloadResources("[\"/audio/se/Stop_AVG_loop.m4a\", \"/audio/se/AVG_Cloak
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>指挥官来不及稳住身体，直接被拖倒向外滑去。</p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>最后面的米蒂尔双手牢牢抓住绳子，身体向后弓起到极限，被拖着向前滑了几米，想要拽住滑落的两人。</p>
+:ctrl_shake[2,2,0,3] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>最后面的米蒂尔双手牢牢抓住绳子，身体向后弓起到极限，被拖着向前滑了几米，想要拽住滑落的两人。</p>
 
 :se[] /audio/se/AVG_Zipper.m4a
 
@@ -99,7 +99,7 @@ extern.preloadResources("[\"/audio/se/Stop_AVG_loop.m4a\", \"/audio/se/AVG_Cloak
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>卡萝在峭壁上无从借力，全靠安全绳的连接，被吊在距离平台五米的位置上，摇摇欲坠。</p>
 
-:sprites[NPC-P90_AB/0/position,shake] :remote[] :narrator[米蒂尔] :color[#fff] <p>你们要干什么？刚刚的赌约我们已经赢了。</p>
+:sprites[NPC-P90_AB/0/position=0:-50,shake] :remote[] :narrator[米蒂尔] :color[#fff] <p>你们要干什么？刚刚的赌约我们已经赢了。</p>
 
 :sprites[/0/] :remote[] :narrator[黑金队员] :color[#fff] <p>队长，箱子已经安全了，不怕要挟。趁他们自顾不暇，我们带着箱子走。</p>
 
@@ -111,7 +111,7 @@ extern.preloadResources("[\"/audio/se/Stop_AVG_loop.m4a\", \"/audio/se/AVG_Cloak
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>一旁的黑金队员还在劝说，另外几个队员不敢接话，但看样子也已跃跃欲试。</p>
 
-:sprites[NPC-P90_AB/0/position] :remote[] :narrator[米蒂尔] :color[#fff] <p>你答应过的！</p>
+:sprites[NPC-P90_AB/0/position=0:-50] :remote[] :narrator[米蒂尔] :color[#fff] <p>你答应过的！</p>
 
 :sprites[/0/] :remote[] :narrator[黑金队员] :color[#fff] <p><span style="font-size: 1.0em">队长！</span></p>
 
@@ -121,7 +121,7 @@ extern.preloadResources("[\"/audio/se/Stop_AVG_loop.m4a\", \"/audio/se/AVG_Cloak
 
 :se[] /audio/se/Rope.m4a
 
-:sprites[NPC-P90_AB/0/position,shake] :remote[] :narrator[米蒂尔] :color[#fff] <p>快一点！</p>
+:sprites[NPC-P90_AB/0/position=0:-50,shake] :remote[] :narrator[米蒂尔] :color[#fff] <p>快一点！</p>
 
 :se[] /audio/se/ClothingUp.m4a
 
@@ -141,19 +141,19 @@ extern.preloadResources("[\"/audio/se/Stop_AVG_loop.m4a\", \"/audio/se/AVG_Cloak
 
 :sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>是啊，是很眼熟。</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2024ab_hecatec.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2024ab_hecatec.png
 
 :audio[] /audio/bgm/m_19summer_zombie_n.m4a
 
-:classes[fade-in memories !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.5] :classes[fade-in memories !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>四年前。</p>
 
@@ -175,7 +175,7 @@ extern.preloadResources("[\"/audio/se/Stop_AVG_loop.m4a\", \"/audio/se/AVG_Cloak
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>黑卡蒂盯着对方脸上，红外瞄准器落下的红点。</p>
 
-:se[] /audio/se/AVG_Bullet_Hit_Body.m4a
+:cg_effect[sfx_drop:AVG_rifle_finalshot_n] :new_shake[Shake] :se[] /audio/se/AVG_Bullet_Hit_Body.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>“呯——”，一声枪响，绑匪被不知何处的狙击手击毙，握着伞兵刀的手无力地垂了下去。</p>
 
@@ -201,17 +201,17 @@ extern.preloadResources("[\"/audio/se/Stop_AVG_loop.m4a\", \"/audio/se/AVG_Cloak
 
 :sprites[NPC-Hecate_AB/0/] :remote[] :narrator[黑卡蒂] :color[#fff] <p>……这次算你们做得不错。</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :se[] /audio/se/AVG_Creep.m4a
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2024ab_hecatec.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2024ab_hecatec.png
 
 :classes[fade-in memories !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
@@ -281,21 +281,21 @@ extern.preloadResources("[\"/audio/se/Stop_AVG_loop.m4a\", \"/audio/se/AVG_Cloak
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>留在上面的特遣队员从怀中掏出了伞兵刀。</p>
 
-:sprites[/0/] :remote[] :narrator[老朋友] :color[#fff] <p>对不起，但我不能死在暗区。</p>
+:cg_delay[0.3] :sprites[/0/] :remote[] :narrator[老朋友] :color[#fff] <p>对不起，但我不能死在暗区。</p>
 
 :background[] :classes[!night] /images/background/black.png
 
 :se[] /audio/se/AVG_Cut_Watermelon.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.7] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :se[] /audio/se/AVG_flag.m4a
 
-:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.5] :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>坠落——</p>
 
@@ -319,11 +319,11 @@ extern.preloadResources("[\"/audio/se/Stop_AVG_loop.m4a\", \"/audio/se/AVG_Cloak
 
 :sprites[NPC-Hecate_AB/0/] :remote[] :narrator[黑卡蒂] :color[#fff] <p>如果还有下次，你还敢把命交到别人手上吗？</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2024ab_hecatec.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2024ab_hecatec.png
 
-:classes[fade-in !blank !memories] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.5] :classes[fade-in !blank !memories] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
@@ -343,7 +343,7 @@ extern.preloadResources("[\"/audio/se/Stop_AVG_loop.m4a\", \"/audio/se/AVG_Cloak
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>他比了个“做掉”的手势。</p>
 
-:sprites[NPC-P90_AB/0/position] :remote[] :narrator[米蒂尔] :color[#fff] <p><span style="font-size: 1.0em">黑卡蒂！你答应过让我们离开！</span></p>
+:sprites[NPC-P90_AB/0/position=0:-50] :remote[] :narrator[米蒂尔] :color[#fff] <p><span style="font-size: 1.0em">黑卡蒂！你答应过让我们离开！</span></p>
 
 :se[] /audio/se/Rope.m4a
 
@@ -355,7 +355,7 @@ extern.preloadResources("[\"/audio/se/Stop_AVG_loop.m4a\", \"/audio/se/AVG_Cloak
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>想办法交谈分散着黑卡蒂的注意力，指挥官弹出了靴子上的薄刃，想办法插入岩壁，希望给脚下借到一点力。</p>
 
-:background[] :classes[!night] /images/background/2024ab_hecateb.png
+:new_shake[Shake] :background[] :classes[!night] /images/background/2024ab_hecateb.png
 
 :se[] /audio/se/AVG_Zipper.m4a
 
@@ -369,13 +369,13 @@ extern.preloadResources("[\"/audio/se/Stop_AVG_loop.m4a\", \"/audio/se/AVG_Cloak
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2024ab_hecate.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/2024ab_hecate.png
 
 :se[] /audio/se/Rope.m4a
 
-:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.7] :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :audio[] /audio/bgm/BGM_carmona.m4a
 
@@ -419,23 +419,23 @@ extern.preloadResources("[\"/audio/se/Stop_AVG_loop.m4a\", \"/audio/se/AVG_Cloak
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>指挥官左手撑住悬崖的边缘，右手握住黑卡蒂伸过来的手，向上借力。</p>
 
-:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>多谢。</p>
+:cg_delay[0.5] :sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>多谢。</p>
 
-:se[] /audio/se/AVG_Cloak_Whoosh.m4a
+:avg_anim[BlackPoint1,1,0] :se[] /audio/se/AVG_Cloak_Whoosh.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2024ab_hecatec.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/2024ab_hecatec.png
 
-:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.5] :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>两人终于爬了上来，缓过手来的米蒂尔连忙把三人身上的安全绳找了个地方固定起来，生怕再出什么意外。</p>
 
-:sprites[NPC-P90_AB/0/position] :remote[] :narrator[米蒂尔] :color[#fff] <p>你们吓死我了。</p>
+:sprites[NPC-P90_AB/0/position=0:-50] :remote[] :narrator[米蒂尔] :color[#fff] <p>你们吓死我了。</p>
 
 :sprites[NPC-MDR_AB/0/] :remote[] :narrator[卡萝] :color[#fff] <p>对不住，是我的失误。</p>
 
-:sprites[NPC-P90_AB/0/position] :remote[] :narrator[米蒂尔] :color[#fff] <p>没事就好。</p>
+:sprites[NPC-P90_AB/0/position=0:-50] :remote[] :narrator[米蒂尔] :color[#fff] <p>没事就好。</p>
 
 :se[] /audio/se/ClothingUp.m4a
 
@@ -453,7 +453,7 @@ extern.preloadResources("[\"/audio/se/Stop_AVG_loop.m4a\", \"/audio/se/AVG_Cloak
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>再次看了一眼悬崖边的三人: 指挥官和卡萝守在箱子前警戒，米蒂尔在确认所有人的绳子都已绑好；黑卡蒂紧了紧自己腰间枪套的搭扣。</p>
 
-:sprites[NPC-Hecate_AB/0/] :remote[] :narrator[黑卡蒂] :color[#fff] <p>四年过去，你选队友的眼光好了许多。</p>
+:cg_delay[0.5] :sprites[NPC-Hecate_AB/0/] :remote[] :narrator[黑卡蒂] :color[#fff] <p>四年过去，你选队友的眼光好了许多。</p>
 
 :sprites[NPC-Hecate_AB/0/] :remote[] :narrator[黑卡蒂] :color[#fff] <p>下次见面，再一决胜负。</p>
 
@@ -469,7 +469,7 @@ extern.preloadResources("[\"/audio/se/Stop_AVG_loop.m4a\", \"/audio/se/AVG_Cloak
 
 :sprites[NPC-MDR_AB/0/] :remote[] :narrator[卡萝] :color[#fff] <p>喂喂喂，轻一点。</p>
 
-:sprites[NPC-P90_AB/0/position] :remote[] :narrator[米蒂尔] :color[#fff] <p>我已经很轻了！</p>
+:sprites[NPC-P90_AB/0/position=0:-50] :remote[] :narrator[米蒂尔] :color[#fff] <p>我已经很轻了！</p>
 
 :sprites[NPC-MDR_AB/0/shake] :remote[] :narrator[卡萝] :color[#fff] <p>你自己试试看！</p>
 
@@ -483,6 +483,6 @@ extern.preloadResources("[\"/audio/se/Stop_AVG_loop.m4a\", \"/audio/se/AVG_Cloak
 
 :sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>因为我赌她也和四年前一样。</p>
 
-:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>收拾一下，边走边说，留给我们的时间不多了。</p>
+:cg_delay[0.5] :sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>收拾一下，边走边说，留给我们的时间不多了。</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

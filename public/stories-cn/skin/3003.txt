@@ -3,13 +3,13 @@ extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": 
 extern.preloadResources("[\"/audio/bgm/GF_Daily_01_loop.m4a\", \"/images/background/black.png\", \"/audio/bgm/BGM_Empty.m4a\", \"/images/background/bg-dorm.png\", \"/audio/se/Gunfight.m4a\"]")
 ```
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask1,10,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/GF_Daily_01_loop.m4a
 
@@ -31,17 +31,17 @@ extern.preloadResources("[\"/audio/bgm/GF_Daily_01_loop.m4a\", \"/images/backgro
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……</p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……喀擦。</p>
+:cg_delay[0.3] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……喀擦。</p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……</p>
+:cg_delay[0.2] :cg_effect[box-gone-last;visual:white-in:0:3:0.3333333333333333] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……</p>
 
 :background[] :classes[!night] /images/background/bg-dorm.png
 
-:sprites[M99/4/] :remote[] :narrator[M99] :color[#fff] <p>找到你了！</p>
+:cg_effect[visual:white-out:0:2:0.5] :sprites[M99/4/] :remote[] :narrator[M99] :color[#fff] <p>找到你了！</p>
 
-:sprites[Type88/2/position|M99/4/position] :remote[] :narrator[88式] :color[#fff] <p>呜……</p>
+:sprites[Type88/2/position=0:8000|M99/4/position=-450:0] :remote[] :narrator[88式] :color[#fff] <p>呜……</p>
 
-:sprites[Type88/2/position|M99/4/position] :remote[] :narrator[88式] :color[#fff] <p>为什么会这么快就被发现了……明明是在最里边……</p>
+:sprites[Type88/2/position=0:8000|M99/4/position=-450:0] :remote[] :narrator[88式] :color[#fff] <p>为什么会这么快就被发现了……明明是在最里边……</p>
 
 :sprites[Type88/2/|M99/4/] :remote[] :narrator[M99] :color[#fff] <p>这个嘛……我不知道你躲在这里，但狮爷它就坐在柜子前面。</p>
 
@@ -103,9 +103,9 @@ extern.preloadResources("[\"/audio/bgm/GF_Daily_01_loop.m4a\", \"/images/backgro
 
 :sprites[Type88/2/|M99/4/] :remote[] :narrator[M99] :color[#fff] <p>88式你这身装扮……是你自己设计的？</p>
 
-:sprites[Type88/2/position|M99/4/position] :remote[] :narrator[88式] :color[#fff] <p>啊……</p>
+:sprites[Type88/2/position=0:8000|M99/4/position=-450:0] :remote[] :narrator[88式] :color[#fff] <p>啊……</p>
 
-:sprites[Type88/2/position|M99/4/position] :remote[] :narrator[88式] :color[#fff] <p>嗯……一开始只是单纯想验证一下新的外挂配件和隐藏机械机关……</p>
+:sprites[Type88/2/position=0:8000|M99/4/position=-450:0] :remote[] :narrator[88式] :color[#fff] <p>嗯……一开始只是单纯想验证一下新的外挂配件和隐藏机械机关……</p>
 
 :sprites[Type88/2/|M99/4/] :remote[] :narrator[M99] :color[#fff] <p>这样不是很好吗！</p>
 
@@ -173,7 +173,7 @@ extern.preloadResources("[\"/audio/bgm/GF_Daily_01_loop.m4a\", \"/images/backgro
 
 :sprites[M99/4/] :remote[] :narrator[M99] :color[#fff] <p>嘿咻——</p>
 
-:sprites[/0/] :remote[] :narrator[88式] :color[#fff] <p>呜啊啊啊啊！</p>
+:avg_anim[Shake,1,0] :sprites[/0/] :remote[] :narrator[88式] :color[#fff] <p>呜啊啊啊啊！</p>
 
 :sprites[/0/] :remote[] :narrator[狮爷] :color[#fff] <p>嗷呜……</p>
 
@@ -181,7 +181,7 @@ extern.preloadResources("[\"/audio/bgm/GF_Daily_01_loop.m4a\", \"/images/backgro
 
 :sprites[M99/4/] :remote[] :narrator[M99] :color[#fff] <p>好了！</p>
 
-:sprites[M99/4/] :remote[] :narrator[M99] :color[#fff] <p>站直点，让我看看！</p>
+:cg_delay[0.4] :sprites[M99/4/] :remote[] :narrator[M99] :color[#fff] <p>站直点，让我看看！</p>
 
 :audio[] /audio/bgm/GF_Daily_01_loop.m4a
 
@@ -273,15 +273,15 @@ extern.preloadResources("[\"/audio/bgm/GF_Daily_01_loop.m4a\", \"/images/backgro
 
 :sprites[Type88/2/] :remote[] :narrator[88式] :color[#fff] <p>好的，我知——</p>
 
-:audio[] /audio/bgm/BGM_Empty.m4a
+:avg_anim[Shake,1,0;BlackMask1,4,0] :audio[] /audio/bgm/BGM_Empty.m4a
 
 :se[] /audio/se/Gunfight.m4a
 
 :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……砰砰砰砰。</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……外面突然传来大量的爆竹声。</p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……外面突然传来大量的爆竹声。</p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,4,0] :background[] :classes[!night] /images/background/black.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[88式＆M99] :color[#fff] <p>呜啊啊——！</p>
 
@@ -293,6 +293,6 @@ extern.preloadResources("[\"/audio/bgm/GF_Daily_01_loop.m4a\", \"/images/backgro
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[M99] :color[#fff] <p>咦？88式，你人到哪里去了？</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[88式] :color[#fff] <p>外……外面的世界还是太吓人了……</p>
+:avg_anim[BlackMask1,1,0] :classes[blank] :sprites[/0/] :remote[] :narrator[88式] :color[#fff] <p>外……外面的世界还是太吓人了……</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[88式] :color[#fff] <p>班长，你你你……你还是留我在这里吧……</p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[88式] :color[#fff] <p>班长，你你你……你还是留我在这里吧……</p>

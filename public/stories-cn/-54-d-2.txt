@@ -3,13 +3,13 @@ extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": 
 extern.preloadResources("[\"/images/background/bg-corridor.png\", \"/audio/bgm/BGM_Brain.m4a\", \"/audio/se/AVG_Door_Open_Close.m4a\", \"/images/background/2022winter_bedroom.png\", \"/audio/bgm/BGM_Truth.m4a\", \"/audio/se/AVG_20Winter_Book.m4a\", \"/audio/se/AVG_20Winter_Cheers.m4a\", \"/images/background/black.png\", \"/audio/se/AVG_Zipper.m4a\", \"/audio/bgm/BGM_Empty.m4a\", \"/audio/se/ClothingUp.m4a\", \"/audio/bgm/GF_EV9_Story.m4a\", \"/audio/bgm/GF_21winter_avg_nightbar.m4a\", \"/audio/se/Rope.m4a\", \"/images/background/2021summer_office.png\", \"/audio/bgm/BGM_Room.m4a\", \"/images/background/2021white_newstitle.png\", \"/images/background/bg-dinnernoman.png\"]")
 ```
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask1,10,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/bg-dinnernoman.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/bg-dinnernoman.png
 
 :audio[] /audio/bgm/GF_21winter_avg_nightbar.m4a
 
@@ -67,9 +67,9 @@ extern.preloadResources("[\"/images/background/bg-corridor.png\", \"/audio/bgm/B
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>在霍华德•舒尔茨意味深长的注视中，他转身朝酒会的另一边走去……</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2021summer_office.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2021summer_office.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
@@ -119,15 +119,15 @@ extern.preloadResources("[\"/images/background/bg-corridor.png\", \"/audio/bgm/B
 
 `branch == 0 or branch == 2` :sprites[NPC-Doctor/0/] :remote[] :narrator[鲁戈萨医生] :color[#fff] <p>请审核委员会的各位到会议室聚一聚吧，我有话想和他们谈谈……</p>
 
-`branch == 0 or branch == 2` :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] `branch == 0 or branch == 2` :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 `branch == 0 or branch == 2` :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……</p>
 
-`branch == 0 or branch == 2` :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] `branch == 0 or branch == 2` :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/bg-corridor.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/bg-corridor.png
 
 :audio[] /audio/bgm/BGM_Room.m4a
 
@@ -167,7 +167,7 @@ extern.preloadResources("[\"/images/background/bg-corridor.png\", \"/audio/bgm/B
 
 `branch == 0 or branch == 2` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>尤金坚定的眼神在会议室内巡视着，可迎接他的依然是令人窒息的沉默。</p>
 
-:se[] /audio/se/ClothingUp.m4a
+:cg_effect[sfx_drop:AVG_door_elecport] :se[] /audio/se/ClothingUp.m4a
 
 `branch == 0 or branch == 2` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>专家们彼此递了递眼色，纷纷起身，从会议室内鱼贯而出……</p>
 
@@ -191,13 +191,13 @@ extern.preloadResources("[\"/images/background/bg-corridor.png\", \"/audio/bgm/B
 
 `branch == 0 or branch == 1` :sprites[NPC-Doctor/0/] :remote[] :narrator[鲁戈萨医生] :color[#fff] <p>替我约一个时间，我要亲自拜访他。</p>
 
-`branch == 0 or branch == 1` :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] `branch == 0 or branch == 1` :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 `branch == 0 or branch == 1` :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……</p>
 
-`branch == 0 or branch == 1` :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] `branch == 0 or branch == 1` :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :background[] :classes[!night] /images/background/2022winter_bedroom.png
 
@@ -245,17 +245,17 @@ extern.preloadResources("[\"/images/background/bg-corridor.png\", \"/audio/bgm/B
 
 `branch == 0 or branch == 1` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>而在他的身后，霍华德•舒尔茨充满讽刺地笑了一声，眯起狡诈的双眼……</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>两周后。</p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2021white_newstitle.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/2021white_newstitle.png
 
 :audio[] /audio/bgm/BGM_Truth.m4a
 
@@ -269,9 +269,9 @@ extern.preloadResources("[\"/images/background/bg-corridor.png\", \"/audio/bgm/B
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>相关负责人表示，一旦该指控属实，尤金•鲁戈萨将面临永久撤销行医执照、禁止从事任何医学活动的处罚……</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2021summer_office.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2021summer_office.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>药品审核委员会办公室。</p>
 
@@ -303,4 +303,4 @@ extern.preloadResources("[\"/images/background/bg-corridor.png\", \"/audio/bgm/B
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

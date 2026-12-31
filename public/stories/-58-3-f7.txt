@@ -3,17 +3,17 @@ extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": 
 extern.preloadResources("[\"/audio/se/AVG_Cut_Watermelon.m4a\", \"/images/background/2021white_factory_old.png\", \"/audio/se/AVG_Door_Hit.m4a\", \"/audio/se/AVG_Water_Drip.m4a\", \"/images/background/black.png\", \"/images/background/19winter_inbg_1.png\", \"/audio/se/AVG_Door_Open.m4a\", \"/images/background/2022saros_spotlight.png\", \"/audio/bgm/BGM_Empty.m4a\", \"/audio/bgm/GF_22W_SFX_chant.m4a\", \"/images/background/19winter_lab.png\", \"/audio/se/AVG_fall_into_water.m4a\", \"/audio/bgm/BGM_23S_Winter_Night_Slow_3.m4a\", \"/images/background/2021white_factory.png\", \"/images/background/2023slow_towercorridor.png\", \"/audio/se/AVG_Combat_Hits.m4a\", \"/images/background/2022winter_tower_nyto.png\", \"/audio/se/Stop_AVG_loop.m4a\", \"/audio/se/AVG_footsteps_cave.m4a\", \"/images/background/2022saros_database.png\", \"/audio/se/RunStep.m4a\", \"/audio/se/AVG_21Winter_Open_Light.m4a\", \"/audio/se/AVG_bigglassbreak.m4a\", \"/audio/se/Explode.m4a\", \"/audio/se/AVG_20Winter_Knife_Whoosh.m4a\"]")
 ```
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask1,10,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:sprites[NytoWhite/0/position] :remote[] :narrator[Ashley] :color[#fff] <p>"Gatekeeper of Hell" – activate.</p>
+:cg_effect[box-gone-last;visual:white-in:0:1:1] :sprites[NytoWhite/0/position=0:50] :remote[] :narrator[Ashley] :color[#fff] <p>"Gatekeeper of Hell" – activate.</p>
 
-:background[] :classes[!night] /images/background/2022winter_tower_nyto.png
+:cg_effect[common_fx:CJ_WC_piaofu:1] :background[] :classes[!night] /images/background/2022winter_tower_nyto.png
 
-:classes[!blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...Eastern Tower Main Hall, Avernus.</p>
+:cg_effect[visual:white-out:0:1:1] :classes[!blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...Eastern Tower Main Hall, Avernus.</p>
 
 :se[] /audio/se/AVG_Door_Open.m4a
 
@@ -43,23 +43,23 @@ extern.preloadResources("[\"/audio/se/AVG_Cut_Watermelon.m4a\", \"/images/backgr
 
 :sprites[NPC-MorridowNew/2/] :remote[] :narrator[Morridow] :color[#fff] <p>And eternal I endure.</p>
 
-:sprites[Nyto/2/position] :remote[] :narrator[Black Nyto] :color[#fff] <p>Abandon all hope ye who enter here,</p>
+:sprites[Nyto/2/position=0:50] :remote[] :narrator[Black Nyto] :color[#fff] <p>Abandon all hope ye who enter here,</p>
 
-:sprites[NytoWhite/1/position] :remote[] :narrator[White Nyto] :color[#fff] <p>Abandon all doubt ye who enter here,</p>
+:sprites[NytoWhite/1/position=0:50] :remote[] :narrator[White Nyto] :color[#fff] <p>Abandon all doubt ye who enter here,</p>
 
-:sprites[NytoWhite/1/position|Nyto/2/position,同时点亮] :remote[] :narrator[Black/White Nyto] :color[#fff] <p>Abandon all fear ye who enter here...</p>
+:sprites[NytoWhite/1/position=0:50|Nyto/2/position=0:50,同时点亮] :remote[] :narrator[Black/White Nyto] :color[#fff] <p>Abandon all fear ye who enter here...</p>
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
 :se[] /audio/se/Explode.m4a
 
-:sprites[NytoWhite/1/position] :remote[] :narrator[] :color[#fff] <p>Boom—</p>
+:sprites[NytoWhite/1/position=0:50] :remote[] :narrator[] :color[#fff] <p>Boom—</p>
 
 :se[] /audio/se/Explode.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Boom—</p>
 
-:se[] /audio/se/Explode.m4a
+:new_shake[Shake] :se[] /audio/se/Explode.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Boom—</p>
 
@@ -73,17 +73,17 @@ extern.preloadResources("[\"/audio/se/AVG_Cut_Watermelon.m4a\", \"/images/backgr
 
 :sprites[NPC-MorridowNew/2/] :remote[] :narrator[Morridow] :color[#fff] <p>Continue.</p>
 
-:sprites[Nyto/2/position] :remote[] :narrator[Black Nyto] :color[#fff] <p>Um... Okay...</p>
+:sprites[Nyto/2/position=0:50] :remote[] :narrator[Black Nyto] :color[#fff] <p>Um... Okay...</p>
 
 :audio[] /audio/bgm/GF_22W_SFX_chant.m4a
 
-:sprites[Nyto/2/position,shake] :remote[] :narrator[Black Nyto] :color[#fff] <p>Abandon all hope ye who enter here,</p>
+:sprites[Nyto/2/position=0:50,shake=0.1] :remote[] :narrator[Black Nyto] :color[#fff] <p>Abandon all hope ye who enter here,</p>
 
-:sprites[NytoWhite/1/position,shake] :remote[] :narrator[White Nyto] :color[#fff] <p>Abandon all doubt ye who enter here,</p>
+:sprites[NytoWhite/1/position=0:50,shake=0.1] :remote[] :narrator[White Nyto] :color[#fff] <p>Abandon all doubt ye who enter here,</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...</p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...</p>
 
-:background[] :classes[night] /images/background/19winter_lab.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[night] /images/background/19winter_lab.png
 
 :classes[fade-in night !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Production line on level 19, Western Tower. </p>
 
@@ -111,15 +111,15 @@ extern.preloadResources("[\"/audio/se/AVG_Cut_Watermelon.m4a\", \"/images/backgr
 
 :sprites[/0/] :remote[] :narrator[Sad Voice] :color[#fff] <p>No... Someone, save me...</p>
 
-:se[] /audio/se/AVG_20Winter_Knife_Whoosh.m4a
+:avg_anim[BlackMask1,1,0] :se[] /audio/se/AVG_20Winter_Knife_Whoosh.m4a
 
 :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Another, more agile girl in black slices her neck open with her fingertips. </p>
 
 :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The corpses of black-clad girls pile up near the power conduit's interface, and blood washes across the ground... </p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>More power flows toward level 35...</p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>More power flows toward level 35...</p>
 
-:background[] :classes[!night] /images/background/2022winter_tower_nyto.png
+:avg_anim[BlackMask2,1,0] :cg_effect[common_fx:CJ_WC_piaofu:2] :background[] :classes[!night] /images/background/2022winter_tower_nyto.png
 
 :audio[] /audio/bgm/GF_22W_SFX_chant.m4a
 
@@ -131,9 +131,9 @@ extern.preloadResources("[\"/audio/se/AVG_Cut_Watermelon.m4a\", \"/images/backgr
 
 :sprites[NPC-Bramedb/6/] :remote[] :narrator[Bramedb] :color[#fff] <p>Each Fury with her nails was tearing at her breast; they smote them with their hands and cried so loud.</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...</p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...</p>
 
-:background[] :classes[night] /images/background/19winter_lab.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[night] /images/background/19winter_lab.png
 
 :classes[fade-in night !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Production line on level 31, Western Tower. </p>
 
@@ -157,11 +157,11 @@ extern.preloadResources("[\"/audio/se/AVG_Cut_Watermelon.m4a\", \"/images/backgr
 
 :sprites[Nyto/1/] :remote[] :narrator[Black Nyto] :color[#fff] <p>Don't talk.</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Over a dozen such "rag dolls" lie in the corner of the specimen disintegration pod. </p>
+:avg_anim[BlackMask1,1,0] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Over a dozen such "rag dolls" lie in the corner of the specimen disintegration pod. </p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Within this boundless darkness, motes of green light flow along the pod's power conduits to level 35...</p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Within this boundless darkness, motes of green light flow along the pod's power conduits to level 35...</p>
 
-:background[] :classes[!night] /images/background/2022winter_tower_nyto.png
+:avg_anim[BlackMask2,1,0] :cg_effect[common_fx:CJ_WC_piaofu:3] :background[] :classes[!night] /images/background/2022winter_tower_nyto.png
 
 :audio[] /audio/bgm/GF_22W_SFX_chant.m4a
 
@@ -185,9 +185,9 @@ extern.preloadResources("[\"/audio/se/AVG_Cut_Watermelon.m4a\", \"/images/backgr
 
 :sprites[NPC-grig/4/] :remote[] :narrator[Grig] :color[#fff] <p>The anguish thou art in perchance withdraws thee from my memory.</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...</p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...</p>
 
-:background[] :classes[!night] /images/background/2021white_factory.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2021white_factory.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Material Screening Center, Level 2, Western Tower.</p>
 
@@ -243,9 +243,9 @@ extern.preloadResources("[\"/audio/se/AVG_Cut_Watermelon.m4a\", \"/images/backgr
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The automated process sorts and selects the materials, and the purified energy is channeled into the conduit, where it is sent to level 35...</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...</p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...</p>
 
-:background[] :classes[!night] /images/background/2022saros_database.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2022saros_database.png
 
 :audio[] /audio/bgm/BGM_23S_Winter_Night_Slow_3.m4a
 
@@ -257,45 +257,45 @@ extern.preloadResources("[\"/audio/se/AVG_Cut_Watermelon.m4a\", \"/images/backgr
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Huge panes of glass from a suspension tank litter the ground, and a thoroughly drenched girl with white hair stands barefoot in the darkness, her eyes closed.</p>
 
-:sprites[NPC-Sana/7/position,gradientshow] :remote[] :narrator[??] :color[#fff] <p>...</p>
+:sprites[NPC-Sana/7/position=0:-40,gradientshow=3] :remote[] :narrator[??] :color[#fff] <p>...</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>She remains dazed for a moment, then treading over the wet glass fragments, walks deeper into the darkness.</p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>She remains dazed for a moment, then treading over the wet glass fragments, walks deeper into the darkness.</p>
 
-:background[] :classes[!night] /images/background/2023slow_towercorridor.png
+:avg_anim[BlackMask2,1,0;BlackMask1,1,0] :background[] :classes[!night] /images/background/2023slow_towercorridor.png
 
 :se[] /audio/se/AVG_footsteps_cave.m4a
 
-:classes[blank fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>As she passes through level 36, all the experimental specimens shrivel up.</p>
+:cg_effect[box-gone-last] :classes[blank fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>As she passes through level 36, all the experimental specimens shrivel up.</p>
 
-:background[] :classes[!night] /images/background/19winter_lab.png
+:avg_anim[BlackMask2,1,0;BlackMask1,1,0] :background[] :classes[!night] /images/background/19winter_lab.png
 
-:classes[blank fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>As she passes through level 37, the white Nytos collapse one after another.</p>
+:cg_effect[box-gone-last] :classes[blank fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>As she passes through level 37, the white Nytos collapse one after another.</p>
 
-:background[] :classes[!night] /images/background/19winter_inbg_1.png
+:avg_anim[BlackMask2,1,0;BlackMask1,1,0] :background[] :classes[!night] /images/background/19winter_inbg_1.png
 
-:classes[blank fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>As she passes through level 38, the precious samples with high energy content are all depleted...</p>
+:cg_effect[box-gone-last] :classes[blank fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>As she passes through level 38, the precious samples with high energy content are all depleted...</p>
 
-:background[] :classes[!night] /images/background/2022saros_spotlight.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2022saros_spotlight.png
 
 :classes[fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...</p>
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>At last, she comes to a stop in front of Nemhran.</p>
 
-:sprites[NPC-Sana/7/position] :remote[] :narrator[??] :color[#fff] <p>Why did you awaken me now, Nemhran? </p>
+:sprites[NPC-Sana/7/position=0:-40] :remote[] :narrator[??] :color[#fff] <p>Why did you awaken me now, Nemhran? </p>
 
-:sprites[NPC-Sana/7/position] :remote[] :narrator[??] :color[#fff] <p>I should not have been completed yet... </p>
+:sprites[NPC-Sana/7/position=0:-40] :remote[] :narrator[??] :color[#fff] <p>I should not have been completed yet... </p>
 
-:sprites[NPC-Sana/7/position] :remote[] :narrator[??] :color[#fff] <p>Does Mama need me?</p>
+:sprites[NPC-Sana/7/position=0:-40] :remote[] :narrator[??] :color[#fff] <p>Does Mama need me?</p>
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:sprites[NPC-Nemhran/0/position] :remote[] :narrator[Nemhran] :color[#fff] <p>...Avernus needs you. </p>
+:sprites[NPC-Nemhran/0/position=0:100] :remote[] :narrator[Nemhran] :color[#fff] <p>...Avernus needs you. </p>
 
-:sprites[NPC-Nemhran/0/position] :remote[] :narrator[Nemhran] :color[#fff] <p>Welcome back, Sana.</p>
+:sprites[NPC-Nemhran/0/position=0:100] :remote[] :narrator[Nemhran] :color[#fff] <p>Welcome back, Sana.</p>
 
-:classes[blank] :sprites[NPC-Sana/7/position] :remote[] :narrator[Sana] :color[#fff] <p>...</p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[NPC-Sana/7/position=0:-40] :remote[] :narrator[Sana] :color[#fff] <p>...</p>
 
-:background[] :classes[!night] /images/background/2022winter_tower_nyto.png
+:avg_anim[BlackMask2,1,0] :cg_effect[common_fx:CJ_WC_piaofu:4] :background[] :classes[!night] /images/background/2022winter_tower_nyto.png
 
 :audio[] /audio/bgm/GF_22W_SFX_chant.m4a
 
@@ -333,12 +333,12 @@ extern.preloadResources("[\"/audio/se/AVG_Cut_Watermelon.m4a\", \"/images/backgr
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:sprites[NPC-Nemhran/0/position] :remote[] :narrator[Nemhran] :color[#fff] <p>This is the "Gatekeeper of Hell". </p>
+:sprites[NPC-Nemhran/0/position=0:100] :remote[] :narrator[Nemhran] :color[#fff] <p>This is the "Gatekeeper of Hell". </p>
 
-:sprites[NPC-Nemhran/0/position] :remote[] :narrator[Nemhran] :color[#fff] <p>You will respect her and address her as Lady Sana.</p>
+:sprites[NPC-Nemhran/0/position=0:100] :remote[] :narrator[Nemhran] :color[#fff] <p>You will respect her and address her as Lady Sana.</p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Nytos are all taken aback. </p>
+:cg_effect[boss-cutin:Nyto_sana] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Nytos are all taken aback. </p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>They have never seen or heard of her, but they all know that she is a force to be reckoned with.</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

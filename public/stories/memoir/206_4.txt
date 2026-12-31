@@ -3,17 +3,17 @@ extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": 
 extern.preloadResources("[\"/audio/se/AVG_20Winter_Cheers.m4a\", \"/audio/se/AVG_Cut_Watermelon.m4a\", \"/audio/se/AVG_NightVision_Start.m4a\", \"/audio/se/AVG_Door_Hit.m4a\", \"/audio/se/AVG_footsteps_woodfloor.m4a\", \"/images/background/雪地.png\", \"/audio/se/AVG_Cloak_Whoosh.m4a\", \"/audio/se/AVG_The_Division_Flash_Bomb_Explosion.m4a\", \"/images/background/black.png\", \"/audio/se/AVG_20Winter_Door_Car_Open.m4a\", \"/audio/bgm/BGM_Si.m4a\", \"/audio/se/AVG_Sword_Scope.m4a\", \"/audio/se/AVG_magic_circle_start.m4a\", \"/audio/se/Rope.m4a\", \"/audio/se/AVG_Spanner.m4a\", \"/audio/se/AVG_tele_connect.m4a\", \"/audio/se/AVG_doorknock_wood.m4a\", \"/audio/bgm/BGM_Empty.m4a\", \"/audio/se/AVG_HeavyVehicle_Stop.m4a\", \"/audio/se/GF_Halloween_Wind_loop.m4a\", \"/images/background/fullwhite.png\", \"/audio/bgm/BGM_23S_Winter_Night_Slow_3.m4a\", \"/audio/se/AVG_20Winter_Drink_Tea.m4a\", \"/audio/se/Stop_AVG_loop.m4a\", \"/audio/se/AVG_20Winter_Cheers_People.m4a\", \"/audio/bgm/BGM_Pharos.m4a\", \"/audio/se/ClothingUp.m4a\", \"/audio/se/RunStep.m4a\", \"/audio/se/AVG_Punch.m4a\", \"/audio/se/AVG_va_addingredient.m4a\", \"/images/background/2021white_safehouse.png\", \"/audio/se/AVG_20Winter_Knife_Whoosh.m4a\", \"/audio/bgm/BGM_23S_Winter_Night.m4a\"]")
 ```
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask1,10,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/雪地.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/雪地.png
 
 :se[] /audio/se/GF_Halloween_Wind_loop.m4a
 
-:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.5] :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :se[] /audio/se/AVG_tele_connect.m4a
 
@@ -23,19 +23,19 @@ extern.preloadResources("[\"/audio/se/AVG_20Winter_Cheers.m4a\", \"/audio/se/AVG
 
 :sprites[NPC-AK12Mod/11/] :remote[] :narrator[AK-12] :color[#fff] <p>I'm back.</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :se[] /audio/se/AVG_HeavyVehicle_Stop.m4a
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/雪地.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/雪地.png
 
-:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[1] :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>AK-12 picks up her two companions' signals as soon as she arrives at the safe house. </p>
 
@@ -59,7 +59,7 @@ extern.preloadResources("[\"/audio/se/AVG_20Winter_Cheers.m4a\", \"/audio/se/AVG
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:audio[] /audio/bgm/BGM_Pharos.m4a
+:new_shake[Shake] :audio[] /audio/bgm/BGM_Pharos.m4a
 
 :se[] /audio/se/AVG_Door_Hit.m4a
 
@@ -69,7 +69,7 @@ extern.preloadResources("[\"/audio/se/AVG_20Winter_Cheers.m4a\", \"/audio/se/AVG
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>She probably would have been hit if it weren't for her upgrade.</p>
 
-:se[] /audio/se/AVG_Cloak_Whoosh.m4a
+:ctrl_shake[2,5,0.1,3] :se[] /audio/se/AVG_Cloak_Whoosh.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Whoosh!!</p>
 
@@ -79,7 +79,7 @@ extern.preloadResources("[\"/audio/se/AVG_20Winter_Cheers.m4a\", \"/audio/se/AVG
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The wild beast roars as though she is facing her nemesis and not a teammate.</p>
 
-:se[] /audio/se/AVG_Spanner.m4a
+:new_shake[Shake] :cg_effect[sfx_drop:AVG_Door_Hit] :se[] /audio/se/AVG_Spanner.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Slam!!</p>
 
@@ -95,7 +95,7 @@ extern.preloadResources("[\"/audio/se/AVG_20Winter_Cheers.m4a\", \"/audio/se/AVG
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>But not only is she now considerably more agile than before, her new frame is also equipped with a unique stealth feature. Even AK-15's Wolf Eye cannot penetrate her cloak.</p>
 
-:se[] /audio/se/AVG_20Winter_Knife_Whoosh.m4a
+:cg_effect[common_fx:202406_Hit:1] :se[] /audio/se/AVG_20Winter_Knife_Whoosh.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Whoosh!</p>
 
@@ -139,11 +139,11 @@ extern.preloadResources("[\"/audio/se/AVG_20Winter_Cheers.m4a\", \"/audio/se/AVG
 
 :sprites[AK15MOD/4/] :remote[] :narrator[AK-15] :color[#fff] <p>—You're not getting away!</p>
 
-:se[] /audio/se/RunStep.m4a
+:avg_anim[BlackPoint1,1,0] :se[] /audio/se/RunStep.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2021white_safehouse.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/2021white_safehouse.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>With a growl, she dashes into the safe house.</p>
 
@@ -203,13 +203,13 @@ extern.preloadResources("[\"/audio/se/AVG_20Winter_Cheers.m4a\", \"/audio/se/AVG
 
 :sprites[AK15MOD/6/shake] :remote[] :narrator[AK-15] :color[#fff] <p>—!</p>
 
-:se[] /audio/se/AVG_Cloak_Whoosh.m4a
+:new_shake[Shake] :se[] /audio/se/AVG_Cloak_Whoosh.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>AK-15 pivots immediately and raises her arm to block the attack.</p>
 
-:se[] /audio/se/AVG_Cut_Watermelon.m4a
+:ctrl_shake[2,2,0.1,3] :se[] /audio/se/AVG_Cut_Watermelon.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The gleaming knife collides violently with her metal arm guard, emitting a shower of sparks and a clang that resounds through the cramped space. </p>
+:cg_effect[visual:white-out:0:1:1] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The gleaming knife collides violently with her metal arm guard, emitting a shower of sparks and a clang that resounds through the cramped space. </p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Thanks to the flare, AK-15 manages to spot AK-12's lithe and nimble figure rippling in the shadows for just an instant.</p>
 
@@ -217,7 +217,7 @@ extern.preloadResources("[\"/audio/se/AVG_20Winter_Cheers.m4a\", \"/audio/se/AVG
 
 :se[] /audio/se/AVG_NightVision_Start.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>But not quick enough. With a burst of strength, AK-15 tries to counterattack, but AK-12 has already melted back into the darkness like a specter. </p>
+:cg_effect[visual:white-out:0:1:1] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>But not quick enough. With a burst of strength, AK-15 tries to counterattack, but AK-12 has already melted back into the darkness like a specter. </p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>AK-15 scans her surroundings, trying to predict AK-12's next move.</p>
 
@@ -233,15 +233,15 @@ extern.preloadResources("[\"/audio/se/AVG_20Winter_Cheers.m4a\", \"/audio/se/AVG
 
 :sprites[AK15MOD/4/] :remote[] :narrator[AK-15] :color[#fff] <p>You—</p>
 
-:se[] /audio/se/AVG_Cloak_Whoosh.m4a
+:new_shake[Shake] :se[] /audio/se/AVG_Cloak_Whoosh.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>AK-15 turns sideways to dodge the fatal blow, but then she feels a stabbing pain on her shoulder.</p>
 
-:se[] /audio/se/AVG_Cut_Watermelon.m4a
+:ctrl_shake[2,1,0.1,6] :se[] /audio/se/AVG_Cut_Watermelon.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>AK-12 has plunged her knife deep into AK-15's shoulder, but it has miraculously missed her vitals.</p>
+:cg_effect[visual:white-out:0:1:1] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>AK-12 has plunged her knife deep into AK-15's shoulder, but it has miraculously missed her vitals.</p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.5] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :sprites[NPC-AK12Mod/11/stealth] :remote[] :narrator[AK-12] :color[#fff] <p>Did you seriously think I'd fall for that? </p>
 
@@ -255,7 +255,7 @@ extern.preloadResources("[\"/audio/se/AVG_20Winter_Cheers.m4a\", \"/audio/se/AVG
 
 :sprites[AK15MOD/4/] :remote[] :narrator[AK-15] :color[#fff] <p>You...</p>
 
-:audio[] /audio/bgm/BGM_Empty.m4a
+:ctrl_shake[2,3,0.1,3] :audio[] /audio/bgm/BGM_Empty.m4a
 
 :se[] /audio/se/AVG_Cloak_Whoosh.m4a
 
@@ -269,7 +269,7 @@ extern.preloadResources("[\"/audio/se/AVG_20Winter_Cheers.m4a\", \"/audio/se/AVG
 
 :sprites[NPC-AK12Mod/11/stealth] :remote[] :narrator[AK-12] :color[#fff] <p>15, I already explained it to you while I was on my way here.</p>
 
-:se[] /audio/se/Rope.m4a
+:new_shake[Shake] :se[] /audio/se/Rope.m4a
 
 :sprites[AK15MOD/4/] :remote[] :narrator[AK-15] :color[#fff] <p><span style="font-size: 1.0em">...I! Don't! Care!</span></p>
 
@@ -281,15 +281,15 @@ extern.preloadResources("[\"/audio/se/AVG_20Winter_Cheers.m4a\", \"/audio/se/AVG
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>She must not lose, or it would be just like... last time.</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.7] :avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :classes[fade-in !blank] :sprites[AK15MOD/3/] :remote[] :narrator[AK-15] :color[#fff] <p>...</p>
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>She closes her eyes and stops relying on her vision, focusing on her hearing and intuition instead.</p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.5] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :sprites[/0/] :remote[] :narrator[AK-12] :color[#fff] <p>...That's right, rein in your emotions, AK-15.</p>
 
@@ -299,15 +299,15 @@ extern.preloadResources("[\"/audio/se/AVG_20Winter_Cheers.m4a\", \"/audio/se/AVG
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>In the silence, her ear picks up an almost undetectable thud, like the sound of a tiny object being launched.</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2021white_safehouse.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/2021white_safehouse.png
 
 :se[] /audio/se/ClothingUp.m4a
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Her eyes snap open and she reaches out toward the source of the sound.</p>
 
-:se[] /audio/se/AVG_Punch.m4a
+:new_shake[Shake] :se[] /audio/se/AVG_Punch.m4a
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Smack!</p>
 
@@ -315,19 +315,19 @@ extern.preloadResources("[\"/audio/se/AVG_20Winter_Cheers.m4a\", \"/audio/se/AVG
 
 :background[] :classes[!night] /images/background/fullwhite.png
 
-:se[] /audio/se/AVG_The_Division_Flash_Bomb_Explosion.m4a
+:cg_effect[sfx_drop:AVG_tinnitus_0] :se[] /audio/se/AVG_The_Division_Flash_Bomb_Explosion.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>She freezes in shock. At that moment, the flashbang emits a powerful burst of light that lights up the entire safe house.</p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last;visual:white-in:0:1:1] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :background[] :classes[!night] /images/background/2021white_safehouse.png
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>In the split second when the space is awash with light, AK-15 gets a clear view of AK-12.</p>
+:cg_effect[visual:white-out:0:1:1] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>In the split second when the space is awash with light, AK-15 gets a clear view of AK-12.</p>
 
 :sprites[NPC-AK12Mod/11/] :remote[] :narrator[AK-12] :color[#fff] <p>That's better, 15. Use your brain and don't just rely on brute force.</p>
 
-:se[] /audio/se/Rope.m4a
+:ctrl_shake[2,2,0.1,3] :se[] /audio/se/Rope.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>AK-15 tosses the flashbang aside and throws a vicious punch at AK-12.</p>
 
@@ -335,17 +335,17 @@ extern.preloadResources("[\"/audio/se/AVG_20Winter_Cheers.m4a\", \"/audio/se/AVG
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>But this time, AK-12 takes her by surprise by charging forth instead of dodging the punch.</p>
 
-:se[] /audio/se/AVG_Cloak_Whoosh.m4a
+:new_shake[Shake] :se[] /audio/se/AVG_Cloak_Whoosh.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Gripping the knife that's vibrating at high frequencies, she comes diving in, and only when she is just about to make contact with AK-15's fist does she suddenly leans aside to evade the attack.</p>
 
-:se[] /audio/se/AVG_20Winter_Knife_Whoosh.m4a
+:ctrl_shake[2,1,0.1,8] :se[] /audio/se/AVG_20Winter_Knife_Whoosh.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The particle blade dances in her hand and flashes threateningly.</p>
+:cg_effect[visual:white-out:0:1:1] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The particle blade dances in her hand and flashes threateningly.</p>
 
 :se[] /audio/se/Rope.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.2] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :se[] /audio/se/Rope.m4a
 
@@ -357,9 +357,9 @@ extern.preloadResources("[\"/audio/se/AVG_20Winter_Cheers.m4a\", \"/audio/se/AVG
 
 :se[] /audio/se/AVG_20Winter_Knife_Whoosh.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.2] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:se[] /audio/se/AVG_20Winter_Knife_Whoosh.m4a
+:ctrl_shake[2,5,0.1,4] :cg_effect[sfx_drop:AVG_Combat_Hits] :se[] /audio/se/AVG_20Winter_Knife_Whoosh.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The two Dolls clash again and again, sending sparks flying in the confined space. </p>
 
@@ -367,11 +367,11 @@ extern.preloadResources("[\"/audio/se/AVG_20Winter_Cheers.m4a\", \"/audio/se/AVG
 
 :sprites[NPC-AK12Mod/11/] :remote[] :narrator[AK-12] :color[#fff] <p>Very good, 15. Now you're getting somewhere.</p>
 
-:se[] /audio/se/AVG_Punch.m4a
+:new_shake[Shake] :se[] /audio/se/AVG_Punch.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Smack!</p>
+:cg_delay[0.3] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Smack!</p>
 
-:se[] /audio/se/AVG_Cut_Watermelon.m4a
+:new_shake[Shake] :se[] /audio/se/AVG_Cut_Watermelon.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Bam!</p>
 
@@ -381,7 +381,7 @@ extern.preloadResources("[\"/audio/se/AVG_20Winter_Cheers.m4a\", \"/audio/se/AVG
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>AK-12's particle blade is also half-buried in AK-15's torso. One inch deeper and it would destroy her power core.</p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.5] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
@@ -403,7 +403,7 @@ extern.preloadResources("[\"/audio/se/AVG_20Winter_Cheers.m4a\", \"/audio/se/AVG
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>AK-12 pokes AK-15's shoulder with her free hand.</p>
 
-:se[] /audio/se/AVG_Cloak_Whoosh.m4a
+:new_shake[Shake] :se[] /audio/se/AVG_Cloak_Whoosh.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>AK-15 looks at her, then she abruptly loosens her grip, all but dumping AK-12 to the floor.</p>
 
@@ -423,7 +423,7 @@ extern.preloadResources("[\"/audio/se/AVG_20Winter_Cheers.m4a\", \"/audio/se/AVG
 
 :sprites[NPC-AK12Mod/11/] :remote[] :narrator[AK-12] :color[#fff] <p>Thanks, I actually forgot—</p>
 
-:sprites[NPC-AK12Mod/11/] :remote[] :narrator[AK-12] :color[#fff] <p></p>
+:cg_delay[0.5] :sprites[NPC-AK12Mod/11/] :remote[] :narrator[AK-12] :color[#fff] <p></p>
 
 :sprites[NPC-AK12Mod/11/] :remote[] :narrator[AK-12] :color[#fff] <p>15, how do you want to drink this?</p>
 
@@ -513,7 +513,7 @@ extern.preloadResources("[\"/audio/se/AVG_20Winter_Cheers.m4a\", \"/audio/se/AVG
 
 :sprites[AN94MOD/0/] :remote[] :narrator[AN-94] :color[#fff] <p>C'mon, 15. Your turn.</p>
 
-:sprites[AN94MOD/0/|AK15MOD/5/] :remote[] :narrator[AK-15] :color[#fff] <p></p>
+:cg_delay[0.5] :sprites[AN94MOD/0/|AK15MOD/5/] :remote[] :narrator[AK-15] :color[#fff] <p></p>
 
 :se[] /audio/se/ClothingUp.m4a
 
@@ -559,7 +559,7 @@ extern.preloadResources("[\"/audio/se/AVG_20Winter_Cheers.m4a\", \"/audio/se/AVG
 
 :se[] /audio/se/AVG_va_addingredient.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>And so, she pours herself another drink.</p>
+:cg_delay[0.5] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>And so, she pours herself another drink.</p>
 
 :sprites[NPC-AK12Mod/11/] :remote[] :narrator[AK-12] :color[#fff] <p>...To DEFY.</p>
 
@@ -571,16 +571,16 @@ extern.preloadResources("[\"/audio/se/AVG_20Winter_Cheers.m4a\", \"/audio/se/AVG
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>This time, it is just pure vodka, with nothing else.</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.7] :avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
-:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.3] :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :se[] /audio/se/AVG_20Winter_Cheers_People.m4a
 
-:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>To DEFY!</p>
+:cg_delay[0.7] :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>To DEFY!</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>[END]</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

@@ -3,13 +3,13 @@ extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": 
 extern.preloadResources("[\"/images/background/bg-corridor.png\", \"/audio/bgm/BGM_Brain.m4a\", \"/images/background/单挑.png\", \"/audio/se/AVG_rifle_finalshot_n.m4a\", \"/audio/bgm/GF_Daily02_loop.m4a\", \"/images/background/black.png\", \"/audio/bgm/GF_Emotional_Without_Chorus_loop.m4a\", \"/audio/bgm/BGM_Empty.m4a\", \"/audio/bgm/BGM_Sneak.m4a\", \"/audio/bgm/BGM_War.m4a\", \"/images/background/bg_base.png\", \"/audio/bgm/BGM_Room.m4a\", \"/audio/bgm/GUN_CineTense_loop.m4a\"]")
 ```
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask1,10,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/bg_base.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/bg_base.png
 
 :audio[] /audio/bgm/BGM_Room.m4a
 
@@ -19,7 +19,7 @@ extern.preloadResources("[\"/images/background/bg-corridor.png\", \"/audio/bgm/B
 
 :classes[!fade-in] :sprites[StG44/0/] :remote[] :narrator[StG44] :color[#fff] <p>我们绕路吧，天使大人？</p>
 
-:sprites[StG44/0/|FairyShield/0/position] :remote[] :narrator[天使] :color[#fff] <p>……</p>
+:sprites[StG44/0/|FairyShield/0/position=0:150] :remote[] :narrator[天使] :color[#fff] <p>……</p>
 
 :sprites[StG44/0/|FairyShield/0/] :remote[] :narrator[StG44] :color[#fff] <p>天使大人？</p>
 
@@ -29,7 +29,7 @@ extern.preloadResources("[\"/images/background/bg-corridor.png\", \"/audio/bgm/B
 
 :sprites[StG44/0/|FairyShield/0/] :remote[] :narrator[天使] :color[#fff] <p><span style="font-size: 1.2em">不能绕路！</span></p>
 
-:audio[] /audio/bgm/BGM_Empty.m4a
+:avg_anim[Shake,1,0] :audio[] /audio/bgm/BGM_Empty.m4a
 
 :sprites[StG44/0/|FairyShield/0/] :remote[] :narrator[StG44] :color[#fff] <p>听力模块、被震动到了……！</p>
 
@@ -133,9 +133,9 @@ extern.preloadResources("[\"/images/background/bg-corridor.png\", \"/audio/bgm/B
 
 :sprites[StG44/0/|FairyShield/0/] :remote[] :narrator[天使] :color[#fff] <p>这样才对嘛~！不要管泥巴了，我一直监督着你呢，不要偷懒！</p>
 
-:classes[blank] :sprites[StG44/0/|FairyShield/0/] :remote[] :narrator[StG44] :color[#fff] <p>那么，重新开始作战……！</p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[StG44/0/|FairyShield/0/] :remote[] :narrator[StG44] :color[#fff] <p>那么，重新开始作战……！</p>
 
-:background[] :classes[!night] /images/background/单挑.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/单挑.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
@@ -169,15 +169,15 @@ extern.preloadResources("[\"/images/background/bg-corridor.png\", \"/audio/bgm/B
 
 :sprites[NPC-Kalin/2/] :remote[] :narrator[指挥官] :color[#fff] <p>先去看看吧，我也没法下定论。</p>
 
-:classes[blank] :sprites[NPC-Kalin/0/] :remote[] :narrator[格琳] :color[#fff] <p>对了，指挥官。还有一件事，关于StG44……</p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[NPC-Kalin/0/] :remote[] :narrator[格琳] :color[#fff] <p>对了，指挥官。还有一件事，关于StG44……</p>
 
-:background[] :classes[!night] /images/background/bg_base.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/bg_base.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
 :classes[fade-in !blank] :sprites[StG44/1/] :remote[] :narrator[StG44] :color[#fff] <p>这次的射击如何？</p>
 
-:classes[!fade-in] :sprites[StG44/1/|FairyShield/0/position] :remote[] :narrator[天使] :color[#fff] <p>没错！十分完美！你跪在泥水里的样子逊……呃！</p>
+:classes[!fade-in] :sprites[StG44/1/|FairyShield/0/position=0:150] :remote[] :narrator[天使] :color[#fff] <p>没错！十分完美！你跪在泥水里的样子逊……呃！</p>
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
@@ -233,7 +233,7 @@ extern.preloadResources("[\"/images/background/bg-corridor.png\", \"/audio/bgm/B
 
 :sprites[StG44/1/] :remote[] :narrator[指挥官] :color[#fff] <p>基地最近的智能排班程序有bug，你的排班被漏掉了……</p>
 
-:audio[] /audio/bgm/BGM_Empty.m4a
+:avg_anim[Shake,1,0] :audio[] /audio/bgm/BGM_Empty.m4a
 
 :sprites[StG44/1/] :remote[] :narrator[StG44] :color[#fff] <p>什么？！</p>
 
@@ -263,17 +263,17 @@ extern.preloadResources("[\"/images/background/bg-corridor.png\", \"/audio/bgm/B
 
 :sprites[StG44/1/] :remote[] :narrator[指挥官] :color[#fff] <p>那我们先走了，有什么事情记得及时报告。</p>
 
-:classes[blank] :sprites[StG44/1/] :remote[] :narrator[StG44] :color[#fff] <p>好……</p>
+:avg_anim[BlackMask1,5,0] :classes[blank] :sprites[StG44/1/] :remote[] :narrator[StG44] :color[#fff] <p>好……</p>
 
 :classes[blank] :sprites[StG44/1/] :remote[] :narrator[StG44] :color[#fff] <p><span style="color: #A9A9A9">（看来只是我误会了，真是太好了。）</span></p>
 
-:classes[blank] :sprites[StG44/1/] :remote[] :narrator[StG44] :color[#fff] <p><span style="color: #A9A9A9">（但是，我只要保持现状就足够了吗？）</span></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[StG44/1/] :remote[] :narrator[StG44] :color[#fff] <p><span style="color: #A9A9A9">（但是，我只要保持现状就足够了吗？）</span></p>
 
-:background[] :classes[!night] /images/background/bg-corridor.png
+:avg_anim[BlackMask2,5,0;BlackMask1,5,0] :background[] :classes[!night] /images/background/bg-corridor.png
 
-:classes[fade-in memories blank !blank] :sprites[FairyShield/0/position] :remote[] :narrator[天使] :color[#fff] <p>克服掉缺点，你就能重新成为那个人眼里的得力干将哦。</p>
+:cg_effect[box-gone-last] :classes[fade-in memories blank !blank] :sprites[FairyShield/0/position=0:150] :remote[] :narrator[天使] :color[#fff] <p>克服掉缺点，你就能重新成为那个人眼里的得力干将哦。</p>
 
-:background[] :classes[!night] /images/background/bg_base.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/bg_base.png
 
 :classes[fade-in !memories] :sprites[StG44/1/] :remote[] :narrator[StG44] :color[#fff] <p><span style="color: #A9A9A9">（指挥官察觉到了我的心情。）</span></p>
 
@@ -287,10 +287,10 @@ extern.preloadResources("[\"/images/background/bg-corridor.png\", \"/audio/bgm/B
 
 :classes[!fade-in] :sprites[StG44/1/] :remote[] :narrator[指挥官] :color[#fff] <p>……怎么了？</p>
 
-:classes[blank] :sprites[StG44/1/] :remote[] :narrator[StG44] :color[#fff] <p>……我，我还有一些……想要对您说的事。</p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[StG44/1/] :remote[] :narrator[StG44] :color[#fff] <p>……我，我还有一些……想要对您说的事。</p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask1,1,0] :background[] :classes[!night] /images/background/black.png
 
 :classes[blank !blank] :sprites[/0/] :remote[] :narrator[StG44] :color[#fff] <p>我想要成为您身边更优秀的战力。</p>
 
-:classes[blank !blank] :sprites[/0/] :remote[] :narrator[StG44] :color[#fff] <p>所以……能否给我一个，心智升级的机会？</p>
+:cg_effect[box-gone-last] :classes[blank !blank] :sprites[/0/] :remote[] :narrator[StG44] :color[#fff] <p>所以……能否给我一个，心智升级的机会？</p>

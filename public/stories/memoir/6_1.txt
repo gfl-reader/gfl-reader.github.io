@@ -3,13 +3,13 @@ extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": 
 extern.preloadResources("[\"/audio/se/AVG_Cloak_Whoosh.m4a\", \"/audio/se/Select.m4a\", \"/audio/se/AVG_Cut_Watermelon.m4a\", \"/audio/bgm/BGM_ev2408_DanceWithDeath.m4a\", \"/audio/se/RunStep.m4a\", \"/audio/se/Gunfight.m4a\", \"/images/background/black.png\", \"/images/background/202407_passageway_c.png\", \"/audio/se/AVG_whitenoise.m4a\", \"/images/background/bg-dorm.png\", \"/audio/se/AVG_door_storehouse.m4a\", \"/audio/se/AVG_magic_circle_start.m4a\", \"/audio/se/Rope.m4a\", \"/audio/bgm/BGM_AuguriesofInnocence.m4a\", \"/audio/se/AVG_Team_Running.m4a\", \"/audio/se/AVG_XXS_kick.m4a\", \"/audio/se/Explode.m4a\", \"/audio/se/AVG_Bullet_Hit_Body.m4a\", \"/audio/se/Heartbeat.m4a\", \"/audio/bgm/BGM_Sad.m4a\", \"/audio/se/AVG_Button_Click.m4a\", \"/audio/se/AVG_pistol_finalshot_n.m4a\", \"/audio/se/ClothingUp.m4a\", \"/audio/bgm/BGM_Empty.m4a\", \"/images/background/fullwhite.png\"]")
 ```
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask1,10,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_ev2408_DanceWithDeath.m4a
 
@@ -23,13 +23,13 @@ extern.preloadResources("[\"/audio/se/AVG_Cloak_Whoosh.m4a\", \"/audio/se/Select
 
 :se[] /audio/se/Gunfight.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.7] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :sprites[/0/] :remote[] :narrator[Tokarev] :color[#fff] <p>Miss C14! Please cover us! I'm about to hack this electronic door!</p>
 
 :se[] /audio/se/AVG_door_storehouse.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.7] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :sprites[/0/] :remote[] :narrator[Kalina] :color[#fff] <p>Tokarev!</p>
 
@@ -39,9 +39,9 @@ extern.preloadResources("[\"/audio/se/AVG_Cloak_Whoosh.m4a\", \"/audio/se/Select
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>However, the battle was not yet over...</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[night] /images/background/202407_passageway_c.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[night] /images/background/202407_passageway_c.png
 
 :classes[night !blank fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
@@ -57,9 +57,9 @@ extern.preloadResources("[\"/audio/se/AVG_Cloak_Whoosh.m4a\", \"/audio/se/Select
 
 :sprites[NPC_TT33/1/] :remote[] :narrator[Tokarev] :color[#fff] <p>Commander... It's my turn now.</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:se[] /audio/se/AVG_Team_Running.m4a
+:avg_anim[BlackMask2,1,0] :se[] /audio/se/AVG_Team_Running.m4a
 
 :classes[!blank fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Meanwhile, the autonomous Dolls advanced toward Tokarev's position.</p>
 
@@ -71,7 +71,7 @@ extern.preloadResources("[\"/audio/se/AVG_Cloak_Whoosh.m4a\", \"/audio/se/Select
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Click.</p>
 
-:se[] /audio/se/Gunfight.m4a
+:ctrl_shake[2,4,0,3] :se[] /audio/se/Gunfight.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Bang bang bang bang!</p>
 
@@ -87,13 +87,13 @@ extern.preloadResources("[\"/audio/se/AVG_Cloak_Whoosh.m4a\", \"/audio/se/Select
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>After destroying one autonomous Doll, Tokarev melted back into the darkness.</p>
 
+:new_shake[Shake] :se[] /audio/se/AVG_pistol_finalshot_n.m4a
+
+:cg_delay[0.2] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
 :se[] /audio/se/AVG_pistol_finalshot_n.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
-
-:se[] /audio/se/AVG_pistol_finalshot_n.m4a
-
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.4] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :se[] /audio/se/AVG_pistol_finalshot_n.m4a
 
@@ -107,7 +107,7 @@ extern.preloadResources("[\"/audio/se/AVG_Cloak_Whoosh.m4a\", \"/audio/se/Select
 
 :sprites[NPC_TT33/1/] :remote[] :narrator[Tokarev] :color[#fff] <p><span style="color: #A9A9A9">If there are only a few enemies left, even hand-to-hand combat should work...</span></p>
 
-:se[] /audio/se/Explode.m4a
+:new_shake[Shake] :se[] /audio/se/Explode.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Boom!</p>
 
@@ -127,13 +127,13 @@ extern.preloadResources("[\"/audio/se/AVG_Cloak_Whoosh.m4a\", \"/audio/se/Select
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>With no thought for concealment, Tokarev charged out before the enemy could detonate the second bomb.</p>
 
+:new_shake[Shake] :se[] /audio/se/AVG_pistol_finalshot_n.m4a
+
+:cg_delay[0.2] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
 :se[] /audio/se/AVG_pistol_finalshot_n.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
-
-:se[] /audio/se/AVG_pistol_finalshot_n.m4a
-
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.4] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :se[] /audio/se/AVG_pistol_finalshot_n.m4a
 
@@ -147,23 +147,23 @@ extern.preloadResources("[\"/audio/se/AVG_Cloak_Whoosh.m4a\", \"/audio/se/Select
 
 :sprites[NPC_TT33/1/shake] :remote[] :narrator[Tokarev] :color[#fff] <p>Hah—!</p>
 
-:se[] /audio/se/AVG_Cut_Watermelon.m4a
+:new_shake[Shake] :se[] /audio/se/AVG_Cut_Watermelon.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Clang!</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The blade pierced the autonomous Doll's outer shell and stabbed into the core hidden within. With a shower of sparks, the Doll before her lost power.</p>
 
-:se[] /audio/se/Gunfight.m4a
+:ctrl_shake[2,4,0,3] :se[] /audio/se/Gunfight.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Bang bang bang bang!</p>
 
+:new_shake[Shake] :se[] /audio/se/AVG_Bullet_Hit_Body.m4a
+
+:cg_delay[0.2] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
 :se[] /audio/se/AVG_Bullet_Hit_Body.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
-
-:se[] /audio/se/AVG_Bullet_Hit_Body.m4a
-
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.4] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :se[] /audio/se/AVG_Bullet_Hit_Body.m4a
 
@@ -195,7 +195,7 @@ extern.preloadResources("[\"/audio/se/AVG_Cloak_Whoosh.m4a\", \"/audio/se/Select
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>After a brief silence, Tokarev reached for the bomb—</p>
 
-:audio[] /audio/bgm/BGM_Empty.m4a
+:cg_effect[visual:white-out:0:1:1] :audio[] /audio/bgm/BGM_Empty.m4a
 
 :se[] /audio/se/AVG_whitenoise.m4a
 
@@ -209,21 +209,21 @@ extern.preloadResources("[\"/audio/se/AVG_Cloak_Whoosh.m4a\", \"/audio/se/Select
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Amid the pain and signal static stirred up by the current, Tokarev faintly heard a girl's whisper.</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
-:classes[!night !blank fade-in] :sprites[/0/] :remote[] :narrator[????] :color[#fff] <p>For...</p>
+:cg_effect[narrator-mode] :classes[!night !blank fade-in] :sprites[/0/] :remote[] :narrator[????] :color[#fff] <p>For...</p>
 
-:classes[!night !blank fade-in] :sprites[/0/] :remote[] :narrator[????] :color[#fff] <p>Like this...?</p>
+:cg_effect[narrator-mode] :classes[!night !blank fade-in] :sprites[/0/] :remote[] :narrator[????] :color[#fff] <p>Like this...?</p>
 
 :classes[!fade-in] :sprites[NPC_TT33/2/] :remote[] :narrator[Tokarev] :color[#fff] <p>Wh-what...!?</p>
 
 :classes[!fade-in] :sprites[NPC_TT33/2/] :remote[] :narrator[Tokarev] :color[#fff] <p>Who's speaking!?</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :classes[!blank fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Strangely, the voice seemed to come from her own Neural Cloud.</p>
 
@@ -245,7 +245,7 @@ extern.preloadResources("[\"/audio/se/AVG_Cloak_Whoosh.m4a\", \"/audio/se/Select
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/fullwhite.png
+:cg_effect[visual:white-out:0:1:1] :background[] :classes[!night] /images/background/fullwhite.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
@@ -257,13 +257,13 @@ extern.preloadResources("[\"/audio/se/AVG_Cloak_Whoosh.m4a\", \"/audio/se/Select
 
 :background[] :classes[!night] /images/background/bg-dorm.png
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.7] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :sprites[NPC_TT33/2/] :remote[] :narrator[Tokarev] :color[#fff] <p>Th-this... is...!?</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Tokarev couldn't believe her eyes—what she saw was indeed the place where she had once lived alongside so many comrades: Griffin Base.</p>
 
-:sprites[/0/] :remote[] :narrator[???] :color[#fff] <p>Tokarev?</p>
+:cg_effect[box-gone-last;visual:white-in:0:1:1;visual:white-out:0:1:1] :sprites[/0/] :remote[] :narrator[???] :color[#fff] <p>Tokarev?</p>
 
 :audio[] /audio/bgm/BGM_Sad.m4a
 
@@ -277,7 +277,7 @@ extern.preloadResources("[\"/audio/se/AVG_Cloak_Whoosh.m4a\", \"/audio/se/Select
 
 :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>What's wrong? Why are you here...?</p>
 
-:se[] /audio/se/AVG_Cloak_Whoosh.m4a
+:new_shake[Shake] :se[] /audio/se/AVG_Cloak_Whoosh.m4a
 
 :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Wah!</p>
 
@@ -313,7 +313,7 @@ extern.preloadResources("[\"/audio/se/AVG_Cloak_Whoosh.m4a\", \"/audio/se/Select
 
 :sprites[NPC_TT33/3/] :remote[] :narrator[Tokarev] :color[#fff] <p>Ngh... No...</p>
 
-:se[] /audio/se/AVG_whitenoise.m4a
+:cg_effect[visual:white-out:0:1:1] :se[] /audio/se/AVG_whitenoise.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Bzzt—!</p>
 
@@ -321,10 +321,10 @@ extern.preloadResources("[\"/audio/se/AVG_Cloak_Whoosh.m4a\", \"/audio/se/Select
 
 :sprites[NPC_TT33/3/] :remote[] :narrator[Tokarev] :color[#fff] <p>...I-I seem to have...</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :classes[!blank fade-in] :sprites[/0/] :remote[] :narrator[Tokarev] :color[#fff] <p>I seem to have forgotten something very important...</p>
 
-:classes[!fade-in blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[!fade-in blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

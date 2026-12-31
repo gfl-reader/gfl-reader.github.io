@@ -3,17 +3,17 @@ extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": 
 extern.preloadResources("[\"/images/background/树林.png\", \"/images/background/bg-wildbattle.png\", \"/audio/se/AVG_amb_thunderrain.m4a\", \"/audio/se/Stop_AVG_loop.m4a\", \"/audio/se/AVG_whitenoise.m4a\", \"/audio/se/AVG_Thunder_Dry.m4a\", \"/audio/bgm/BGM_23S_Crossroads_Warrior.m4a\", \"/audio/se/ClothingUp.m4a\", \"/audio/se/AVG_fall_into_water.m4a\", \"/audio/se/AVG_tele_connect.m4a\", \"/audio/se/AVG_20Winter_Book.m4a\", \"/audio/se/AVG_Team_Running.m4a\", \"/images/background/black.png\", \"/audio/se/AVG_Motorcycle.m4a\", \"/audio/se/AVG_wind_grass.m4a\", \"/audio/se/.m4a\", \"/images/background/17xh-shootingrange.png\", \"/images/background/主界面背景.png\", \"/audio/bgm/BGM_Empty.m4a\", \"/audio/se/AVG_21Winter_Fire_Alarm.m4a\", \"/audio/se/AVG_HeavyVehicle_Stop.m4a\", \"/audio/bgm/GF_EV4_Map1.m4a\"]")
 ```
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask1,10,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/17xh-shootingrange.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/17xh-shootingrange.png
 
 :se[] /audio/se/AVG_21Winter_Fire_Alarm.m4a
 
-:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.5] :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :audio[] /audio/bgm/GF_EV4_Map1.m4a
 
@@ -33,7 +33,7 @@ extern.preloadResources("[\"/images/background/树林.png\", \"/images/backgroun
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>在这些战斗中，指挥官展现出了非凡的战术才能，每次都能以最小伤亡完成任务。</p>
 
-:se[] /audio/se/ClothingUp.m4a
+:cg_effect[sfx_drop:AVG_weapon_reload] :se[] /audio/se/ClothingUp.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>托卡列夫迅速检查自己的武器系统，一边听着周围的人形低声讨论。</p>
 
@@ -45,11 +45,11 @@ extern.preloadResources("[\"/images/background/树林.png\", \"/images/backgroun
 
 :sprites[M1895/0/] :remote[] :narrator[纳甘] :color[#fff] <p>啊！难道是蝎式？我听说她被铁血头目袭击了！</p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>托卡列夫看着不远处和格琳娜交谈的指挥官，感觉到一种与以往不同的紧张气氛。</p>
+:cg_delay[0.5] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>托卡列夫看着不远处和格琳娜交谈的指挥官，感觉到一种与以往不同的紧张气氛。</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/主界面背景.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/主界面背景.png
 
 :se[] /audio/se/AVG_HeavyVehicle_Stop.m4a
 
@@ -103,15 +103,15 @@ extern.preloadResources("[\"/images/background/树林.png\", \"/images/backgroun
 
 :sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>出发！</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/bg-wildbattle.png
+:avg_anim[BlackPoint2,1,0] :cg_effect[common_fx:CJ_rain:1] :background[] :classes[!night] /images/background/bg-wildbattle.png
 
 :se[] /audio/se/AVG_amb_thunderrain.m4a
 
@@ -119,7 +119,7 @@ extern.preloadResources("[\"/images/background/树林.png\", \"/images/backgroun
 
 :se[] /audio/se/AVG_Thunder_Dry.m4a
 
-:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>暴雨如注，泥泞的道路让行进变得异常困难。</p>
+:cg_effect[visual:white-out:0:1:1] :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>暴雨如注，泥泞的道路让行进变得异常困难。</p>
 
 :se[] /audio/se/AVG_Motorcycle.m4a
 
@@ -157,21 +157,21 @@ extern.preloadResources("[\"/images/background/树林.png\", \"/images/backgroun
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>这种感觉……很不一样。</p>
 
-:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p><span style="color: #00CCFF">行动！</span></p>
+:cg_delay[0.7] :sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p><span style="color: #00CCFF">行动！</span></p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
 :se[] /audio/se/Stop_AVG_loop.m4a
 
-:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.5] :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[night] /images/background/树林.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[night] /images/background/树林.png
 
 :se[] /audio/se/AVG_wind_grass.m4a
 
@@ -231,7 +231,7 @@ extern.preloadResources("[\"/images/background/树林.png\", \"/images/backgroun
 
 :se[] /audio/se/AVG_whitenoise.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>当托卡列夫注视着M4A1与指挥官站在一起的画面时，她的心智突然开始一阵刺痛。</p>
+:cg_delay[0.7] :cg_effect[visual:white-out:0:1:1] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>当托卡列夫注视着M4A1与指挥官站在一起的画面时，她的心智突然开始一阵刺痛。</p>
 
 :sprites[/0/] :remote[] :narrator[？？？] :color[#fff] <p>动起来，托卡列夫。</p>
 
@@ -239,12 +239,12 @@ extern.preloadResources("[\"/images/background/树林.png\", \"/images/backgroun
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>电流般的刺痛再次袭来，托卡列夫的视野开始闪烁、破碎。</p>
 
-:se[] /audio/se/AVG_fall_into_water.m4a
+:avg_anim[BlackPoint1,1,0] :se[] /audio/se/AVG_fall_into_water.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/black.png
 
-:classes[fade-in !blank !night] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>她挣扎着想要抓住那些不合逻辑的记忆碎片，但黑暗如潮水般涌来，将一切淹没。</p>
+:cg_delay[0.7] :classes[fade-in !blank !night] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>她挣扎着想要抓住那些不合逻辑的记忆碎片，但黑暗如潮水般涌来，将一切淹没。</p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

@@ -3,17 +3,17 @@ extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": 
 extern.preloadResources("[\"/audio/se/AVG_Punch_Hit.m4a\", \"/audio/se/AVG_ElecSpace.m4a\", \"/audio/se/AVG_Door_Hit.m4a\", \"/audio/se/AVG_2022Saros_SCARL1.m4a\", \"/audio/se/AVG_engine_speedup.m4a\", \"/audio/se/AVG_footsteps_woodfloor.m4a\", \"/audio/se/AVG_Cloak_Whoosh.m4a\", \"/audio/se/AVG_2022Saros_SCARH1.m4a\", \"/audio/bgm/BGM_Hume_FourAdventures.m4a\", \"/images/background/black.png\", \"/audio/se/AVG_20Winter_Door_Car_Open.m4a\", \"/audio/se/AVG_weapon_reload.m4a\", \"/audio/se/Select.m4a\", \"/audio/se/AVG_brake.m4a\", \"/audio/se/Rope.m4a\", \"/audio/se/AVG_lifttable.m4a\", \"/audio/se/AVG_XXS_kick.m4a\", \"/audio/bgm/GF_EV5_BattleL2.m4a\", \"/audio/bgm/BGM_Empty.m4a\", \"/audio/se/AVG_2023Slow_Keyboard_Correct.m4a\", \"/audio/se/AVG_Rain_Heavy.m4a\", \"/audio/se/Gunfight.m4a\", \"/audio/se/AVG_Team_Running.m4a\", \"/audio/se/Stop_AVG_loop.m4a\", \"/images/background/202408_whitezone_street.png\", \"/audio/se/ClothingUp.m4a\", \"/audio/se/AVG_20Winter_Door_Car_Close.m4a\", \"/audio/bgm/BGM_23SF_zonghe_1.m4a\", \"/audio/se/AVG_21Winter_Fire_Alarm.m4a\", \"/audio/se/Explode.m4a\"]")
 ```
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask1,10,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/202408_whitezone_street.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/202408_whitezone_street.png
 
 :audio[] /audio/bgm/BGM_Hume_FourAdventures.m4a
 
-:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.5] :bg_move[1] :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>White Zone, Frankfurt.</p>
 
@@ -27,13 +27,13 @@ extern.preloadResources("[\"/audio/se/AVG_Punch_Hit.m4a\", \"/audio/se/AVG_ElecS
 
 :sprites[NPC-Nele/2/] :remote[] :narrator[Nele] :color[#fff] <p><span style="color: #A9A9A9">So we've roughly walked 1,188 meters...</span></p>
 
-:se[] /audio/se/Stop_AVG_loop.m4a
+:cg_effect[visual:white-in:0:1:1] :se[] /audio/se/Stop_AVG_loop.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.5] :cg_effect[box-gone-last] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :se[] /audio/se/ClothingUp.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Facing the midday sun, Nele ascertains that she has been traveling southward from the north.</p>
+:cg_effect[visual:white-out:0:1:1] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Facing the midday sun, Nele ascertains that she has been traveling southward from the north.</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The artificial mountain in the distance is covered in greenery. Purification facilities and military radars sprout from the peak like out-of-place mushrooms.</p>
 
@@ -117,11 +117,11 @@ extern.preloadResources("[\"/audio/se/AVG_Punch_Hit.m4a\", \"/audio/se/AVG_ElecS
 
 :se[] /audio/se/ClothingUp.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.7] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :se[] /audio/se/ClothingUp.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Having committed the location of the junction to memory, Nele starts gauging the distance and direction of a new segment.</p>
+:cg_delay[0.7] :bg_move[2] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Having committed the location of the junction to memory, Nele starts gauging the distance and direction of a new segment.</p>
 
 :sprites[NPC-Nele/0/] :remote[] :narrator[Nele] :color[#fff] <p>Do you usually head to work following this route?</p>
 
@@ -135,7 +135,7 @@ extern.preloadResources("[\"/audio/se/AVG_Punch_Hit.m4a\", \"/audio/se/AVG_ElecS
 
 :se[] /audio/se/ClothingUp.m4a
 
-:sprites[NPC-Keven/7/|NPC-Nele/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.5] :sprites[NPC-Keven/7/|NPC-Nele/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
@@ -153,7 +153,7 @@ extern.preloadResources("[\"/audio/se/AVG_Punch_Hit.m4a\", \"/audio/se/AVG_ElecS
 
 :sprites[NPC-Keven/7/] :remote[] :narrator[J] :color[#fff] <p>We've been getting along pretty well, but I'm afraid I'm going to have to ask you to come with me...</p>
 
-:se[] /audio/se/Explode.m4a
+:ctrl_shake[2,6,0,5] :se[] /audio/se/Explode.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Bam!!!</p>
 
@@ -163,21 +163,21 @@ extern.preloadResources("[\"/audio/se/AVG_Punch_Hit.m4a\", \"/audio/se/AVG_ElecS
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The ground shakes. The huge explosion sends debris flying in all directions and triggers a shockwave of smoke and dust.</p>
 
-:se[] /audio/se/AVG_Cloak_Whoosh.m4a
+:avg_anim[BlackPoint1,1,0] :se[] /audio/se/AVG_Cloak_Whoosh.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :se[] /audio/se/AVG_XXS_kick.m4a
 
-:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>J immediately grabs Nele and throws himself over her on the ground.</p>
+:bg_move[3] :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>J immediately grabs Nele and throws himself over her on the ground.</p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/202408_whitezone_street.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/202408_whitezone_street.png
 
-:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.5] :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :se[] /audio/se/ClothingUp.m4a
 
@@ -185,11 +185,11 @@ extern.preloadResources("[\"/audio/se/AVG_Punch_Hit.m4a\", \"/audio/se/AVG_ElecS
 
 :se[] /audio/se/AVG_21Winter_Fire_Alarm.m4a
 
-:sprites[NPC-Keven/7/] :remote[] :narrator[J] :color[#fff] <p>—!</p>
+:cg_effect[visual:white-out:0:1:1] :sprites[NPC-Keven/7/] :remote[] :narrator[J] :color[#fff] <p>—!</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The alarms start blaring in an instant.</p>
 
-:audio[] /audio/bgm/GF_EV5_BattleL2.m4a
+:new_shake[Shake] :cg_effect[common_fx:CJ_rain:1] :audio[] /audio/bgm/GF_EV5_BattleL2.m4a
 
 :se[] /audio/se/AVG_Rain_Heavy.m4a
 
@@ -223,15 +223,15 @@ extern.preloadResources("[\"/audio/se/AVG_Punch_Hit.m4a\", \"/audio/se/AVG_ElecS
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:se[] /audio/se/AVG_Door_Hit.m4a
+:avg_anim[BlackPoint1,1,0] :se[] /audio/se/AVG_Door_Hit.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Bam!</p>
+:ctrl_shake[2,1,0,3] :avg_anim[BlackPoint2,1,0] :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Bam!</p>
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>An intricate-looking wooden garden gate is kicked open, revealing...</p>
 
-:sprites[NPC-Keven/9/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.5] :sprites[NPC-Keven/9/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :sprites[NPC-Keven/9/] :remote[] :narrator[J] :color[#fff] <p>Commander?! Why are you here?</p>
 
@@ -241,7 +241,7 @@ extern.preloadResources("[\"/audio/se/AVG_Punch_Hit.m4a\", \"/audio/se/AVG_ElecS
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>As Nele looks on in shock, the person known as the "Commander" is standing right there before her, looking rather disheveled and carrying an unknown object in their arms.</p>
 
-:se[] /audio/se/AVG_weapon_reload.m4a
+:new_shake[Shake] :se[] /audio/se/AVG_weapon_reload.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Clatter—J draws his gun and trains it on the Commander.</p>
 
@@ -255,7 +255,7 @@ extern.preloadResources("[\"/audio/se/AVG_Punch_Hit.m4a\", \"/audio/se/AVG_ElecS
 
 :se[] /audio/se/ClothingUp.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.3] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :se[] /audio/se/ClothingUp.m4a
 
@@ -269,15 +269,15 @@ extern.preloadResources("[\"/audio/se/AVG_Punch_Hit.m4a\", \"/audio/se/AVG_ElecS
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:se[] /audio/se/AVG_Cloak_Whoosh.m4a
+:avg_anim[BlackPoint1,1,0] :se[] /audio/se/AVG_Cloak_Whoosh.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Even though J already suspects foul play, he is still dumbstruck by what he finds under the blanket.</p>
+:avg_anim[BlackPoint2,1,0] :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Even though J already suspects foul play, he is still dumbstruck by what he finds under the blanket.</p>
 
 :classes[!fade-in] :sprites[NPC-Keven/9/shake] :remote[] :narrator[J] :color[#fff] <p>Is-isn't that—</p>
 
-:audio[] /audio/bgm/BGM_Empty.m4a
+:new_shake[Shake] :audio[] /audio/bgm/BGM_Empty.m4a
 
 :se[] /audio/se/AVG_Punch_Hit.m4a
 
@@ -299,7 +299,7 @@ extern.preloadResources("[\"/audio/se/AVG_Punch_Hit.m4a\", \"/audio/se/AVG_ElecS
 
 :sprites[NPC-Nele/2/] :remote[] :narrator[Nele] :color[#fff] <p></p>
 
-:sprites[NPC-Nele/3/] :remote[] :narrator[Nele] :color[#fff] <p>...So the Instructor is a liar??? I've been gathering information on the White Zone for her so diligently...</p>
+:new_shake[Shake] :sprites[NPC-Nele/3/] :remote[] :narrator[Nele] :color[#fff] <p>...So the Instructor is a liar??? I've been gathering information on the White Zone for her so diligently...</p>
 
 :sprites[NPC-Nele/3/] :remote[] :narrator[Nele] :color[#fff] <p>I even almost got apprehended by the Stasi...</p>
 
@@ -341,9 +341,9 @@ extern.preloadResources("[\"/audio/se/AVG_Punch_Hit.m4a\", \"/audio/se/AVG_ElecS
 
 :se[] /audio/se/AVG_engine_speedup.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.5] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:se[] /audio/se/AVG_brake.m4a
+:ctrl_shake[2,3,0,3] :se[] /audio/se/AVG_brake.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Screeeech!</p>
 
@@ -369,7 +369,7 @@ extern.preloadResources("[\"/audio/se/AVG_Punch_Hit.m4a\", \"/audio/se/AVG_ElecS
 
 :sprites[M16A1BOSS/5/] :remote[] :narrator[M16A1] :color[#fff] <p>Then just pretend I got a tip-off from Statesec.</p>
 
-:sprites[M16A1BOSS/5/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.5] :sprites[M16A1BOSS/5/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :sprites[M16A1BOSS/5/同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>Are you still M16 of Griffin?</p>
 
@@ -377,7 +377,7 @@ extern.preloadResources("[\"/audio/se/AVG_Punch_Hit.m4a\", \"/audio/se/AVG_ElecS
 
 :sprites[M16A1BOSS/5/] :remote[] :narrator[M16A1] :color[#fff] <p>Commander... 16 will always be on your side.</p>
 
-:se[] /audio/se/Gunfight.m4a
+:new_shake[Shake] :se[] /audio/se/Gunfight.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Bang-bang-bang...</p>
 
@@ -391,7 +391,7 @@ extern.preloadResources("[\"/audio/se/AVG_Punch_Hit.m4a\", \"/audio/se/AVG_ElecS
 
 :se[] /audio/se/ClothingUp.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.3] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :se[] /audio/se/ClothingUp.m4a
 
@@ -403,15 +403,15 @@ extern.preloadResources("[\"/audio/se/AVG_Punch_Hit.m4a\", \"/audio/se/AVG_ElecS
 
 :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Bring him along!</p>
 
-:se[] /audio/se/ClothingUp.m4a
+:avg_anim[BlackPoint1,1,0] :se[] /audio/se/ClothingUp.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:se[] /audio/se/AVG_20Winter_Door_Car_Close.m4a
+:new_shake[Shake] :avg_anim[BlackPoint2,1,0] :se[] /audio/se/AVG_20Winter_Door_Car_Close.m4a
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Bam.</p>
 
-:se[] /audio/se/AVG_engine_speedup.m4a
+:ctrl_shake[2,5,0,3] :se[] /audio/se/AVG_engine_speedup.m4a
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The door slams shut, and the engine comes to life.</p>
 
@@ -425,7 +425,7 @@ extern.preloadResources("[\"/audio/se/AVG_Punch_Hit.m4a\", \"/audio/se/AVG_ElecS
 
 :se[] /audio/se/AVG_2022Saros_SCARL1.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.3] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :se[] /audio/se/AVG_2022Saros_SCARH1.m4a
 
@@ -433,6 +433,6 @@ extern.preloadResources("[\"/audio/se/AVG_Punch_Hit.m4a\", \"/audio/se/AVG_ElecS
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>All the Dolls are ready for battle.</p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.5] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

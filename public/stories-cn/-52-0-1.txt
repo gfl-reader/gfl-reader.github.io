@@ -3,13 +3,13 @@ extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": 
 extern.preloadResources("[\"/images/background/bg-wildbattle.png\", \"/audio/se/ShuffleCards.m4a\", \"/audio/se/AVG_Cloak_Whoosh.m4a\", \"/audio/se/Rope.m4a\", \"/audio/bgm/BGM_Truth.m4a\", \"/audio/se/ClothingUp.m4a\", \"/audio/se/AVG_tele_disconnect.m4a\", \"/audio/se/AVG_Scene_Transfer.m4a\", \"/audio/se/AVG_tele_connect.m4a\", \"/audio/bgm/m_wv_title.m4a\", \"/audio/se/RunStep.m4a\", \"/audio/se/AVG_XXS_kick.m4a\", \"/images/background/black.png\", \"/images/background/bg-dorm.png\", \"/audio/se/AVG_Combat_Hits.m4a\", \"/audio/se/AVG_wind_grass.m4a\", \"/audio/bgm/BGM_Empty.m4a\", \"/images/background/bg-beach.png\", \"/audio/bgm/GF_EV4_Boss2.m4a\", \"/audio/se/Gunfight.m4a\", \"/audio/se/AVG_whitenoise.m4a\"]")
 ```
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask1,10,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/bg-wildbattle.png
+:avg_anim[BlackMask2,1,0] :cg_effect[frame-start] :background[] :classes[!night] /images/background/bg-wildbattle.png
 
 :audio[] /audio/bgm/BGM_Truth.m4a
 
@@ -61,7 +61,7 @@ extern.preloadResources("[\"/images/background/bg-wildbattle.png\", \"/audio/se/
 
 :sprites[MG4/2/] :remote[] :narrator[MG4] :color[#fff] <p><span style="font-size: 1.5em"><span style="color: #990000">对吧，指挥官？</span></span></p>
 
-:background[] :classes[!night] /images/background/bg-dorm.png
+:cg_effect[frame-stop] :new_shake[Shake] :background[] :classes[!night] /images/background/bg-dorm.png
 
 :se[] /audio/se/AVG_Cloak_Whoosh.m4a
 
@@ -89,9 +89,9 @@ extern.preloadResources("[\"/images/background/bg-wildbattle.png\", \"/audio/se/
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/bg-beach.png
+:ctrl_shake[2,2,0.1,8] :avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/bg-beach.png
 
 :audio[] /audio/bgm/GF_EV4_Boss2.m4a
 
@@ -121,7 +121,7 @@ extern.preloadResources("[\"/images/background/bg-wildbattle.png\", \"/audio/se/
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>方才视线远处模糊的物体终于渐渐变得清晰——</p>
 
-:se[] /audio/se/AVG_Combat_Hits.m4a
+:new_shake[Shake] :se[] /audio/se/AVG_Combat_Hits.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>那是纠缠着、对抗着、扭打在一起的人形。</p>
 
@@ -137,15 +137,15 @@ extern.preloadResources("[\"/images/background/bg-wildbattle.png\", \"/audio/se/
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>躲在远处围观的人形纷纷朝指挥官招手，如同见到救星一般。</p>
 
-:sprites[PPD40/4/shake] :remote[] :narrator[PPD-40] :color[#fff] <p>指挥官！快让这些疯子放手！我要去帮FAL——</p>
+:sprites[PPD40/4/shake=0.1] :remote[] :narrator[PPD-40] :color[#fff] <p>指挥官！快让这些疯子放手！我要去帮FAL——</p>
 
 :se[] /audio/se/AVG_Combat_Hits.m4a
 
-:sprites[CBJMS/4/shake] :remote[] :narrator[C-MS] :color[#fff] <p>你休想！！！</p>
+:sprites[CBJMS/4/shake=0.1] :remote[] :narrator[C-MS] :color[#fff] <p>你休想！！！</p>
 
 :se[] /audio/se/Rope.m4a
 
-:sprites[NTW20/6/shake] :remote[] :narrator[NTW-20] :color[#fff] <p>你们闹够了没有？！指挥官，快让她们从我身上挪开！</p>
+:sprites[NTW20/6/shake=0.1] :remote[] :narrator[NTW-20] :color[#fff] <p>你们闹够了没有？！指挥官，快让她们从我身上挪开！</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>吵吵嚷嚷的声响在远近两头同时响起。</p>
 
@@ -157,7 +157,7 @@ extern.preloadResources("[\"/images/background/bg-wildbattle.png\", \"/audio/se/
 
 :sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>没错，我就是打算回——</p>
 
-:audio[] /audio/bgm/BGM_Empty.m4a
+:new_shake[Shake] :audio[] /audio/bgm/BGM_Empty.m4a
 
 :se[] /audio/se/AVG_XXS_kick.m4a
 
@@ -203,7 +203,7 @@ extern.preloadResources("[\"/images/background/bg-wildbattle.png\", \"/audio/se/
 
 :se[] /audio/se/Rope.m4a
 
-:sprites[FN57/8/shake] :remote[] :narrator[FN-57] :color[#fff] <p><span style="font-size: 1.0em">你说什么？！</span></p>
+:sprites[FN57/8/shake=0.1] :remote[] :narrator[FN-57] :color[#fff] <p><span style="font-size: 1.0em">你说什么？！</span></p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>两个人又有纠缠在一起的趋势……</p>
 
@@ -217,7 +217,7 @@ extern.preloadResources("[\"/images/background/bg-wildbattle.png\", \"/audio/se/
 
 :sprites[FN57/8/] :remote[] :narrator[FN-57] :color[#fff] <p>我等了这么多年，今天一定要分出胜负！！！</p>
 
-:sprites[FN57/8/] :remote[] :narrator[FN-57] :color[#fff] <p><span style="font-size: 1.1em">谁都不可以阻止我！！！</span></p>
+:ctrl_shake[2,2,0.1,8] :sprites[FN57/8/] :remote[] :narrator[FN-57] :color[#fff] <p><span style="font-size: 1.1em">谁都不可以阻止我！！！</span></p>
 
 :sprites[FAL/6/] :remote[] :narrator[FAL] :color[#fff] <p>彼此彼此！我早就想给你点教训了！</p>
 
@@ -239,7 +239,7 @@ extern.preloadResources("[\"/images/background/bg-wildbattle.png\", \"/audio/se/
 
 :sprites[NPC-KalinSwim/0/] :remote[] :narrator[格琳娜] :color[#fff] <p>FAL和FN-57分别是好人阵营和狼人阵营的领袖，我们不妨就以两个阵营为基础，来一次有趣的夏日对抗活动吧！</p>
 
-:sprites[KAC/4/position] :remote[] :narrator[KAC-PDW] :color[#fff] <p>然后呢！</p>
+:sprites[KAC/4/position=0:135] :remote[] :narrator[KAC-PDW] :color[#fff] <p>然后呢！</p>
 
 :se[] /audio/se/ShuffleCards.m4a
 
@@ -263,7 +263,7 @@ extern.preloadResources("[\"/images/background/bg-wildbattle.png\", \"/audio/se/
 
 :sprites[NPC-KalinSwim/0/] :remote[] :narrator[格琳娜] :color[#fff] <p>顺便一说，拉票的时候，方式不限哟……</p>
 
-:sprites[KAC/4/position] :remote[] :narrator[KAC-PDW] :color[#fff] <p>哇哦！这样一来我就可以把honey绑在手心了！</p>
+:sprites[KAC/4/position=0:135] :remote[] :narrator[KAC-PDW] :color[#fff] <p>哇哦！这样一来我就可以把honey绑在手心了！</p>
 
 :sprites[KAC/4/position] :remote[] :narrator[KAC-PDW] :color[#fff] <p>57队长，我要报名！</p>
 
@@ -275,4 +275,4 @@ extern.preloadResources("[\"/images/background/bg-wildbattle.png\", \"/audio/se/
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>生存抑或毁灭……真正的决战，才刚刚拉开序幕。</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

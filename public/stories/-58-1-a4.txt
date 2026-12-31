@@ -3,13 +3,13 @@ extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": 
 extern.preloadResources("[\"/audio/bgm/m_19summer_mainenemy_h.m4a\", \"/audio/bgm/GF_EV4_Boss2.m4a\", \"/audio/se/AVG_The_Division_Flash_Bomb_Explosion.m4a\", \"/images/background/black.png\", \"/audio/se/AVG_20Winter_Door_Car_Open.m4a\", \"/images/background/bg-temporarybase.png\", \"/audio/se/Select.m4a\", \"/audio/se/AVG_weapon_reload.m4a\", \"/audio/se/AVG_brake.m4a\", \"/audio/se/Rope.m4a\", \"/audio/se/AVG_XXS_kick.m4a\", \"/audio/bgm/BGM_Empty.m4a\", \"/images/background/fullwhite.png\", \"/audio/se/AVG_Team_Running.m4a\", \"/audio/se/AVG_rifle_finalshot_n.m4a\", \"/images/background/2023slow_beslan_city_day.png\", \"/audio/se/Stop_AVG_loop.m4a\", \"/audio/bgm/BGM_23S_Winter_Night_Highcut.m4a\", \"/audio/se/ClothingUp.m4a\", \"/audio/se/RunStep.m4a\", \"/audio/se/AVG_2022Saros_Gunpast.m4a\", \"/audio/se/AVG_flag.m4a\", \"/audio/bgm/GF_MAP10_BGM.m4a\"]")
 ```
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask1,10,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/bg-temporarybase.png
+:avg_anim[BlackMask2,1,0] :cg_effect[common_fx:AVG_xiaxue:1] :background[] :classes[!night] /images/background/bg-temporarybase.png
 
 :audio[] /audio/bgm/BGM_23S_Winter_Night_Highcut.m4a
 
@@ -121,13 +121,13 @@ extern.preloadResources("[\"/audio/bgm/m_19summer_mainenemy_h.m4a\", \"/audio/bg
 
 :sprites[NPC-Pamzan/3/] :remote[] :narrator[Ramzan] :color[#fff] <p>I...</p>
 
-:se[] /audio/se/AVG_XXS_kick.m4a
+:new_shake[Shake] :se[] /audio/se/AVG_XXS_kick.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Armin drags Anna forward from behind him and gives her a rough shove. She stumbles into Ramzan's arms.</p>
 
 :sprites[NPC-Ahmin/0/] :remote[] :narrator[Armin] :color[#fff] <p>Take Anna and haul your ass back home!</p>
 
-:sprites[NPC-Ange/33/position] :remote[] :narrator[Anna] :color[#fff] <p>...</p>
+:sprites[NPC-Ange/33/position=0:-50] :remote[] :narrator[Anna] :color[#fff] <p>...</p>
 
 :se[] /audio/se/Rope.m4a
 
@@ -143,7 +143,7 @@ extern.preloadResources("[\"/audio/bgm/m_19summer_mainenemy_h.m4a\", \"/audio/bg
 
 :sprites[/0/] :remote[] :narrator[Guard Regiment Member] :color[#fff] <p>Armin, I am willing to give everything for our Motherland.</p>
 
-:se[] /audio/se/AVG_rifle_finalshot_n.m4a
+:new_shake[Shake] :se[] /audio/se/AVG_rifle_finalshot_n.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Bang! </p>
 
@@ -151,9 +151,9 @@ extern.preloadResources("[\"/audio/bgm/m_19summer_mainenemy_h.m4a\", \"/audio/bg
 
 :sprites[/0/] :remote[] :narrator[Guard Regiment Member] :color[#fff] <p>Think about your position very carefully. This is your final warning.</p>
 
-:audio[] /audio/bgm/BGM_Empty.m4a
+:new_shake[Shake] :audio[] /audio/bgm/BGM_Empty.m4a
 
-:se[] /audio/se/AVG_2022Saros_Gunpast.m4a
+:cg_effect[sfx_drop:AVG_pistol_finalshot_n] :se[] /audio/se/AVG_2022Saros_Gunpast.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Bang! Just as the Guard Regiment member finishes his sentence, a bloody cut appears on his cheek. </p>
 
@@ -199,7 +199,7 @@ extern.preloadResources("[\"/audio/bgm/m_19summer_mainenemy_h.m4a\", \"/audio/bg
 
 :background[] :classes[!night] /images/background/fullwhite.png
 
-:se[] /audio/se/AVG_The_Division_Flash_Bomb_Explosion.m4a
+:cg_effect[sfx_drop:AVG_Rifle] :se[] /audio/se/AVG_The_Division_Flash_Bomb_Explosion.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Bang! </p>
 
@@ -209,27 +209,27 @@ extern.preloadResources("[\"/audio/bgm/m_19summer_mainenemy_h.m4a\", \"/audio/bg
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Dazzled by the powerful flash, everyone present is forced to close their eyes.</p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last;visual:white-in:0:1:1] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/bg-temporarybase.png
+:cg_effect[common_fx:AVG_xiaxue:2] :background[] :classes[!night] /images/background/bg-temporarybase.png
 
 :se[] /audio/se/Rope.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Ramzan's arm shoots out and grabs Anna by the collar.</p>
+:cg_effect[visual:white-out:0:1:1] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Ramzan's arm shoots out and grabs Anna by the collar.</p>
 
 :sprites[NPC-Pamzan/3/] :remote[] :narrator[Ramzan] :color[#fff] <p>(Wheezes) </p>
 
 :sprites[NPC-Pamzan/3/] :remote[] :narrator[Ramzan] :color[#fff] <p>Don't go running off. Follow me and Armin...</p>
 
-:sprites[NPC-Ange/37/position,shake] :remote[] :narrator[Anna] :color[#fff] <p>It's that woman... </p>
+:sprites[NPC-Ange/37/position=0:-50,shake=0.1] :remote[] :narrator[Anna] :color[#fff] <p>It's that woman... </p>
 
-:sprites[NPC-Ange/37/position,shake] :remote[] :narrator[Anna] :color[#fff] <p>She played the same trick again!</p>
+:sprites[NPC-Ange/37/position=0:-50,shake=0.1] :remote[] :narrator[Anna] :color[#fff] <p>She played the same trick again!</p>
 
 :se[] /audio/se/ClothingUp.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Armin is just about to say something when a wriggling child is suddenly thrust into his arms.</p>
 
-:sprites[NPC-Sana/4/position,shake] :remote[] :narrator[Frightened Child] :color[#fff] <p>(Coughs) Ma... Mama...</p>
+:sprites[NPC-Sana/4/position=0:210,shake=0.1] :remote[] :narrator[Frightened Child] :color[#fff] <p>(Coughs) Ma... Mama...</p>
 
 :sprites[NPC-Laplace/4/] :remote[] :narrator[Martha] :color[#fff] <p>Your heart is in the right place, but you're really thick in the head. </p>
 
@@ -241,9 +241,9 @@ extern.preloadResources("[\"/audio/bgm/m_19summer_mainenemy_h.m4a\", \"/audio/bg
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Anna keeps struggling with her eyes still squeezed shut, unable to free herself from Ramzan.</p>
 
-:sprites[NPC-Ange/34/position,shake] :remote[] :narrator[Anna] :color[#fff] <p>(Wheezes) M-my gun... </p>
+:sprites[NPC-Ange/34/position=0:-50,shake=0.1] :remote[] :narrator[Anna] :color[#fff] <p>(Wheezes) M-my gun... </p>
 
-:sprites[NPC-Ange/34/position,shake] :remote[] :narrator[Anna] :color[#fff] <p>Give it back!</p>
+:sprites[NPC-Ange/34/position=0:-50,shake=0.1] :remote[] :narrator[Anna] :color[#fff] <p>Give it back!</p>
 
 :se[] /audio/se/Stop_AVG_loop.m4a
 
@@ -265,15 +265,15 @@ extern.preloadResources("[\"/audio/bgm/m_19summer_mainenemy_h.m4a\", \"/audio/bg
 
 :sprites[NPC-Laplace/5/] :remote[] :narrator[Martha] :color[#fff] <p>...A very unfortunate physics teacher.</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...</p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2023slow_beslan_city_day.png
+:avg_anim[BlackPoint2,1,0] :cg_effect[common_fx:AVG_xiaxue:3] :background[] :classes[!night] /images/background/2023slow_beslan_city_day.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
@@ -297,7 +297,7 @@ extern.preloadResources("[\"/audio/bgm/m_19summer_mainenemy_h.m4a\", \"/audio/bg
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The little girl in his arms suddenly burst into tears.</p>
 
-:sprites[NPC-Sana/4/position,shake] :remote[] :narrator[Little Girl] :color[#fff] <p>My mama... They're gonna kill my mama...</p>
+:sprites[NPC-Sana/4/position=0:210,shake=0.1] :remote[] :narrator[Little Girl] :color[#fff] <p>My mama... They're gonna kill my mama...</p>
 
 :sprites[/0/] :remote[] :narrator[Beslan Police] :color[#fff] <p>We received a call about an alleged terrorist attack? </p>
 
@@ -325,13 +325,13 @@ extern.preloadResources("[\"/audio/bgm/m_19summer_mainenemy_h.m4a\", \"/audio/bg
 
 :sprites[NPC-Pamzan/1/] :remote[] :narrator[Ramzan] :color[#fff] <p>Where's Armin?</p>
 
-:sprites[NPC-Ange/37/position] :remote[] :narrator[Anna] :color[#fff] <p>...</p>
+:sprites[NPC-Ange/37/position=0:-50] :remote[] :narrator[Anna] :color[#fff] <p>...</p>
 
-:se[] /audio/se/AVG_XXS_kick.m4a
+:ctrl_shake[2,1,0.1,5] :se[] /audio/se/AVG_XXS_kick.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Anna pushes the little girl onto Ramzan and runs back towards the schoolyard without a word.</p>
 
-:sprites[NPC-Pamzan/2/] :remote[] :narrator[Ramzan] :color[#fff] <p><span style="font-size: 1.0em">...блядь!</span></p>
+:new_shake[Shake] :sprites[NPC-Pamzan/2/] :remote[] :narrator[Ramzan] :color[#fff] <p><span style="font-size: 1.0em">...блядь!</span></p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>He lets out a sigh of resignation.</p>
 
@@ -341,11 +341,11 @@ extern.preloadResources("[\"/audio/bgm/m_19summer_mainenemy_h.m4a\", \"/audio/bg
 
 :sprites[NPC-Pamzan/2/] :remote[] :narrator[Ramzan] :color[#fff] <p>You stay right here and wait, you hear me? Don't wander off!!</p>
 
-:sprites[NPC-Sana/1/position] :remote[] :narrator[Little Girl] :color[#fff] <p>...</p>
+:sprites[NPC-Sana/1/position=0:210] :remote[] :narrator[Little Girl] :color[#fff] <p>...</p>
 
 :sprites[NPC-Pamzan/2/] :remote[] :narrator[Ramzan] :color[#fff] <p>I'll be watching you, okay? Don't move a muscle!</p>
 
-:sprites[NPC-Sana/4/position] :remote[] :narrator[Little Girl] :color[#fff] <p>...</p>
+:sprites[NPC-Sana/4/position=0:210] :remote[] :narrator[Little Girl] :color[#fff] <p>...</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Ramzan warns the girl as he backtracks quickly.</p>
 
@@ -361,4 +361,4 @@ extern.preloadResources("[\"/audio/bgm/m_19summer_mainenemy_h.m4a\", \"/audio/bg
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

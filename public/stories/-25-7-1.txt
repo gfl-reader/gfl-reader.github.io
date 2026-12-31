@@ -3,11 +3,11 @@ extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": 
 extern.preloadResources("[\"/images/background/white.png\", \"/audio/se/Battlefield.m4a\", \"/audio/bgm/BGM_Empty.m4a\", \"/audio/se/RunStep.m4a\", \"/images/background/black.png\", \"/audio/bgm/BGM_Room.m4a\", \"/images/background/bg-ruinedcity.png\", \"/images/background/bg_inner.png\", \"/audio/se/Select.m4a\", \"/audio/bgm/BGM_Sneak.m4a\", \"/audio/se/Explode.m4a\", \"/audio/bgm/BGM_Danger.m4a\", \"/audio/bgm/GF_EV4_Map2.m4a\", \"/audio/bgm/BGM_Sad.m4a\"]")
 ```
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask1,10,0] :background[] :classes[!night] /images/background/black.png
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/bg-ruinedcity.png
+:avg_anim[BlackMask2,1,0] :cg_effect[spark-start,0] :background[] :classes[!night] /images/background/bg-ruinedcity.png
 
 :audio[] /audio/bgm/BGM_Danger.m4a
 
@@ -19,7 +19,7 @@ extern.preloadResources("[\"/images/background/white.png\", \"/audio/se/Battlefi
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...BOOM!</p>
+:avg_anim[Shake,1,0] :cg_effect[visual:flicker:0:5:0:1] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...BOOM!</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...A shell exploded right next to 416.</p>
 
@@ -43,13 +43,13 @@ extern.preloadResources("[\"/images/background/white.png\", \"/audio/se/Battlefi
 
 :sprites[HK416/0/] :remote[] :narrator[416] :color[#fff] <p>No matter how I try to train them, I just can't turn them into 404...</p>
 
-:classes[blank] :sprites[HK416/0/] :remote[] :narrator[416] :color[#fff] <p>I suppose that's the difference in our levels of professionalism...</p>
+:avg_anim[BlackMask1,1,0] :cg_effect[spark-stop,0;box-gone-last] :classes[blank] :sprites[HK416/0/] :remote[] :narrator[416] :color[#fff] <p>I suppose that's the difference in our levels of professionalism...</p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0;BlackMask1,1,0] :background[] :classes[!night] /images/background/black.png
 
-:classes[blank fade-in !blank] :sprites[/0/] :remote[] :narrator[416] :color[#fff] <p>Or perhaps...I should change a little...?</p>
+:cg_effect[box-gone-last] :classes[blank fade-in !blank] :sprites[/0/] :remote[] :narrator[416] :color[#fff] <p>Or perhaps...I should change a little...?</p>
 
-:background[] :classes[!night] /images/background/bg_inner.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/bg_inner.png
 
 :se[] /audio/se/Select.m4a
 
@@ -61,17 +61,17 @@ extern.preloadResources("[\"/images/background/white.png\", \"/audio/se/Battlefi
 
 :sprites[M1928A1/0/] :remote[] :narrator[Thompson] :color[#fff] <p>I'm glad you remember!</p>
 
-:se[] /audio/se/RunStep.m4a
+:avg_anim[BlackMask1,1,0] :se[] /audio/se/RunStep.m4a
 
-:classes[blank] :sprites[M1928A1/0/] :remote[] :narrator[Thompson] :color[#fff] <p>Hurry! Everyone out of the building! Follow Python and the others! Go!</p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[M1928A1/0/] :remote[] :narrator[Thompson] :color[#fff] <p>Hurry! Everyone out of the building! Follow Python and the others! Go!</p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask1,1,0] :background[] :classes[!night] /images/background/black.png
 
 :classes[blank !blank] :sprites[/0/] :remote[] :narrator[416] :color[#fff] <p>After all, this group of garbage... </p>
 
-:classes[blank !blank] :sprites[/0/] :remote[] :narrator[416] :color[#fff] <p>...managed to do what I couldn't...</p>
+:cg_effect[box-gone-last] :classes[blank !blank] :sprites[/0/] :remote[] :narrator[416] :color[#fff] <p>...managed to do what I couldn't...</p>
 
-:background[] :classes[!night] /images/background/bg-ruinedcity.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/bg-ruinedcity.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
@@ -165,9 +165,9 @@ extern.preloadResources("[\"/images/background/white.png\", \"/audio/se/Battlefi
 
 :sprites[HK416/0/] :remote[] :narrator[416] :color[#fff] <p>I won't have the chance.</p>
 
-:classes[blank] :sprites[HK416/0/] :remote[] :narrator[416] :color[#fff] <p>Maybe next time.</p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[HK416/0/] :remote[] :narrator[416] :color[#fff] <p>Maybe next time.</p>
 
-:background[] :classes[!night] /images/background/bg-ruinedcity.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/bg-ruinedcity.png
 
 :audio[] /audio/bgm/BGM_Sneak.m4a
 
@@ -227,15 +227,15 @@ extern.preloadResources("[\"/images/background/white.png\", \"/audio/se/Battlefi
 
 :sprites[AK74U/0/] :remote[] :narrator[All] :color[#fff] <p>Certainly not!</p>
 
-:classes[blank] :sprites[HK416/0/] :remote[] :narrator[416] :color[#fff] <p>...I knew it. </p>
+:avg_anim[BlackMask1,1,0] :classes[blank] :sprites[HK416/0/] :remote[] :narrator[416] :color[#fff] <p>...I knew it. </p>
 
 :classes[blank] :sprites[HK416/0/] :remote[] :narrator[416] :color[#fff] <p>Griffin is always... </p>
 
 :classes[blank] :sprites[HK416/0/] :remote[] :narrator[416] :color[#fff] <p>...full of idiots dragging me down. </p>
 
-:classes[blank] :sprites[HK416/0/] :remote[] :narrator[416] :color[#fff] <p>Guess I'll just slow down a bit myself.</p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[HK416/0/] :remote[] :narrator[416] :color[#fff] <p>Guess I'll just slow down a bit myself.</p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
@@ -273,17 +273,17 @@ extern.preloadResources("[\"/images/background/white.png\", \"/audio/se/Battlefi
 
 :sprites[MP40/1/] :remote[] :narrator[MP40] :color[#fff] <p>This is the last day we'll be partners, let's cherish this moment.</p>
 
-:classes[blank] :sprites[MP40/1/shake] :remote[] :narrator[MP40] :color[#fff] <p>I'm very happy to be part of Griffin...so... </p>
+:avg_anim[BlackMask1,1,0] :classes[blank] :sprites[MP40/1/shake] :remote[] :narrator[MP40] :color[#fff] <p>I'm very happy to be part of Griffin...so... </p>
 
-:classes[blank] :sprites[MP40/1/shake] :remote[] :narrator[MP40] :color[#fff] <p>Commander...please...</p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[MP40/1/shake] :remote[] :narrator[MP40] :color[#fff] <p>Commander...please...</p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0;BlackMask1,1,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...</p>
+:cg_effect[box-gone-last] :classes[blank fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...</p>
 
-:background[] :classes[!night] /images/background/white.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/white.png
 
 :audio[] /audio/bgm/GF_EV4_Map2.m4a
 
@@ -307,7 +307,7 @@ extern.preloadResources("[\"/images/background/white.png\", \"/audio/se/Battlefi
 
 :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p><span style="color: #fff775">Your decision will affect the plot progression, so please choose wisely.</span> </p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p><span style="color: #fff775">Completing different objectives in this mission will lead to different routes. Once you complete an objective, you will not be able to proceed to the uncleared routes during this playthrough. You will only be allowed to pick a new choice by backtracking.</span></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p><span style="color: #fff775">Completing different objectives in this mission will lead to different routes. Once you complete an objective, you will not be able to proceed to the uncleared routes during this playthrough. You will only be allowed to pick a new choice by backtracking.</span></p>
 
 - <p>Take the risk: mount the rescue</p>
 

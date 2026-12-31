@@ -102,17 +102,15 @@ describe('offline chapter URL collection', () => {
     expect(urls.map(localUrl)).not.toContain('/images/background/.png');
   });
 
-  test('offline downloads use the same cue-injection pipeline as the live reader', async () => {
+  test('offline downloads collect assets from baked cue directives directly', async () => {
     const fs = await import('node:fs');
-    const { annotateStoryMarkdown } = await import('../src/story/annotateStory');
     const { collectNodeAssetManifest } = await import('../src/story/nodeAssets');
-    const raw = fs.readFileSync('public/stories/-1-1-1.txt', 'utf8');
-    const annotated = await annotateStoryMarkdown(raw, '-1-1-1.txt', 'en', true);
-    expect(annotated).toContain(':cg_effect[');
-    expect(collectNodeAssetManifest(raw).images).not.toContain('/cg-fx/CGframe.png');
-    expect(collectNodeAssetManifest(annotated).images).toContain('/cg-fx/CGframe.png');
+    const baked = fs.readFileSync('public/stories/-1-1-1.txt', 'utf8');
+    expect(baked).toContain(':cg_effect[');
+    expect(collectNodeAssetManifest(baked).images).toContain('/cg-fx/CGframe.png');
     const offlineSource = fs.readFileSync('src/story/offline.ts', 'utf8');
-    expect(offlineSource).toContain('annotateStoryMarkdown(');
+    expect(offlineSource).not.toContain('annotateStoryMarkdown(');
+    expect(offlineSource).toContain('collectNodeAssetManifest(text)');
   });
 
   test('preloadChapters caches injected-cue roots and skips HTML fallback stubs', async () => {

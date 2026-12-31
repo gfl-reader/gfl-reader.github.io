@@ -231,32 +231,6 @@ export function isContinuumTurbulenceStory(storyKey: string): boolean {
 }
 
 /**
- * Continuum Turbulence route-choice briefings (#fff775 mission prompts, and
- * the final prose turn before a choice) carry native 黑屏/黑点 blackout and
- * dotted-pattern cues. Mapped to the first paragraph of a multi-paragraph raw
- * node, that cover blacks out the screen mid-briefing and collapses/reflashes
- * the textbox instead of keeping the same dialogue steady until the options.
- * Drop only those black-mask/black-point entries at runtime; all other native
- * cues stay.
- */
-export function stripChoicePromptBlackMasks(
-  avgAnim: string,
-  lineHtml: string,
-  isLastTurnBeforeChoice: boolean,
-  storyKey: string,
-): string {
-  if (!avgAnim || !isContinuumTurbulenceStory(storyKey)) {
-    return avgAnim;
-  }
-  if (!lineHtml.includes('#fff775') && !isLastTurnBeforeChoice) {
-    return avgAnim;
-  }
-  return avgAnim.split(';')
-    .filter((entry) => !/^Black(?:Mask|Point)[12],/.test(entry))
-    .join(';');
-}
-
-/**
  * Reader-only injection format: prefix each mapped physical line with
  * `:avg_anim[Clip,speed,delay;Clip,speed,delay]` in native DecodeLine order.
  * `speed` is effective (raw 0 -> 1); `delay` is native seconds. The consumer

@@ -1,6 +1,5 @@
 import { existsSync, readFileSync, statSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { injectCgEffectTags } from '../src/story/cgEffects';
 import { GLOBAL_COMMON_EFFECT_CUES } from '../src/story/globalCommonEffectCues';
 import { STORY_VIDEO_CUES_BY_STORY, STORY_VIDEO_DEFINITIONS } from '../src/story/pvCues';
 import { NATIVE_FX } from '../src/story/nativeCommonFx';
@@ -138,42 +137,44 @@ describe('common-effect catalog runtime coverage', () => {
     expect(occurrenceOf(['RedScreen', 'AVG_niuqubw', 'AVG_hui', 'CJX_yanhua_bf'])).toBe(26);
   });
 
-  it('keeps native-inert chapter 43 <下雪>/<火焰销毁> tags from injecting extra weather', () => {
-    ['-43-0-1.txt', '-43-1-1.txt'].forEach((story) => {
+  it('keeps native-inert chapter 43 <下雪>/<火焰销毁> tags out of the baked scripts', () => {
+    const lineCounts: Record<string, number> = {
+      '-43-0-1.txt': 660,
+      '-43-1-1.txt': 256,
+    };
+    Object.entries(lineCounts).forEach(([story, lines]) => {
       const source = readFileSync(new URL(`../public/stories/${story}`, import.meta.url), 'utf8');
-      expect(source).toContain('<下雪>');
-      const out = injectCgEffectTags(source, story);
-      expect(out).not.toContain('common_fx:CJ_snow');
-      expect(out).not.toContain('common_fx:CJ_rain');
-      expect(out).not.toContain('<下雪>');
-      expect(out).not.toContain('<火焰销毁>');
-      expect(out.split('\n')).toHaveLength(source.split('\n').length);
+      expect(source).not.toContain('common_fx:CJ_snow');
+      expect(source).not.toContain('common_fx:CJ_rain');
+      expect(source).not.toContain('<下雪>');
+      expect(source).not.toContain('<火焰销毁>');
+      expect(source.split('\n')).toHaveLength(lines);
     });
   });
 
-  it('injects every mapped non-PV cue into its actual mirrored story line', () => {
+  it('bakes every mapped non-PV cue into its actual mirrored story line', () => {
     const pending = GLOBAL_COMMON_EFFECT_CUES.filter((cue) => !cue.pvHandled);
-    const injectedByStory = new Map<string, string[]>();
+    const bakedByStory = new Map<string, string[]>();
     pending.forEach((cue) => {
-      let lines = injectedByStory.get(cue.story);
+      let lines = bakedByStory.get(cue.story);
       if (!lines) {
         const source = readFileSync(new URL(`../public/stories/${cue.story}`, import.meta.url), 'utf8');
-        lines = injectCgEffectTags(source, cue.story).split('\n');
-        injectedByStory.set(cue.story, lines);
+        lines = source.split('\n');
+        bakedByStory.set(cue.story, lines);
       }
       expect(lines[cue.firstCompiledLine - 1]).toContain(
         `common_fx:${cue.code}:${cue.occurrence}`,
       );
     });
     expect(pending).toHaveLength(309);
-    expect(injectedByStory.size).toBe(175);
+    expect(bakedByStory.size).toBe(175);
   });
 
-  it('injects every mapped PV video cue with kind and wait flag', () => {
+  it('bakes every mapped PV video cue with kind and wait flag', () => {
     let total = 0;
     Object.entries(STORY_VIDEO_CUES_BY_STORY).forEach(([story, cues]) => {
       const source = readFileSync(new URL(`../public/stories/${story}`, import.meta.url), 'utf8');
-      const lines = injectCgEffectTags(source, story).split('\n');
+      const lines = source.split('\n');
       cues.filter((cue) => !cue.afterStory).forEach((cue) => {
         total += 1;
         expect(lines[cue.line - 1]).toContain(
@@ -222,20 +223,20 @@ describe('common-effect catalog runtime coverage', () => {
     });
   });
 
-  it('injects supplementary same-line SE layers lost by the single :se slot', () => {
+  it('bakes supplementary same-line SE layers lost by the single :se slot', () => {
     const excluded = new Set(['startavg/start0.txt', '0-4-1.txt', '8-1-2e.txt']);
     let count = 0;
-    const injected = new Map<string, string[]>();
+    const baked = new Map<string, string[]>();
     getDroppedGlobalSfxCuesForTest().forEach((cue) => {
       if (excluded.has(cue.story) || cue.kind !== 'se' || cue.compiledLine === null
         || cue.value.startsWith('<') || cue.value === '') {
         return;
       }
-      let lines = injected.get(cue.story);
+      let lines = baked.get(cue.story);
       if (!lines) {
         const source = readFileSync(new URL(`../public/stories/${cue.story}`, import.meta.url), 'utf8');
-        lines = injectCgEffectTags(source, cue.story).split('\n');
-        injected.set(cue.story, lines);
+        lines = source.split('\n');
+        baked.set(cue.story, lines);
       }
       count += 1;
       expect(lines[cue.compiledLine - 1]).toContain(
@@ -245,20 +246,20 @@ describe('common-effect catalog runtime coverage', () => {
     expect(count).toBeGreaterThan(500);
   });
 
-  it('injects supplementary same-line BGM fallbacks lost by the single :audio slot', () => {
+  it('bakes supplementary same-line BGM fallbacks lost by the single :audio slot', () => {
     const excluded = new Set(['startavg/start0.txt', '0-4-1.txt', '8-1-2e.txt']);
     let count = 0;
-    const injected = new Map<string, string[]>();
+    const baked = new Map<string, string[]>();
     getDroppedGlobalSfxCuesForTest().forEach((cue) => {
       if (excluded.has(cue.story) || cue.kind !== 'bgm' || cue.compiledLine === null
         || cue.value.startsWith('<') || cue.value === '') {
         return;
       }
-      let lines = injected.get(cue.story);
+      let lines = baked.get(cue.story);
       if (!lines) {
         const source = readFileSync(new URL(`../public/stories/${cue.story}`, import.meta.url), 'utf8');
-        lines = injectCgEffectTags(source, cue.story).split('\n');
-        injected.set(cue.story, lines);
+        lines = source.split('\n');
+        baked.set(cue.story, lines);
       }
       count += 1;
       expect(lines[cue.compiledLine - 1]).toContain(
@@ -266,7 +267,7 @@ describe('common-effect catalog runtime coverage', () => {
       );
     });
     expect(count).toBe(8);
-    expect(injected.size).toBe(8);
+    expect(baked.size).toBe(8);
     const teller = readFileSync(new URL('../src/components/viewer/StoryTeller.vue', import.meta.url), 'utf8');
     expect(teller).toContain("if (payload.startsWith('bgm:')) {");
     expect(teller).toContain('pendingDroppedBgmPaths.push(');

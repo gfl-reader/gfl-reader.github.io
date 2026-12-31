@@ -27,6 +27,8 @@ const props = defineProps<{
   creditsStartedAt?: number | null;
   /** performance.now() timestamp when a non-looping ED song ends naturally. */
   songEndsAt?: number | null;
+  /** Whether sparks were already running in the story before credits opened. */
+  sparkCarried?: boolean;
 }>();
 
 // eslint-disable-next-line no-spaced-func
@@ -78,27 +80,32 @@ function lyricTimeForNode(node: OldEdNode): number {
  * cards and the Many thanks card all run from the Credits2 cue, never from the
  * earlier song start. Only lyric graphics are timed on the audible song clock.
  */
-const timelineTime = computed(() => creditsTime.value);
-const lyricsNode = ending.nodes.find((node) => node.path === 'Lyrics');
-const lyricsBranchStartSeconds = typeof lyricsNode?.act?.[0]?.[0] === 'number'
-  ? lyricsNode.act[0][0]
-  : null;
-/**
- * Poincare keeps its lyric schedule running on the actual song clock from 6s
- * elapsed, but the blocking prefab does not fade those lyrics onto screen
- * until its opening voice cast and ED credit cards are gone plus the native
- * spacing between them. Other endings with an opening credits sequence (Fixed
- * Point starts its Lyrics branch at 43.8s) likewise reveal lyrics only after
- * those credits have finished; the early floating layer stays ungated.
- */
-const lyricRevealOpacity = computed(() => {
+const FIXED_POINT_SONG_TIME_PATHS = new Set([
+  'Background1',
+  'Background2',
+]);
+const isSongClockNode = (node: OldEdNode) => {
+  // Lyric graphics and the Fixed Point background/portrait roll play on the
+  // audible song clock so they line up with the ED song; every other node
+  // (logo, CGs, opening cards, thank card) plays the authored credits
+  // sequence on the prefab clock instead.
+  if (props.endingId === '2022winter') {
+    if (node.path.startsWith('Lyrics/')) return true;
+    if (node.path.startsWith('Character/')) return true;
+    if (FIXED_POINT_SONG_TIME_PATHS.has(node.name)) return true;
+  }
+  return false;
+};
+const timelineTime = computed(() => {
+  if (!isFull.value || typeof props.songStartedAt !== 'number') return creditsTime.value;
+  if (props.endingId === '2022summer') return songTime.value - 1;
+  return creditsTime.value;
+}); const lyricRevealOpacity = computed(() => {
   if (!isFull.value) return 1;
   if (props.endingId === '2021summer') {
     return poincareLyricRevealOpacity(creditsTime.value);
   }
-  if (!(lyricsBranchStartSeconds !== null && lyricsBranchStartSeconds > 0)) return 1;
-  if (creditsTime.value <= lyricsBranchStartSeconds) return 0;
-  return clampOldEd((creditsTime.value - lyricsBranchStartSeconds) / 0.5);
+  return 1;
 });
 
 const chineseThanks = computed(() => settings.language === 'zh');
@@ -131,6 +138,14 @@ const closingOverride = computed(() => {
     ),
   };
 });
+/**
+ * Fixed Point ED credit CanvasGroup fades out at credits time 18.65s; lyrics
+ * should only become visible after that.
+ */
+const fixedPointLyricVisibilityGate = computed(() => {
+  if (props.endingId !== '2022winter') return 1;
+  return clampOldEd((creditsTime.value - 18.65) / 0.5);
+});
 
 const THANKS_LYRIC_FADE_SECONDS = 0.5;
 const thanksNode = ending.nodes.find((node) => node.path === 'Thanks' || node.name === 'Thanks');
@@ -148,7 +163,14 @@ const frames = computed<Record<string, OldEdNodeFrame>>(() => {
   if (!isFull.value) return result;
   ending.nodes.forEach((node) => {
     const isLyrics = isOldEdLyricsBranch(node);
-    const t = isLyrics ? lyricTimeForNode(node) : timelineTime.value;
+    let t: number;
+    if (isLyrics) {
+      t = lyricTimeForNode(node);
+    } else if (props.endingId === '2022winter' && isSongClockNode(node)) {
+      t = songTime.value + 0.55;
+    } else {
+      t = timelineTime.value;
+    }
     const frame = evaluateOldEdNode(node, t, closingOverride.value);
     if (node.path === 'ThankAgain' && closingStartSeconds !== null) {
       frame.ownActive = timelineTime.value >= closingStartSeconds
@@ -163,6 +185,9 @@ const frames = computed<Record<string, OldEdNodeFrame>>(() => {
     }
     if (isLyrics && lyricRevealOpacity.value < 1) {
       frame.color[3] *= lyricRevealOpacity.value;
+    }
+    if (isLyrics && props.endingId === '2022winter' && fixedPointLyricVisibilityGate.value < 1) {
+      frame.color[3] *= fixedPointLyricVisibilityGate.value;
     }
     if (isLyrics && thanksLyricFadeOpacity.value < 1) {
       frame.color[3] *= thanksLyricFadeOpacity.value;
@@ -608,7 +633,12 @@ export function credits2StageGeometry(input: Credits2StageGeometryInput): Credit
          keep compositing over the opaque Credits2 prefab in the installed
          game; render them above the credits stage as well. -->
     <div v-if="endingId === '2022winter'" class="old-ed-sparks" aria-hidden="true">
-      <cg-effects-layer :spark="true" :reduce-motion="settings.reduceMotion" />
+      <!-- Carried sparks keep running; direct entry spawns fresh. -->
+      <cg-effects-layer
+        :spark="true"
+        :reduce-motion="settings.reduceMotion"
+        :spark-key="sparkCarried ? 0 : 1"
+      />
     </div>
   </div>
   <div v-else ref="rootEl" class="old-ed-root old-ed-float" aria-hidden="true">

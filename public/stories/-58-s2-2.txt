@@ -3,13 +3,13 @@ extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": 
 extern.preloadResources("[\"/audio/bgm/GF_EV9_Story.m4a\", \"/audio/se/AVG_Door_Hit.m4a\", \"/audio/se/AVG_Cloak_Whoosh.m4a\", \"/images/background/black.png\", \"/audio/bgm/BGM_Room.m4a\", \"/images/background/17xh-shootingrange.png\", \"/audio/se/AVG_Camera_Focus.m4a\", \"/audio/se/AVG_PPT_Switch.m4a\", \"/audio/bgm/m_19summer_zombie_n.m4a\", \"/audio/se/AVG_Shield_Startup.m4a\", \"/images/background/2022saros_spotlight.png\", \"/images/background/2022winter_tower_inside_e.png\", \"/audio/bgm/BGM_Empty.m4a\", \"/audio/se/AVG_Team_Running.m4a\", \"/audio/bgm/m_avg_labyrinth.m4a\", \"/audio/se/ClothingUp.m4a\", \"/audio/se/AVG_20Winter_Gate_Close.m4a\", \"/audio/se/AVG_20Winter_Knife_Whoosh.m4a\", \"/images/background/2022winter_unicornteam.png\"]")
 ```
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask1,10,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2022winter_tower_inside_e.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/2022winter_tower_inside_e.png
 
 :audio[] /audio/bgm/GF_EV9_Story.m4a
 
@@ -37,17 +37,17 @@ extern.preloadResources("[\"/audio/bgm/GF_EV9_Story.m4a\", \"/audio/se/AVG_Door_
 
 `branch = 0`
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Click the magnifying glass to perform sensitive site exploitation.</p>
+:cg_effect[hide-dialogue;tips:Click%20the%20magnifying%20glass%20to%20perform%20Sensitive%20Intel%20Extraction] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Click the magnifying glass to perform sensitive site exploitation.</p>
 
 `branch == 0 or branch == 1` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The staircase railings.</p>
 
-:audio[] /audio/bgm/m_avg_labyrinth.m4a
+:avg_anim[BlackPoint1,1,0] :audio[] /audio/bgm/m_avg_labyrinth.m4a
 
 `branch == 0 or branch == 1` :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Judge studies the handrails running along the side of the staircase. A trail of dried bloodstains leads to one of the training rooms. </p>
 
-`branch == 0 or branch == 1` :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>After noticing where Judge is looking, Alchemist silently heads toward the room.</p>
+:cg_effect[box-gone-last] `branch == 0 or branch == 1` :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>After noticing where Judge is looking, Alchemist silently heads toward the room.</p>
 
-:background[] :classes[!night] /images/background/2022saros_spotlight.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/2022saros_spotlight.png
 
 :se[] /audio/se/AVG_20Winter_Gate_Close.m4a
 
@@ -103,17 +103,17 @@ extern.preloadResources("[\"/audio/bgm/GF_EV9_Story.m4a\", \"/audio/se/AVG_Door_
 
 `branch == 0 or branch == 1` :sprites[BossJustice/0/] :remote[] :narrator[Judge] :color[#fff] <p>Let's go.</p>
 
-`branch == 0 or branch == 1` :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] `branch == 0 or branch == 1` :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2022winter_tower_inside_e.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2022winter_tower_inside_e.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
 `branch == 0 or branch == 1` :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-`branch == 0 or branch == 2` :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Judge pushes the door open and enters an empty training room.</p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] `branch == 0 or branch == 2` :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Judge pushes the door open and enters an empty training room.</p>
 
-:background[] :classes[!night] /images/background/17xh-shootingrange.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/17xh-shootingrange.png
 
 :audio[] /audio/bgm/m_19summer_zombie_n.m4a
 
@@ -141,7 +141,7 @@ extern.preloadResources("[\"/audio/bgm/GF_EV9_Story.m4a\", \"/audio/se/AVG_Door_
 
 `branch == 0 or branch == 2` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Whoosh! A target zips past Destroyer at lightning speed.</p>
 
-`branch == 0 or branch == 2` :sprites[BOSS-6/0/shake] :remote[] :narrator[Destroyer] :color[#fff] <p>What the hell?! Are you messing with me?</p>
+`branch == 0 or branch == 2` :sprites[BOSS-6/0/shake=0.1] :remote[] :narrator[Destroyer] :color[#fff] <p>What the hell?! Are you messing with me?</p>
 
 :se[] /audio/se/AVG_Cloak_Whoosh.m4a
 
@@ -179,19 +179,19 @@ extern.preloadResources("[\"/audio/bgm/GF_EV9_Story.m4a\", \"/audio/se/AVG_Door_
 
 `branch == 0 or branch == 2` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>As Destroyer watches nervously, Dreamer begins downloading all the training data from the Paradeus machines.</p>
 
-:audio[] /audio/bgm/BGM_Empty.m4a
+:avg_anim[BlackMask1,1,0] :audio[] /audio/bgm/BGM_Empty.m4a
 
-`branch == 0 or branch == 2` :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] `branch == 0 or branch == 2` :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2022winter_tower_inside_e.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2022winter_tower_inside_e.png
 
 `branch == 0 or branch == 2` :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:se[] /audio/se/AVG_20Winter_Gate_Close.m4a
+:avg_anim[BlackMask1,1,0] :se[] /audio/se/AVG_20Winter_Gate_Close.m4a
 
-`branch == 0 or branch == 3` :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Judge eyes the strange protrusion on the wall and then flings it open—</p>
+:cg_effect[box-gone-last] `branch == 0 or branch == 3` :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Judge eyes the strange protrusion on the wall and then flings it open—</p>
 
-:background[] :classes[!night] /images/background/2022winter_unicornteam.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2022winter_unicornteam.png
 
 :audio[] /audio/bgm/BGM_Room.m4a
 
@@ -223,13 +223,13 @@ extern.preloadResources("[\"/audio/bgm/GF_EV9_Story.m4a\", \"/audio/se/AVG_Door_
 
 `branch == 0 or branch == 3` :sprites[BOSS-6/0/同时置暗] :remote[] :narrator[] :color[#fff] <p>Destroyer shudders.</p>
 
-`branch == 0 or branch == 3` :sprites[BOSS-6/0/shake] :remote[] :narrator[Destroyer] :color[#fff] <p>That's enough! Let's go, Judge!</p>
+`branch == 0 or branch == 3` :sprites[BOSS-6/0/shake=0.1] :remote[] :narrator[Destroyer] :color[#fff] <p>That's enough! Let's go, Judge!</p>
 
 `branch == 0 or branch == 3` :sprites[BossJustice/0/] :remote[] :narrator[Judge] :color[#fff] <p>Yes, there's nothing else of value here.</p>
 
-`branch == 0 or branch == 3` :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] `branch == 0 or branch == 3` :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2022winter_tower_inside_e.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2022winter_tower_inside_e.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
@@ -237,4 +237,4 @@ extern.preloadResources("[\"/audio/bgm/GF_EV9_Story.m4a\", \"/audio/se/AVG_Door_
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Sensitive site exploitation completed.</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

@@ -3,13 +3,13 @@ extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": 
 extern.preloadResources("[\"/audio/bgm/GF_EV6_90w_pt3.m4a\", \"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/se/Battlefield.m4a\", \"/audio/se/AVG_Punch_Hit.m4a\", \"/audio/se/AVG_whitenoise.m4a\", \"/audio/se/AVG_Door_Hit.m4a\", \"/audio/bgm/GF_21winter_song.m4a\", \"/images/background/black.png\", \"/images/background/17xh-shootingrange.png\", \"/images/background/2021white_galatea_old.png\", \"/audio/se/AVG_weapon_reload.m4a\", \"/audio/se/Select.m4a\", \"/audio/se/Rope.m4a\", \"/audio/bgm/GF_EV5_BattleL2.m4a\", \"/audio/se/AVG_tele_connect.m4a\", \"/audio/bgm/BGM_Empty.m4a\", \"/audio/se/AVG_tele_disconnect.m4a\", \"/audio/se/Gunfight.m4a\", \"/images/background/bg-dorm.png\", \"/audio/se/ClothingUp.m4a\", \"/audio/se/RunStep.m4a\", \"/audio/se/AVG_21Winter_Open_Light.m4a\", \"/audio/se/AVG_20Winter_Knife_Whoosh.m4a\", \"/images/background/2021white_dandelion.png\"]")
 ```
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask1,10,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2021white_galatea_old.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2021white_galatea_old.png
 
 :audio[] /audio/bgm/GF_EV6_90w_pt3.m4a
 
@@ -47,11 +47,11 @@ extern.preloadResources("[\"/audio/bgm/GF_EV6_90w_pt3.m4a\", \"/audio/se/AVG_key
 
 :sprites[AR15Mod/4/] :remote[] :narrator[ST AR-15] :color[#fff] <p>Are you scared?</p>
 
-:sprites[M4 SOPMOD IIMod/3/shake] :remote[] :narrator[M4 SOPMOD II] :color[#fff] <p>Hell no! Besides, we're all going to die together! </p>
+:sprites[M4 SOPMOD IIMod/3/shake=0.1] :remote[] :narrator[M4 SOPMOD II] :color[#fff] <p>Hell no! Besides, we're all going to die together! </p>
 
-:sprites[M4 SOPMOD IIMod/3/shake] :remote[] :narrator[M4 SOPMOD II] :color[#fff] <p>This way, I won't have to worry about being alone! </p>
+:sprites[M4 SOPMOD IIMod/3/shake=0.1] :remote[] :narrator[M4 SOPMOD II] :color[#fff] <p>This way, I won't have to worry about being alone! </p>
 
-:sprites[M4 SOPMOD IIMod/3/shake] :remote[] :narrator[M4 SOPMOD II] :color[#fff] <p>It's just...</p>
+:sprites[M4 SOPMOD IIMod/3/shake=0.1] :remote[] :narrator[M4 SOPMOD II] :color[#fff] <p>It's just...</p>
 
 :sprites[AR15Mod/4/] :remote[] :narrator[ST AR-15] :color[#fff] <p>What?</p>
 
@@ -89,7 +89,7 @@ extern.preloadResources("[\"/audio/bgm/GF_EV6_90w_pt3.m4a\", \"/audio/se/AVG_key
 
 :sprites[AR15Mod/5/] :remote[] :narrator[ST AR-15] :color[#fff] <p>Even if I have to die, I'm going to wipe that smile off her face.</p>
 
-:se[] /audio/se/Battlefield.m4a
+:cg_effect[sfx_drop:Gunfight] :se[] /audio/se/Battlefield.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The AR Team's steadfast resistance has almost wiped out the Paradeus forces. </p>
 
@@ -209,7 +209,7 @@ extern.preloadResources("[\"/audio/bgm/GF_EV6_90w_pt3.m4a\", \"/audio/se/AVG_key
 
 :sprites[UMP45Mod/0/通讯框] :remote[UMP45Mod/0] :narrator[UMP45] :color[#fff] <p><span style="color: #00CCFF">But I'm expecting 10 times the usual rate for this.</span></p>
 
-:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>I'll give you 20! </p>
+:new_shake[Shake] :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>I'll give you 20! </p>
 
 :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p><span style="font-size: 1.1em">DANDELION!</span></p>
 
@@ -225,7 +225,7 @@ extern.preloadResources("[\"/audio/bgm/GF_EV6_90w_pt3.m4a\", \"/audio/se/AVG_key
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Dandelion's eyes flash, and the overwhelming hordes of Paradeus troops suddenly freeze in their tracks.</p>
 
-:se[] /audio/se/AVG_whitenoise.m4a
+:cg_effect[sfx_drop:Select] :se[] /audio/se/AVG_whitenoise.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The next moment, the forces that were going to roll over the AR Team simultaneously point their guns at themselves.</p>
 
@@ -289,7 +289,7 @@ extern.preloadResources("[\"/audio/bgm/GF_EV6_90w_pt3.m4a\", \"/audio/se/AVG_key
 
 :sprites[NPC-Morridow/4/] :remote[] :narrator[Morridow] :color[#fff] <p>Just like Machlian's death!</p>
 
-:se[] /audio/se/AVG_Punch_Hit.m4a
+:new_shake[Shake] :se[] /audio/se/AVG_Punch_Hit.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Morridow plants a foot on Machlian's face.</p>
 
@@ -299,9 +299,9 @@ extern.preloadResources("[\"/audio/bgm/GF_EV6_90w_pt3.m4a\", \"/audio/se/AVG_key
 
 :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>It is NOT—</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[???] :color[#fff] <p>It is not meaningless.</p>
 
@@ -311,7 +311,7 @@ extern.preloadResources("[\"/audio/bgm/GF_EV6_90w_pt3.m4a\", \"/audio/se/AVG_key
 
 :audio[] /audio/bgm/GF_21winter_song.m4a
 
-:se[] /audio/se/AVG_21Winter_Open_Light.m4a
+:cg_effect[sfx_drop:AVG_keyboardtype_sci] :se[] /audio/se/AVG_21Winter_Open_Light.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>"Dandelion" raises her head. The light in her eyes has returned, but there is a different color to them.</p>
 
@@ -361,12 +361,12 @@ extern.preloadResources("[\"/audio/bgm/GF_EV6_90w_pt3.m4a\", \"/audio/se/AVG_key
 
 :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Is that you... M4?</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[M4A1] :color[#fff] <p>I'm back.</p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>【Mirror Stage - END】</p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>【Mirror Stage - END】</p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[credits:10741] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

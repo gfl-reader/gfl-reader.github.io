@@ -44,6 +44,7 @@ import {
   hasMappedRouteChoice, resolveRouteChoice, type RouteChoiceDecision,
 } from '../../story/routeChoices';
 import {
+  DUAL_RANDOMNESS_CREDITS_STORY_KEY,
   DUAL_RANDOMNESS_PARTS,
   DUAL_RANDOMNESS_POSTCREDITS_KEY,
   dualRandomnessEndingPart,
@@ -307,20 +308,30 @@ async function fetchStoryForLanguage(key: string, language: 'en' | 'zh') {
   }
   return fetchStory(`${remoteStoryBase(language)}${key}`);
 }
+/** Hold the baked Bridge of Eternity credits cue until both endings are read. */
+function withoutUnreadyCredits(markdown: string): string {
+  return markdown.split('\n').map((line) => {
+    let rest = line;
+    const kept: string[] = [];
+    while (rest.startsWith(':')) {
+      const match = /^:(\w+)\[([^\]]*)\]\s?/.exec(rest);
+      if (!match) break;
+      if (match[1] === 'cg_effect') {
+        const tokens = match[2].split(';').filter((token) => !token.startsWith('credits:'));
+        if (tokens.length) kept.push(`:cg_effect[${tokens.join(';')}] `);
+      } else {
+        kept.push(match[0]);
+      }
+      rest = rest.slice(match[0].length);
+    }
+    return kept.join('') + rest;
+  }).join('\n');
+}
+
 async function switchStory() {
   loading.value = true;
   try {
-    const [
-      { compileMarkdown },
-      { annotateStoryMarkdown },
-      { default: stripCrossBaseSpoilerText },
-      { stripExcerptAdvisoryText },
-    ] = await Promise.all([
-      import('../../story/compiler'),
-      import('../../story/annotateStory'),
-      import('../../story/contentFilters'),
-      import('../../story/excerpts'),
-    ]);
+    const { compileMarkdown } = await import('../../story/compiler');
     const key = value.value;
     const languages: ('en' | 'zh')[] = settings.language === 'zh' ? ['zh', 'en'] : ['en', 'zh'];
     let markdown: string | undefined;
@@ -338,16 +349,13 @@ async function switchStory() {
       throw new Error(`story not found: ${key}`);
     }
     loadedLanguage.value = usedLanguage;
-    const readableMarkdown = stripExcerptAdvisoryText(
-      stripCrossBaseSpoilerText(markdown, key),
-    );
-    const annotated = await annotateStoryMarkdown(
-      readableMarkdown,
-      key,
-      usedLanguage,
-      dualRandomnessShouldInjectCredits(key, isStoryRead),
-    );
-    chunk.value = await compileMarkdown(annotated);
+    // Every filter and effect cue is already baked into the mirrored script.
+    // Only the dual-randomness credits cue stays progress-dependent.
+    const readableMarkdown = key === DUAL_RANDOMNESS_CREDITS_STORY_KEY
+      && !dualRandomnessShouldInjectCredits(key, isStoryRead)
+      ? withoutUnreadyCredits(markdown)
+      : markdown;
+    chunk.value = await compileMarkdown(readableMarkdown);
     loading.value = false;
   } catch (e) {
     loading.value = false;
@@ -1097,7 +1105,7 @@ const currentMediaNavigation = computed<{ previous?: MediaJump; next?: MediaJump
     const startIndex = navigation.readingOrder.indexOf(reading);
     for (let i = startIndex + 1; i < navigation.readingOrder.length; i += 1) {
       const nextEntry = navigation.readingOrder[i];
-      // Optional side entries (night stages, Audio Files) are never the
+      // Optional side entries (bonus night stages) are never the
       // automatic continuation of the previous chapter.
       if (!readingEntryIsOptional(nextEntry)) {
         const key = readingEntryStartKey(nextEntry);

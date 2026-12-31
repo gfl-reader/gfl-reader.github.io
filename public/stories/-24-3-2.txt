@@ -3,11 +3,11 @@ extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": 
 extern.preloadResources("[\"/images/background/cg7-6.png\", \"/images/background/bg-wildbattle.png\", \"/audio/bgm/GF_Emotional_Without_Chorus_loop.m4a\", \"/images/background/black.png\"]")
 ```
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask1,10,0] :background[] :classes[!night] /images/background/black.png
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/bg-wildbattle.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/bg-wildbattle.png
 
 :audio[] /audio/bgm/GF_Emotional_Without_Chorus_loop.m4a
 
@@ -69,20 +69,20 @@ extern.preloadResources("[\"/images/background/cg7-6.png\", \"/images/background
 
 :sprites[SOPII/2/] :remote[] :narrator[M4 SOPMOD II] :color[#fff] <p>A suggestion, or an order would be fine...</p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...SOP-II stares at RO's core and is silent for a long time. Then, she curls into a ball.</p>
+:cg_effect[box-gone-last;visual:white-in:0:1:1] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...SOP-II stares at RO's core and is silent for a long time. Then, she curls into a ball.</p>
 
-:background[] :classes[!night] /images/background/cg7-6.png
+:cg_effect[frame-start;visual:white-out:0:1:1] :background[] :classes[!night] /images/background/cg7-6.png
 
-:classes[memories] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.5] :classes[memories] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,0.5,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :cg_effect[frame-stop] :background[] :classes[!night] /images/background/black.png
 
 :classes[fade-in !memories !blank] :sprites[/0/] :remote[] :narrator[M4 SOPMOD II] :color[#fff] <p>I just...don't want to be left behind... </p>
 
 :classes[fade-in !memories !blank] :sprites[/0/] :remote[] :narrator[M4 SOPMOD II] :color[#fff] <p>Where...should I go...?</p>
 
-:classes[blank fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...After a long time, everything fades into silent emptiness. </p>
+:avg_anim[BlackMask2,1,0;BlackMask1,1,0] :classes[blank fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...After a long time, everything fades into silent emptiness. </p>
 
-:classes[blank fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...Until?</p>
+:cg_effect[box-gone-last] :classes[blank fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...Until?</p>

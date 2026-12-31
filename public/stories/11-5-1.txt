@@ -3,21 +3,21 @@ extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": 
 extern.preloadResources("[\"/images/background/white.png\", \"/audio/bgm/BGM_Empty.m4a\", \"/audio/bgm/BGM_Room.m4a\", \"/images/background/black.png\", \"/images/background/bg_inner.png\", \"/images/background/bg-contaminatedzone.png\", \"/audio/bgm/BGM_Sneak.m4a\", \"/images/background/bg-slum.png\"]")
 ```
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask1,10,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Room.m4a
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The time is 20:50...</p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...At last, RO635 and SOP-II arrive at their target's last-known location according to the maid's neural records.</p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...At last, RO635 and SOP-II arrive at their target's last-known location according to the maid's neural records.</p>
 
-:background[] :classes[!night] /images/background/bg-slum.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/bg-slum.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>It's a small house located in the slums.</p>
 
@@ -33,9 +33,9 @@ extern.preloadResources("[\"/images/background/white.png\", \"/audio/bgm/BGM_Emp
 
 :sprites[RO635-NoArmor/0/] :remote[] :narrator[RO635] :color[#fff] <p>...The door is ajar.</p>
 
-:classes[blank] :sprites[RO635-NoArmor/0/] :remote[] :narrator[RO635] :color[#fff] <p>Crap! Let's go in!</p>
+:avg_anim[Shake,1,0;BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[RO635-NoArmor/0/] :remote[] :narrator[RO635] :color[#fff] <p>Crap! Let's go in!</p>
 
-:background[] :classes[night] /images/background/bg_inner.png
+:avg_anim[BlackMask2,1,0] :cg_effect[visual:flicker:0:5:0:1] :background[] :classes[night] /images/background/bg_inner.png
 
 :classes[fade-in night !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...Slam! </p>
 
@@ -43,7 +43,7 @@ extern.preloadResources("[\"/images/background/white.png\", \"/audio/bgm/BGM_Emp
 
 :classes[fade-in night !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Through that door, the room has been converted into a digital database, but all the equipment has been destroyed.</p>
 
-:classes[!fade-in] :sprites[M4 SOPMOD IIMod-Noarmor/0/] :remote[] :narrator[M4 SOPMOD II] :color[#fff] <p>...! </p>
+:new_shake[Shake] :classes[!fade-in] :sprites[M4 SOPMOD IIMod-Noarmor/0/] :remote[] :narrator[M4 SOPMOD II] :color[#fff] <p>...! </p>
 
 :classes[!fade-in] :sprites[M4 SOPMOD IIMod-Noarmor/0/] :remote[] :narrator[M4 SOPMOD II] :color[#fff] <p>RO, there's a body!</p>
 
@@ -161,13 +161,13 @@ extern.preloadResources("[\"/images/background/white.png\", \"/audio/bgm/BGM_Emp
 
 :sprites[M4 SOPMOD IIMod-Noarmor/0/] :remote[] :narrator[M4 SOPMOD II] :color[#fff] <p>Wait...a light is blinking... RO, duck!!</p>
 
-:audio[] /audio/bgm/BGM_Empty.m4a
+:avg_anim[Shake,1,0] :audio[] /audio/bgm/BGM_Empty.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>!!!</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>SOP-II hurls herself at RO and drags her out of the room.</p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>SOP-II hurls herself at RO and drags her out of the room.</p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :classes[!night fade-in !blank] :sprites[RO635-NoArmor/0/] :remote[] :narrator[RO635] :color[#fff] <p>Ow ow ow ow ow... Could you be a bit more gentle next time...?</p>
 
@@ -181,9 +181,9 @@ extern.preloadResources("[\"/images/background/white.png\", \"/audio/bgm/BGM_Emp
 
 :sprites[RO635-NoArmor/0/] :remote[] :narrator[RO635] :color[#fff] <p>Those sneaky bastards. We really can't afford to be careless.</p>
 
-:classes[blank] :sprites[M4 SOPMOD IIMod-Noarmor/0/] :remote[] :narrator[M4 SOPMOD II] :color[#fff] <p>Definitely. We almost got blown... Wait, it didn't explode?</p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[M4 SOPMOD IIMod-Noarmor/0/] :remote[] :narrator[M4 SOPMOD II] :color[#fff] <p>Definitely. We almost got blown... Wait, it didn't explode?</p>
 
-:background[] :classes[!night] /images/background/bg_inner.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/bg_inner.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>SOP-II peers into the room in bemusement.</p>
 
@@ -225,17 +225,17 @@ extern.preloadResources("[\"/images/background/white.png\", \"/audio/bgm/BGM_Emp
 
 :sprites[RO635-NoArmor/0/] :remote[] :narrator[RO635] :color[#fff] <p>It...it'll be fine! I won't be done in so easily! I'll be right back!</p>
 
-:classes[blank] :sprites[M4 SOPMOD IIMod-Noarmor/0/] :remote[] :narrator[M4 SOPMOD II] :color[#fff] <p>Hey! Why don't you ever listen to me?!</p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[M4 SOPMOD IIMod-Noarmor/0/] :remote[] :narrator[M4 SOPMOD II] :color[#fff] <p>Hey! Why don't you ever listen to me?!</p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...</p>
 
-:audio[] /audio/bgm/BGM_Empty.m4a
+:avg_anim[BlackMask1,1,0] :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Before SOP-II can react, RO closes her eyes and plugs herself into the hard disk.</p>
+:cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Before SOP-II can react, RO closes her eyes and plugs herself into the hard disk.</p>
 
-:background[] :classes[!night] /images/background/bg-contaminatedzone.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/bg-contaminatedzone.png
 
 :audio[] /audio/bgm/BGM_Sneak.m4a
 
@@ -245,18 +245,18 @@ extern.preloadResources("[\"/images/background/white.png\", \"/audio/bgm/BGM_Emp
 
 :classes[fade-in !blank] :sprites[RO635-NoArmor/0/] :remote[] :narrator[RO635] :color[#fff] <p>Hmm...never mind. Let's just see if it contains the information that we need.</p>
 
-:classes[!fade-in] :sprites[M1903/4/position|RO635-NoArmor/4/position] :remote[] :narrator[??] :color[#fff] <p>GUAAARGH!</p>
+:avg_anim[Shake,1,0] :classes[!fade-in] :sprites[M1903/4/position=0:8000|RO635-NoArmor/4/position=-450:0] :remote[] :narrator[??] :color[#fff] <p>GUAAARGH!</p>
 
 :sprites[M1903/4/|RO635-NoArmor/4/] :remote[] :narrator[RO635] :color[#fff] <p>Right, I knew it... Of course you wouldn't just let me waltz in here. </p>
 
 :sprites[M1903/4/|RO635-NoArmor/4/] :remote[] :narrator[RO635] :color[#fff] <p>Self-replicating virus. Honestly, it's kind of insulting if you think that's enough to lock me out.</p>
 
-:sprites[M1903/4/|RO635-NoArmor/4/grey] :remote[] :narrator[??] :color[#fff] <p>GUAAARGH!</p>
+:avg_anim[Shake,1,0] :sprites[M1903/4/|RO635-NoArmor/4/grey] :remote[] :narrator[??] :color[#fff] <p>GUAAARGH!</p>
 
-:classes[blank] :sprites[M1903/4/|RO635-NoArmor/5/] :remote[] :narrator[RO635] :color[#fff] <p>I still need to be careful and try not to trash the hard disk too much. </p>
+:avg_anim[BlackMask1,1,0] :classes[blank] :sprites[M1903/4/|RO635-NoArmor/5/] :remote[] :narrator[RO635] :color[#fff] <p>I still need to be careful and try not to trash the hard disk too much. </p>
 
-:classes[blank] :sprites[M1903/4/|RO635-NoArmor/5/] :remote[] :narrator[RO635] :color[#fff] <p>So...ladies and gentlemen, move aside! Here comes Griffin's cleaning specialist!</p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[M1903/4/|RO635-NoArmor/5/] :remote[] :narrator[RO635] :color[#fff] <p>So...ladies and gentlemen, move aside! Here comes Griffin's cleaning specialist!</p>
 
-:background[] :classes[!night] /images/background/white.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/white.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

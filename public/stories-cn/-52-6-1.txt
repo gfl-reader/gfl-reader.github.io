@@ -3,13 +3,13 @@ extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": 
 extern.preloadResources("[\"/audio/se/Rope.m4a\", \"/images/background/bg-beachnight.png\", \"/audio/se/AVG_Door_Hit.m4a\", \"/images/background/2022_stall.png\", \"/audio/se/AVG_Thunder_Dry.m4a\", \"/audio/bgm/BGM_Truth.m4a\", \"/audio/bgm/GF_Memorial.m4a\", \"/audio/se/ClothingUp.m4a\", \"/audio/se/AVG_tele_disconnect.m4a\", \"/audio/se/AVG_Scene_Transfer.m4a\", \"/audio/se/AVG_tele_connect.m4a\", \"/audio/se/DealCards.m4a\", \"/audio/bgm/GF_Daily_01_loop.m4a\", \"/images/background/black.png\", \"/audio/bgm/BGM_22Swim_langrensha.m4a\", \"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/bgm/BGM_Empty.m4a\", \"/images/background/bg-beach.png\", \"/audio/bgm/BGM_Room.m4a\"]")
 ```
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask1,10,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/bg-beachnight.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/bg-beachnight.png
 
 :audio[] /audio/bgm/GF_Daily_01_loop.m4a
 
@@ -21,7 +21,7 @@ extern.preloadResources("[\"/audio/se/Rope.m4a\", \"/images/background/bg-beachn
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[？？？] :color[#fff] <p>呜呜…………</p>
 
-:se[] /audio/se/AVG_Door_Hit.m4a
+:new_shake[Shake] :se[] /audio/se/AVG_Door_Hit.m4a
 
 :sprites[/0/] :remote[] :narrator[？？？] :color[#fff] <p><span style="font-size: 1.0em">FN-49，你就是个大灾星！害我们输掉游戏的大笨蛋！</span></p>
 
@@ -31,11 +31,11 @@ extern.preloadResources("[\"/audio/se/Rope.m4a\", \"/images/background/bg-beachn
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>指挥官定了定神，快步走近。</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2022_stall.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/2022_stall.png
 
-:classes[fade-in !blank] :sprites[FN49/4/position] :remote[] :narrator[FN-49] :color[#fff] <p>呜呜呜……对不起……</p>
+:classes[fade-in !blank] :sprites[FN49/4/position=0:120] :remote[] :narrator[FN-49] :color[#fff] <p>呜呜呜……对不起……</p>
 
 :classes[!fade-in] :sprites[CBJMS/4/] :remote[] :narrator[C-MS] :color[#fff] <p>对不起有什么用？你当时就不应该——</p>
 
@@ -95,7 +95,7 @@ extern.preloadResources("[\"/audio/se/Rope.m4a\", \"/images/background/bg-beachn
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>FAL带着高傲的队长气魄缓缓走近，不动声色地将FN-49护在身后。</p>
 
-:sprites[FN49/4/position] :remote[] :narrator[FN-49] :color[#fff] <p>队长……</p>
+:sprites[FN49/4/position=0:120] :remote[] :narrator[FN-49] :color[#fff] <p>队长……</p>
 
 :sprites[CBJMS/4/] :remote[] :narrator[C-MS] :color[#fff] <p>喂，包庇自己的队员也要适可而止吧？</p>
 
@@ -125,9 +125,9 @@ extern.preloadResources("[\"/audio/se/Rope.m4a\", \"/images/background/bg-beachn
 
 :sprites[CBJMS/4/] :remote[] :narrator[C-MS] :color[#fff] <p>若搭档中有一人死亡，另一人就会跟着连坐死亡。</p>
 
-:sprites[FN49/4/position] :remote[] :narrator[FN-49] :color[#fff] <p>不、不过，若是被连为“搭档”的两人属于不同阵营，</p>
+:sprites[FN49/4/position=0:120] :remote[] :narrator[FN-49] :color[#fff] <p>不、不过，若是被连为“搭档”的两人属于不同阵营，</p>
 
-:sprites[FN49/4/position] :remote[] :narrator[FN-49] :color[#fff] <p>那她们就会和丘比特结成一伙，组成除了狼人和好人以外的“第三阵营”……</p>
+:sprites[FN49/4/position=0:120] :remote[] :narrator[FN-49] :color[#fff] <p>那她们就会和丘比特结成一伙，组成除了狼人和好人以外的“第三阵营”……</p>
 
 :sprites[FAL/7/] :remote[] :narrator[FAL] :color[#fff] <p>丘比特连人应该是随机的吧？</p>
 
@@ -155,13 +155,13 @@ extern.preloadResources("[\"/audio/se/Rope.m4a\", \"/images/background/bg-beachn
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>终于，FN-49从阴影中站出来，向FAL重重地鞠了一躬。</p>
 
-:sprites[FN49/4/position] :remote[] :narrator[FN-49] :color[#fff] <p>队长，对不起！</p>
+:sprites[FN49/4/position=0:120] :remote[] :narrator[FN-49] :color[#fff] <p>队长，对不起！</p>
 
-:sprites[FN49/4/position] :remote[] :narrator[FN-49] :color[#fff] <p>的、的确是我让【丘比特】G36小姐把我们连起来的！</p>
+:sprites[FN49/4/position=0:120] :remote[] :narrator[FN-49] :color[#fff] <p>的、的确是我让【丘比特】G36小姐把我们连起来的！</p>
 
-:sprites[FN49/4/position] :remote[] :narrator[FN-49] :color[#fff] <p>我们俩之所以会被【白狼王】一起杀死，也、也是因为我……</p>
+:sprites[FN49/4/position=0:120] :remote[] :narrator[FN-49] :color[#fff] <p>我们俩之所以会被【白狼王】一起杀死，也、也是因为我……</p>
 
-:sprites[FN49/4/position] :remote[] :narrator[FN-49] :color[#fff] <p><span style="font-size: 1.0em">真的很对不起！</span></p>
+:sprites[FN49/4/position=0:120] :remote[] :narrator[FN-49] :color[#fff] <p><span style="font-size: 1.0em">真的很对不起！</span></p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>FN-49颤抖着，不敢看FAL和指挥官的脸。</p>
 
@@ -169,13 +169,13 @@ extern.preloadResources("[\"/audio/se/Rope.m4a\", \"/images/background/bg-beachn
 
 :sprites[FAL/7/] :remote[] :narrator[FAL] :color[#fff] <p>49，你为什么要这么做？</p>
 
-:sprites[FN49/4/position] :remote[] :narrator[FN-49] :color[#fff] <p>我……因为……</p>
+:sprites[FN49/4/position=0:120] :remote[] :narrator[FN-49] :color[#fff] <p>我……因为……</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>FN-49的声音逐渐哽咽，苍白的脸颊也一寸寸埋进垂落的长发中……</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/bg-beach.png
+:avg_anim[BlackMask2,1,0] :cg_effect[frame-start] :background[] :classes[!night] /images/background/bg-beach.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
@@ -185,9 +185,9 @@ extern.preloadResources("[\"/audio/se/Rope.m4a\", \"/images/background/bg-beachn
 
 :audio[] /audio/bgm/BGM_22Swim_langrensha.m4a
 
-:classes[!fade-in] :sprites[FN49/3/position] :remote[] :narrator[FN-49] :color[#fff] <p><span style="color: #A9A9A9">里坎之神啊！请保佑我吧！</span></p>
+:classes[!fade-in] :sprites[FN49/3/position=0:120] :remote[] :narrator[FN-49] :color[#fff] <p><span style="color: #A9A9A9">里坎之神啊！请保佑我吧！</span></p>
 
-:classes[!fade-in] :sprites[FN49/3/position] :remote[] :narrator[FN-49] :color[#fff] <p><span style="color: #A9A9A9">千万不要是骑士牌……千万不要……</span></p>
+:classes[!fade-in] :sprites[FN49/3/position=0:120] :remote[] :narrator[FN-49] :color[#fff] <p><span style="color: #A9A9A9">千万不要是骑士牌……千万不要……</span></p>
 
 :se[] /audio/se/DealCards.m4a
 
@@ -199,37 +199,37 @@ extern.preloadResources("[\"/audio/se/Rope.m4a\", \"/images/background/bg-beachn
 
 :se[] /audio/se/AVG_Thunder_Dry.m4a
 
-:sprites[FN49/4/position] :remote[] :narrator[FN-49] :color[#fff] <p><span style="color: #A9A9A9"><span style="font-size: 1.0em">咕唔……完蛋了！！！</span></span></p>
+:sprites[FN49/4/position=0:120] :remote[] :narrator[FN-49] :color[#fff] <p><span style="color: #A9A9A9"><span style="font-size: 1.0em">咕唔……完蛋了！！！</span></span></p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[frame-stop;box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :cg_effect[frame-start] :background[] :classes[!night] /images/background/black.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>格里芬【里坎禁猎区】专用聊天室——</p>
 
 :se[] /audio/se/AVG_tele_connect.m4a
 
-:classes[!fade-in] :sprites[FN49/4/position] :remote[] :narrator[FN-49] :color[#fff] <p><span style="color: #00CCFF">有人在吗！！</span></p>
+:classes[!fade-in] :sprites[FN49/4/position=0:120] :remote[] :narrator[FN-49] :color[#fff] <p><span style="color: #00CCFF">有人在吗！！</span></p>
 
-:classes[!fade-in] :sprites[FN49/4/position] :remote[] :narrator[FN-49] :color[#fff] <p><span style="color: #00CCFF">请问有人在吗！！</span></p>
+:classes[!fade-in] :sprites[FN49/4/position=0:120] :remote[] :narrator[FN-49] :color[#fff] <p><span style="color: #00CCFF">请问有人在吗！！</span></p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>聊天室内，只有一个名为FN-49的用户绝望地刷新着讯息。</p>
 
-:sprites[FN49/4/position] :remote[] :narrator[FN-49] :color[#fff] <p><span style="color: #00CCFF">……</span></p>
+:sprites[FN49/4/position=0:120] :remote[] :narrator[FN-49] :color[#fff] <p><span style="color: #00CCFF">……</span></p>
 
-:sprites[FN49/4/position] :remote[] :narrator[FN-49] :color[#fff] <p><span style="color: #00CCFF">请问……有人在吗……</span></p>
+:sprites[FN49/4/position=0:120] :remote[] :narrator[FN-49] :color[#fff] <p><span style="color: #00CCFF">请问……有人在吗……</span></p>
 
-:sprites[FN49/4/position] :remote[] :narrator[FN-49] :color[#fff] <p><span style="color: #00CCFF">我真的很需要帮助！！！十万火急！！！</span></p>
+:sprites[FN49/4/position=0:120] :remote[] :narrator[FN-49] :color[#fff] <p><span style="color: #00CCFF">我真的很需要帮助！！！十万火急！！！</span></p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>回应她的依旧是一片死寂。</p>
 
-:sprites[FN49/4/position] :remote[] :narrator[FN-49] :color[#fff] <p><span style="color: #00CCFF">我……我真的……</span></p>
+:sprites[FN49/4/position=0:120] :remote[] :narrator[FN-49] :color[#fff] <p><span style="color: #00CCFF">我……我真的……</span></p>
 
 :se[] /audio/se/AVG_tele_connect.m4a
 
@@ -239,19 +239,19 @@ extern.preloadResources("[\"/audio/se/Rope.m4a\", \"/images/background/bg-beachn
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>沉寂的聊天室忽然来了一位新客人。</p>
 
-:sprites[FN49/2/position,shake] :remote[] :narrator[FN-49] :color[#fff] <p><span style="color: #00CCFF"><span style="font-size: 1.0em">啊啊啊啊啊啊！太好了！！！！！！</span></span></p>
+:sprites[FN49/2/position=0:120,shake=0.1] :remote[] :narrator[FN-49] :color[#fff] <p><span style="color: #00CCFF"><span style="font-size: 1.0em">啊啊啊啊啊啊！太好了！！！！！！</span></span></p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>FN-49忍不住打出一连串惊叹号。</p>
 
 :sprites[/0/] :remote[] :narrator[？？？] :color[#fff] <p><span style="color: #00CCFF">？？？</span></p>
 
-:sprites[FN49/2/position] :remote[] :narrator[FN-49] :color[#fff] <p><span style="color: #00CCFF">对不起！我太激动了！</span></p>
+:sprites[FN49/2/position=0:120] :remote[] :narrator[FN-49] :color[#fff] <p><span style="color: #00CCFF">对不起！我太激动了！</span></p>
 
-:sprites[FN49/2/position] :remote[] :narrator[FN-49] :color[#fff] <p><span style="color: #00CCFF">但请问您是好人阵营的吗？！您愿不愿意帮我？！</span></p>
+:sprites[FN49/2/position=0:120] :remote[] :narrator[FN-49] :color[#fff] <p><span style="color: #00CCFF">但请问您是好人阵营的吗？！您愿不愿意帮我？！</span></p>
 
-:sprites[FN49/2/position] :remote[] :narrator[FN-49] :color[#fff] <p><span style="color: #00CCFF">真的生死攸关！！！！</span></p>
+:sprites[FN49/2/position=0:120] :remote[] :narrator[FN-49] :color[#fff] <p><span style="color: #00CCFF">真的生死攸关！！！！</span></p>
 
-:sprites[FN49/2/position] :remote[] :narrator[FN-49] :color[#fff] <p><span style="color: #00CCFF">拜托啦！！！</span></p>
+:sprites[FN49/2/position=0:120] :remote[] :narrator[FN-49] :color[#fff] <p><span style="color: #00CCFF">拜托啦！！！</span></p>
 
 :sprites[/0/] :remote[] :narrator[？？？] :color[#fff] <p><span style="color: #00CCFF">……</span></p>
 
@@ -261,33 +261,33 @@ extern.preloadResources("[\"/audio/se/Rope.m4a\", \"/images/background/bg-beachn
 
 :sprites[G36/8/通讯框] :remote[G36/8] :narrator[G36] :color[#fff] <p><span style="color: #00CCFF">FN-49小姐，有什么可以帮到您的吗？</span></p>
 
-:sprites[FN49/2/position|G36/8/] :remote[G36/8] :narrator[FN-49] :color[#fff] <p><span style="color: #00CCFF">G36小姐！太好了！！！</span></p>
+:sprites[FN49/2/position=0:120|G36/8/] :remote[G36/8] :narrator[FN-49] :color[#fff] <p><span style="color: #00CCFF">G36小姐！太好了！！！</span></p>
 
-:sprites[FN49/2/position|G36/8/] :remote[G36/8] :narrator[FN-49] :color[#fff] <p><span style="color: #00CCFF">我拿到了骑士牌，可是我的身上有魔咒……不知道该怎么办才好！</span></p>
+:sprites[FN49/2/position=0:120|G36/8/] :remote[G36/8] :narrator[FN-49] :color[#fff] <p><span style="color: #00CCFF">我拿到了骑士牌，可是我的身上有魔咒……不知道该怎么办才好！</span></p>
 
-:sprites[FN49/2/position|G36/8/通讯框] :remote[G36/8] :narrator[G36] :color[#fff] <p><span style="color: #00CCFF">魔咒？</span></p>
+:sprites[FN49/2/position=0:120|G36/8/通讯框] :remote[G36/8] :narrator[G36] :color[#fff] <p><span style="color: #00CCFF">魔咒？</span></p>
 
-:sprites[FN49/3/position|G36/8/] :remote[G36/8] :narrator[FN-49] :color[#fff] <p><span style="color: #00CCFF">总之就是好人阵营一定会输的魔咒！</span></p>
+:sprites[FN49/3/position=0:120|G36/8/] :remote[G36/8] :narrator[FN-49] :color[#fff] <p><span style="color: #00CCFF">总之就是好人阵营一定会输的魔咒！</span></p>
 
-:sprites[FN49/3/position|G36/8/] :remote[G36/8] :narrator[FN-49] :color[#fff] <p><span style="color: #00CCFF">可是我自己也就算了，万一57和FAL队长是好人……</span></p>
+:sprites[FN49/3/position=0:120|G36/8/] :remote[G36/8] :narrator[FN-49] :color[#fff] <p><span style="color: #00CCFF">可是我自己也就算了，万一57和FAL队长是好人……</span></p>
 
-:sprites[FN49/3/position|G36/8/] :remote[G36/8] :narrator[FN-49] :color[#fff] <p><span style="color: #00CCFF">她们就都会被我连累了……</span></p>
+:sprites[FN49/3/position=0:120|G36/8/] :remote[G36/8] :narrator[FN-49] :color[#fff] <p><span style="color: #00CCFF">她们就都会被我连累了……</span></p>
 
-:sprites[FN49/3/position|G36/8/] :remote[G36/8] :narrator[FN-49] :color[#fff] <p><span style="color: #00CCFF">呜呜呜……</span></p>
+:sprites[FN49/3/position=0:120|G36/8/] :remote[G36/8] :narrator[FN-49] :color[#fff] <p><span style="color: #00CCFF">呜呜呜……</span></p>
 
-:sprites[FN49/3/position|G36/8/通讯框] :remote[G36/8] :narrator[G36] :color[#fff] <p><span style="color: #00CCFF">那我有什么能帮你的吗？</span></p>
+:sprites[FN49/3/position=0:120|G36/8/通讯框] :remote[G36/8] :narrator[G36] :color[#fff] <p><span style="color: #00CCFF">那我有什么能帮你的吗？</span></p>
 
-:sprites[FN49/3/position|G36/8/] :remote[G36/8] :narrator[FN-49] :color[#fff] <p><span style="color: #00CCFF">FN小队不能全军覆没……</span></p>
+:sprites[FN49/3/position=0:120|G36/8/] :remote[G36/8] :narrator[FN-49] :color[#fff] <p><span style="color: #00CCFF">FN小队不能全军覆没……</span></p>
 
-:sprites[FN49/3/position|G36/8/] :remote[G36/8] :narrator[FN-49] :color[#fff] <p><span style="color: #00CCFF">请G36小姐帮我偷偷看一下FAL和FN-57的身份，然后……</span></p>
+:sprites[FN49/3/position=0:120|G36/8/] :remote[G36/8] :narrator[FN-49] :color[#fff] <p><span style="color: #00CCFF">请G36小姐帮我偷偷看一下FAL和FN-57的身份，然后……</span></p>
 
-:sprites[FN49/3/position|G36/8/] :remote[G36/8] :narrator[FN-49] :color[#fff] <p><span style="color: #00CCFF">然后再……</span></p>
+:sprites[FN49/3/position=0:120|G36/8/] :remote[G36/8] :narrator[FN-49] :color[#fff] <p><span style="color: #00CCFF">然后再……</span></p>
 
-:sprites[FN49/3/position|G36/8/通讯框] :remote[G36/8] :narrator[G36] :color[#fff] <p><span style="color: #00CCFF">您也知道我办不到这一点吧？</span></p>
+:sprites[FN49/3/position=0:120|G36/8/通讯框] :remote[G36/8] :narrator[G36] :color[#fff] <p><span style="color: #00CCFF">您也知道我办不到这一点吧？</span></p>
 
-:sprites[FN49/4/position|G36/8/] :remote[G36/8] :narrator[FN-49] :color[#fff] <p><span style="color: #00CCFF">……也对啊……</span></p>
+:sprites[FN49/4/position=0:120|G36/8/] :remote[G36/8] :narrator[FN-49] :color[#fff] <p><span style="color: #00CCFF">……也对啊……</span></p>
 
-:sprites[FN49/4/position|G36/8/] :remote[G36/8] :narrator[FN-49] :color[#fff] <p><span style="color: #00CCFF">那该怎么办呀？？！！！</span></p>
+:sprites[FN49/4/position=0:120|G36/8/] :remote[G36/8] :narrator[FN-49] :color[#fff] <p><span style="color: #00CCFF">那该怎么办呀？？！！！</span></p>
 
 :sprites[G36/8/通讯框] :remote[G36/8] :narrator[G36] :color[#fff] <p><span style="color: #00CCFF">……</span></p>
 
@@ -295,27 +295,27 @@ extern.preloadResources("[\"/audio/se/Rope.m4a\", \"/images/background/bg-beachn
 
 :sprites[/0/] :remote[] :narrator[系统提示] :color[#fff] <p><span style="color: #FFFF00">匿名用户4952加入聊天室。</span></p>
 
-:sprites[FN49/4/position] :remote[] :narrator[FN-49] :color[#fff] <p><span style="color: #00CCFF">欸！又有人来了……</span></p>
+:sprites[FN49/4/position=0:120] :remote[] :narrator[FN-49] :color[#fff] <p><span style="color: #00CCFF">欸！又有人来了……</span></p>
 
-:sprites[FN49/4/position] :remote[] :narrator[FN-49] :color[#fff] <p><span style="color: #00CCFF">请问……</span></p>
+:sprites[FN49/4/position=0:120] :remote[] :narrator[FN-49] :color[#fff] <p><span style="color: #00CCFF">请问……</span></p>
 
 :sprites[/0/] :remote[] :narrator[？？？] :color[#fff] <p><span style="color: #00CCFF">FN-49，你在吗？</span></p>
 
-:sprites[FN49/4/position] :remote[] :narrator[FN-49] :color[#fff] <p><span style="color: #00CCFF">你是？</span></p>
+:sprites[FN49/4/position=0:120] :remote[] :narrator[FN-49] :color[#fff] <p><span style="color: #00CCFF">你是？</span></p>
 
-:sprites[FN49/4/position|FAL/8/通讯框] :remote[FAL/8] :narrator[？？？] :color[#fff] <p><span style="color: #00CCFF">我是你亲爱的队长FAL呀……</span></p>
+:sprites[FN49/4/position=0:120|FAL/8/通讯框] :remote[FAL/8] :narrator[？？？] :color[#fff] <p><span style="color: #00CCFF">我是你亲爱的队长FAL呀……</span></p>
 
-:sprites[FN49/4/position|FAL/8/通讯框] :remote[FAL/8] :narrator[？？？] :color[#fff] <p><span style="color: #00CCFF">不过我拿到了一张狼人牌，看起来不太妙呢。</span></p>
+:sprites[FN49/4/position=0:120|FAL/8/通讯框] :remote[FAL/8] :narrator[？？？] :color[#fff] <p><span style="color: #00CCFF">不过我拿到了一张狼人牌，看起来不太妙呢。</span></p>
 
-:sprites[FN49/2/position|FAL/8/] :remote[FAL/8] :narrator[FN-49] :color[#fff] <p><span style="color: #00CCFF">哇！太好了，FAL队长！！！</span></p>
+:sprites[FN49/2/position=0:120|FAL/8/] :remote[FAL/8] :narrator[FN-49] :color[#fff] <p><span style="color: #00CCFF">哇！太好了，FAL队长！！！</span></p>
 
-:sprites[FN49/2/position|FAL/8/] :remote[FAL/8] :narrator[FN-49] :color[#fff] <p><span style="color: #00CCFF">你是狼人，这样的话就不会被魔咒影响了！</span></p>
+:sprites[FN49/2/position=0:120|FAL/8/] :remote[FAL/8] :narrator[FN-49] :color[#fff] <p><span style="color: #00CCFF">你是狼人，这样的话就不会被魔咒影响了！</span></p>
 
-:sprites[FN49/2/position|FAL/8/] :remote[FAL/8] :narrator[FN-49] :color[#fff] <p><span style="color: #00CCFF">不过……</span></p>
+:sprites[FN49/2/position=0:120|FAL/8/] :remote[FAL/8] :narrator[FN-49] :color[#fff] <p><span style="color: #00CCFF">不过……</span></p>
 
-:sprites[FN49/2/position|FAL/8/] :remote[FAL/8] :narrator[FN-49] :color[#fff] <p><span style="color: #00CCFF">你第一次玩狼人真的没问题吗？？？</span></p>
+:sprites[FN49/2/position=0:120|FAL/8/] :remote[FAL/8] :narrator[FN-49] :color[#fff] <p><span style="color: #00CCFF">你第一次玩狼人真的没问题吗？？？</span></p>
 
-:sprites[FN49/2/position|FAL/8/] :remote[FAL/8] :narrator[FN-49] :color[#fff] <p><span style="color: #00CCFF">狼人发言可是很难的！！！</span></p>
+:sprites[FN49/2/position=0:120|FAL/8/] :remote[FAL/8] :narrator[FN-49] :color[#fff] <p><span style="color: #00CCFF">狼人发言可是很难的！！！</span></p>
 
 :sprites[FAL/8/通讯框] :remote[FAL/8] :narrator[FAL？] :color[#fff] <p><span style="color: #00CCFF">嗯……这个……</span></p>
 
@@ -325,19 +325,19 @@ extern.preloadResources("[\"/audio/se/Rope.m4a\", \"/images/background/bg-beachn
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>FN-49踌躇了一会儿，忽然发出了一串新的惊叹号。</p>
 
-:sprites[FN49/3/position] :remote[] :narrator[FN-49] :color[#fff] <p><span style="color: #00CCFF"><span style="font-size: 1.0em">队长！！！</span></span></p>
+:sprites[FN49/3/position=0:120] :remote[] :narrator[FN-49] :color[#fff] <p><span style="color: #00CCFF"><span style="font-size: 1.0em">队长！！！</span></span></p>
 
-:sprites[FN49/3/position] :remote[] :narrator[FN-49] :color[#fff] <p><span style="color: #00CCFF"><span style="font-size: 1.0em">让G36小姐把我们连在一起吧！！！</span></span></p>
+:sprites[FN49/3/position=0:120] :remote[] :narrator[FN-49] :color[#fff] <p><span style="color: #00CCFF"><span style="font-size: 1.0em">让G36小姐把我们连在一起吧！！！</span></span></p>
 
-:sprites[FN49/3/position|FAL/8/通讯框] :remote[FAL/8] :narrator[FAL？] :color[#fff] <p><span style="color: #00CCFF">哦？为什么呢？</span></p>
+:sprites[FN49/3/position=0:120|FAL/8/通讯框] :remote[FAL/8] :narrator[FAL？] :color[#fff] <p><span style="color: #00CCFF">哦？为什么呢？</span></p>
 
-:sprites[FN49/3/position|FAL/8/] :remote[FAL/8] :narrator[FN-49] :color[#fff] <p><span style="color: #00CCFF">你是狼人，我是骑士……只要我们连在一起，就能绑定成为第三阵营！</span></p>
+:sprites[FN49/3/position=0:120|FAL/8/] :remote[FAL/8] :narrator[FN-49] :color[#fff] <p><span style="color: #00CCFF">你是狼人，我是骑士……只要我们连在一起，就能绑定成为第三阵营！</span></p>
 
-:sprites[FN49/3/position|FAL/8/] :remote[FAL/8] :narrator[FN-49] :color[#fff] <p><span style="color: #00CCFF">这样的话，队长就不用为自己的狼人身份苦恼了。</span></p>
+:sprites[FN49/3/position=0:120|FAL/8/] :remote[FAL/8] :narrator[FN-49] :color[#fff] <p><span style="color: #00CCFF">这样的话，队长就不用为自己的狼人身份苦恼了。</span></p>
 
-:sprites[FN49/3/position|FAL/8/] :remote[FAL/8] :narrator[FN-49] :color[#fff] <p><span style="color: #00CCFF">说不定我的魔咒也……</span></p>
+:sprites[FN49/3/position=0:120|FAL/8/] :remote[FAL/8] :narrator[FN-49] :color[#fff] <p><span style="color: #00CCFF">说不定我的魔咒也……</span></p>
 
-:sprites[FN49/3/position|FAL/8/] :remote[FAL/8] :narrator[FN-49] :color[#fff] <p><span style="color: #00CCFF">总之我们齐心协力，一起为FN小队争取胜利吧！</span></p>
+:sprites[FN49/3/position=0:120|FAL/8/] :remote[FAL/8] :narrator[FN-49] :color[#fff] <p><span style="color: #00CCFF">总之我们齐心协力，一起为FN小队争取胜利吧！</span></p>
 
 :sprites[FAL/8/通讯框] :remote[FAL/8] :narrator[FAL？] :color[#fff] <p><span style="color: #00CCFF">好呀。</span></p>
 
@@ -355,33 +355,33 @@ extern.preloadResources("[\"/audio/se/Rope.m4a\", \"/images/background/bg-beachn
 
 :sprites[G36/17/通讯框] :remote[G36/17] :narrator[G36] :color[#fff] <p><span style="color: #00CCFF">不过刚才那个人……真的是FAL吗？</span></p>
 
-:sprites[FN49/2/position|G36/17/] :remote[G36/17] :narrator[FN-49] :color[#fff] <p><span style="color: #00CCFF">G36小姐为什么这么问？</span></p>
+:sprites[FN49/2/position=0:120|G36/17/] :remote[G36/17] :narrator[FN-49] :color[#fff] <p><span style="color: #00CCFF">G36小姐为什么这么问？</span></p>
 
-:sprites[FN49/2/position|G36/17/通讯框] :remote[G36/17] :narrator[G36] :color[#fff] <p><span style="color: #00CCFF">一个狼人怎么会在公用聊天室毫无顾忌地说出自己的身份……</span></p>
+:sprites[FN49/2/position=0:120|G36/17/通讯框] :remote[G36/17] :narrator[G36] :color[#fff] <p><span style="color: #00CCFF">一个狼人怎么会在公用聊天室毫无顾忌地说出自己的身份……</span></p>
 
-:sprites[FN49/2/position|G36/17/通讯框] :remote[G36/17] :narrator[G36] :color[#fff] <p><span style="color: #00CCFF">难道不该躲起来，尽量不被发现吗？</span></p>
+:sprites[FN49/2/position=0:120|G36/17/通讯框] :remote[G36/17] :narrator[G36] :color[#fff] <p><span style="color: #00CCFF">难道不该躲起来，尽量不被发现吗？</span></p>
 
-:sprites[FN49/2/position|G36/17/通讯框] :remote[G36/17] :narrator[G36] :color[#fff] <p><span style="color: #00CCFF">还有她的语气……我总觉得怪怪的。</span></p>
+:sprites[FN49/2/position=0:120|G36/17/通讯框] :remote[G36/17] :narrator[G36] :color[#fff] <p><span style="color: #00CCFF">还有她的语气……我总觉得怪怪的。</span></p>
 
-:sprites[FN49/2/position|G36/17/] :remote[G36/17] :narrator[FN-49] :color[#fff] <p><span style="color: #00CCFF">别担心！FAL队长是看到我才进来的！这代表她真的信任我！！！</span></p>
+:sprites[FN49/2/position=0:120|G36/17/] :remote[G36/17] :narrator[FN-49] :color[#fff] <p><span style="color: #00CCFF">别担心！FAL队长是看到我才进来的！这代表她真的信任我！！！</span></p>
 
-:sprites[FN49/2/position|G36/17/] :remote[G36/17] :narrator[FN-49] :color[#fff] <p><span style="color: #00CCFF">G36小姐，那一切就拜托你了！！！</span></p>
+:sprites[FN49/2/position=0:120|G36/17/] :remote[G36/17] :narrator[FN-49] :color[#fff] <p><span style="color: #00CCFF">G36小姐，那一切就拜托你了！！！</span></p>
 
-:sprites[FN49/2/position|G36/17/] :remote[G36/17] :narrator[FN-49] :color[#fff] <p><span style="color: #00CCFF"><span style="font-size: 1.0em">万分感谢！！！</span></span></p>
+:sprites[FN49/2/position=0:120|G36/17/] :remote[G36/17] :narrator[FN-49] :color[#fff] <p><span style="color: #00CCFF"><span style="font-size: 1.0em">万分感谢！！！</span></span></p>
 
 :sprites[G36/17/通讯框] :remote[G36/17] :narrator[G36] :color[#fff] <p><span style="color: #00CCFF">……</span></p>
 
 :sprites[G36/17/通讯框] :remote[G36/17] :narrator[G36] :color[#fff] <p><span style="color: #00CCFF">那好吧。</span></p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[frame-stop;box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:audio[] /audio/bgm/BGM_Empty.m4a
+:avg_anim[BlackMask2,1,0] :cg_effect[frame-start] :audio[] /audio/bgm/BGM_Empty.m4a
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……</p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2022_stall.png
+:avg_anim[BlackMask2,1,0] :cg_effect[frame-stop] :background[] :classes[!night] /images/background/2022_stall.png
 
 :audio[] /audio/bgm/BGM_Room.m4a
 
@@ -389,11 +389,11 @@ extern.preloadResources("[\"/audio/se/Rope.m4a\", \"/images/background/bg-beachn
 
 :classes[fade-in !blank !memories] :sprites[FAL/7/] :remote[] :narrator[FAL] :color[#fff] <p>谁冒充了我？！</p>
 
-:classes[!fade-in] :sprites[FN49/4/position] :remote[] :narrator[FN-49] :color[#fff] <p>不、不知道……</p>
+:classes[!fade-in] :sprites[FN49/4/position=0:120] :remote[] :narrator[FN-49] :color[#fff] <p>不、不知道……</p>
 
-:classes[!fade-in] :sprites[FN49/4/position] :remote[] :narrator[FN-49] :color[#fff] <p>直到G36小姐把我们连起来，我们互相交换身份信息的时候……</p>
+:classes[!fade-in] :sprites[FN49/4/position=0:120] :remote[] :narrator[FN-49] :color[#fff] <p>直到G36小姐把我们连起来，我们互相交换身份信息的时候……</p>
 
-:classes[!fade-in] :sprites[FN49/4/position] :remote[] :narrator[FN-49] :color[#fff] <p>我才明白自己是被骗了……呜呜呜……</p>
+:classes[!fade-in] :sprites[FN49/4/position=0:120] :remote[] :narrator[FN-49] :color[#fff] <p>我才明白自己是被骗了……呜呜呜……</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>FAL沉重地叹了口气。</p>
 
@@ -405,19 +405,19 @@ extern.preloadResources("[\"/audio/se/Rope.m4a\", \"/images/background/bg-beachn
 
 :sprites[CBJMS/6/] :remote[] :narrator[C-MS] :color[#fff] <p>你和她虽然都是第三阵营，但也是同一边啊！这样难道不是必败吗？！</p>
 
-:sprites[FN49/4/position|CBJMS/6/] :remote[] :narrator[FN-49] :color[#fff] <p>我……我当时听到队长不太会玩狼人，就没考虑那么多……</p>
+:sprites[FN49/4/position=0:120|CBJMS/6/] :remote[] :narrator[FN-49] :color[#fff] <p>我……我当时听到队长不太会玩狼人，就没考虑那么多……</p>
 
-:sprites[FN49/4/position|CBJMS/6/] :remote[] :narrator[FN-49] :color[#fff] <p>而、而且，这个魔咒只是针对好人阵营……也许第三阵营的结局会不一样……</p>
+:sprites[FN49/4/position=0:120|CBJMS/6/] :remote[] :narrator[FN-49] :color[#fff] <p>而、而且，这个魔咒只是针对好人阵营……也许第三阵营的结局会不一样……</p>
 
-:sprites[FN49/4/position|CBJMS/6/] :remote[] :narrator[FN-49] :color[#fff] <p>总、总之，我是这样想的……</p>
+:sprites[FN49/4/position=0:120|CBJMS/6/] :remote[] :narrator[FN-49] :color[#fff] <p>总、总之，我是这样想的……</p>
 
-:sprites[FN49/4/position|CBJMS/6/] :remote[] :narrator[FN-49] :color[#fff] <p>可是……</p>
+:sprites[FN49/4/position=0:120|CBJMS/6/] :remote[] :narrator[FN-49] :color[#fff] <p>可是……</p>
 
-:sprites[FN49/4/position|CBJMS/6/] :remote[] :narrator[C-MS] :color[#fff] <p>你还是自食恶果了吧？</p>
+:sprites[FN49/4/position=0:120|CBJMS/6/] :remote[] :narrator[C-MS] :color[#fff] <p>你还是自食恶果了吧？</p>
 
-:sprites[FN49/4/position] :remote[] :narrator[FN-49] :color[#fff] <p>对、对不起……</p>
+:sprites[FN49/4/position=0:120] :remote[] :narrator[FN-49] :color[#fff] <p>对、对不起……</p>
 
-:sprites[FN49/4/position] :remote[] :narrator[FN-49] :color[#fff] <p>是我害了好人阵营，也害了FAL队长，还有FN小队……</p>
+:sprites[FN49/4/position=0:120] :remote[] :narrator[FN-49] :color[#fff] <p>是我害了好人阵营，也害了FAL队长，还有FN小队……</p>
 
 :sprites[FN49/4/position] :remote[] :narrator[FN-49] :color[#fff] <p>呜呜呜……</p>
 
@@ -437,7 +437,7 @@ extern.preloadResources("[\"/audio/se/Rope.m4a\", \"/images/background/bg-beachn
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>她定定地望着FAL的眼眸，连身躯也忘记了害怕和战栗。</p>
 
-:sprites[FN49/4/position] :remote[] :narrator[FN-49] :color[#fff] <p>队……队长？</p>
+:sprites[FN49/4/position=0:120] :remote[] :narrator[FN-49] :color[#fff] <p>队……队长？</p>
 
 :audio[] /audio/bgm/GF_Memorial.m4a
 
@@ -449,7 +449,7 @@ extern.preloadResources("[\"/audio/se/Rope.m4a\", \"/images/background/bg-beachn
 
 :sprites[FAL/8/] :remote[] :narrator[FAL] :color[#fff] <p>谢谢你这样维护我，维护FN小队……</p>
 
-:sprites[FN49/4/position] :remote[] :narrator[FN-49] :color[#fff] <p>FAL队长……</p>
+:sprites[FN49/4/position=0:120] :remote[] :narrator[FN-49] :color[#fff] <p>FAL队长……</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>FAL轻轻叹了口气，拉起FN-49的手，缓缓走到指挥官面前。</p>
 
@@ -463,9 +463,9 @@ extern.preloadResources("[\"/audio/se/Rope.m4a\", \"/images/background/bg-beachn
 
 :sprites[FAL/4/] :remote[] :narrator[FAL] :color[#fff] <p>能拥有这样的伙伴，是我的幸运。</p>
 
-:sprites[FN49/4/position] :remote[] :narrator[FN-49] :color[#fff] <p>呜呜呜……</p>
+:sprites[FN49/4/position=0:120] :remote[] :narrator[FN-49] :color[#fff] <p>呜呜呜……</p>
 
-:sprites[FN49/4/position] :remote[] :narrator[FN-49] :color[#fff] <p>谢谢队长……对不起……</p>
+:sprites[FN49/4/position=0:120] :remote[] :narrator[FN-49] :color[#fff] <p>谢谢队长……对不起……</p>
 
 :se[] /audio/se/ClothingUp.m4a
 
@@ -487,7 +487,7 @@ extern.preloadResources("[\"/audio/se/Rope.m4a\", \"/images/background/bg-beachn
 
 :sprites[FAL/4/] :remote[] :narrator[FAL] :color[#fff] <p>49，如果这次我们赢了，你的骑士0胜率就打破了。</p>
 
-:sprites[FN49/2/position] :remote[] :narrator[FN-49] :color[#fff] <p>嗯！</p>
+:sprites[FN49/2/position=0:120] :remote[] :narrator[FN-49] :color[#fff] <p>嗯！</p>
 
 :sprites[FAL/4/] :remote[] :narrator[FAL] :color[#fff] <p>不过49，我希望你明白: </p>
 
@@ -499,7 +499,7 @@ extern.preloadResources("[\"/audio/se/Rope.m4a\", \"/images/background/bg-beachn
 
 :sprites[FAL/4/] :remote[] :narrator[FAL] :color[#fff] <p>下次不可以这样，明白吗？</p>
 
-:sprites[FN49/3/position] :remote[] :narrator[FN-49] :color[#fff] <p>好、好的……队长！</p>
+:sprites[FN49/3/position=0:120] :remote[] :narrator[FN-49] :color[#fff] <p>好、好的……队长！</p>
 
 :sprites[CBJMS/6/] :remote[] :narrator[C-MS] :color[#fff] <p>哼，你们俩商量得倒是挺美的！要是指挥官不答应怎么办？</p>
 
@@ -507,7 +507,7 @@ extern.preloadResources("[\"/audio/se/Rope.m4a\", \"/images/background/bg-beachn
 
 :sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>嗯……我倒是很愿意帮忙……</p>
 
-:sprites[FN49/2/position] :remote[] :narrator[FN-49] :color[#fff] <p>指、指挥官……谢谢您！</p>
+:sprites[FN49/2/position=0:120] :remote[] :narrator[FN-49] :color[#fff] <p>指、指挥官……谢谢您！</p>
 
 :se[] /audio/se/ClothingUp.m4a
 
@@ -537,4 +537,4 @@ extern.preloadResources("[\"/audio/se/Rope.m4a\", \"/images/background/bg-beachn
 
 :sprites[CBJMS/7/] :remote[] :narrator[C-MS] :color[#fff] <p>哼哼，看在指挥官的面子上，摊主C-MS宣布，烽火连台为您开启！</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

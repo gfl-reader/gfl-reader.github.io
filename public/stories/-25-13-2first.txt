@@ -3,11 +3,11 @@ extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": 
 extern.preloadResources("[\"/audio/se/Battlefield.m4a\", \"/audio/bgm/BGM_Empty.m4a\", \"/images/background/black.png\", \"/images/background/bg-temporarybase.png\", \"/audio/bgm/BGM_Truth.m4a\", \"/images/background/bg-interrogationroom.png\", \"/audio/se/Explode.m4a\", \"/audio/bgm/BGM_Brain.m4a\"]")
 ```
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask1,10,0] :background[] :classes[!night] /images/background/black.png
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/bg-temporarybase.png
+:avg_anim[BlackMask2,1,0] :cg_effect[spark-start,0] :background[] :classes[!night] /images/background/bg-temporarybase.png
 
 :audio[] /audio/bgm/BGM_Brain.m4a
 
@@ -21,9 +21,9 @@ extern.preloadResources("[\"/audio/se/Battlefield.m4a\", \"/audio/bgm/BGM_Empty.
 
 :classes[!fade-in] :sprites[HK416/3/] :remote[] :narrator[416] :color[#fff] <p>The enemy is hitting harder and harder. Our forces are at a staggering disadvantage—</p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[visual:flicker:0:5:0:1] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:se[] /audio/se/Explode.m4a
+:avg_anim[Shake,1,0] :cg_effect[sfx_drop:Gunfight] :se[] /audio/se/Explode.m4a
 
 :sprites[HK416/0/] :remote[] :narrator[] :color[#fff] <p>...BOOM!</p>
 
@@ -31,9 +31,9 @@ extern.preloadResources("[\"/audio/se/Battlefield.m4a\", \"/audio/bgm/BGM_Empty.
 
 :sprites[HK416/0/] :remote[] :narrator[416] :color[#fff] <p>Are we...too late...?</p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[visual:flicker:0:5:0:1] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:se[] /audio/se/Battlefield.m4a
+:avg_anim[Shake,1,0;BlackMask1,1,0] :cg_effect[sfx_drop:Explode] :se[] /audio/se/Battlefield.m4a
 
 :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...BOOM! BOOM! </p>
 
@@ -43,13 +43,13 @@ extern.preloadResources("[\"/audio/se/Battlefield.m4a\", \"/audio/bgm/BGM_Empty.
 
 :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Griffin's remaining T-Dolls have no way to withstand the attack. </p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...Everything is over.</p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...Everything is over.</p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0;BlackMask1,1,0] :cg_effect[spark-stop,0] :background[] :classes[!night] /images/background/black.png
 
-:classes[blank fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...</p>
+:cg_effect[box-gone-last] :classes[blank fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...</p>
 
-:background[] :classes[!night] /images/background/bg-interrogationroom.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/bg-interrogationroom.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
@@ -59,7 +59,7 @@ extern.preloadResources("[\"/audio/se/Battlefield.m4a\", \"/audio/bgm/BGM_Empty.
 
 :classes[!fade-in] :sprites[Nyto/0/] :remote[] :narrator[Nyto] :color[#fff] <p>I do not understand, Commander, how you are still in the mood to tell jokes under such circumstances.</p>
 
-:sprites[Nyto/0/] :remote[] :narrator[] :color[#fff] <p>...Smack!</p>
+:avg_anim[Shake,1,0] :cg_effect[visual:flicker:0:5:0:1] :sprites[Nyto/0/] :remote[] :narrator[] :color[#fff] <p>...Smack!</p>
 
 :sprites[Nyto/0/] :remote[] :narrator[Nyto] :color[#fff] <p>Crude jokes won't fool us no matter how many times you try.</p>
 
@@ -83,4 +83,4 @@ extern.preloadResources("[\"/audio/se/Battlefield.m4a\", \"/audio/bgm/BGM_Empty.
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Or at the very least...a bit more credible.</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

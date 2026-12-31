@@ -126,6 +126,28 @@ describe('reader UI size and speaker typography', () => {
     expect(logoRule).toContain('height: 100%;');
   });
 
+  it('caps dialogue text above the G.F.System mark with the same inset as the top', () => {
+    const text = scene.slice(
+      scene.indexOf('.dialog .text {'),
+      scene.indexOf('.dialog .text::-webkit-scrollbar'),
+    );
+    expect(text).toContain('calc(4.45 * var(--dialog-ui-vmin))');
+    expect(text).toContain('padding-bottom: calc(4.45 * var(--dialog-ui-vmin));');
+    // 4.45 vmin bottom inset (48.06px at reference) sits above the mark's
+    // 17.1px bottom + 22.5px height = 39.6px top at the same chrome scale.
+    const logo = scene.slice(
+      scene.indexOf('.dialog-bg .dialog-logo {'),
+      scene.indexOf('.dialog-bg .dialog-logo svg {'),
+    );
+    expect(logo).toContain('bottom: calc(17.1px * var(--gfs-scale));');
+    expect(logo).toContain('height: calc(22.5px * var(--gfs-scale));');
+    const measure = scene.slice(
+      scene.indexOf('.dialog .text-measure {'),
+      scene.indexOf('.dialog .text.is-typing {'),
+    );
+    expect(measure).not.toContain('padding');
+  });
+
   it('scales the continue circle and gamepad A badge with the UI size', () => {
     const cornerRule = scene.slice(
       scene.indexOf('.dialog .corner {'),

@@ -359,7 +359,7 @@ describe('hand-authored Storyline Connections maps', () => {
       'The Wolves Gather I', 'The Wolves Gather II', 'The Wolves Gather III',
     ]);
     assert.deepEqual(arctic?.stories[0].files, [
-      '-2-1-1.txt', '-2-1-4-point2207.txt', '-2-1-4-point2007.txt',
+      '-2-1-1.txt', '-2-1-4-point2007.txt',
       '-2-1-4-point2179.txt', '-2-1-2first.txt',
     ]);
     assert.equal(CHAPTER_EDGES['main::EP. 7.5 Arctic Warfare'].length, 12);

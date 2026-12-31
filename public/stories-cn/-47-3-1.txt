@@ -3,13 +3,13 @@ extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": 
 extern.preloadResources("[\"/images/background/bg-corridor.png\", \"/audio/se/AVG_20Winter_Drink_Tea.m4a\", \"/audio/se/AVG_doorknock_wood.m4a\", \"/audio/se/Rope.m4a\", \"/audio/se/AVG_alarm.m4a\", \"/audio/se/AVG_Door_Hit.m4a\", \"/images/background/white.png\", \"/audio/bgm/BGM_Danger.m4a\", \"/audio/se/ClothingUp.m4a\", \"/audio/se/AVG_tele_disconnect.m4a\", \"/audio/se/AVG_tele_connect.m4a\", \"/audio/se/AVG_Door_Open_Close.m4a\", \"/images/background/black.png\", \"/audio/se/AVG_door_elecport.m4a\", \"/images/background/bg-dorm.png\", \"/audio/bgm/GF_Swim_Marnie.m4a\", \"/images/background/bg-dinnernoman.png\", \"/audio/bgm/BGM_Empty.m4a\", \"/audio/bgm/BGM_Room.m4a\"]")
 ```
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask1,10,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/bg-corridor.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/bg-corridor.png
 
 :audio[] /audio/bgm/GF_Swim_Marnie.m4a
 
@@ -33,9 +33,9 @@ extern.preloadResources("[\"/images/background/bg-corridor.png\", \"/audio/se/AV
 
 :sprites[NPC_baolan/2/] :remote[] :narrator[宝兰斯诺？] :color[#fff] <p>……好的。</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/bg-dinnernoman.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/bg-dinnernoman.png
 
 :se[] /audio/se/AVG_door_elecport.m4a
 
@@ -159,7 +159,7 @@ extern.preloadResources("[\"/images/background/bg-corridor.png\", \"/audio/se/AV
 
 :se[] /audio/se/ClothingUp.m4a
 
-:sprites[NPC_baolan/0/shake] :remote[] :narrator[刘易斯] :color[#fff] <p>哎……别碰我……哎呀！</p>
+:sprites[NPC_baolan/0/shake=0.1] :remote[] :narrator[刘易斯] :color[#fff] <p>哎……别碰我……哎呀！</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>被盖恩拉扯的刘易斯脚下一滑，在即将摔倒的刹那被一双手接住了。</p>
 
@@ -283,15 +283,15 @@ extern.preloadResources("[\"/images/background/bg-corridor.png\", \"/audio/se/AV
 
 :se[] /audio/se/Rope.m4a
 
-:sprites[NPC_girill/3/shake] :remote[] :narrator[瓦伦丁] :color[#fff] <p><span style="font-size: 1.1em">什么！？</span></p>
+:sprites[NPC_girill/3/shake=0.1] :remote[] :narrator[瓦伦丁] :color[#fff] <p><span style="font-size: 1.1em">什么！？</span></p>
 
-:sprites[NPC_girill/3/shake] :remote[] :narrator[瓦伦丁] :color[#fff] <p>这该死的——！！！你们几个送这位小姐回房间休息，我去看看——</p>
+:sprites[NPC_girill/3/shake=0.1] :remote[] :narrator[瓦伦丁] :color[#fff] <p>这该死的——！！！你们几个送这位小姐回房间休息，我去看看——</p>
 
 :sprites[NPC_baolan/0/] :remote[] :narrator[刘易斯] :color[#fff] <p>……</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/bg-dorm.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/bg-dorm.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
@@ -337,7 +337,7 @@ extern.preloadResources("[\"/images/background/bg-corridor.png\", \"/audio/se/AV
 
 :sprites[Lewis/7/] :remote[] :narrator[刘易斯] :color[#fff] <p>咦，谁？</p>
 
-:audio[] /audio/bgm/BGM_Empty.m4a
+:new_shake[Shake] :audio[] /audio/bgm/BGM_Empty.m4a
 
 :se[] /audio/se/AVG_Door_Hit.m4a
 
@@ -347,6 +347,6 @@ extern.preloadResources("[\"/images/background/bg-corridor.png\", \"/audio/se/AV
 
 :sprites[/0/] :remote[] :narrator[安保人形] :color[#fff] <p>我们以纵火罪和偷窃罪的名义逮捕你。</p>
 
-:background[] :classes[!night] /images/background/white.png
+:avg_anim[BlackPoint1,1,0] :background[] :classes[!night] /images/background/white.png
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

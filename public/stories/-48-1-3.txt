@@ -3,13 +3,13 @@ extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": 
 extern.preloadResources("[\"/audio/se/ClothingUp.m4a\", \"/audio/bgm/BGM_Empty.m4a\", \"/audio/se/RunStep.m4a\", \"/images/background/black.png\", \"/audio/bgm/BGM_Room.m4a\", \"/audio/se/AVG_door_elecport.m4a\", \"/images/background/2020white-2.png\", \"/audio/se/AVG_20Winter_Door_Car_Close.m4a\", \"/images/background/fullwhite.png\", \"/audio/se/AVG_21Winter_Medicine_Bottle.m4a\", \"/audio/se/Select.m4a\", \"/audio/bgm/BGM_Sneak.m4a\", \"/images/background/2020white-1.png\", \"/audio/se/AVG_21Winter_Open_Light.m4a\", \"/audio/se/AVG_20Winter_Book.m4a\", \"/audio/bgm/BGM_Danger.m4a\", \"/audio/se/AVG_tele_connect.m4a\", \"/images/background/2021white_galatea.png\"]")
 ```
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask1,10,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[night] /images/background/2020white-2.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[night] /images/background/2020white-2.png
 
 :audio[] /audio/bgm/BGM_Sneak.m4a
 
@@ -97,9 +97,9 @@ extern.preloadResources("[\"/audio/se/ClothingUp.m4a\", \"/audio/bgm/BGM_Empty.m
 
 :sprites[NPC-Keven/4/] :remote[] :narrator[J] :color[#fff] <p>Tsk... What a pain!</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[night] /images/background/2020white-1.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[night] /images/background/2020white-1.png
 
 :audio[] /audio/bgm/BGM_Sneak.m4a
 
@@ -143,11 +143,11 @@ extern.preloadResources("[\"/audio/se/ClothingUp.m4a\", \"/audio/bgm/BGM_Empty.m
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>With one hand shielding his eyes, J turns around, and his face blanches as he sees the forces arrayed against him.</p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last;visual:white-in:0:1:1] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :background[] :classes[night] /images/background/2020white-1.png
 
-:classes[night] :sprites[NPC-Keven/4/] :remote[] :narrator[J] :color[#fff] <p>Schwaben... You son of a bitch.</p>
+:cg_effect[visual:white-out:0:1:1] :classes[night] :sprites[NPC-Keven/4/] :remote[] :narrator[J] :color[#fff] <p>Schwaben... You son of a bitch.</p>
 
 :sprites[NPC-Jason/2/] :remote[] :narrator[K] :color[#fff] <p>...</p>
 
@@ -163,17 +163,17 @@ extern.preloadResources("[\"/audio/se/ClothingUp.m4a\", \"/audio/bgm/BGM_Empty.m
 
 :sprites[NPC-Romy/0/] :remote[] :narrator[???] :color[#fff] <p>Take him away.</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Room.m4a
 
 :classes[!night fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Berlin, Germany. Inside a certain Paradeus base...</p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[night] /images/background/2021white_galatea.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[night] /images/background/2021white_galatea.png
 
 :classes[fade-in night !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>A White Nyto nervously holds a report in her hands as she stands inside a clean room.</p>
 
@@ -207,7 +207,7 @@ extern.preloadResources("[\"/audio/se/ClothingUp.m4a\", \"/audio/bgm/BGM_Empty.m
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The tapping on the table ceases.</p>
 
-:sprites[NytoWhite/0/shake] :remote[] :narrator[White Nyto] :color[#fff] <p>Eep...</p>
+:sprites[NytoWhite/0/shake=0.1] :remote[] :narrator[White Nyto] :color[#fff] <p>Eep...</p>
 
 :sprites[NPC-MrsGray/5/] :remote[] :narrator[Mrs. Gray] :color[#fff] <p>Send a message to the organization in my name. </p>
 
@@ -245,4 +245,4 @@ extern.preloadResources("[\"/audio/se/ClothingUp.m4a\", \"/audio/bgm/BGM_Empty.m
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>With just a simple greeting, her fury vanishes like it had never existed.</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

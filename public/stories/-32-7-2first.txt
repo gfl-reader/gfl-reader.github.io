@@ -3,13 +3,13 @@ extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": 
 extern.preloadResources("[\"/audio/bgm/BGM_Empty.m4a\", \"/audio/bgm/BGM_Room.m4a\", \"/images/background/black.png\", \"/images/background/bg7-3.png\", \"/audio/bgm/BGM_Boss.m4a\", \"/images/background/fullwhite.png\", \"/audio/se/Gunfight.m4a\", \"/images/background/作战室avg.png\", \"/audio/se/Explode.m4a\", \"/audio/bgm/BGM_Truth.m4a\", \"/audio/bgm/GF_Emotional_Without_Chorus_loop.m4a\", \"/images/background/sfbase.png\", \"/images/background/cg4n.png\"]")
 ```
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask1,10,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Room.m4a
 
@@ -25,9 +25,9 @@ extern.preloadResources("[\"/audio/bgm/BGM_Empty.m4a\", \"/audio/bgm/BGM_Room.m4
 
 :sprites[SuperShorty/0/] :remote[] :narrator[Super-Shorty] :color[#fff] <p>Look, up ahead—</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...</p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...</p>
 
-:background[] :classes[!night] /images/background/sfbase.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/sfbase.png
 
 :classes[fade-in !blank] :sprites[Dana/0/] :remote[] :narrator[Dana] :color[#fff] <p>At last... </p>
 
@@ -45,7 +45,7 @@ extern.preloadResources("[\"/audio/bgm/BGM_Empty.m4a\", \"/audio/bgm/BGM_Room.m4
 
 :sprites[SuperShorty/0/] :remote[] :narrator[Super-Shorty] :color[#fff] <p>I don't care! IDW's waiting for me—ah!</p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...Super-Shorty's hand slips, and she nearly falls off the outer wall of the Earth Computer.</p>
+:avg_anim[Shake,1,0] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...Super-Shorty's hand slips, and she nearly falls off the outer wall of the Earth Computer.</p>
 
 :sprites[SuperShorty/0/] :remote[] :narrator[Super-Shorty] :color[#fff] <p>Whew... That was close!</p>
 
@@ -65,11 +65,11 @@ extern.preloadResources("[\"/audio/bgm/BGM_Empty.m4a\", \"/audio/bgm/BGM_Room.m4
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...Super-Shorty comes to the narrow crevice that leads to the Earth Computer's interior.</p>
 
-:classes[blank] :sprites[SuperShorty/0/] :remote[] :narrator[Super-Shorty] :color[#fff] <p>I see it...the crevice that IDW used to enter. </p>
+:avg_anim[BlackMask1,4,0] :classes[blank] :sprites[SuperShorty/0/] :remote[] :narrator[Super-Shorty] :color[#fff] <p>I see it...the crevice that IDW used to enter. </p>
 
-:classes[blank] :sprites[SuperShorty/0/] :remote[] :narrator[Super-Shorty] :color[#fff] <p>I'm going—ahh!</p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[SuperShorty/0/] :remote[] :narrator[Super-Shorty] :color[#fff] <p>I'm going—ahh!</p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,2,0;Shake,1,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
@@ -79,9 +79,9 @@ extern.preloadResources("[\"/audio/bgm/BGM_Empty.m4a\", \"/audio/bgm/BGM_Room.m4
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[Dana] :color[#fff] <p>Shorty!</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...!</p>
+:cg_delay[0.5] :avg_anim[Shake,1,0;BlackMask1,0.6,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...!</p>
 
-:background[] :classes[!night] /images/background/sfbase.png
+:avg_anim[BlackMask2,0.6,0] :background[] :classes[!night] /images/background/sfbase.png
 
 :classes[fade-in !blank] :sprites[SuperShorty/0/] :remote[] :narrator[Super-Shorty] :color[#fff] <p>... </p>
 
@@ -93,7 +93,7 @@ extern.preloadResources("[\"/audio/bgm/BGM_Empty.m4a\", \"/audio/bgm/BGM_Room.m4
 
 :sprites[IDW/0/] :remote[] :narrator[IDW] :color[#fff] <p>You've gotten heavier, Leader.</p>
 
-:sprites[SuperShorty/0/] :remote[] :narrator[Super-Shorty] :color[#fff] <p>IDW? ...IDW! How did you—</p>
+:avg_anim[Shake,1,0] :sprites[SuperShorty/0/] :remote[] :narrator[Super-Shorty] :color[#fff] <p>IDW? ...IDW! How did you—</p>
 
 :sprites[IDW/0/] :remote[] :narrator[IDW] :color[#fff] <p>Nya? Shouldn't the first thing you say to me be "Good morning"? </p>
 
@@ -119,11 +119,11 @@ extern.preloadResources("[\"/audio/bgm/BGM_Empty.m4a\", \"/audio/bgm/BGM_Room.m4
 
 :sprites[IDW/0/] :remote[] :narrator[IDW] :color[#fff] <p>I must have missed the endings of a lot of cartoons.</p>
 
-:classes[blank] :sprites[Dana/0/] :remote[] :narrator[Dana] :color[#fff] <p>Hi, excuse me, I know that I shouldn't be interrupting you two right now. </p>
+:avg_anim[BlackMask1,1,0] :classes[blank] :sprites[Dana/0/] :remote[] :narrator[Dana] :color[#fff] <p>Hi, excuse me, I know that I shouldn't be interrupting you two right now. </p>
 
-:classes[blank] :sprites[Dana/0/] :remote[] :narrator[Dana] :color[#fff] <p>But based on my life experience as a native, allow me to remind you that you can actually continue your conversation after getting down from there.</p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[Dana/0/] :remote[] :narrator[Dana] :color[#fff] <p>But based on my life experience as a native, allow me to remind you that you can actually continue your conversation after getting down from there.</p>
 
-:background[] :classes[!night] /images/background/bg7-3.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/bg7-3.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...Half an hour later, in the Core Elevator.</p>
 
@@ -213,23 +213,23 @@ extern.preloadResources("[\"/audio/bgm/BGM_Empty.m4a\", \"/audio/bgm/BGM_Room.m4
 
 :sprites[IDW/0/|SuperShorty/0/] :remote[] :narrator[IDW] :color[#fff] <p>Huh? Why?</p>
 
-:classes[blank] :sprites[SuperShorty/0/] :remote[] :narrator[Super-Shorty] :color[#fff] <p>Because my friends...get to call me that. </p>
+:avg_anim[BlackMask1,1,0] :classes[blank] :sprites[SuperShorty/0/] :remote[] :narrator[Super-Shorty] :color[#fff] <p>Because my friends...get to call me that. </p>
 
-:classes[blank] :sprites[SuperShorty/0/] :remote[] :narrator[Super-Shorty] :color[#fff] <p>Al-Although, it's not like you're much taller than me or anything!</p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[SuperShorty/0/] :remote[] :narrator[Super-Shorty] :color[#fff] <p>Al-Although, it's not like you're much taller than me or anything!</p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...Ding!</p>
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[System] :color[#fff] <p>You have reached the surface of the Southern Hemisphere. Please ensure you have all your personal belongings and weapons.</p>
 
-:classes[blank] :sprites[IDW/0/] :remote[] :narrator[IDW] :color[#fff] <p>Yup! We're here, let's go, Leader Shorty!</p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[IDW/0/] :remote[] :narrator[IDW] :color[#fff] <p>Yup! We're here, let's go, Leader Shorty!</p>
 
-:background[] :classes[!night] /images/background/作战室avg.png
+:avg_anim[BlackMask2,0.6,0] :background[] :classes[!night] /images/background/作战室avg.png
 
 :classes[fade-in !blank] :sprites[Jericho/0/] :remote[] :narrator[Jericho] :color[#fff] <p>Alma, Super-Shorty and the others are here, let's get started—</p>
 
-:classes[!fade-in] :sprites[Alma/3/] :remote[] :narrator[Alma] :color[#fff] <p><span style="font-size: 1.0em">IDW!!</span></p>
+:avg_anim[Shake,1,0] :classes[!fade-in] :sprites[Alma/3/] :remote[] :narrator[Alma] :color[#fff] <p><span style="font-size: 1.0em">IDW!!</span></p>
 
 :sprites[IDW/0/] :remote[] :narrator[IDW] :color[#fff] <p>Ngggh! Too tight, too tight!</p>
 
@@ -259,9 +259,9 @@ extern.preloadResources("[\"/audio/bgm/BGM_Empty.m4a\", \"/audio/bgm/BGM_Room.m4
 
 :sprites[Jericho/0/] :remote[] :narrator[Jericho] :color[#fff] <p>Alright, everyone, let's begin. No, I should say...let's continue.</p>
 
-:classes[blank] :sprites[Alma/2/] :remote[] :narrator[Alma] :color[#fff] <p>Okay, let's finish the mission that we couldn't complete three years ago!</p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[Alma/2/] :remote[] :narrator[Alma] :color[#fff] <p>Okay, let's finish the mission that we couldn't complete three years ago!</p>
 
-:background[] :classes[!night] /images/background/sfbase.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/sfbase.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...Alma walks in front of the Earth Computer.</p>
 
@@ -315,9 +315,9 @@ extern.preloadResources("[\"/audio/bgm/BGM_Empty.m4a\", \"/audio/bgm/BGM_Room.m4
 
 :sprites[SuperShorty/0/] :remote[] :narrator[Super-Shorty] :color[#fff] <p>Wait a minute, do you hear that sound?</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...Tick, tock, tick, tock...</p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...Tick, tock, tick, tock...</p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[IDW] :color[#fff] <p>Huh? It sounds like...ticking...</p>
 
@@ -331,17 +331,17 @@ extern.preloadResources("[\"/audio/bgm/BGM_Empty.m4a\", \"/audio/bgm/BGM_Room.m4
 
 :sprites[/0/] :remote[] :narrator[Dana] :color[#fff] <p>What!?</p>
 
-:sprites[/0/] :remote[] :narrator[Jericho] :color[#fff] <p>Everyone! Get down—</p>
+:cg_effect[box-gone-last;visual:white-in:0:4:0.25] :sprites[/0/] :remote[] :narrator[Jericho] :color[#fff] <p>Everyone! Get down—</p>
 
-:background[] :classes[!night] /images/background/fullwhite.png
+:avg_anim[BlackMask1,1,0] :cg_effect[visual:white-out:0:4:0.25] :background[] :classes[!night] /images/background/fullwhite.png
 
 :se[] /audio/se/Explode.m4a
 
 :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...BOOM—! </p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...</p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...</p>
 
-:background[] :classes[!night] /images/background/cg4n.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/cg4n.png
 
 :classes[fade-in !blank] :sprites[Alma/3/] :remote[] :narrator[Alma] :color[#fff] <p>(Cough)... (Cough cough)...! </p>
 
@@ -365,9 +365,9 @@ extern.preloadResources("[\"/audio/bgm/BGM_Empty.m4a\", \"/audio/bgm/BGM_Room.m4
 
 :sprites[Jericho/0/] :remote[] :narrator[Jericho] :color[#fff] <p>Stay on your guard! There's someone in the center of the explosion!</p>
 
-:audio[] /audio/bgm/BGM_Boss.m4a
+:cg_effect[spark-start,0] :audio[] /audio/bgm/BGM_Boss.m4a
 
-:sprites[Alma/3/] :remote[] :narrator[Alma] :color[#fff] <p>Who...is that?</p>
+:cg_delay[0.4] :sprites[Alma/3/] :remote[] :narrator[Alma] :color[#fff] <p>Who...is that?</p>
 
 :sprites[Nyto/0/] :remote[] :narrator[???] :color[#fff] <p>...</p>
 
@@ -417,7 +417,7 @@ extern.preloadResources("[\"/audio/bgm/BGM_Empty.m4a\", \"/audio/bgm/BGM_Room.m4
 
 :sprites[Nyto/0/] :remote[] :narrator[Anna] :color[#fff] <p>What else could it be? I'm just a pile of nanomachines. How could I politely ask to enter?</p>
 
-:sprites[Jericho/0/] :remote[] :narrator[Jericho] :color[#fff] <p>That [bleep—]! When I catch her again, I'll have a good enough reason to kill her three times over!</p>
+:avg_anim[Shake,1,0] :sprites[Jericho/0/] :remote[] :narrator[Jericho] :color[#fff] <p>That [bleep—]! When I catch her again, I'll have a good enough reason to kill her three times over!</p>
 
 :sprites[Dana/3/] :remote[] :narrator[Dana] :color[#fff] <p>Looks like I've finally got a good reason to throw down with her... </p>
 
@@ -449,7 +449,7 @@ extern.preloadResources("[\"/audio/bgm/BGM_Empty.m4a\", \"/audio/bgm/BGM_Room.m4
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...Anna snaps her fingers.</p>
 
-:sprites[SuperShorty/0/] :remote[] :narrator[Super-Shorty] :color[#fff] <p>The White Knights... The White Knight mechs!</p>
+:avg_anim[Shake,1,0] :sprites[SuperShorty/0/] :remote[] :narrator[Super-Shorty] :color[#fff] <p>The White Knights... The White Knight mechs!</p>
 
 :sprites[IDW/0/] :remote[] :narrator[IDW] :color[#fff] <p>They're coming again! How many are there!?</p>
 
@@ -493,21 +493,21 @@ extern.preloadResources("[\"/audio/bgm/BGM_Empty.m4a\", \"/audio/bgm/BGM_Room.m4
 
 :sprites[Nyto/0/] :remote[] :narrator[Anna] :color[#fff] <p>But do hurry it up. This city is far too fragile compared to the kind of waffles that I like.</p>
 
-:audio[] /audio/bgm/BGM_Truth.m4a
+:avg_anim[BlackMask1,1,0] :cg_effect[spark-stop,0] :audio[] /audio/bgm/BGM_Truth.m4a
 
 :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...As the surrounding buildings collapse, Anna's silhouette vanishes into the flames.</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...</p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...</p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[Super-Shorty] :color[#fff] <p>What...should we do...</p>
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[???] :color[#fff] <p>Looks like you're in a hell of a fix too.</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[IDW] :color[#fff] <p>Y-You are—!</p>
+:avg_anim[BlackMask1,5,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[IDW] :color[#fff] <p>Y-You are—!</p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,3,0] :background[] :classes[!night] /images/background/black.png
 
 :classes[fade-in !blank] :sprites[Sei/3/] :remote[] :narrator[Sei] :color[#fff] <p>Hey...Captain Jericho, I'm sorry, we...</p>
 
@@ -535,6 +535,6 @@ extern.preloadResources("[\"/audio/bgm/BGM_Empty.m4a\", \"/audio/bgm/BGM_Room.m4
 
 :sprites[Dana/2/] :remote[] :narrator[Dana] :color[#fff] <p>Why? I thought you wanted us to capture Anna and save the world.</p>
 
-:classes[blank] :sprites[Stella/2/] :remote[] :narrator[Stella] :color[#fff] <p>We are going to save the world... </p>
+:avg_anim[BlackMask1,1,0] :classes[blank] :sprites[Stella/2/] :remote[] :narrator[Stella] :color[#fff] <p>We are going to save the world... </p>
 
-:classes[blank] :sprites[Stella/2/] :remote[] :narrator[Stella] :color[#fff] <p>But the world we can save isn't our own.</p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[Stella/2/] :remote[] :narrator[Stella] :color[#fff] <p>But the world we can save isn't our own.</p>

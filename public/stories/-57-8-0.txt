@@ -3,13 +3,13 @@ extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": 
 extern.preloadResources("[\"/images/background/2023saga_success_c.png\", \"/audio/se/AVG_20Winter_Door_Open.m4a\", \"/images/background/black.png\", \"/audio/se/Heartbeat.m4a\", \"/audio/se/Rope.m4a\", \"/audio/se/AVG_20Winter_Bar_Cheering_V2.m4a\", \"/audio/se/AVG_BaseDoor_Close.m4a\", \"/audio/se/AVG_AMB_waves_and_seagulls_oneshot.m4a\", \"/audio/bgm/GF_Daily_01_loop.m4a\", \"/audio/se/AVG_tele_connect.m4a\", \"/audio/bgm/BGM_Empty.m4a\", \"/audio/se/AVG_Cheerful.m4a\", \"/images/background/2022winter_bedroom.png\", \"/audio/bgm/BGM_Saga_AVG_Live_Good.m4a\", \"/audio/se/AVG_Creep.m4a\", \"/audio/se/AVG_tele_disconnect.m4a\", \"/images/background/2023saga_revengelive_a.png\", \"/images/background/bg-dorm.png\", \"/audio/se/AVG_Card_Reader.m4a\", \"/audio/se/AVG_Rromantic.m4a\", \"/audio/se/AVG_Team_Running.m4a\", \"/audio/se/Stop_AVG_loop.m4a\", \"/audio/se/ClothingUp.m4a\", \"/images/background/2022saros_corridor.png\", \"/audio/bgm/BGM_Saga_Song_2.m4a\", \"/audio/bgm/BGM_Saga_AVG_Day.m4a\", \"/audio/se/AVG_20Winter_Door_Close.m4a\", \"/images/background/2023saga_login_d.png\"]")
 ```
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask1,10,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2023saga_success_c.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2023saga_success_c.png
 
 :audio[] /audio/bgm/BGM_Saga_Song_2.m4a
 
@@ -23,9 +23,9 @@ extern.preloadResources("[\"/images/background/2023saga_success_c.png\", \"/audi
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Your tense body loosens up as the applause and cheers come rushing in from around you like a tidal wave.</p>
 
-:se[] /audio/se/AVG_20Winter_Bar_Cheering_V2.m4a
+:ctrl_shake[2,4,0.1,10] :se[] /audio/se/AVG_20Winter_Bar_Cheering_V2.m4a
 
-:sprites[/0/] :remote[] :narrator[Audience] :color[#fff] <p><span style="font-size: 1.0em">FRANCHOUCHOU!!!</span></p>
+:cg_effect[visual:white-out:0:1:1] :sprites[/0/] :remote[] :narrator[Audience] :color[#fff] <p><span style="font-size: 1.0em">FRANCHOUCHOU!!!</span></p>
 
 :sprites[/0/] :remote[] :narrator[Audience] :color[#fff] <p><span style="font-size: 1.0em">ENCORE! ENCORE!</span></p>
 
@@ -43,13 +43,13 @@ extern.preloadResources("[\"/images/background/2023saga_success_c.png\", \"/audi
 
 :sprites[/0/] :remote[] :narrator[Ai Mizuno] :color[#fff] <p>Thank you!!!</p>
 
-:se[] /audio/se/ClothingUp.m4a
+:ctrl_shake[2,4,0.1,8] :se[] /audio/se/ClothingUp.m4a
 
 :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p><span style="font-size: 1.0em">FRANCHOUCHOU!!!</span></p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :se[] /audio/se/AVG_BaseDoor_Close.m4a
 
@@ -59,9 +59,9 @@ extern.preloadResources("[\"/images/background/2023saga_success_c.png\", \"/audi
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Now, it's time for you to join them in their celebration.</p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2023saga_revengelive_a.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2023saga_revengelive_a.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
@@ -79,7 +79,7 @@ extern.preloadResources("[\"/images/background/2023saga_success_c.png\", \"/audi
 
 :se[] /audio/se/ClothingUp.m4a
 
-:sprites[NPC-Fans/0/position,scale] :remote[] :narrator[Die-Hard Fan] :color[#fff] <p>Yo, hello again.</p>
+:sprites[NPC-Fans/0/position=0:-250,scale=1.7] :remote[] :narrator[Die-Hard Fan] :color[#fff] <p>Yo, hello again.</p>
 
 :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>...</p>
 
@@ -87,7 +87,7 @@ extern.preloadResources("[\"/images/background/2023saga_success_c.png\", \"/audi
 
 :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>What are you doing here?</p>
 
-:sprites[NPC-Fans/0/position,scale] :remote[] :narrator[Die-Hard Fan] :color[#fff] <p>Hey, I'm Franchouchou's No. 1 fan. Of course I'd be here for such an important performance.</p>
+:sprites[NPC-Fans/0/position=0:-250,scale=1.7] :remote[] :narrator[Die-Hard Fan] :color[#fff] <p>Hey, I'm Franchouchou's No. 1 fan. Of course I'd be here for such an important performance.</p>
 
 :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>... </p>
 
@@ -97,13 +97,13 @@ extern.preloadResources("[\"/images/background/2023saga_success_c.png\", \"/audi
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Among the members of Gray Tree was a keyboardist that you've never seen before...</p>
 
-:sprites[NPC-Fans/0/position,scale] :remote[] :narrator[Die-Hard Fan] :color[#fff] <p>What?</p>
+:sprites[NPC-Fans/0/position=0:-250,scale=1.7] :remote[] :narrator[Die-Hard Fan] :color[#fff] <p>What?</p>
 
-:sprites[NPC-Fans/0/position,scale,同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>That was you, wasn't it? Gray Tree's mystery member.</p>
+:sprites[NPC-Fans/0/position=0:-250,scale=1.7,同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>That was you, wasn't it? Gray Tree's mystery member.</p>
 
-:sprites[NPC-Fans/0/position,scale] :remote[] :narrator[Die-Hard Fan] :color[#fff] <p>What are you talking about? </p>
+:sprites[NPC-Fans/0/position=0:-250,scale=1.7] :remote[] :narrator[Die-Hard Fan] :color[#fff] <p>What are you talking about? </p>
 
-:sprites[NPC-Fans/0/position,scale] :remote[] :narrator[Die-Hard Fan] :color[#fff] <p>Gray Tree? That's just a group I've been a fan of before.</p>
+:sprites[NPC-Fans/0/position=0:-250,scale=1.7] :remote[] :narrator[Die-Hard Fan] :color[#fff] <p>Gray Tree? That's just a group I've been a fan of before.</p>
 
 :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>...</p>
 
@@ -123,37 +123,37 @@ extern.preloadResources("[\"/images/background/2023saga_success_c.png\", \"/audi
 
 `branch == 0 or branch == 2` :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>You've been snooping around me. What are you up to?</p>
 
-`branch == 0 or branch == 2` :sprites[NPC-Fans/0/position,scale] :remote[] :narrator[Die-Hard Fan] :color[#fff] <p>Oops, you got me there.</p>
+`branch == 0 or branch == 2` :sprites[NPC-Fans/0/position=0:-250,scale=1.7] :remote[] :narrator[Die-Hard Fan] :color[#fff] <p>Oops, you got me there.</p>
 
 `branch == 0 or branch == 2` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>You snicker. Just as you thought.</p>
 
-`branch == 0 or branch == 2` :sprites[NPC-Fans/0/position,scale] :remote[] :narrator[Die-Hard Fan] :color[#fff] <p>Actually, I've been gathering information about Franchouchou.</p>
+`branch == 0 or branch == 2` :sprites[NPC-Fans/0/position=0:-250,scale=1.7] :remote[] :narrator[Die-Hard Fan] :color[#fff] <p>Actually, I've been gathering information about Franchouchou.</p>
 
-`branch == 0 or branch == 2` :sprites[NPC-Fans/0/position,scale,同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>...What?</p>
+`branch == 0 or branch == 2` :sprites[NPC-Fans/0/position=0:-250,scale=1.7,同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>...What?</p>
 
-`branch == 0 or branch == 2` :sprites[NPC-Fans/0/position,scale] :remote[] :narrator[Die-Hard Fan] :color[#fff] <p>Franchouchou was just some obscure small-time group, so information about them was worthless. </p>
+`branch == 0 or branch == 2` :sprites[NPC-Fans/0/position=0:-250,scale=1.7] :remote[] :narrator[Die-Hard Fan] :color[#fff] <p>Franchouchou was just some obscure small-time group, so information about them was worthless. </p>
 
-`branch == 0 or branch == 2` :sprites[NPC-Fans/0/position,scale] :remote[] :narrator[Die-Hard Fan] :color[#fff] <p>But now that they're a massive hit, I can make a fortune...</p>
+`branch == 0 or branch == 2` :sprites[NPC-Fans/0/position=0:-250,scale=1.7] :remote[] :narrator[Die-Hard Fan] :color[#fff] <p>But now that they're a massive hit, I can make a fortune...</p>
 
-`branch == 0 or branch == 2` :sprites[NPC-Fans/0/position,scale,同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>...</p>
+`branch == 0 or branch == 2` :sprites[NPC-Fans/0/position=0:-250,scale=1.7,同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>...</p>
 
-`branch == 0 or branch == 2` :sprites[NPC-Fans/0/position,scale] :remote[] :narrator[Die-Hard Fan] :color[#fff] <p>Don't even think about it. You have no channel to sell anything yourself.</p>
+`branch == 0 or branch == 2` :sprites[NPC-Fans/0/position=0:-250,scale=1.7] :remote[] :narrator[Die-Hard Fan] :color[#fff] <p>Don't even think about it. You have no channel to sell anything yourself.</p>
 
 `branch == 0 or branch == 1` :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>You refuse to take off your mask. Is it to hide your special identity?</p>
 
-`branch == 0 or branch == 1` :sprites[NPC-Fans/0/position,scale] :remote[] :narrator[Die-Hard Fan] :color[#fff] <p>Oops, you got me there.</p>
+`branch == 0 or branch == 1` :sprites[NPC-Fans/0/position=0:-250,scale=1.7] :remote[] :narrator[Die-Hard Fan] :color[#fff] <p>Oops, you got me there.</p>
 
 `branch == 0 or branch == 1` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>You snicker. Just as you thought.</p>
 
-`branch == 0 or branch == 1` :sprites[NPC-Fans/0/position,scale] :remote[] :narrator[Die-Hard Fan] :color[#fff] <p>In fact, I've been banned from all major performance venues.</p>
+`branch == 0 or branch == 1` :sprites[NPC-Fans/0/position=0:-250,scale=1.7] :remote[] :narrator[Die-Hard Fan] :color[#fff] <p>In fact, I've been banned from all major performance venues.</p>
 
-`branch == 0 or branch == 1` :sprites[NPC-Fans/0/position,scale,同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>...Why?</p>
+`branch == 0 or branch == 1` :sprites[NPC-Fans/0/position=0:-250,scale=1.7,同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>...Why?</p>
 
-`branch == 0 or branch == 1` :sprites[NPC-Fans/0/position,scale] :remote[] :narrator[Die-Hard Fan] :color[#fff] <p>Oh, because several idol groups have reported me as a stalker.</p>
+`branch == 0 or branch == 1` :sprites[NPC-Fans/0/position=0:-250,scale=1.7] :remote[] :narrator[Die-Hard Fan] :color[#fff] <p>Oh, because several idol groups have reported me as a stalker.</p>
 
-`branch == 0 or branch == 1` :sprites[NPC-Fans/0/position,scale,同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>...</p>
+`branch == 0 or branch == 1` :sprites[NPC-Fans/0/position=0:-250,scale=1.7,同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>...</p>
 
-`branch == 0 or branch == 1` :sprites[NPC-Fans/0/position,scale] :remote[] :narrator[Die-Hard Fan] :color[#fff] <p>Now, don't get the wrong idea. I am NOT a stalker; I'm just particularly interested in going through idol groups' trash cans and digging up things about their daily lives.</p>
+`branch == 0 or branch == 1` :sprites[NPC-Fans/0/position=0:-250,scale=1.7] :remote[] :narrator[Die-Hard Fan] :color[#fff] <p>Now, don't get the wrong idea. I am NOT a stalker; I'm just particularly interested in going through idol groups' trash cans and digging up things about their daily lives.</p>
 
 :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>You...</p>
 
@@ -163,21 +163,21 @@ extern.preloadResources("[\"/images/background/2023saga_success_c.png\", \"/audi
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>You point at her angrily, but she just grabs your finger.</p>
 
-:sprites[NPC-Fans/0/position,scale] :remote[] :narrator[Die-Hard Fan] :color[#fff] <p>I saw you wandering around aimlessly. You're trying to get backstage, yeah?</p>
+:sprites[NPC-Fans/0/position=0:-250,scale=1.7] :remote[] :narrator[Die-Hard Fan] :color[#fff] <p>I saw you wandering around aimlessly. You're trying to get backstage, yeah?</p>
 
-:sprites[NPC-Fans/0/position,scale,同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>You got me there.</p>
+:sprites[NPC-Fans/0/position=0:-250,scale=1.7,同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>You got me there.</p>
 
-:sprites[NPC-Fans/0/position,scale] :remote[] :narrator[Die-Hard Fan] :color[#fff] <p>Indeed. Also, I know a shortcut.</p>
+:sprites[NPC-Fans/0/position=0:-250,scale=1.7] :remote[] :narrator[Die-Hard Fan] :color[#fff] <p>Indeed. Also, I know a shortcut.</p>
 
 :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>...</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The outpour of indignation that you were just about to unleash on her is stuck in your throat as you eye her hesitantly.</p>
 
-:sprites[NPC-Fans/0/position,scale] :remote[] :narrator[Die-Hard Fan] :color[#fff] <p>C'mon, I'll show you the way.</p>
+:sprites[NPC-Fans/0/position=0:-250,scale=1.7] :remote[] :narrator[Die-Hard Fan] :color[#fff] <p>C'mon, I'll show you the way.</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[night] /images/background/2022saros_corridor.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[night] /images/background/2022saros_corridor.png
 
 :se[] /audio/se/AVG_Team_Running.m4a
 
@@ -187,7 +187,7 @@ extern.preloadResources("[\"/images/background/2023saga_success_c.png\", \"/audi
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Aren't you going to say hello to Franchouchou?</p>
 
-:sprites[NPC-Fans/0/position,scale] :remote[] :narrator[Die-Hard Fan] :color[#fff] <p>Nope, you should be spending time alone with each other.</p>
+:sprites[NPC-Fans/0/position=0:-250,scale=1.7] :remote[] :narrator[Die-Hard Fan] :color[#fff] <p>Nope, you should be spending time alone with each other.</p>
 
 :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Right, thanks.</p>
 
@@ -199,13 +199,13 @@ extern.preloadResources("[\"/images/background/2023saga_success_c.png\", \"/audi
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>You turn around, but the corridor is completely deserted except for you.</p>
 
-:audio[] /audio/bgm/BGM_Empty.m4a
+:avg_anim[BlackMask1,1,0] :audio[] /audio/bgm/BGM_Empty.m4a
 
 :se[] /audio/se/AVG_20Winter_Door_Open.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2023saga_login_d.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/2023saga_login_d.png
 
 :se[] /audio/se/AVG_20Winter_Door_Close.m4a
 
@@ -217,7 +217,7 @@ extern.preloadResources("[\"/images/background/2023saga_success_c.png\", \"/audi
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[Saki Nikaido] :color[#fff] <p><span style="font-size: 1.0em">We smashed it!!!</span></p>
 
-:se[] /audio/se/AVG_Rromantic.m4a
+:new_shake[Shake] :se[] /audio/se/AVG_Rromantic.m4a
 
 :sprites[/0/] :remote[] :narrator[Tae Yamada] :color[#fff] <p><span style="font-size: 1.0em">Aaarghwarghhughhh!!! (She seems really fired up.)</span></p>
 
@@ -227,13 +227,13 @@ extern.preloadResources("[\"/images/background/2023saga_success_c.png\", \"/audi
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Like Cinderella, who has dressed up lavishly for the ball, you leave in a panic as the clock strikes 12.</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>...</p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>...</p>
 
-:background[] :classes[!night] /images/background/2022winter_bedroom.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/2022winter_bedroom.png
 
-:classes[fade-in !blank] :sprites[NPC-Sakura/14/position,scale] :remote[] :narrator[Sakura Minamoto] :color[#fff] <p>There you are, Commander!</p>
+:classes[fade-in !blank] :sprites[NPC-Sakura/14/position=0:-250,scale=1.69] :remote[] :narrator[Sakura Minamoto] :color[#fff] <p>There you are, Commander!</p>
 
-:classes[!fade-in] :sprites[NPC-MizunoAi/9/position,scale] :remote[] :narrator[Ai Mizuno] :color[#fff] <p>They would've blown the ceiling off the place if you hadn't shown up.</p>
+:classes[!fade-in] :sprites[NPC-MizunoAi/9/position=60:-180,scale=1.47] :remote[] :narrator[Ai Mizuno] :color[#fff] <p>They would've blown the ceiling off the place if you hadn't shown up.</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>You smile and walk towards the girls, who are all in a frenzy.</p>
 
@@ -241,19 +241,19 @@ extern.preloadResources("[\"/images/background/2023saga_success_c.png\", \"/audi
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Yugiri hands you a bottle that she's prepared.</p>
 
-:sprites[NPC-Yugiri/11/position,scale] :remote[] :narrator[Yugiri] :color[#fff] <p>This will be our celebratory drink. It should be the MVP who opens it.</p>
+:sprites[NPC-Yugiri/11/position=180:-290,scale=1.8] :remote[] :narrator[Yugiri] :color[#fff] <p>This will be our celebratory drink. It should be the MVP who opens it.</p>
 
-:sprites[NPC-Junko/15/position,scale] :remote[] :narrator[Junko Konno] :color[#fff] <p>Yeah, the Commander has really done so much for us...</p>
+:sprites[NPC-Junko/15/position=60:-290,scale=1.55] :remote[] :narrator[Junko Konno] :color[#fff] <p>Yeah, the Commander has really done so much for us...</p>
 
 :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>That's not the point. This is supposed to be your moment, you know?</p>
 
-:sprites[NPC-Lily/17/position,scale] :remote[] :narrator[Lily Hoshikawa] :color[#fff] <p>Pop it open already, Commander! Lily is thirsty!</p>
+:sprites[NPC-Lily/17/position=-40:30,scale=1.35] :remote[] :narrator[Lily Hoshikawa] :color[#fff] <p>Pop it open already, Commander! Lily is thirsty!</p>
 
 :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Okay, I'll go get a bottle opener.</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:audio[] /audio/bgm/BGM_Empty.m4a
+:avg_anim[BlackPoint2,1,0] :audio[] /audio/bgm/BGM_Empty.m4a
 
 :se[] /audio/se/AVG_Creep.m4a
 
@@ -271,9 +271,9 @@ extern.preloadResources("[\"/images/background/2023saga_success_c.png\", \"/audi
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>You come across a strange pair of sunglasses as you search through the clutter. For some unfathomable reason, you decide to put them on...</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The lenses of these sunglasses are pitch black, and once you put them on, the entire world goes dark.</p>
 
@@ -305,13 +305,13 @@ extern.preloadResources("[\"/images/background/2023saga_success_c.png\", \"/audi
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The boat suddenly surges forward at high speed. You can hear the sound of its bow cutting through the surface of the sea...</p>
 
-:se[] /audio/se/Stop_AVG_loop.m4a
+:avg_anim[BlackMask1,1,0] :se[] /audio/se/Stop_AVG_loop.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :background[] :classes[!night] /images/background/bg-dorm.png
 
-:classes[!blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>... </p>
+:cg_effect[eye-open] :classes[!blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>... </p>
 
 :classes[!blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>You open your eyes. At this very moment, you seem to be lying on the floor with a blanket wrapped haphazardly around you.</p>
 
@@ -329,7 +329,7 @@ extern.preloadResources("[\"/images/background/2023saga_success_c.png\", \"/audi
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The communicator on the desk beeps sharply.</p>
 
-:audio[] /audio/bgm/GF_Daily_01_loop.m4a
+:new_shake[Shake] :audio[] /audio/bgm/GF_Daily_01_loop.m4a
 
 :sprites[NPC-Kalin/4/通讯框] :remote[NPC-Kalin/4] :narrator[Kalina] :color[#fff] <p><span style="color: #00CCFF"><span style="font-size: 1.0em">Commander, you're finally picking up! Are you alright?!</span></span></p>
 
@@ -371,9 +371,9 @@ extern.preloadResources("[\"/images/background/2023saga_success_c.png\", \"/audi
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>You do not notice that the cursor has ignored your selection and is moving resolutely towards option C...</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :se[] /audio/se/AVG_Card_Reader.m4a
 
@@ -381,4 +381,4 @@ extern.preloadResources("[\"/images/background/2023saga_success_c.png\", \"/audi
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The wheel of fate starts spinning again.</p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

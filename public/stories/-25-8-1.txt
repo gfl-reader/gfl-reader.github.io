@@ -3,11 +3,11 @@ extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": 
 extern.preloadResources("[\"/images/background/white.png\", \"/audio/se/Battlefield.m4a\", \"/audio/bgm/BGM_Empty.m4a\", \"/images/background/black.png\", \"/images/background/bg-warehouseoff.png\", \"/images/background/bg-ruinedcity.png\", \"/audio/bgm/GF_Memorial.m4a\", \"/audio/bgm/GUN_CineTense_loop.m4a\", \"/audio/se/Gunfight.m4a\", \"/images/background/bg-temporarybase.png\", \"/audio/bgm/BGM_Sneak.m4a\", \"/audio/bgm/GF_Achieve_loop.m4a\", \"/audio/se/Explode.m4a\", \"/audio/bgm/GF_EV4_Map2.m4a\", \"/audio/bgm/BGM_Battle.m4a\"]")
 ```
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask1,10,0] :background[] :classes[!night] /images/background/black.png
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/bg-ruinedcity.png
+:avg_anim[BlackMask2,1,0] :cg_effect[spark-start,0] :background[] :classes[!night] /images/background/bg-ruinedcity.png
 
 :audio[] /audio/bgm/BGM_Battle.m4a
 
@@ -17,9 +17,9 @@ extern.preloadResources("[\"/images/background/white.png\", \"/audio/se/Battlefi
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...However—</p>
 
-:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[visual:flicker:0:5:0:1] :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:se[] /audio/se/Battlefield.m4a
+:avg_anim[Shake,1,0] :cg_effect[sfx_drop:Explode] :se[] /audio/se/Battlefield.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...BOOM! BOOM!</p>
 
@@ -45,17 +45,17 @@ extern.preloadResources("[\"/images/background/white.png\", \"/audio/se/Battlefi
 
 :sprites[AK74U/0/] :remote[] :narrator[AK-74U] :color[#fff] <p>We won't gain anything if we never take risks, that's what you said!</p>
 
-:classes[blank] :sprites[HK416/0/] :remote[] :narrator[416] :color[#fff] <p>It's also something I absolutely hate hearing... </p>
+:avg_anim[BlackMask1,1,0] :classes[blank] :sprites[HK416/0/] :remote[] :narrator[416] :color[#fff] <p>It's also something I absolutely hate hearing... </p>
 
-:classes[blank] :sprites[HK416/0/] :remote[] :narrator[416] :color[#fff] <p>I...don't actually like taking risks to begin with.</p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[HK416/0/] :remote[] :narrator[416] :color[#fff] <p>I...don't actually like taking risks to begin with.</p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0;BlackMask1,1,0] :background[] :classes[!night] /images/background/black.png
 
 :classes[blank fade-in !blank] :sprites[/0/] :remote[] :narrator[416] :color[#fff] <p><span style="color: #A9A9A9">(Perhaps 404 doesn't actually suit me.)</span> </p>
 
-:classes[blank fade-in !blank] :sprites[/0/] :remote[] :narrator[416] :color[#fff] <p><span style="color: #A9A9A9">(Perhaps...I should find a better place to belong to.)</span></p>
+:cg_effect[box-gone-last] :classes[blank fade-in !blank] :sprites[/0/] :remote[] :narrator[416] :color[#fff] <p><span style="color: #A9A9A9">(Perhaps...I should find a better place to belong to.)</span></p>
 
-:background[] :classes[!night] /images/background/bg-ruinedcity.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/bg-ruinedcity.png
 
 :classes[fade-in] :sprites[A91/0/] :remote[] :narrator[A-91] :color[#fff] <p>Hey, are you giving up just like that? In a place like this?</p>
 
@@ -71,9 +71,9 @@ extern.preloadResources("[\"/images/background/white.png\", \"/audio/se/Battlefi
 
 :sprites[HK416/0/] :remote[] :narrator[416] :color[#fff] <p>That's...?!</p>
 
-:sprites[FairyTaunt/2/position] :remote[] :narrator[Taunt Fairy] :color[#fff] <p>Hey, why are you staring at me like that? </p>
+:sprites[FairyTaunt/2/position=0:250] :remote[] :narrator[Taunt Fairy] :color[#fff] <p>Hey, why are you staring at me like that? </p>
 
-:sprites[FairyTaunt/2/position] :remote[] :narrator[Taunt Fairy] :color[#fff] <p>If you think I'm a mirror, allow me to remind you that this pretty face doesn't suit you at all!</p>
+:sprites[FairyTaunt/2/position=0:250] :remote[] :narrator[Taunt Fairy] :color[#fff] <p>If you think I'm a mirror, allow me to remind you that this pretty face doesn't suit you at all!</p>
 
 :sprites[HK416/3/] :remote[] :narrator[416] :color[#fff] <p>What...are you guys up to?!</p>
 
@@ -101,23 +101,23 @@ extern.preloadResources("[\"/images/background/white.png\", \"/audio/se/Battlefi
 
 :sprites[Mk12/0/] :remote[] :narrator[Mk 12] :color[#fff] <p>Now that you mention it...</p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[Shake,1,0] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:sprites[FairyTaunt/2/position] :remote[] :narrator[Taunt Fairy] :color[#fff] <p>Ahhhhhh! I'm gonna get bombed!</p>
+:sprites[FairyTaunt/2/position=0:250] :remote[] :narrator[Taunt Fairy] :color[#fff] <p>Ahhhhhh! I'm gonna get bombed!</p>
 
 :sprites[Python/0/] :remote[] :narrator[Python] :color[#fff] <p>Watch out!</p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[visual:flicker:0:5:0:1] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:audio[] /audio/bgm/BGM_Empty.m4a
+:avg_anim[Shake,1,0;BlackMask1,1,0] :cg_effect[spark-stop,0] :audio[] /audio/bgm/BGM_Empty.m4a
 
 :se[] /audio/se/Explode.m4a
 
 :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...BOOM! </p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...The blast sends the Taunt Fairy crashing into the door of the outpost.</p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...The blast sends the Taunt Fairy crashing into the door of the outpost.</p>
 
-:background[] :classes[!night] /images/background/bg-warehouseoff.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/bg-warehouseoff.png
 
 :classes[fade-in !blank] :sprites[MP40/1/] :remote[] :narrator[MP40] :color[#fff] <p>Huh? </p>
 
@@ -127,17 +127,17 @@ extern.preloadResources("[\"/images/background/white.png\", \"/audio/se/Battlefi
 
 :audio[] /audio/bgm/GF_EV4_Map2.m4a
 
-:classes[!fade-in] :sprites[MP40/1/|FairyTaunt/2/position] :remote[] :narrator[Taunt Fairy] :color[#fff] <p>Idiot! Idiot! Do you not even know how to open a door? Hurry up!</p>
+:classes[!fade-in] :sprites[MP40/1/|FairyTaunt/2/position=0:250] :remote[] :narrator[Taunt Fairy] :color[#fff] <p>Idiot! Idiot! Do you not even know how to open a door? Hurry up!</p>
 
-:sprites[MP40/1/|FairyTaunt/2/position] :remote[] :narrator[MP40] :color[#fff] <p>Our drone?! Why are you—</p>
+:sprites[MP40/1/|FairyTaunt/2/position=0:250] :remote[] :narrator[MP40] :color[#fff] <p>Our drone?! Why are you—</p>
 
-:sprites[MP40/1/|FairyTaunt/2/position] :remote[] :narrator[Taunt Fairy] :color[#fff] <p>Idiot! Griffin is here to rescue you! </p>
+:sprites[MP40/1/|FairyTaunt/2/position=0:250] :remote[] :narrator[Taunt Fairy] :color[#fff] <p>Idiot! Griffin is here to rescue you! </p>
 
-:sprites[MP40/1/|FairyTaunt/2/position] :remote[] :narrator[Taunt Fairy] :color[#fff] <p>You bunch of idiots! I fly very fast, so make sure you don't fall behind!</p>
+:sprites[MP40/1/|FairyTaunt/2/position=0:250] :remote[] :narrator[Taunt Fairy] :color[#fff] <p>You bunch of idiots! I fly very fast, so make sure you don't fall behind!</p>
 
-:classes[blank] :sprites[MP40/1/shake|FairyTaunt/2/position] :remote[] :narrator[MP40] :color[#fff] <p>Huh? Oh, ja! Everyone with me!</p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[MP40/1/shake|FairyTaunt/2/position=0:250] :remote[] :narrator[MP40] :color[#fff] <p>Huh? Oh, ja! Everyone with me!</p>
 
-:background[] :classes[!night] /images/background/bg-ruinedcity.png
+:avg_anim[BlackMask2,1,0] :cg_effect[spark-start,0] :background[] :classes[!night] /images/background/bg-ruinedcity.png
 
 :classes[fade-in !blank] :sprites[AK74U/0/] :remote[] :narrator[AK-74U] :color[#fff] <p>They got out! </p>
 
@@ -149,13 +149,13 @@ extern.preloadResources("[\"/images/background/white.png\", \"/audio/se/Battlefi
 
 :sprites[Mk12/0/] :remote[] :narrator[Mk 12] :color[#fff] <p>They've run into the smoke screen! But the enemies are now firing at the obscured area!</p>
 
-:classes[blank] :sprites[HK416/0/] :remote[] :narrator[416] :color[#fff] <p>Tsk... It's up to their luck if they can make it out alive...!</p>
+:avg_anim[BlackMask1,1,0] :cg_effect[spark-stop,0;box-gone-last] :classes[blank] :sprites[HK416/0/] :remote[] :narrator[416] :color[#fff] <p>Tsk... It's up to their luck if they can make it out alive...!</p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0;BlackMask1,1,0] :background[] :classes[!night] /images/background/black.png
 
-:classes[blank fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...Five minutes later.</p>
+:cg_effect[box-gone-last] :classes[blank fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...Five minutes later.</p>
 
-:background[] :classes[!night] /images/background/bg-ruinedcity.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/bg-ruinedcity.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
@@ -241,13 +241,13 @@ extern.preloadResources("[\"/images/background/white.png\", \"/audio/se/Battlefi
 
 :sprites[HK416/0/] :remote[] :narrator[416] :color[#fff] <p>...Then three minutes.</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...416's lips twist into a faint smile.</p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...416's lips twist into a faint smile.</p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0;BlackMask1,1,0] :background[] :classes[!night] /images/background/black.png
 
-:classes[blank fade-in !blank] :sprites[/0/] :remote[] :narrator[416] :color[#fff] <p>Now, would you mind if I play some music?</p>
+:cg_effect[box-gone-last] :classes[blank fade-in !blank] :sprites[/0/] :remote[] :narrator[416] :color[#fff] <p>Now, would you mind if I play some music?</p>
 
-:background[] :classes[!night] /images/background/bg-ruinedcity.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/bg-ruinedcity.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
@@ -297,11 +297,11 @@ extern.preloadResources("[\"/images/background/white.png\", \"/audio/se/Battlefi
 
 :sprites[HK416/0/|Python/0/] :remote[] :narrator[416] :color[#fff] <p>Other than pulling the trigger, I don't know what else to do with a Sangvis.</p>
 
-:classes[blank] :sprites[HK416/0/|Python/0/] :remote[] :narrator[Python] :color[#fff] <p>You'll know when you see. </p>
+:avg_anim[BlackPoint1,1,0] :classes[blank] :sprites[HK416/0/|Python/0/] :remote[] :narrator[Python] :color[#fff] <p>You'll know when you see. </p>
 
-:classes[blank] :sprites[HK416/0/|Python/0/] :remote[] :narrator[Python] :color[#fff] <p>You're both "special" T-Dolls. I think you two probably know each other.</p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[HK416/0/|Python/0/] :remote[] :narrator[Python] :color[#fff] <p>You're both "special" T-Dolls. I think you two probably know each other.</p>
 
-:audio[] /audio/bgm/BGM_Empty.m4a
+:avg_anim[BlackPoint2,1,0] :audio[] /audio/bgm/BGM_Empty.m4a
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...Two minutes later.</p>
 
@@ -351,15 +351,15 @@ extern.preloadResources("[\"/images/background/white.png\", \"/audio/se/Battlefi
 
 :sprites[SOPIIDamage/0/|HK416/0/] :remote[] :narrator[M4 SOPMOD II] :color[#fff] <p>Well, I don't mind as long as they're something I can kill.</p>
 
-:classes[blank] :sprites[SOPIIDamage/0/|HK416/0/] :remote[] :narrator[416] :color[#fff] <p>That's the problem.</p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[SOPIIDamage/0/|HK416/0/] :remote[] :narrator[416] :color[#fff] <p>That's the problem.</p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0;BlackMask1,1,0] :background[] :classes[!night] /images/background/black.png
 
 :classes[blank fade-in !blank] :sprites[/0/] :remote[] :narrator[416] :color[#fff] <p>Those things...that want to kill us... </p>
 
-:classes[blank fade-in !blank] :sprites[/0/] :remote[] :narrator[416] :color[#fff] <p>They're...unkillable.</p>
+:cg_effect[box-gone-last] :classes[blank fade-in !blank] :sprites[/0/] :remote[] :narrator[416] :color[#fff] <p>They're...unkillable.</p>
 
-:background[] :classes[!night] /images/background/bg-ruinedcity.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/bg-ruinedcity.png
 
 :classes[fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...</p>
 
@@ -371,9 +371,9 @@ extern.preloadResources("[\"/images/background/white.png\", \"/audio/se/Battlefi
 
 :sprites[SOPIIDamage/2/|HK416/0/] :remote[] :narrator[M4 SOPMOD II] :color[#fff] <p>Wait, was that a joke? Did I miss the punch line or something?</p>
 
-:classes[blank] :sprites[HK416/3/] :remote[] :narrator[416] :color[#fff] <p>I said, let's GO!</p>
+:avg_anim[Shake,1,0;BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[HK416/3/] :remote[] :narrator[416] :color[#fff] <p>I said, let's GO!</p>
 
-:background[] :classes[!night] /images/background/bg-temporarybase.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/bg-temporarybase.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
@@ -425,12 +425,12 @@ extern.preloadResources("[\"/images/background/white.png\", \"/audio/se/Battlefi
 
 `branch == 0 or branch == 3` :sprites[HK416/0/] :remote[HK416/0] :narrator[RO635] :color[#fff] <p><span style="color: #00CCFF">Well...at least we're still alive. I'm glad you're okay, Commander.</span></p>
 
-:classes[blank] :sprites[HK416/0/] :remote[HK416/0] :narrator[416] :color[#fff] <p><span style="color: #00CCFF">Save the chit-chat for later. We're about to arrive at Strongpoint No.76.</span> </p>
+:avg_anim[BlackMask1,1,0] :classes[blank] :sprites[HK416/0/] :remote[HK416/0] :narrator[416] :color[#fff] <p><span style="color: #00CCFF">Save the chit-chat for later. We're about to arrive at Strongpoint No.76.</span> </p>
 
 :classes[blank] :sprites[HK416/0/] :remote[HK416/0] :narrator[416] :color[#fff] <p><span style="color: #00CCFF">Commander, we've managed to rescue all the echelons that were pinned down, and they'll be available for the upcoming operation.</span> </p>
 
-:classes[blank] :sprites[HK416/0/] :remote[HK416/0] :narrator[416] :color[#fff] <p><span style="color: #00CCFF">We have a good chance at victory now, but do pay attention to our resource expenditure and complete our tactical objective cautiously.</span></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[HK416/0/] :remote[HK416/0] :narrator[416] :color[#fff] <p><span style="color: #00CCFF">We have a good chance at victory now, but do pay attention to our resource expenditure and complete our tactical objective cautiously.</span></p>
 
-:background[] :classes[!night] /images/background/white.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/white.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

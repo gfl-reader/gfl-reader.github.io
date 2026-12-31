@@ -3,17 +3,17 @@ extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": 
 extern.preloadResources("[\"/images/background/bg-wildbattle.png\", \"/audio/se/Stop_AVG_loop.m4a\", \"/audio/se/AVG_Cloak_Whoosh.m4a\", \"/audio/se/AVG_door_storehouse.m4a\", \"/audio/se/AVG_ship_horn.m4a\", \"/audio/bgm/BGM_Hume_FourAdventures.m4a\", \"/audio/se/Rope.m4a\", \"/audio/se/AVG_Door_Hit.m4a\", \"/images/background/2024ab_freighter.png\", \"/audio/se/ClothingUp.m4a\", \"/audio/se/AVG_weapon_reload.m4a\", \"/audio/bgm/GF_EV9_Intermission.m4a\", \"/audio/se/AVG_Punch_Hit.m4a\", \"/audio/se/AVG_Creep.m4a\", \"/audio/se/AVG_footsteps_woodfloor.m4a\", \"/audio/se/RunStep.m4a\", \"/audio/se/AVG_Team_Running.m4a\", \"/images/background/black.png\", \"/audio/bgm/GF_MAP13_1_BGM.m4a\", \"/images/background/bg-warehouseoff.png\", \"/audio/bgm/GF_21summer_battle_3.m4a\", \"/audio/se/AVG_Combat_Hits.m4a\", \"/audio/se/AVG_wind_grass.m4a\", \"/audio/se/AVG_Punch.m4a\", \"/audio/se/Select.m4a\", \"/audio/bgm/BGM_Empty.m4a\"]")
 ```
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask1,10,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2024ab_freighter.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2024ab_freighter.png
 
 :se[] /audio/se/AVG_ship_horn.m4a
 
-:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.5] :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>货船平稳地行驶在这条连接马尔洛斯与矿区的运河上，平缓的水流和皎洁的月色，昭示着这是一个不错的好天气。</p>
 
@@ -23,7 +23,7 @@ extern.preloadResources("[\"/images/background/bg-wildbattle.png\", \"/audio/se/
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>船楼、桅桁、救生船……指挥官仔细探查着甲板的地形。</p>
 
-:sprites[NPC-M16_AB/0/gradientshow] :remote[] :narrator[？？？] :color[#fff] <p>你的踩点会不会太直白了些？</p>
+:sprites[NPC-M16_AB/0/gradientshow=2] :remote[] :narrator[？？？] :color[#fff] <p>你的踩点会不会太直白了些？</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>围栏边倚靠着一个身穿西服的少女，姿态放松，与暗区紧绷的氛围格格不入。</p>
 
@@ -81,7 +81,7 @@ extern.preloadResources("[\"/images/background/bg-wildbattle.png\", \"/audio/se/
 
 :sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>你说什么？我听不懂——</p>
 
-:se[] /audio/se/AVG_Door_Hit.m4a
+:new_shake[Shake] :se[] /audio/se/AVG_Door_Hit.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>“咣——”</p>
 
@@ -101,7 +101,7 @@ extern.preloadResources("[\"/images/background/bg-wildbattle.png\", \"/audio/se/
 
 :sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>……这是？</p>
 
-:se[] /audio/se/AVG_Punch.m4a
+:new_shake[Shake] :se[] /audio/se/AVG_Punch.m4a
 
 :sprites[NPC-PasserbyM/0/shake] :remote[] :narrator[男人] :color[#fff] <p>让让！</p>
 
@@ -119,15 +119,15 @@ extern.preloadResources("[\"/images/background/bg-wildbattle.png\", \"/audio/se/
 
 :sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>夜里跳河，不要命了吗！</p>
 
-:se[] /audio/se/AVG_Combat_Hits.m4a
+:new_shake[Shake] :se[] /audio/se/AVG_Combat_Hits.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>跳河的男人被指挥官拦住，几个船员趁机追上，四手八脚地把男人按在了地上。</p>
 
 :sprites[NPC-PasserbyM/0/shake] :remote[] :narrator[男人] :color[#fff] <p>放开我！放开！</p>
 
-:se[] /audio/se/AVG_Punch_Hit.m4a
+:new_shake[Shake] :se[] /audio/se/AVG_Punch_Hit.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.3] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :se[] /audio/se/AVG_Punch.m4a
 
@@ -145,19 +145,19 @@ extern.preloadResources("[\"/images/background/bg-wildbattle.png\", \"/audio/se/
 
 :sprites[/0/] :remote[] :narrator[船长] :color[#fff] <p>见笑了，不小心放了匹牛马跑了出来。</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/bg-wildbattle.png
+:avg_anim[BlackMask2,1,0] :cg_effect[common_fx:CJ_rain:1] :background[] :classes[!night] /images/background/bg-wildbattle.png
 
 :classes[fade-in memories !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :classes[!fade-in] :sprites[NPC-Tony_AB/1/] :remote[] :narrator[托尼] :color[#fff] <p>原本还有其他人关在一起，但白天都被拉走了，说要到送到码头去。</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2024ab_freighter.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2024ab_freighter.png
 
-:classes[fade-in !blank !memories] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.5] :classes[fade-in !blank !memories] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :se[] /audio/se/Rope.m4a
 
@@ -199,15 +199,15 @@ extern.preloadResources("[\"/images/background/bg-wildbattle.png\", \"/audio/se/
 
 :sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>没什么。起风了，我先回去了。</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/bg-warehouseoff.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/bg-warehouseoff.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
@@ -217,15 +217,15 @@ extern.preloadResources("[\"/images/background/bg-wildbattle.png\", \"/audio/se/
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>回到了船舱，卡萝和米蒂尔已经等待多时。</p>
 
-:sprites[NPC-P90_AB/0/position] :remote[] :narrator[米蒂尔] :color[#fff] <p>可以走动的地方我都探查得差不多了，不少地方有船员看守，但武装不强，看上去就是艘普通的走私船。</p>
+:sprites[NPC-P90_AB/0/position=0:-50] :remote[] :narrator[米蒂尔] :color[#fff] <p>可以走动的地方我都探查得差不多了，不少地方有船员看守，但武装不强，看上去就是艘普通的走私船。</p>
 
-:sprites[NPC-P90_AB/0/position] :remote[] :narrator[米蒂尔] :color[#fff] <p>甲板上是什么情况？</p>
+:sprites[NPC-P90_AB/0/position=0:-50] :remote[] :narrator[米蒂尔] :color[#fff] <p>甲板上是什么情况？</p>
 
 :sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>刚刚……</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.5] :avg_anim[BlackMask2,1,0] :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :classes[!fade-in] :sprites[NPC-MDR_AB/0/] :remote[] :narrator[卡萝] :color[#fff] <p>什么？人？！</p>
 
@@ -235,11 +235,11 @@ extern.preloadResources("[\"/images/background/bg-wildbattle.png\", \"/audio/se/
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>米蒂尔挠了挠自己头上的丸子。</p>
 
-:sprites[NPC-P90_AB/0/position] :remote[] :narrator[米蒂尔] :color[#fff] <p>刚刚我在船舱的最底层看到一个船员在送饭。看他的态度，十分不耐烦，可能就是送给被抓起来的人的。</p>
+:sprites[NPC-P90_AB/0/position=0:-50] :remote[] :narrator[米蒂尔] :color[#fff] <p>刚刚我在船舱的最底层看到一个船员在送饭。看他的态度，十分不耐烦，可能就是送给被抓起来的人的。</p>
 
 :sprites[NPC-MDR_AB/0/] :remote[] :narrator[卡萝] :color[#fff] <p>你还记得在哪吗？</p>
 
-:sprites[NPC-P90_AB/0/position] :remote[] :narrator[米蒂尔] :color[#fff] <p>记得，就在最下面靠近船尾的地方。</p>
+:sprites[NPC-P90_AB/0/position=0:-50] :remote[] :narrator[米蒂尔] :color[#fff] <p>记得，就在最下面靠近船尾的地方。</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>说完这几句，三个人陷入了短暂的沉默。</p>
 
@@ -277,13 +277,13 @@ extern.preloadResources("[\"/images/background/bg-wildbattle.png\", \"/audio/se/
 
 :sprites[NPC-MDR_AB/0/] :remote[] :narrator[卡萝] :color[#fff] <p>哼。</p>
 
-:sprites[NPC-MDR_AB/0/|NPC-P90_AB/0/position] :remote[] :narrator[米蒂尔] :color[#fff] <p>我确实很意外啊。</p>
+:sprites[NPC-MDR_AB/0/|NPC-P90_AB/0/position=0:-50] :remote[] :narrator[米蒂尔] :color[#fff] <p>我确实很意外啊。</p>
 
-:sprites[NPC-MDR_AB/0/|NPC-P90_AB/0/position] :remote[] :narrator[卡萝] :color[#fff] <p>……</p>
+:sprites[NPC-MDR_AB/0/|NPC-P90_AB/0/position=0:-50] :remote[] :narrator[卡萝] :color[#fff] <p>……</p>
 
-:sprites[NPC-P90_AB/0/position] :remote[] :narrator[米蒂尔] :color[#fff] <p>好久没在暗区遇到像你们这样的人了。</p>
+:sprites[NPC-P90_AB/0/position=0:-50] :remote[] :narrator[米蒂尔] :color[#fff] <p>好久没在暗区遇到像你们这样的人了。</p>
 
-:sprites[NPC-P90_AB/0/position] :remote[] :narrator[米蒂尔] :color[#fff] <p>我有点想要感谢委托人了，让我们可以聚在一起……</p>
+:sprites[NPC-P90_AB/0/position=0:-50] :remote[] :narrator[米蒂尔] :color[#fff] <p>我有点想要感谢委托人了，让我们可以聚在一起……</p>
 
 :se[] /audio/se/ClothingUp.m4a
 
@@ -295,7 +295,7 @@ extern.preloadResources("[\"/images/background/bg-wildbattle.png\", \"/audio/se/
 
 :se[] /audio/se/AVG_door_storehouse.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>“嘭——”</p>
+:cg_delay[1] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>“嘭——”</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>货船靠岸，右舷与码头产生的撞击让船舱轻微一晃。卡萝如释重负。</p>
 
@@ -305,7 +305,7 @@ extern.preloadResources("[\"/images/background/bg-wildbattle.png\", \"/audio/se/
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>指挥官突然停了下来。</p>
 
-:se[] /audio/se/AVG_footsteps_woodfloor.m4a
+:cg_effect[sfx_drop:AVG_footsteps_cave] :se[] /audio/se/AVG_footsteps_woodfloor.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>门外传来了一阵规律的脚步声，密闭的船体空间让声音放大，显得格外清晰。</p>
 
@@ -321,39 +321,39 @@ extern.preloadResources("[\"/images/background/bg-wildbattle.png\", \"/audio/se/
 
 :se[] /audio/se/Stop_AVG_loop.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.5] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :sprites[/0/] :remote[] :narrator[女人] :color[#fff] <p>怎么了？</p>
 
 :sprites[/0/] :remote[] :narrator[男人] :color[#fff] <p>没什么，听错了。</p>
 
-:se[] /audio/se/AVG_footsteps_woodfloor.m4a
+:cg_effect[sfx_drop:AVG_footsteps_cave] :se[] /audio/se/AVG_footsteps_woodfloor.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>规整的脚步声重新响起，越来越远，逐渐消失在了船舱尽头。</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:audio[] /audio/bgm/GF_MAP13_1_BGM.m4a
+:avg_anim[BlackPoint2,1,0] :audio[] /audio/bgm/GF_MAP13_1_BGM.m4a
 
 :se[] /audio/se/Stop_AVG_loop.m4a
 
-:classes[fade-in !blank] :sprites[NPC-P90_AB/0/position] :remote[] :narrator[米蒂尔] :color[#fff] <p>你吓了我一跳。</p>
+:classes[fade-in !blank] :sprites[NPC-P90_AB/0/position=0:-50] :remote[] :narrator[米蒂尔] :color[#fff] <p>你吓了我一跳。</p>
 
 :classes[!fade-in] :sprites[NPC-MDR_AB/0/] :remote[] :narrator[卡萝] :color[#fff] <p>玫瑰纹章……他们的枪托上刻印着玫瑰纹章！</p>
 
-:sprites[NPC-P90_AB/0/position] :remote[] :narrator[米蒂尔] :color[#fff] <p>你在说什么？</p>
+:new_shake[Shake] :sprites[NPC-P90_AB/0/position=0:-50] :remote[] :narrator[米蒂尔] :color[#fff] <p>你在说什么？</p>
 
-:sprites[NPC-P90_AB/0/position,同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>多斯•安东尼，玫瑰是安东尼家族的族徽。</p>
+:sprites[NPC-P90_AB/0/position=0:-50,同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>多斯•安东尼，玫瑰是安东尼家族的族徽。</p>
 
-:sprites[NPC-P90_AB/0/position] :remote[] :narrator[米蒂尔] :color[#fff] <p>多斯也想要这个箱子？</p>
+:sprites[NPC-P90_AB/0/position=0:-50] :remote[] :narrator[米蒂尔] :color[#fff] <p>多斯也想要这个箱子？</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>指挥官面上露出了一丝尴尬。</p>
 
 :sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>不确定。事实上，前不久，我和安东尼家族发生了一点小摩擦……</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.5] :avg_anim[BlackMask2,1,0] :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :classes[!fade-in] :sprites[NPC-MDR_AB/0/] :remote[] :narrator[卡萝] :color[#fff] <p>为了一个委托人得罪多斯？！是不是该说“不愧是你”。</p>
 
@@ -363,7 +363,7 @@ extern.preloadResources("[\"/images/background/bg-wildbattle.png\", \"/audio/se/
 
 :sprites[NPC-MDR_AB/0/] :remote[] :narrator[卡萝] :color[#fff] <p>清醒一点，他们是冲着箱子来的。</p>
 
-:sprites[NPC-P90_AB/0/position] :remote[] :narrator[米蒂尔] :color[#fff] <p>嗯，卡萝说得没错，一个特遣队员不值得安东尼家族兴师动众。</p>
+:sprites[NPC-P90_AB/0/position=0:-50] :remote[] :narrator[米蒂尔] :color[#fff] <p>嗯，卡萝说得没错，一个特遣队员不值得安东尼家族兴师动众。</p>
 
 :sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>……</p>
 
@@ -371,7 +371,7 @@ extern.preloadResources("[\"/images/background/bg-wildbattle.png\", \"/audio/se/
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>指挥官原本已经站了起来，此时不知道要不要重新坐回去，只能略显尴尬地去查看起了箱子。</p>
 
-:sprites[NPC-P90_AB/0/position] :remote[] :narrator[米蒂尔] :color[#fff] <p>总之，我们要一起把箱子送到北山，谁也不能走！</p>
+:sprites[NPC-P90_AB/0/position=0:-50] :remote[] :narrator[米蒂尔] :color[#fff] <p>总之，我们要一起把箱子送到北山，谁也不能走！</p>
 
 :sprites[NPC-MDR_AB/0/] :remote[] :narrator[卡萝] :color[#fff] <p>他们人数不多，不如直接在船上做掉。</p>
 
@@ -383,7 +383,7 @@ extern.preloadResources("[\"/images/background/bg-wildbattle.png\", \"/audio/se/
 
 :sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>水面上没有退路，不知是否还有别的敌人潜伏在侧……还是退一步，任务要紧。</p>
 
-:sprites[NPC-P90_AB/0/position] :remote[] :narrator[米蒂尔] :color[#fff] <p>我同意。</p>
+:sprites[NPC-P90_AB/0/position=0:-50] :remote[] :narrator[米蒂尔] :color[#fff] <p>我同意。</p>
 
 :sprites[NPC-MDR_AB/0/] :remote[] :narrator[卡萝] :color[#fff] <p>……算了，这次先放过他们。</p>
 
@@ -391,19 +391,19 @@ extern.preloadResources("[\"/images/background/bg-wildbattle.png\", \"/audio/se/
 
 :se[] /audio/se/ClothingUp.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.2] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :se[] /audio/se/ClothingUp.m4a
 
 :sprites[NPC-MDR_AB/0/] :remote[] :narrator[卡萝] :color[#fff] <p>燃烧弹、弹夹……</p>
 
-:sprites[NPC-P90_AB/0/position] :remote[] :narrator[米蒂尔] :color[#fff] <p>这个给你。</p>
+:sprites[NPC-P90_AB/0/position=0:-50] :remote[] :narrator[米蒂尔] :color[#fff] <p>这个给你。</p>
 
 :sprites[NPC-MDR_AB/0/] :remote[] :narrator[卡萝] :color[#fff] <p>哈？</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>卡萝看着米蒂尔递给自己的医疗包和止痛药，有些诧异地张开了嘴。</p>
 
-:sprites[NPC-P90_AB/0/position] :remote[] :narrator[米蒂尔] :color[#fff] <p>你为什么一个药包都不带？喏，拿我的。</p>
+:sprites[NPC-P90_AB/0/position=0:-50] :remote[] :narrator[米蒂尔] :color[#fff] <p>你为什么一个药包都不带？喏，拿我的。</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>似乎是第一次处理这样的情况，卡萝接过了米蒂尔的好意，却找不到地方放；弹挂里已经被她装满了弹药。</p>
 
@@ -415,11 +415,11 @@ extern.preloadResources("[\"/images/background/bg-wildbattle.png\", \"/audio/se/
 
 :sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>等船重新起航，我们就趁着夜深，从船尾放救生船下去，悄悄离开。</p>
 
-:sprites[NPC-P90_AB/0/position] :remote[] :narrator[米蒂尔] :color[#fff] <p>好。</p>
+:sprites[NPC-P90_AB/0/position=0:-50] :remote[] :narrator[米蒂尔] :color[#fff] <p>好。</p>
 
 :sprites[NPC-MDR_AB/0/] :remote[] :narrator[卡萝] :color[#fff] <p>行。……不过，我们真的就这么走了？</p>
 
-:sprites[NPC-P90_AB/0/position] :remote[] :narrator[米蒂尔] :color[#fff] <p>嗯，是不是还有一点时间？</p>
+:sprites[NPC-P90_AB/0/position=0:-50] :remote[] :narrator[米蒂尔] :color[#fff] <p>嗯，是不是还有一点时间？</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>叹了口气，又在叹气后忍不住笑了出来。</p>
 
@@ -427,6 +427,6 @@ extern.preloadResources("[\"/images/background/bg-wildbattle.png\", \"/audio/se/
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>指挥官看着眼前这两个已经全副武装、时刻准备战斗的少女，心情复杂。</p>
 
-:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>我知道你们在想什么，我们分头行动……</p>
+:cg_delay[0.5] :sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>我知道你们在想什么，我们分头行动……</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

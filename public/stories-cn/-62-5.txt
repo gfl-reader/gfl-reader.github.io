@@ -3,13 +3,13 @@ extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": 
 extern.preloadResources("[\"/audio/se/AVG_whitenoise.m4a\", \"/audio/se/Explode.m4a\", \"/images/background/2022saros_spotlight.png\", \"/audio/se/RunStep.m4a\", \"/images/background/雪地.png\", \"/images/background/black.png\", \"/audio/se/AVG_Bell_CountDown.m4a\", \"/audio/bgm/BGM_Empty.m4a\", \"/audio/se/AVG_Explo_Close.m4a\", \"/audio/bgm/GF_EV3_Map1_tri.m4a\", \"/audio/bgm/GF_EV6_90w_pt1.m4a\", \"/images/background/rednet.png\", \"/audio/se/AVG_Button_Click.m4a\"]")
 ```
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask1,10,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/rednet.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/rednet.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
@@ -81,11 +81,11 @@ extern.preloadResources("[\"/audio/se/AVG_whitenoise.m4a\", \"/audio/se/Explode.
 
 :sprites[80typeMod/0/] :remote[] :narrator[80式] :color[#fff] <p>冷静点。那边好像有什么东西……</p>
 
-:se[] /audio/se/AVG_whitenoise.m4a
+:avg_anim[BlackMask1,1,0] :se[] /audio/se/AVG_whitenoise.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>顺着80式所指的方向，一个模糊的轮廓在黑色背景板上浅浅地浮动着。</p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>顺着80式所指的方向，一个模糊的轮廓在黑色背景板上浅浅地浮动着。</p>
 
-:background[] :classes[!night] /images/background/2022saros_spotlight.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2022saros_spotlight.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
@@ -145,13 +145,13 @@ extern.preloadResources("[\"/audio/se/AVG_whitenoise.m4a\", \"/audio/se/Explode.
 
 :sprites[/0/] :remote[] :narrator[系统] :color[#fff] <p><span style="color: #FFFF00">进度清除完毕，即将为您加载关卡……</span></p>
 
-:se[] /audio/se/AVG_whitenoise.m4a
+:avg_anim[BlackMask1,1,0] :se[] /audio/se/AVG_whitenoise.m4a
 
 :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>滋啦——滋啦——</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>无数像素从虚无中涌来，凝聚成一片纯白的大地，向远方延展。</p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>无数像素从虚无中涌来，凝聚成一片纯白的大地，向远方延展。</p>
 
-:background[] :classes[!night] /images/background/雪地.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/雪地.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
@@ -223,7 +223,7 @@ extern.preloadResources("[\"/audio/se/AVG_whitenoise.m4a\", \"/audio/se/Explode.
 
 :sprites[M1928A1/0/] :remote[] :narrator[汤姆森] :color[#fff] <p>你们在这等着。</p>
 
-:sprites[CMR30/1/shake] :remote[] :narrator[CMR-30] :color[#fff] <p>前辈，我和你一起——</p>
+:sprites[CMR30/1/shake=0.1] :remote[] :narrator[CMR-30] :color[#fff] <p>前辈，我和你一起——</p>
 
 :se[] /audio/se/RunStep.m4a
 
@@ -233,9 +233,9 @@ extern.preloadResources("[\"/audio/se/AVG_whitenoise.m4a\", \"/audio/se/Explode.
 
 :sprites[80typeMod/0/] :remote[] :narrator[80式] :color[#fff] <p>？！</p>
 
-:se[] /audio/se/AVG_Explo_Close.m4a
+:ctrl_shake[2,1,0.1,8] :se[] /audio/se/AVG_Explo_Close.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>轰隆——轰隆——</p>
+:cg_effect[visual:white-out:0:1:1] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>轰隆——轰隆——</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>强烈的震颤再次传来，飞扬的雪尘如滔天海浪，势如破竹地逼近众人。</p>
 
@@ -245,10 +245,10 @@ extern.preloadResources("[\"/audio/se/AVG_whitenoise.m4a\", \"/audio/se/Explode.
 
 :sprites[80typeMod/0/] :remote[] :narrator[80式] :color[#fff] <p>新人，希诺！快找掩体躲起来！</p>
 
-:se[] /audio/se/RunStep.m4a
+:ctrl_shake[2,1,0.1,8] :se[] /audio/se/RunStep.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>CMR-30来不及反应，便被80式拽着向后跑去。</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>回首张望，汤姆森的背影早已消失在朦胧的雪中……</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

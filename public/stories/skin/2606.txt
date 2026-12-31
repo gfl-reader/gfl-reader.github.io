@@ -3,17 +3,17 @@ extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": 
 extern.preloadResources("[\"/audio/bgm/BGM_Empty.m4a\", \"/images/background/bg-beach.png\", \"/images/background/black.png\", \"/audio/bgm/GF_Memorial.m4a\", \"/images/background/bg-grass.png\", \"/images/background/bg-warehouseon.png\", \"/audio/bgm/GF_Daily02_loop.m4a\", \"/images/background/bg-barhallow.png\", \"/images/background/bg-dorm.png\", \"/audio/bgm/GF_Daily_01_loop.m4a\", \"/images/background/bg-wildbattle.png\", \"/images/background/17xh-networld.png\"]")
 ```
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask1,10,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0;BlackMask1,1,0] :background[] :classes[!night] /images/background/black.png
 
-:classes[blank fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...Several days before Halloween.</p>
+:cg_effect[box-gone-last] :classes[blank fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...Several days before Halloween.</p>
 
-:background[] :classes[!night] /images/background/bg-dorm.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/bg-dorm.png
 
 :audio[] /audio/bgm/GF_Daily02_loop.m4a
 
@@ -27,7 +27,7 @@ extern.preloadResources("[\"/audio/bgm/BGM_Empty.m4a\", \"/images/background/bg-
 
 :sprites[F1/0/] :remote[] :narrator[F1] :color[#fff] <p>Huh? Oh...</p>
 
-:sprites[F1/0/] :remote[] :narrator[F1] :color[#fff] <p>Aw, you derailed my train of thought! </p>
+:avg_anim[Shake,1,0] :sprites[F1/0/] :remote[] :narrator[F1] :color[#fff] <p>Aw, you derailed my train of thought! </p>
 
 :sprites[F1/0/] :remote[] :narrator[F1] :color[#fff] <p>Honestly... it gets harder to write anything the closer I get to the deadline...</p>
 
@@ -49,17 +49,17 @@ extern.preloadResources("[\"/audio/bgm/BGM_Empty.m4a\", \"/images/background/bg-
 
 :sprites[SAT8/0/|F1/0/] :remote[] :narrator[S.A.T.8] :color[#fff] <p>Although... I don't know if making such an entrance is a good thing or not...</p>
 
-:classes[blank] :sprites[SAT8/0/|F1/0/] :remote[] :narrator[F1] :color[#fff] <p>Haha, well, if you ask me, getting bashed up would be bad, right? Good luck!</p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[SAT8/0/|F1/0/] :remote[] :narrator[F1] :color[#fff] <p>Haha, well, if you ask me, getting bashed up would be bad, right? Good luck!</p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0;BlackMask1,1,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
 :classes[blank fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>... </p>
 
-:classes[blank fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>On Halloween.</p>
+:cg_effect[box-gone-last] :classes[blank fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>On Halloween.</p>
 
-:background[] :classes[!night] /images/background/bg-warehouseon.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/bg-warehouseon.png
 
 :audio[] /audio/bgm/GF_Daily_01_loop.m4a
 
@@ -75,9 +75,9 @@ extern.preloadResources("[\"/audio/bgm/BGM_Empty.m4a\", \"/images/background/bg-
 
 :sprites[F1/0/] :remote[] :narrator[F1] :color[#fff] <p>After all, I don't usually have any good gifts for the Commander...</p>
 
-:sprites[AR/0/position|F1/0/position] :remote[] :narrator[???] :color[#fff] <p>(Distant voice) Huh? Is there someone in the warehouse? Helloooo?</p>
+:sprites[AR/0/position=0:8000|F1/0/position=-450:0] :remote[] :narrator[???] :color[#fff] <p>(Distant voice) Huh? Is there someone in the warehouse? Helloooo?</p>
 
-:sprites[F1/0/] :remote[] :narrator[F1] :color[#fff] <p>(Jumps) Crap, is that the Commander? Surprises are surprises because people don't know about them beforehand! </p>
+:avg_anim[Shake,1,0] :sprites[F1/0/] :remote[] :narrator[F1] :color[#fff] <p>(Jumps) Crap, is that the Commander? Surprises are surprises because people don't know about them beforehand! </p>
 
 :sprites[F1/0/] :remote[] :narrator[F1] :color[#fff] <p>Just...just a little more... Alright! c'mon, gotta turn it off—</p>
 
@@ -97,25 +97,25 @@ extern.preloadResources("[\"/audio/bgm/BGM_Empty.m4a\", \"/images/background/bg-
 
 :sprites[F1/0/] :remote[] :narrator[Commander] :color[#fff] <p>Ahem. Speaking of which, it's Halloween, so aren't you going to get some new clothes, F1?</p>
 
-:classes[blank] :sprites[F1/0/] :remote[] :narrator[F1] :color[#fff] <p>That stuff isn't really important. </p>
+:avg_anim[BlackPoint1,1,0] :classes[blank] :sprites[F1/0/] :remote[] :narrator[F1] :color[#fff] <p>That stuff isn't really important. </p>
 
-:classes[blank] :sprites[F1/0/] :remote[] :narrator[F1] :color[#fff] <p>Also, I don't want to be like the others...</p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[F1/0/] :remote[] :narrator[F1] :color[#fff] <p>Also, I don't want to be like the others...</p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackPoint2,1,0;BlackMask1,1,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
 :classes[blank fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Several hours later... </p>
 
-:classes[blank fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>F1 ends up sucked into cyberspace due to sudden developments during the event...</p>
+:cg_effect[box-gone-last] :classes[blank fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>F1 ends up sucked into cyberspace due to sudden developments during the event...</p>
 
-:background[] :classes[!night] /images/background/17xh-networld.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/17xh-networld.png
 
 :audio[] /audio/bgm/GF_Daily_01_loop.m4a
 
 :classes[fade-in] :sprites[F1/2/] :remote[] :narrator[F1] :color[#fff] <p>I said it wasn't important, but...</p>
 
-:classes[!fade-in] :sprites[F1/2/] :remote[] :narrator[F1] :color[#fff] <p>I ended up changing my outfit in the end! </p>
+:avg_anim[Shake,1,0] :classes[!fade-in] :sprites[F1/2/] :remote[] :narrator[F1] :color[#fff] <p>I ended up changing my outfit in the end! </p>
 
 :classes[!fade-in] :sprites[F1/2/] :remote[] :narrator[F1] :color[#fff] <p>Dammit! So much for my strength of character! </p>
 
@@ -131,9 +131,9 @@ extern.preloadResources("[\"/audio/bgm/BGM_Empty.m4a\", \"/images/background/bg-
 
 :sprites[F1/2/] :remote[] :narrator[] :color[#fff] <p>F1 looks around, and what she sees confirms the fact that she is all by herself.</p>
 
-:classes[blank] :sprites[F1/2/] :remote[] :narrator[F1] :color[#fff] <p>In any case, let's just keep moving.</p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[F1/2/] :remote[] :narrator[F1] :color[#fff] <p>In any case, let's just keep moving.</p>
 
-:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...Five minutes later.</p>
+:avg_anim[BlackPoint2,1,0] :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...Five minutes later.</p>
 
 :classes[!fade-in] :sprites[F1/2/] :remote[] :narrator[F1] :color[#fff] <p>The place we were sucked into... should still be within Griffin base ... right? </p>
 
@@ -203,7 +203,7 @@ extern.preloadResources("[\"/audio/bgm/BGM_Empty.m4a\", \"/images/background/bg-
 
 :sprites[F1/2/] :remote[] :narrator[F1] :color[#fff] <p>For some reason...</p>
 
-:sprites[AR/0/position|F1/2/position] :remote[] :narrator[???] :color[#fff] <p>Have we been forgotten? Have we been forgotten?</p>
+:sprites[AR/0/position=0:8000|F1/2/position=-450:0] :remote[] :narrator[???] :color[#fff] <p>Have we been forgotten? Have we been forgotten?</p>
 
 :sprites[F1/2/shake] :remote[] :narrator[F1] :color[#fff] <p>Who-who's that?!</p>
 
@@ -215,51 +215,51 @@ extern.preloadResources("[\"/audio/bgm/BGM_Empty.m4a\", \"/images/background/bg-
 
 :sprites[F1/2/] :remote[] :narrator[F1] :color[#fff] <p>You're...who are you?</p>
 
-:sprites[AR/0/position|F1/2/position] :remote[] :narrator[Fairy] :color[#fff] <p>We are the fragments of the digital world.</p>
+:sprites[AR/0/position=0:8000|F1/2/position=-450:0] :remote[] :narrator[Fairy] :color[#fff] <p>We are the fragments of the digital world.</p>
 
-:sprites[AR/0/position|F1/2/position] :remote[] :narrator[Fairy] :color[#fff] <p>We are the fragments of the scenery, and of these poems.</p>
+:sprites[AR/0/position=0:8000|F1/2/position=-450:0] :remote[] :narrator[Fairy] :color[#fff] <p>We are the fragments of the scenery, and of these poems.</p>
 
-:sprites[AR/0/position|F1/2/position] :remote[] :narrator[Fairy] :color[#fff] <p>Have we been forgotten? Have the fairies of the poem been forgotten?</p>
+:sprites[AR/0/position=0:8000|F1/2/position=-450:0] :remote[] :narrator[Fairy] :color[#fff] <p>Have we been forgotten? Have the fairies of the poem been forgotten?</p>
 
-:sprites[AR/0/position|F1/2/position] :remote[] :narrator[F1] :color[#fff] <p><span style="color: #A9A9A9">(They keep talking about being forgotten... Did someone important forget them?)</span></p>
+:sprites[AR/0/position=0:8000|F1/2/position=-450:0] :remote[] :narrator[F1] :color[#fff] <p><span style="color: #A9A9A9">(They keep talking about being forgotten... Did someone important forget them?)</span></p>
 
-:sprites[AR/0/position,grey|F1/2/position,grey] :remote[] :narrator[] :color[#fff] <p></p>
+:sprites[AR/0/position=0:8000,grey|F1/2/position=-450:0,grey] :remote[] :narrator[] :color[#fff] <p></p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>There seems to be something among the shadows of the trees.</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>It is tiny, almost ephemeral, yet there is definitely something there.</p>
 
-:sprites[AR/0/position|F1/2/position] :remote[] :narrator[Fairy] :color[#fff] <p>Forgotten. The most important thing was forgotten.</p>
+:sprites[AR/0/position=0:8000|F1/2/position=-450:0] :remote[] :narrator[Fairy] :color[#fff] <p>Forgotten. The most important thing was forgotten.</p>
 
-:sprites[AR/0/position|F1/2/position] :remote[] :narrator[F1] :color[#fff] <p><span style="color: #A9A9A9">(Is she waiting for someone...?)</span></p>
+:sprites[AR/0/position=0:8000|F1/2/position=-450:0] :remote[] :narrator[F1] :color[#fff] <p><span style="color: #A9A9A9">(Is she waiting for someone...?)</span></p>
 
-:sprites[AR/0/position|F1/2/position] :remote[] :narrator[F1] :color[#fff] <p><span style="color: #A9A9A9">(But I seem to be the only person in this place.)</span></p>
+:sprites[AR/0/position=0:8000|F1/2/position=-450:0] :remote[] :narrator[F1] :color[#fff] <p><span style="color: #A9A9A9">(But I seem to be the only person in this place.)</span></p>
 
-:classes[blank] :sprites[F1/2/shake] :remote[] :narrator[F1] :color[#fff] <p>Ummm...how about this?! This is Halloween candy. I was going to give it to the Commander after the event, but I'll give it to you guys first. I've still got a lot! </p>
+:avg_anim[BlackPoint1,1,0] :classes[blank] :sprites[F1/2/shake] :remote[] :narrator[F1] :color[#fff] <p>Ummm...how about this?! This is Halloween candy. I was going to give it to the Commander after the event, but I'll give it to you guys first. I've still got a lot! </p>
 
 :classes[blank] :sprites[F1/2/shake] :remote[] :narrator[F1] :color[#fff] <p>I mean, you're waiting for someone, right? It would be bad if you went hungry while waiting. </p>
 
-:classes[blank] :sprites[F1/2/shake] :remote[] :narrator[F1] :color[#fff] <p>I'm going to continue looking for inspiration! See you, little fairies!</p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[F1/2/shake] :remote[] :narrator[F1] :color[#fff] <p>I'm going to continue looking for inspiration! See you, little fairies!</p>
 
-:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>... </p>
+:avg_anim[BlackPoint2,1,0] :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>... </p>
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>F1 bids the fairies farewell, but the strange feeling grows within her, consuming her neural cloud.</p>
 
-:classes[blank !fade-in] :sprites[F1/2/] :remote[] :narrator[F1] :color[#fff] <p>For some reason...</p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[F1/2/] :remote[] :narrator[F1] :color[#fff] <p>For some reason...</p>
 
-:background[] :classes[!night] /images/background/bg-grass.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/bg-grass.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>F1 passes through a stretch of trees.</p>
 
-:classes[blank !fade-in] :sprites[F1/2/] :remote[] :narrator[F1] :color[#fff] <p>All of these...</p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[F1/2/] :remote[] :narrator[F1] :color[#fff] <p>All of these...</p>
 
-:background[] :classes[!night] /images/background/bg-wildbattle.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/bg-wildbattle.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>F1 stands before a ruined battlefield.</p>
 
-:classes[blank !fade-in] :sprites[F1/2/] :remote[] :narrator[F1] :color[#fff] <p>Feel like places...</p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[F1/2/] :remote[] :narrator[F1] :color[#fff] <p>Feel like places...</p>
 
-:background[] :classes[!night] /images/background/bg-beach.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/bg-beach.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>F1 treads through wave after wave at the seaside, looking at the unrealistically blue sky of this digital world.</p>
 
@@ -269,93 +269,93 @@ extern.preloadResources("[\"/audio/bgm/BGM_Empty.m4a\", \"/images/background/bg-
 
 :classes[!fade-in] :sprites[F1/2/] :remote[] :narrator[F1] :color[#fff] <p> (Pauses) Forgotten... Did they mean that I'd forgotten these scenes?</p>
 
-:sprites[AR/0/position|F1/2/position] :remote[] :narrator[???] :color[#fff] <p>You still don't remember. Still don't remember.</p>
+:sprites[AR/0/position=0:8000|F1/2/position=-450:0] :remote[] :narrator[???] :color[#fff] <p>You still don't remember. Still don't remember.</p>
 
-:sprites[AR/0/position,grey|F1/2/position,grey] :remote[] :narrator[] :color[#fff] <p></p>
+:sprites[AR/0/position=0:8000,grey|F1/2/position=-450:0,grey] :remote[] :narrator[] :color[#fff] <p></p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>At some point, the tiny fairies have gathered around F1 again.</p>
 
-:sprites[AR/0/position|F1/2/position] :remote[] :narrator[F1] :color[#fff] <p>What a disappointment... So they're all sights I've seen before, how boring... </p>
+:sprites[AR/0/position=0:8000|F1/2/position=-450:0] :remote[] :narrator[F1] :color[#fff] <p>What a disappointment... So they're all sights I've seen before, how boring... </p>
 
-:sprites[AR/0/position|F1/2/position] :remote[] :narrator[F1] :color[#fff] <p>How am I supposed to write a new poem now!</p>
+:sprites[AR/0/position=0:8000|F1/2/position=-450:0] :remote[] :narrator[F1] :color[#fff] <p>How am I supposed to write a new poem now!</p>
 
-:sprites[AR/0/position|F1/2/position] :remote[] :narrator[Fairy] :color[#fff] <p>Why do you write poems? </p>
+:sprites[AR/0/position=0:8000|F1/2/position=-450:0] :remote[] :narrator[Fairy] :color[#fff] <p>Why do you write poems? </p>
 
-:sprites[AR/0/position|F1/2/position] :remote[] :narrator[Fairy] :color[#fff] <p>Why do you write poems?</p>
+:sprites[AR/0/position=0:8000|F1/2/position=-450:0] :remote[] :narrator[Fairy] :color[#fff] <p>Why do you write poems?</p>
 
-:sprites[AR/0/position|F1/2/position] :remote[] :narrator[F1] :color[#fff] <p>It's because I love it, of course! </p>
+:sprites[AR/0/position=0:8000|F1/2/position=-450:0] :remote[] :narrator[F1] :color[#fff] <p>It's because I love it, of course! </p>
 
-:sprites[AR/0/position|F1/2/position] :remote[] :narrator[F1] :color[#fff] <p>I may be small, but I'm a poet! </p>
+:sprites[AR/0/position=0:8000|F1/2/position=-450:0] :remote[] :narrator[F1] :color[#fff] <p>I may be small, but I'm a poet! </p>
 
-:sprites[AR/0/position|F1/2/position] :remote[] :narrator[F1] :color[#fff] <p>Although nobody really reads the poems I write, and I've never shown them to the Commander before...</p>
+:sprites[AR/0/position=0:8000|F1/2/position=-450:0] :remote[] :narrator[F1] :color[#fff] <p>Although nobody really reads the poems I write, and I've never shown them to the Commander before...</p>
 
-:sprites[AR/0/position|F1/2/position] :remote[] :narrator[Fairy] :color[#fff] <p>Then. </p>
+:sprites[AR/0/position=0:8000|F1/2/position=-450:0] :remote[] :narrator[Fairy] :color[#fff] <p>Then. </p>
 
-:sprites[AR/0/position|F1/2/position] :remote[] :narrator[Fairy] :color[#fff] <p>Why are you going on an adventure?</p>
+:sprites[AR/0/position=0:8000|F1/2/position=-450:0] :remote[] :narrator[Fairy] :color[#fff] <p>Why are you going on an adventure?</p>
 
-:sprites[AR/0/position|F1/2/position] :remote[] :narrator[F1] :color[#fff] <p>To write a new poem, of course! </p>
+:sprites[AR/0/position=0:8000|F1/2/position=-450:0] :remote[] :narrator[F1] :color[#fff] <p>To write a new poem, of course! </p>
 
-:sprites[AR/0/position|F1/2/position] :remote[] :narrator[F1] :color[#fff] <p>—Ehhhh?</p>
+:sprites[AR/0/position=0:8000|F1/2/position=-450:0] :remote[] :narrator[F1] :color[#fff] <p>—Ehhhh?</p>
 
-:sprites[AR/0/position|F1/2/position] :remote[] :narrator[Fairy] :color[#fff] <p>Do you remember? Do you remember?</p>
+:sprites[AR/0/position=0:8000|F1/2/position=-450:0] :remote[] :narrator[Fairy] :color[#fff] <p>Do you remember? Do you remember?</p>
 
-:sprites[AR/0/position|F1/2/position] :remote[] :narrator[F1] :color[#fff] <p>In the first place... I went on adventures because I liked them... </p>
+:sprites[AR/0/position=0:8000|F1/2/position=-450:0] :remote[] :narrator[F1] :color[#fff] <p>In the first place... I went on adventures because I liked them... </p>
 
-:sprites[AR/0/position|F1/2/position] :remote[] :narrator[F1] :color[#fff] <p>Are you trying to tell me that this is what I've forgotten?</p>
+:sprites[AR/0/position=0:8000|F1/2/position=-450:0] :remote[] :narrator[F1] :color[#fff] <p>Are you trying to tell me that this is what I've forgotten?</p>
 
-:sprites[AR/0/position|F1/2/position] :remote[] :narrator[Fairy] :color[#fff] <p>Do you remember? Do you remember?</p>
+:sprites[AR/0/position=0:8000|F1/2/position=-450:0] :remote[] :narrator[Fairy] :color[#fff] <p>Do you remember? Do you remember?</p>
 
-:sprites[AR/0/position,grey|F1/2/position,grey] :remote[] :narrator[] :color[#fff] <p></p>
+:sprites[AR/0/position=0:8000,grey|F1/2/position=-450:0,grey] :remote[] :narrator[] :color[#fff] <p></p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>F1 sits down by the beach and hugs her knees.</p>
 
-:sprites[AR/0/position|F1/2/position] :remote[] :narrator[F1] :color[#fff] <p>Now that I think about it... It seems like for a very long time, I went adventuring just for the sake of creating new work... </p>
+:sprites[AR/0/position=0:8000|F1/2/position=-450:0] :remote[] :narrator[F1] :color[#fff] <p>Now that I think about it... It seems like for a very long time, I went adventuring just for the sake of creating new work... </p>
 
-:sprites[AR/0/position|F1/2/position] :remote[] :narrator[F1] :color[#fff] <p>But I really do like being creative, and I also like adventuring very much, so I was always excited every time I went out on missions! </p>
+:sprites[AR/0/position=0:8000|F1/2/position=-450:0] :remote[] :narrator[F1] :color[#fff] <p>But I really do like being creative, and I also like adventuring very much, so I was always excited every time I went out on missions! </p>
 
-:sprites[AR/0/position|F1/2/position] :remote[] :narrator[F1] :color[#fff] <p>After all, they were all new and precious experiences! </p>
+:sprites[AR/0/position=0:8000|F1/2/position=-450:0] :remote[] :narrator[F1] :color[#fff] <p>After all, they were all new and precious experiences! </p>
 
-:sprites[AR/0/position|F1/2/position] :remote[] :narrator[F1] :color[#fff] <p>Because I'm not just a poet, but a bona fide explorer too.</p>
+:sprites[AR/0/position=0:8000|F1/2/position=-450:0] :remote[] :narrator[F1] :color[#fff] <p>Because I'm not just a poet, but a bona fide explorer too.</p>
 
-:sprites[AR/0/position|F1/2/position] :remote[] :narrator[Fairy] :color[#fff] <p>You remembered♪ </p>
+:sprites[AR/0/position=0:8000|F1/2/position=-450:0] :remote[] :narrator[Fairy] :color[#fff] <p>You remembered♪ </p>
 
-:sprites[AR/0/position|F1/2/position] :remote[] :narrator[Fairy] :color[#fff] <p>You remembered it all♪</p>
+:sprites[AR/0/position=0:8000|F1/2/position=-450:0] :remote[] :narrator[Fairy] :color[#fff] <p>You remembered it all♪</p>
 
-:sprites[AR/0/position|F1/2/position] :remote[] :narrator[F1] :color[#fff] <p>I'm not like the elite Dolls at the base who keep pondering the meaning of their existence... I wouldn't be able to figure that out no matter how hard I thought about it. </p>
+:sprites[AR/0/position=0:8000|F1/2/position=-450:0] :remote[] :narrator[F1] :color[#fff] <p>I'm not like the elite Dolls at the base who keep pondering the meaning of their existence... I wouldn't be able to figure that out no matter how hard I thought about it. </p>
 
-:sprites[AR/0/position|F1/2/position] :remote[] :narrator[F1] :color[#fff] <p>Hm...to me, it's just that I want to know about everything in the world, and I want to write them all down with my own hands. Who knows, perhaps far in the future, someone will pass on my poems! </p>
+:sprites[AR/0/position=0:8000|F1/2/position=-450:0] :remote[] :narrator[F1] :color[#fff] <p>Hm...to me, it's just that I want to know about everything in the world, and I want to write them all down with my own hands. Who knows, perhaps far in the future, someone will pass on my poems! </p>
 
-:sprites[AR/0/position|F1/2/position] :remote[] :narrator[F1] :color[#fff] <p>I don't want to let the two things I love so much become fixed rules, like how we need new outfits at Halloween...</p>
+:sprites[AR/0/position=0:8000|F1/2/position=-450:0] :remote[] :narrator[F1] :color[#fff] <p>I don't want to let the two things I love so much become fixed rules, like how we need new outfits at Halloween...</p>
 
-:sprites[AR/0/position|F1/2/position] :remote[] :narrator[Fairy] :color[#fff] <p>Writing is joyful♪ </p>
+:sprites[AR/0/position=0:8000|F1/2/position=-450:0] :remote[] :narrator[Fairy] :color[#fff] <p>Writing is joyful♪ </p>
 
-:sprites[AR/0/position|F1/2/position] :remote[] :narrator[Fairy] :color[#fff] <p>Adventuring is joyful too♪</p>
+:sprites[AR/0/position=0:8000|F1/2/position=-450:0] :remote[] :narrator[Fairy] :color[#fff] <p>Adventuring is joyful too♪</p>
 
-:sprites[AR/0/position|F1/2/position] :remote[] :narrator[F1] :color[#fff] <p>You guys were right... </p>
+:sprites[AR/0/position=0:8000|F1/2/position=-450:0] :remote[] :narrator[F1] :color[#fff] <p>You guys were right... </p>
 
-:sprites[AR/0/position|F1/2/position] :remote[] :narrator[F1] :color[#fff] <p>I lost my way... Yeah! Thank you all! It feels like my thoughts and vision have suddenly opened up! </p>
+:sprites[AR/0/position=0:8000|F1/2/position=-450:0] :remote[] :narrator[F1] :color[#fff] <p>I lost my way... Yeah! Thank you all! It feels like my thoughts and vision have suddenly opened up! </p>
 
-:sprites[AR/0/position|F1/2/position] :remote[] :narrator[F1] :color[#fff] <p>That's how it should be after all. I'm happiest when I want to write poems and understand this world!</p>
+:sprites[AR/0/position=0:8000|F1/2/position=-450:0] :remote[] :narrator[F1] :color[#fff] <p>That's how it should be after all. I'm happiest when I want to write poems and understand this world!</p>
 
 :sprites[AR/0/|F1/2/] :remote[] :narrator[] :color[#fff] <p>F1 is about to continue her happy conversation with the fairies when several rays of unusual light suddenly shoot out of the sky in the cyberspace.</p>
 
-:sprites[AR/0/position|F1/2/position] :remote[] :narrator[Fairy] :color[#fff] <p>Are you going back? You have to go back.</p>
+:sprites[AR/0/position=0:8000|F1/2/position=-450:0] :remote[] :narrator[Fairy] :color[#fff] <p>Are you going back? You have to go back.</p>
 
-:classes[blank] :sprites[F1/2/] :remote[] :narrator[F1] :color[#fff] <p>Hm? I suppose that means...my friends from the base have come to take me home... </p>
+:avg_anim[BlackMask1,1,0] :classes[blank] :sprites[F1/2/] :remote[] :narrator[F1] :color[#fff] <p>Hm? I suppose that means...my friends from the base have come to take me home... </p>
 
 :classes[blank] :sprites[F1/2/] :remote[] :narrator[F1] :color[#fff] <p>In any case, this was a rare opportunity. It seems all this was the physical incarnation of my anthology. </p>
 
 :classes[blank] :sprites[F1/2/] :remote[] :narrator[F1] :color[#fff] <p>Though the scenery was familiar, I'm grateful to you for letting me experience something new! </p>
 
-:classes[blank] :sprites[F1/2/] :remote[] :narrator[F1] :color[#fff] <p>It's truly farewell this time! Goodbye, little fairies...</p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[F1/2/] :remote[] :narrator[F1] :color[#fff] <p>It's truly farewell this time! Goodbye, little fairies...</p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0;BlackMask1,1,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...Late at night, after the incident is wrapped up.</p>
+:cg_effect[box-gone-last] :classes[blank fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...Late at night, after the incident is wrapped up.</p>
 
-:background[] :classes[!night] /images/background/bg-barhallow.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/bg-barhallow.png
 
 :audio[] /audio/bgm/GF_Daily02_loop.m4a
 
@@ -437,16 +437,16 @@ extern.preloadResources("[\"/audio/bgm/BGM_Empty.m4a\", \"/images/background/bg-
 
 :sprites[F1/2/] :remote[] :narrator[F1] :color[#fff] <p>(Laughs) It is Halloween, after all, so anything can happen, right?</p>
 
-:classes[blank] :sprites[F1/2/] :remote[] :narrator[Commander] :color[#fff] <p>Yes...it is Halloween, after all...</p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[F1/2/] :remote[] :narrator[Commander] :color[#fff] <p>Yes...it is Halloween, after all...</p>
 
-:classes[blank fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>... </p>
+:avg_anim[BlackMask2,1,0;BlackMask1,1,0] :classes[blank fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>... </p>
 
 :classes[blank fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>In the end, F1 never showed me the poem she was writing, even after Halloween ended. </p>
 
-:classes[blank fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>While I personally feel it was a shame, it also means that I'm looking forward to the next "one-in-a-million chance".</p>
+:cg_effect[box-gone-last] :classes[blank fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>While I personally feel it was a shame, it also means that I'm looking forward to the next "one-in-a-million chance".</p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0;BlackMask1,1,0] :background[] :classes[!night] /images/background/black.png
 
 :classes[blank fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>F1 seems even more independent after that. At the same time, she also grows happier and happier every day. </p>
 
-:classes[blank fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>I don't know if I'm just imagining things, but I suppose it's a good thing...</p>
+:cg_effect[box-gone-last] :classes[blank fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>I don't know if I'm just imagining things, but I suppose it's a good thing...</p>

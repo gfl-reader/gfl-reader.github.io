@@ -3,13 +3,13 @@ extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": 
 extern.preloadResources("[\"/images/background/bg-wildbattle.png\", \"/audio/se/Explode.m4a\", \"/audio/se/AVG_door_storehouse.m4a\", \"/images/background/17xh-404room.png\", \"/images/background/单挑.png\", \"/audio/se/AVG_bigglassbreak.m4a\", \"/audio/se/AVG_weapon_reload.m4a\", \"/audio/se/AVG_tele_connect.m4a\", \"/images/background/bg7-3.png\", \"/audio/se/Battlefield.m4a\", \"/audio/se/AVG_Rain2.m4a\", \"/audio/bgm/GF_Daily02_loop.m4a\", \"/images/background/black.png\", \"/audio/bgm/GF_Emotional_Without_Chorus_loop.m4a\", \"/audio/se/AVG_rifle_finalshot_h.m4a\", \"/images/background/cg4n.png\", \"/audio/se/Alarm.m4a\", \"/audio/bgm/BGM_Battle.m4a\", \"/audio/se/Select.m4a\", \"/images/background/17xh-shootingrange.png\", \"/audio/bgm/BGM_Empty.m4a\", \"/audio/se/Runstep.m4a\", \"/audio/se/Gunfight.m4a\"]")
 ```
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask1,10,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p><span style="color: #00CCFF">【编号 2051-05-09】</span></p>
 
@@ -41,23 +41,23 @@ extern.preloadResources("[\"/images/background/bg-wildbattle.png\", \"/audio/se/
 
 :sprites[/0/] :remote[] :narrator[温柔的女声] :color[#fff] <p>（啜泣声）</p>
 
-:se[] /audio/se/AVG_door_storehouse.m4a
+:avg_anim[BlackMask1,1,0] :se[] /audio/se/AVG_door_storehouse.m4a
 
 :classes[blank] :sprites[/0/] :remote[] :narrator[冷静的男声] :color[#fff] <p>（叹息）■■■，不要把她看得太重要了。</p>
 
 :classes[blank] :sprites[/0/] :remote[] :narrator[冷静的男声] :color[#fff] <p>我们是人类，她们不过是能重复使用的道具。你比她们高贵得多，别自降身价。</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[冷静的男声] :color[#fff] <p>我先走了。</p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[冷静的男声] :color[#fff] <p>我先走了。</p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0;BlackMask1,1,0] :background[] :classes[!night] /images/background/black.png
 
 :classes[fade-in blank !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>【机体修复完成，正在重启。】</p>
 
-:classes[fade-in blank !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>【重启完成。】</p>
+:cg_effect[box-gone-last] :classes[fade-in blank !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>【重启完成。】</p>
 
 :background[] :classes[!night] /images/background/17xh-404room.png
 
-:classes[!fade-in] :sprites[88typePilot/0/] :remote[] :narrator[江城爱] :color[#fff] <p>……</p>
+:cg_effect[eye-open] :classes[!fade-in] :sprites[88typePilot/0/] :remote[] :narrator[江城爱] :color[#fff] <p>……</p>
 
 :sprites[TestPilot/0/|88typePilot/0/] :remote[] :narrator[■■■] :color[#fff] <p>你醒了啊。</p>
 
@@ -125,11 +125,11 @@ extern.preloadResources("[\"/images/background/bg-wildbattle.png\", \"/audio/se/
 
 :sprites[TestPilot/0/|88typePilot/0/] :remote[] :narrator[冷静的男声] :color[#fff] <p><span style="color: #00CCFF">■■■，赶往C区域！</span></p>
 
-:se[] /audio/se/Alarm.m4a
+:avg_anim[BlackMask1,1,0] :se[] /audio/se/Alarm.m4a
 
-:classes[blank] :sprites[TestPilot/0/|88typePilot/0/] :remote[] :narrator[江城爱] :color[#fff] <p>【与操作系统同步完毕，即将挪转至C区域。】</p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[TestPilot/0/|88typePilot/0/] :remote[] :narrator[江城爱] :color[#fff] <p>【与操作系统同步完毕，即将挪转至C区域。】</p>
 
-:background[] :classes[!night] /images/background/bg-wildbattle.png
+:avg_anim[BlackMask2,1,0] :cg_effect[spark-start,0] :background[] :classes[!night] /images/background/bg-wildbattle.png
 
 :se[] /audio/se/Explode.m4a
 
@@ -173,15 +173,15 @@ extern.preloadResources("[\"/images/background/bg-wildbattle.png\", \"/audio/se/
 
 :sprites[TestPilot/0/|88typePilot/0/] :remote[] :narrator[■■■] :color[#fff] <p>不愧是小爱！然后，这边——我也不会偷懒的！吃我一枪！</p>
 
-:se[] /audio/se/AVG_rifle_finalshot_h.m4a
+:avg_anim[BlackPoint1,1,0] :se[] /audio/se/AVG_rifle_finalshot_h.m4a
 
 :classes[blank] :sprites[TestPilot/0/|88typePilot/0/] :remote[] :narrator[江城爱] :color[#fff] <p>【检测到敌对目标生命活动停止。】</p>
 
 :classes[blank] :sprites[TestPilot/0/|88typePilot/0/] :remote[] :narrator[江城爱] :color[#fff] <p>【检测持有者——心率稳定。计算……持有者状态预计将在三小时内持续下降。】</p>
 
-:classes[blank] :sprites[TestPilot/0/|88typePilot/0/] :remote[] :narrator[江城爱] :color[#fff] <p>【执行 开始对下一敌对目标作战。】</p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[TestPilot/0/|88typePilot/0/] :remote[] :narrator[江城爱] :color[#fff] <p>【执行 开始对下一敌对目标作战。】</p>
 
-:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……</p>
+:avg_anim[BlackPoint2,1,0] :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……</p>
 
 :se[] /audio/se/Explode.m4a
 
@@ -195,11 +195,11 @@ extern.preloadResources("[\"/images/background/bg-wildbattle.png\", \"/audio/se/
 
 :sprites[TestPilot/0/] :remote[] :narrator[■■■] :color[#fff] <p>我……明白……</p>
 
-:classes[blank] :sprites[TestPilot/0/] :remote[] :narrator[冷静的男声] :color[#fff] <p><span style="color: #00CCFF">坚持住，其他区域结束战斗就会来支援你。</span></p>
+:avg_anim[BlackPoint1,1,0] :classes[blank] :sprites[TestPilot/0/] :remote[] :narrator[冷静的男声] :color[#fff] <p><span style="color: #00CCFF">坚持住，其他区域结束战斗就会来支援你。</span></p>
 
-:classes[blank] :sprites[TestPilot/0/] :remote[] :narrator[冷静的男声] :color[#fff] <p><span style="color: #00CCFF">在那之前，别死了！</span></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[TestPilot/0/] :remote[] :narrator[冷静的男声] :color[#fff] <p><span style="color: #00CCFF">在那之前，别死了！</span></p>
 
-:se[] /audio/se/AVG_rifle_finalshot_h.m4a
+:avg_anim[BlackPoint2,1,0] :se[] /audio/se/AVG_rifle_finalshot_h.m4a
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……</p>
 
@@ -223,7 +223,7 @@ extern.preloadResources("[\"/images/background/bg-wildbattle.png\", \"/audio/se/
 
 :sprites[/0/] :remote[] :narrator[■■■] :color[#fff] <p>……小爱！危险！！！</p>
 
-:audio[] /audio/bgm/BGM_Empty.m4a
+:avg_anim[BlackScale,1,0;BlackMask1,1,0] :cg_effect[spark-stop,0] :audio[] /audio/bgm/BGM_Empty.m4a
 
 :se[] /audio/se/AVG_bigglassbreak.m4a
 
@@ -231,9 +231,9 @@ extern.preloadResources("[\"/images/background/bg-wildbattle.png\", \"/audio/se/
 
 :classes[blank] :sprites[88typePilot/0/] :remote[] :narrator[江城爱] :color[#fff] <p><span style="color: #FF0000">【警告 机体失衡】</span></p>
 
-:classes[blank] :sprites[88typePilot/0/] :remote[] :narrator[江城爱] :color[#fff] <p><span style="color: #FF0000">【警告 受到严重冲击——】</span></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[88typePilot/0/] :remote[] :narrator[江城爱] :color[#fff] <p><span style="color: #FF0000">【警告 受到严重冲击——】</span></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
@@ -241,11 +241,11 @@ extern.preloadResources("[\"/images/background/bg-wildbattle.png\", \"/audio/se/
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[格琳] :color[#fff] <p>数据丢失了吗？……啊，有了。</p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p><span style="color: #00CCFF">【编号 2051-05-09】</span></p>
+:avg_anim[BlackMask1,1,0] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p><span style="color: #00CCFF">【编号 2051-05-09】</span></p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p><span style="color: #00CCFF">【继续播放】</span></p>
+:cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p><span style="color: #00CCFF">【继续播放】</span></p>
 
-:background[] :classes[!night] /images/background/cg4n.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/cg4n.png
 
 :se[] /audio/se/AVG_Rain2.m4a
 
@@ -293,11 +293,11 @@ extern.preloadResources("[\"/images/background/bg-wildbattle.png\", \"/audio/se/
 
 :sprites[NPC-Bodyguard1/0/] :remote[] :narrator[沙哑的声音] :color[#fff] <p>哪儿来的这种傻子啊，怕不是误以为这里头是她战友吧！</p>
 
-:classes[blank] :sprites[NPC-PasserbyM/0/] :remote[] :narrator[年轻的声音] :color[#fff] <p>谁知道呢。</p>
+:avg_anim[BlackMask1,1,0] :classes[blank] :sprites[NPC-PasserbyM/0/] :remote[] :narrator[年轻的声音] :color[#fff] <p>谁知道呢。</p>
 
-:classes[blank] :sprites[NPC-PasserbyM/0/] :remote[] :narrator[年轻的声音] :color[#fff] <p>总之，赶快都处理掉吧。现在倒是省事了，只要搬走人形就可以……哟，还挺重。拖车还没到吗？喂——？</p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[NPC-PasserbyM/0/] :remote[] :narrator[年轻的声音] :color[#fff] <p>总之，赶快都处理掉吧。现在倒是省事了，只要搬走人形就可以……哟，还挺重。拖车还没到吗？喂——？</p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0;BlackMask1,1,0] :background[] :classes[!night] /images/background/black.png
 
 :classes[fade-in blank !blank] :sprites[88typePilot/0/] :remote[] :narrator[江城爱] :color[#fff] <p>【执行 救助】</p>
 
@@ -321,9 +321,9 @@ extern.preloadResources("[\"/images/background/bg-wildbattle.png\", \"/audio/se/
 
 :classes[fade-in blank !blank] :sprites[88typePilot/0/] :remote[] :narrator[江城爱] :color[#fff] <p>【检测到机体被移动，操作中断】</p>
 
-:classes[fade-in blank !blank] :sprites[88typePilot/0/] :remote[] :narrator[江城爱] :color[#fff] <p><span style="color: #FF0000">【警告 电量不足，即将在三十秒后关机】</span></p>
+:cg_effect[box-gone-last] :classes[fade-in blank !blank] :sprites[88typePilot/0/] :remote[] :narrator[江城爱] :color[#fff] <p><span style="color: #FF0000">【警告 电量不足，即将在三十秒后关机】</span></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0;BlackMask1,1,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
@@ -335,9 +335,9 @@ extern.preloadResources("[\"/images/background/bg-wildbattle.png\", \"/audio/se/
 
 :classes[fade-in blank !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p><span style="color: #00CCFF">【确认跳转至 模拟运算记录。】</span></p>
 
-:classes[fade-in blank !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p><span style="color: #00CCFF">【20510106 beta 读取中】</span></p>
+:cg_effect[box-gone-last] :classes[fade-in blank !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p><span style="color: #00CCFF">【20510106 beta 读取中】</span></p>
 
-:background[] :classes[!night] /images/background/单挑.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/单挑.png
 
 :audio[] /audio/bgm/GF_Daily02_loop.m4a
 
@@ -345,38 +345,38 @@ extern.preloadResources("[\"/images/background/bg-wildbattle.png\", \"/audio/se/
 
 :classes[!fade-in] :sprites[TestPilot/0/|88typePilot/0/] :remote[] :narrator[江城爱] :color[#fff] <p>早安。</p>
 
-:classes[blank] :sprites[TestPilot/0/|88typePilot/0/] :remote[] :narrator[■■■] :color[#fff] <p>诶——？你的声音……好好听啊！</p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[TestPilot/0/|88typePilot/0/] :remote[] :narrator[■■■] :color[#fff] <p>诶——？你的声音……好好听啊！</p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0;BlackMask1,1,0] :background[] :classes[!night] /images/background/black.png
 
-:classes[fade-in blank !blank !memories] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p><span style="color: #00CCFF">【20510415 beta 读取中】</span></p>
+:cg_effect[box-gone-last] :classes[fade-in blank !blank !memories] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p><span style="color: #00CCFF">【20510415 beta 读取中】</span></p>
 
-:background[] :classes[!night] /images/background/bg7-3.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/bg7-3.png
 
 :classes[fade-in memories] :sprites[TestPilot/0/] :remote[] :narrator[■■■] :color[#fff] <p>我想去喝咖啡，但是一个人去根本没有意思！</p>
 
 :classes[fade-in memories] :sprites[TestPilot/0/] :remote[] :narrator[■■■] :color[#fff] <p>小爱，和我一起去吧？</p>
 
-:classes[blank !fade-in] :sprites[TestPilot/0/|88typePilot/0/] :remote[] :narrator[江城爱] :color[#fff] <p>好啊，如果是■■■的想法，我很高兴一起去哦！</p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[TestPilot/0/|88typePilot/0/] :remote[] :narrator[江城爱] :color[#fff] <p>好啊，如果是■■■的想法，我很高兴一起去哦！</p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0;BlackMask1,1,0] :background[] :classes[!night] /images/background/black.png
 
 :classes[fade-in blank !blank !memories] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……</p>
 
-:classes[fade-in blank !blank !memories] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p><span style="color: #00CCFF">【20510509 beta 读取中】</span></p>
+:cg_effect[box-gone-last] :classes[fade-in blank !blank !memories] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p><span style="color: #00CCFF">【20510509 beta 读取中】</span></p>
 
-:background[] :classes[!night] /images/background/17xh-shootingrange.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/17xh-shootingrange.png
 
 :classes[fade-in memories] :sprites[TestPilot/0/] :remote[] :narrator[■■■] :color[#fff] <p>小爱，我喜欢你。</p>
 
-:classes[blank !fade-in] :sprites[TestPilot/0/|88typePilot/0/] :remote[] :narrator[江城爱] :color[#fff] <p>我知    以</p>
+:avg_anim[BlackMask1,1,0] :classes[blank !fade-in] :sprites[TestPilot/0/|88typePilot/0/] :remote[] :narrator[江城爱] :color[#fff] <p>我知    以</p>
 
 :classes[blank !fade-in] :sprites[TestPilot/0/|88typePilot/0/] :remote[] :narrator[江城爱] :color[#fff] <p>■■■</p>
 
-:classes[blank !fade-in] :sprites[TestPilot/0/|88typePilot/0/] :remote[] :narrator[江城爱] :color[#fff] <p>去 展       ■■■  一起</p>
+:cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[TestPilot/0/|88typePilot/0/] :remote[] :narrator[江城爱] :color[#fff] <p>去 展       ■■■  一起</p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0;BlackMask1,1,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[fade-in blank !blank !memories] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p><span style="color: #00CCFF">【档案出现未知损坏，结束运算】</span></p>
+:cg_effect[box-gone-last] :classes[fade-in blank !blank !memories] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p><span style="color: #00CCFF">【档案出现未知损坏，结束运算】</span></p>

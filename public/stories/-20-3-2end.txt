@@ -3,7 +3,7 @@ extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": 
 extern.preloadResources("[\"/images/background/bg-djmaxcity.png\", \"/images/background/cg-djmax2.png\", \"/audio/bgm/DJMAX_OnlyForYou.m4a\", \"/images/background/作战室avg.png\", \"/images/background/.png\", \"/images/background/sp2.2.4.png\", \"/images/background/bg_street.png\", \"/images/background/17xh-networld.png\", \"/images/background/black.png\", \"/images/background/bg-corridor.png\", \"/audio/bgm/DJMAX_FirstKiss.m4a\", \"/audio/bgm/DJMAX_GloryDay.m4a\", \"/images/background/bg-djmaxlight.png\", \"/audio/se/Select.m4a\", \"/audio/bgm/BGM_Empty.m4a\", \"/audio/bgm/DJMAX_WHY.m4a\", \"/images/background/metro.png\", \"/images/background/bg_city.png\", \"/images/background/bg-burncity.png\", \"/audio/bgm/DJMAX_BELL.m4a\", \"/images/background/bg-wildbattle.png\"]")
 ```
 
-:background[] :classes[!night] /images/background/bg-djmaxcity.png
+:cg_effect[spark-start,0] :background[] :classes[!night] /images/background/bg-djmaxcity.png
 
 :audio[] /audio/bgm/DJMAX_BELL.m4a
 
@@ -97,7 +97,7 @@ extern.preloadResources("[\"/images/background/bg-djmaxcity.png\", \"/images/bac
 
 :sprites[M950A/2/] :remote[] :narrator[M950A] :color[#fff] <p>Then let's pick up where we left off!</p>
 
-:audio[] /audio/bgm/DJMAX_OnlyForYou.m4a
+:cg_effect[spark-stop,0] :audio[] /audio/bgm/DJMAX_OnlyForYou.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...</p>
 
@@ -125,15 +125,15 @@ extern.preloadResources("[\"/images/background/bg-djmaxcity.png\", \"/images/bac
 
 :sprites[FAIL/1/] :remote[] :narrator[El Fail] :color[#fff] <p>What have you done to her, Doll?!</p>
 
-:classes[blank] :sprites[Thunder50/0/] :remote[] :narrator[Thunder] :color[#fff] <p>I didn't try to retrieve her memories of the past. </p>
+:avg_anim[BlackMask1,1,0] :classes[blank] :sprites[Thunder50/0/] :remote[] :narrator[Thunder] :color[#fff] <p>I didn't try to retrieve her memories of the past. </p>
 
-:classes[blank] :sprites[Thunder50/0/] :remote[] :narrator[Thunder] :color[#fff] <p>Instead...I created new memories for her.</p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[Thunder50/0/] :remote[] :narrator[Thunder] :color[#fff] <p>Instead...I created new memories for her.</p>
 
-:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[Thunder] :color[#fff] <p>While you were all busy fighting, I showed her around all of Pocket City.</p>
+:avg_anim[BlackMask2,1,0] :cg_effect[frame-start] :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[Thunder] :color[#fff] <p>While you were all busy fighting, I showed her around all of Pocket City.</p>
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[El Fail] :color[#fff] <p>...Now hold on a minute...</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[Thunder] :color[#fff] <p>As my friend with the rabbit ears once suggested... </p>
+:avg_anim[BlackMask1,1,0] :classes[blank] :sprites[/0/] :remote[] :narrator[Thunder] :color[#fff] <p>As my friend with the rabbit ears once suggested... </p>
 
 :classes[blank] :sprites[/0/] :remote[] :narrator[Thunder] :color[#fff] <p>First we went to the 【Clazziquai】 venue and watched a concert. </p>
 
@@ -149,9 +149,9 @@ extern.preloadResources("[\"/images/background/bg-djmaxcity.png\", \"/images/bac
 
 :classes[blank] :sprites[/0/] :remote[] :narrator[Thunder] :color[#fff] <p>And listened... </p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[Thunder] :color[#fff] <p>...Until this moment, when we are all that's left of this world.</p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[Thunder] :color[#fff] <p>...Until this moment, when we are all that's left of this world.</p>
 
-:background[] :classes[!night] /images/background/bg-djmaxcity.png
+:avg_anim[BlackMask2,1,0] :cg_effect[frame-stop] :background[] :classes[!night] /images/background/bg-djmaxcity.png
 
 :classes[fade-in !blank] :sprites[FAIL/1/] :remote[] :narrator[El Fail] :color[#fff] <p>What the... Are you out of your mind? </p>
 
@@ -171,7 +171,7 @@ extern.preloadResources("[\"/images/background/bg-djmaxcity.png\", \"/images/bac
 
 :sprites[FAIL/1/] :remote[] :narrator[El Fail] :color[#fff] <p>Stop messing around...</p>
 
-:sprites[FAIL/1/] :remote[] :narrator[El Fail] :color[#fff] <p>That's impossible! A temporary friend you make during a single evening...isn't worth anything! </p>
+:avg_anim[Shake,1,0] :sprites[FAIL/1/] :remote[] :narrator[El Fail] :color[#fff] <p>That's impossible! A temporary friend you make during a single evening...isn't worth anything! </p>
 
 :sprites[FAIL/1/] :remote[] :narrator[El Fail] :color[#fff] <p>The citizens of Pocket City and I have enjoyed 50 years of joy. I won't...I won't let you take that away! </p>
 
@@ -341,13 +341,13 @@ extern.preloadResources("[\"/images/background/bg-djmaxcity.png\", \"/images/bac
 
 :sprites[AEK999/2/] :remote[] :narrator[AEK-999] :color[#fff] <p>About a bigger world and whole new possibilities...?</p>
 
-:classes[blank] :sprites[TMP/0/] :remote[] :narrator[TMP] :color[#fff] <p>If...you have even the smallest desire... </p>
+:avg_anim[BlackMask1,1,0] :classes[blank] :sprites[TMP/0/] :remote[] :narrator[TMP] :color[#fff] <p>If...you have even the smallest desire... </p>
 
 :classes[blank] :sprites[TMP/0/] :remote[] :narrator[TMP] :color[#fff] <p>...to find the reason for your existence, please turn on the gaming device. </p>
 
-:classes[blank] :sprites[TMP/0/] :remote[] :narrator[TMP] :color[#fff] <p>Our friends out there will tell you...</p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[TMP/0/] :remote[] :narrator[TMP] :color[#fff] <p>Our friends out there will tell you...</p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[TMP] :color[#fff] <p>...What you can't remember.</p>
 
@@ -357,9 +357,9 @@ extern.preloadResources("[\"/images/background/bg-djmaxcity.png\", \"/images/bac
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>......</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...Click.</p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...Click.</p>
 
-:background[] :classes[!night] /images/background/17xh-networld.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/17xh-networld.png
 
 :classes[fade-in !blank] :sprites[FAIL/1/] :remote[] :narrator[El Fail] :color[#fff] <p>Is this... </p>
 
@@ -387,7 +387,7 @@ extern.preloadResources("[\"/images/background/bg-djmaxcity.png\", \"/images/bac
 
 :sprites[FAIL/1/] :remote[] :narrator[] :color[#fff] <p>...Music starts playing.</p>
 
-:audio[] /audio/bgm/DJMAX_GloryDay.m4a
+:avg_anim[BlackMask1,1,0] :audio[] /audio/bgm/DJMAX_GloryDay.m4a
 
 :classes[blank] :sprites[FAIL/1/] :remote[] :narrator[El Fail] :color[#fff] <p>What did you send me? </p>
 
@@ -395,9 +395,9 @@ extern.preloadResources("[\"/images/background/bg-djmaxcity.png\", \"/images/bac
 
 :classes[blank] :sprites[FAIL/1/] :remote[] :narrator[El Fail] :color[#fff] <p>This song... </p>
 
-:classes[blank] :sprites[FAIL/1/] :remote[] :narrator[El Fail] :color[#fff] <p>This song is—</p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[FAIL/1/] :remote[] :narrator[El Fail] :color[#fff] <p>This song is—</p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[TMP] :color[#fff] <p>That's right, Miss El Fail. </p>
 
@@ -405,41 +405,41 @@ extern.preloadResources("[\"/images/background/bg-djmaxcity.png\", \"/images/bac
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[TMP] :color[#fff] <p>One-of-a-kind music...that belongs only to you.</p>
 
-:background[] :classes[!night] /images/background/sp2.2.4.png
+:cg_effect[bin-slow-in;frame-start] :background[] :classes[!night] /images/background/sp2.2.4.png
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[El Fail] :color[#fff] <p>I see it now... </p>
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[El Fail] :color[#fff] <p>During the 50 years that I've been sleeping and waiting, the world never stopped running.</p>
 
-:background[] :classes[!night] /images/background/bg-burncity.png
+:cg_effect[bin-slow-in] :background[] :classes[!night] /images/background/bg-burncity.png
 
 :sprites[/0/] :remote[] :narrator[El Fail] :color[#fff] <p>Unlike our world, war, chaos, and tragedy never stopped in reality.</p>
 
-:background[] :classes[!night] /images/background/metro.png
+:cg_effect[bin-slow-in] :background[] :classes[!night] /images/background/metro.png
 
 :sprites[/0/] :remote[] :narrator[El Fail] :color[#fff] <p>But even so, in certain moments of peace, in certain corners of the world, undisturbed by the cacophony of strife... </p>
 
 :sprites[/0/] :remote[] :narrator[El Fail] :color[#fff] <p>Our music can sometimes be heard.</p>
 
-:background[] :classes[!night] /images/background/bg_city.png
+:cg_effect[bin-slow-in] :background[] :classes[!night] /images/background/bg_city.png
 
 :sprites[/0/] :remote[] :narrator[El Fail] :color[#fff] <p>We haven't been forgotten. Even though we don't get a lot of hits, we are still remembered.</p>
 
-:background[] :classes[!night] /images/background/bg-wildbattle.png
+:cg_effect[bin-slow-in] :background[] :classes[!night] /images/background/bg-wildbattle.png
 
 :sprites[/0/] :remote[] :narrator[El Fail] :color[#fff] <p>Even at the end of the moonlight, our world still has a place in reality. </p>
 
 :sprites[/0/] :remote[] :narrator[El Fail] :color[#fff] <p>All the feelings that we want to convey – both the good and the bad – have actually reached someone.</p>
 
-:background[] :classes[!night] /images/background/bg_street.png
+:avg_anim[BlackMask1,1,0] :cg_effect[bin-slow-in] :background[] :classes[!night] /images/background/bg_street.png
 
 :classes[blank] :sprites[/0/] :remote[] :narrator[El Fail] :color[#fff] <p>The humans didn't – and can never – forget us. </p>
 
 :classes[blank] :sprites[/0/] :remote[] :narrator[El Fail] :color[#fff] <p>Our music lives on... </p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[El Fail] :color[#fff] <p>And so do we.</p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[El Fail] :color[#fff] <p>And so do we.</p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :cg_effect[frame-stop] :background[] :classes[!night] /images/background/black.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[K2] :color[#fff] <p>It's time to remember, Miss El Fail... </p>
 
@@ -457,13 +457,13 @@ extern.preloadResources("[\"/images/background/bg-djmaxcity.png\", \"/images/bac
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[El Clear] :color[#fff] <p>I feel a yearning...</p>
 
-:background[] :classes[!night] /images/background/bg-djmaxlight.png
+:avg_anim[BlackMask1,1,0.2] :cg_effect[bin-slow-in] :background[] :classes[!night] /images/background/bg-djmaxlight.png
 
 :classes[blank] :sprites[/0/] :remote[] :narrator[El Clear] :color[#fff] <p>Can you show me... </p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[El Clear] :color[#fff] <p>...the outside world?</p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[El Clear] :color[#fff] <p>...the outside world?</p>
 
-:background[] :classes[!night] /images/background/作战室avg.png
+:avg_anim[BlackMask2,0.2,0] :background[] :classes[!night] /images/background/作战室avg.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
@@ -529,15 +529,15 @@ extern.preloadResources("[\"/images/background/bg-djmaxcity.png\", \"/images/bac
 
 :sprites[FN57/0/|K2/0/] :remote[K2/0] :narrator[] :color[#fff] <p>...She turns on the monitor.</p>
 
-:classes[blank] :sprites[FN57/0/|K2/0/] :remote[K2/0] :narrator[Five-seven] :color[#fff] <p>You mean the sloppy live concert broadcast?</p>
+:avg_anim[BlackMask1,1,3] :cg_effect[box-gone-last] :classes[blank] :sprites[FN57/0/|K2/0/] :remote[K2/0] :narrator[Five-seven] :color[#fff] <p>You mean the sloppy live concert broadcast?</p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0;BlackMask1,1,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/DJMAX_FirstKiss.m4a
 
-:classes[blank fade-in !blank] :sprites[/0/] :remote[] :narrator[Five-seven] :color[#fff] <p>...I tune in the minute it comes on every week.</p>
+:cg_effect[box-gone-last] :classes[blank fade-in !blank] :sprites[/0/] :remote[] :narrator[Five-seven] :color[#fff] <p>...I tune in the minute it comes on every week.</p>
 
-:background[] :classes[!night] /images/background/bg-corridor.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/bg-corridor.png
 
 :classes[fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...Meanwhile, at Squad 【ATK】's camp.</p>
 
@@ -581,7 +581,7 @@ extern.preloadResources("[\"/images/background/bg-djmaxcity.png\", \"/images/bac
 
 :sprites[Thunder50/0/|M950A/4/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...BANG!</p>
+:avg_anim[Shake,1,0] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...BANG!</p>
 
 :sprites[AEK999/0/] :remote[] :narrator[] :color[#fff] <p>...Thunder fires a shot into the sky.</p>
 
@@ -597,7 +597,7 @@ extern.preloadResources("[\"/images/background/bg-djmaxcity.png\", \"/images/bac
 
 :sprites[K2/0/] :remote[] :narrator[K2] :color[#fff] <p>Oh, there she is!</p>
 
-:sprites[CLEAR/0/position] :remote[] :narrator[El Clear] :color[#fff] <p>Sorry, took me a while to put on my makeup.</p>
+:sprites[CLEAR/0/position=0:100] :remote[] :narrator[El Clear] :color[#fff] <p>Sorry, took me a while to put on my makeup.</p>
 
 :sprites[M950A/4/] :remote[] :narrator[M950A] :color[#fff] <p>Are you really keeping that left arm? </p>
 
@@ -605,19 +605,19 @@ extern.preloadResources("[\"/images/background/bg-djmaxcity.png\", \"/images/bac
 
 :sprites[M950A/4/] :remote[] :narrator[M950A] :color[#fff] <p>Left by your wraith...Miss El Fail, isn't it?</p>
 
-:sprites[CLEAR/0/position] :remote[] :narrator[El Clear] :color[#fff] <p>Yeah...I'm going to keep this to remind myself. </p>
+:sprites[CLEAR/0/position=0:100] :remote[] :narrator[El Clear] :color[#fff] <p>Yeah...I'm going to keep this to remind myself. </p>
 
-:sprites[CLEAR/0/position] :remote[] :narrator[El Clear] :color[#fff] <p>Though my memories of the last 50 years are false, they made me who I am today. </p>
+:sprites[CLEAR/0/position=0:100] :remote[] :narrator[El Clear] :color[#fff] <p>Though my memories of the last 50 years are false, they made me who I am today. </p>
 
-:sprites[CLEAR/0/position] :remote[] :narrator[El Clear] :color[#fff] <p>They are not a mistake, and I will cherish them and live a fruitful life in this new world.</p>
+:sprites[CLEAR/0/position=0:100] :remote[] :narrator[El Clear] :color[#fff] <p>They are not a mistake, and I will cherish them and live a fruitful life in this new world.</p>
 
 :sprites[Thunder50/0/] :remote[] :narrator[Thunder] :color[#fff] <p>Are you prepared for this?</p>
 
-:sprites[CLEAR/0/position] :remote[] :narrator[El Clear] :color[#fff] <p>Yes, I am! The future has a lot of failures in store for me. I will feel down and dejected, I'll want to give up on my dreams. </p>
+:sprites[CLEAR/0/position=0:100] :remote[] :narrator[El Clear] :color[#fff] <p>Yes, I am! The future has a lot of failures in store for me. I will feel down and dejected, I'll want to give up on my dreams. </p>
 
-:sprites[CLEAR/0/position] :remote[] :narrator[El Clear] :color[#fff] <p>But this arm will always remind me that failure gives me another chance to learn more about this world. Even when I'm disappointed, I'll still find the courage to stand tall in the face of failure. </p>
+:sprites[CLEAR/0/position=0:100] :remote[] :narrator[El Clear] :color[#fff] <p>But this arm will always remind me that failure gives me another chance to learn more about this world. Even when I'm disappointed, I'll still find the courage to stand tall in the face of failure. </p>
 
-:sprites[CLEAR/0/position] :remote[] :narrator[El Clear] :color[#fff] <p>Besides, this arm gives me other possibilities!</p>
+:sprites[CLEAR/0/position=0:100] :remote[] :narrator[El Clear] :color[#fff] <p>Besides, this arm gives me other possibilities!</p>
 
 :sprites[FAIL/0/] :remote[] :narrator[El Fail] :color[#fff] <p>Hey, when are we starting? </p>
 
@@ -643,13 +643,13 @@ extern.preloadResources("[\"/images/background/bg-djmaxcity.png\", \"/images/bac
 
 :sprites[K2/0/] :remote[] :narrator[K2] :color[#fff] <p></p>
 
-:sprites[DJMAXSUEE/0/position] :remote[] :narrator[Suee] :color[#fff] <p>Miss Fallen Angel, break a leg this time as well! Don't go out of tune again, okay?</p>
+:sprites[DJMAXSUEE/0/position=0:250] :remote[] :narrator[Suee] :color[#fff] <p>Miss Fallen Angel, break a leg this time as well! Don't go out of tune again, okay?</p>
 
 :sprites[M950A/4/] :remote[] :narrator[M950A] :color[#fff] <p>Don't worry! I practiced a great deal this week. </p>
 
 :sprites[M950A/4/] :remote[] :narrator[M950A] :color[#fff] <p>It's time to show my true vocal prowess without anyone's help!</p>
 
-:sprites[DJMAXSEHRA/0/position] :remote[] :narrator[Sehra & Nina] :color[#fff] <p>Do your best too, Black Rider and Cat Warrior! Don't get cramps on your arm and drop your bass or keyboard again!</p>
+:sprites[DJMAXSEHRA/0/position=0:250] :remote[] :narrator[Sehra & Nina] :color[#fff] <p>Do your best too, Black Rider and Cat Warrior! Don't get cramps on your arm and drop your bass or keyboard again!</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
@@ -657,23 +657,23 @@ extern.preloadResources("[\"/images/background/bg-djmaxcity.png\", \"/images/bac
 
 :sprites[AEK999/0/] :remote[] :narrator[AEK-999] :color[#fff] <p></p>
 
-:sprites[DJMAXPREIYA/0/position] :remote[] :narrator[Fairy twins] :color[#fff] <p>...</p>
+:sprites[DJMAXPREIYA/0/position=0:250] :remote[] :narrator[Fairy twins] :color[#fff] <p>...</p>
 
 :sprites[Thunder50/0/] :remote[] :narrator[Thunder] :color[#fff] <p>...I know what you're going to say. </p>
 
 :sprites[Thunder50/0/] :remote[] :narrator[Thunder] :color[#fff] <p>So...</p>
 
-:classes[blank] :sprites[DJMAXPREIYA/0/position] :remote[] :narrator[Fairy twins] :color[#fff] <p>Don't...lose... </p>
+:avg_anim[BlackMask1,1,3] :classes[blank] :sprites[DJMAXPREIYA/0/position=0:250] :remote[] :narrator[Fairy twins] :color[#fff] <p>Don't...lose... </p>
 
-:classes[blank] :sprites[DJMAXPREIYA/0/position] :remote[] :narrator[Fairy twins] :color[#fff] <p>...your drumsticks.</p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[DJMAXPREIYA/0/position=0:250] :remote[] :narrator[Fairy twins] :color[#fff] <p>...your drumsticks.</p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,3,0;BlackMask1,1,0] :background[] :classes[!night] /images/background/black.png
 
 :se[] /audio/se/Select.m4a
 
-:classes[blank fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...Thunder loads her pistol with lightning speed, but the twins have logged off already.</p>
+:cg_effect[box-gone-last] :classes[blank fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...Thunder loads her pistol with lightning speed, but the twins have logged off already.</p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :classes[fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>And that's how our adventure in Pocket City came to an end. </p>
 
@@ -681,9 +681,9 @@ extern.preloadResources("[\"/images/background/bg-djmaxcity.png\", \"/images/bac
 
 :classes[fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>I want to say that, but I know...that nothing ever truly ends until it's the end of the world.</p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Which is why...</p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Which is why...</p>
 
-:background[] :classes[!night] /images/background/cg-djmax2.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/cg-djmax2.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[K2] :color[#fff] <p>Good morning, everyone from Griffin!</p>
 
@@ -695,7 +695,7 @@ extern.preloadResources("[\"/images/background/bg-djmaxcity.png\", \"/images/bac
 
 :sprites[/0/] :remote[] :narrator[AEK-999] :color[#fff] <p>The party's startin', naughty kids!</p>
 
-:sprites[/0/] :remote[] :narrator[TMP] :color[#fff] <p>Oooooh!</p>
+:avg_anim[Shake,1,0] :sprites[/0/] :remote[] :narrator[TMP] :color[#fff] <p>Oooooh!</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Things will keep happening – wars, crises, goodbyes... </p>
 
@@ -713,9 +713,9 @@ extern.preloadResources("[\"/images/background/bg-djmaxcity.png\", \"/images/bac
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>I'm sure the same goes for our journey.</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Girls' Frontline - Glory Day – END.</p>
+:avg_anim[BlackMask1,1,0.2] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Girls' Frontline - Glory Day – END.</p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0;BlackMask1,1,0] :background[] :classes[!night] /images/background/black.png
 
 :classes[blank fade-in !blank] :sprites[/0/] :remote[] :narrator[El Clear] :color[#fff] <p>Oh, by the way, Commander. </p>
 
@@ -725,4 +725,4 @@ extern.preloadResources("[\"/images/background/bg-djmaxcity.png\", \"/images/bac
 
 :classes[blank fade-in !blank] :sprites[/0/] :remote[] :narrator[El Clear] :color[#fff] <p>2064, this summer! </p>
 
-:classes[blank fade-in !blank] :sprites[/0/] :remote[] :narrator[El Clear] :color[#fff] <p>Everybody wants DJMAX Time!</p>
+:cg_effect[box-gone-last] :classes[blank fade-in !blank] :sprites[/0/] :remote[] :narrator[El Clear] :color[#fff] <p>Everybody wants DJMAX Time!</p>

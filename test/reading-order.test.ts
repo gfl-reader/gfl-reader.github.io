@@ -28,14 +28,14 @@ function modChapter(name: string, file: string): Chapter {
 
 const ARC_MODS = [
   'ST AR-15', 'M4A1', 'UMP45', 'M4 SOPMOD II', 'UMP9', 'HK416',
-  'M950A', 'M500', 'RO635', 'G11', 'AN-94', 'AK-15', 'AK-12',
+  'M950A', 'M500', 'RO635', 'G11', 'AN-94', 'AK-15', 'AK-12', 'Tokarev',
 ];
 // GFL2-returning characters not already placed as MOD cards in the arcs.
 const BONUS_MODS = [
   'Mosin-Nagant', 'Nagant Revolver', 'Stechkin', 'SPAS-12', 'G36', 'KSVK',
   'PPSh-41', 'Suomi', 'MP5', 'Type 97 Shotgun', 'DP-12', 'Welrod MkII',
 ];
-const LIBRARY_MODS = ['AS Val', 'IDW', 'Lee-Enfield', 'SV-98', 'Tokarev', 'Type 56-1'];
+const LIBRARY_MODS = ['AS Val', 'IDW', 'Lee-Enfield', 'SV-98', 'Type 56-1'];
 const chapters: GfChaptersInfo = {
   main: [
     chapter('Prologue', [story(['prologue.txt'])]),
@@ -182,8 +182,8 @@ describe('reading order', () => {
     assert.deepEqual(titlesInSaga(resolved, 'Frankfurt Arc'), [
       'Lost in Thoughts', 'The Summer Garden of Forking Paths',
       'Cartesian Theater', 'Zero Charge', 'AK-12 MOD', 'Angular Gyrus',
-      'Isolation Forest', 'Convolutional Kernel', 'Roche Limit', 'Virtual Pair',
-      'Quantum Fluctuation',
+      'Isolation Forest', 'Convolutional Kernel', 'Roche Limit', 'Tokarev MOD',
+      'Virtual Pair', 'Quantum Fluctuation',
     ]);
     assert.deepEqual(titlesInSaga(resolved, READING_ORDER_BONUS_SAGA), [
       'Anonymous Rescue', 'Mosin-Nagant MOD', 'Nagant Revolver MOD',
@@ -221,7 +221,7 @@ describe('reading order', () => {
     assert.deepEqual(standaloneMods, [
       'ST AR-15 MOD', 'M4A1 MOD', 'UMP45 MOD', 'M4 SOPMOD II MOD', 'UMP9 MOD',
       'HK416 MOD', 'M950A MOD', 'M500 MOD', 'RO635 MOD', 'G11 MOD', 'AN-94 MOD',
-      'AK-15 MOD', 'AK-12 MOD', ...bonusModTitles(),
+      'AK-15 MOD', 'AK-12 MOD', 'Tokarev MOD', ...bonusModTitles(),
     ]);
     standaloneMods.forEach((title) => {
       const entry = resolved.find((candidate) => candidate.title === title)!;
@@ -331,17 +331,16 @@ describe('reading order', () => {
     assert.ok(names.includes('IDW'));
     assert.ok(names.includes('SV-98'));
     assert.ok(names.includes('Type 56-1'));
-    assert.ok(names.includes('Tokarev'));
+    assert.ok(!names.includes('Tokarev'));
   });
 });
 
 describe('optional reading material', () => {
   const resolved = resolveReadingOrder(chapters);
 
-  test('night stages, Audio Files and pre-GFL2 bonus entries are optional', () => {
+  test('pre-GFL2 bonus entries are optional', () => {
     const optional = resolved.filter((entry) => readingEntryIsOptional(entry));
     assert.deepEqual(optional.map((entry) => entry.title), [
-      'Audio Files',
       'Anonymous Rescue', 'Mosin-Nagant MOD', 'Nagant Revolver MOD',
       'Stechkin MOD', 'SPAS-12 MOD', 'G36 MOD', 'Petite Courier',
       'The Battlefield without Her', 'KSVK MOD', 'PPSh-41 MOD', 'Suomi MOD',
@@ -359,7 +358,7 @@ describe('optional reading material', () => {
     assert.equal(readingEntryIsOptional(resolved.find((entry) => entry.title === 'ST AR-15 MOD')!), false);
     // Night 4 stayed in the main story, so it is mandatory now.
     assert.equal(readingEntryIsOptional(resolved.find((entry) => entry.title === 'One-Week Teammates')!), false);
-    assert.equal(readingEntryIsOptional(resolved.find((entry) => entry.title === 'Audio Files')!), true);
+    assert.equal(readingEntryIsOptional(resolved.find((entry) => entry.title === 'Audio Files')!), false);
   });
 
   test('reading percentage keys exclude every optional entry', () => {
@@ -370,9 +369,10 @@ describe('optional reading material', () => {
     assert.ok(keys.includes('memoir/m4a1.txt'));
     assert.ok(keys.includes('memoir/g11.txt'));
     assert.ok(keys.includes('4-night-1.txt')); // mandatory Night 4 in main story
-    // Optional night stages, Audio Files and bonus content never count.
+    // Audio Files and Night 4 are mandatory; optional night stages and bonus content never count.
+    assert.ok(keys.includes('-85-audio-001.txt'));
     [
-      '3-night-1.txt', '10-night-1.txt', '-85-audio-001.txt',
+      '3-night-1.txt', '10-night-1.txt',
       '1-night-1.txt', '5-night-1.txt', '8-night-1.txt',
       'memoir/dp-12.txt', 'memoir/g36.txt', 'memoir/welrod-mkii.txt',
       'memoir/mosin-nagant.txt', 'memoir/nagant-revolver.txt',
@@ -438,6 +438,8 @@ describe('navigation', () => {
     assert.equal(nav.nextInOrder('0-1.txt')?.key, '5-1.txt');
     assert.equal(nav.nextInOrder('6-1.txt')?.key, '4-night-1.txt');
     assert.equal(nav.nextInOrder('4-night-1.txt')?.key, '7-1.txt');
+    assert.equal(nav.nextInOrder('8.5-1.txt')?.key, '-85-audio-001.txt');
+    assert.equal(nav.nextInOrder('-85-audio-001.txt')?.key, '10-1.txt');
     assert.equal(nav.nextInOrder('10-1.txt')?.key, '-16-2-1.txt');
     assert.equal(nav.nextInOrder('-16-9-2first.txt')?.key, 'memoir/star.txt');
     const bonusKeys = resolveReadingOrder(chapters)
@@ -517,7 +519,7 @@ describe('night stage and optional reading entries', () => {
     assert.equal(readingEntryIsSideBranch(oneWeek), true);
   });
 
-  test('Audio Files stays byte-identical optional after Deep Dive; Night 3/10 are bonus', () => {
+  test('Audio Files stays mandatory blue side entry after Deep Dive; Night 3/10 are bonus', () => {
     const resolved = resolveReadingOrder(chapters);
     const titles = resolved.map((entry) => entry.title);
     const indexOf = (title: string) => titles.indexOf(title);
@@ -528,9 +530,10 @@ describe('night stage and optional reading entries', () => {
     assert.equal(audio.chapters[0]?.name, 'EP. 8.5 Audio Files');
     assert.equal(audio.saga, 'Sangvis Ferri Arc');
     assert.equal(audio.nightStage, true);
-    assert.equal(audio.optional, true);
+    assert.equal(audio.optional, undefined);
     assert.equal(audio.bonus, undefined);
-    assert.equal(readingEntryIsOptional(audio), true);
+    assert.equal(readingEntryIsOptional(audio), false);
+    assert.ok(mandatoryReadingKeys(resolved).includes('-85-audio-001.txt'));
     assert.equal(audio.mangaBundle, false);
     assert.equal(readingEntryIsSideBranch(audio), true);
     assert.equal(readingEntryIsAudioFiles(audio), true);
@@ -566,7 +569,7 @@ describe('night stage and optional reading entries', () => {
     const nightChapter = chapters.main.find((c) => c.name === 'EP. 3 Night Stage')!;
     assert.equal(chapterCardKicker(nightChapter, 'main'), 'Chapter 3 NIGHT');
     assert.equal(chapterCardTitle(nightChapter, 'main'), 'Anonymous Rescue');
-    // Night 4 stayed in the main story; only Audio Files is optional in arcs.
+    // Night 4 and Audio Files are mandatory blue side entries in the arcs.
     const arcs = resolved.filter((entry) => entry.nightStage && !entry.bonus)
       .map((entry) => entry.title);
     assert.deepEqual(arcs, ['One-Week Teammates', 'Audio Files']);
@@ -592,9 +595,11 @@ describe('night stage and optional reading entries', () => {
     assert.equal(nav.nextInOrder('3-1.txt')?.key, '4-1.txt');
     assert.equal(nav.nextInOrder('4-1.txt')?.key, '0-1.txt');
     assert.equal(nav.nextInOrder('0-1.txt')?.key, '5-1.txt');
-    // Night 4 is mandatory now, so it is the next chapter after Chapter 6.
+    // Night 4 and Audio Files are mandatory now, in reading-order sequence.
     assert.equal(nav.nextInOrder('6-1.txt')?.key, '4-night-1.txt');
     assert.equal(nav.nextInOrder('4-night-1.txt')?.key, '7-1.txt');
+    assert.equal(nav.nextInOrder('8.5-1.txt')?.key, '-85-audio-001.txt');
+    assert.equal(nav.nextInOrder('-85-audio-001.txt')?.key, '10-1.txt');
     assert.equal(nav.nextInOrder('10-1.txt')?.key, '-16-2-1.txt');
     assert.equal(nav.nextInOrder('-16-9-2first.txt')?.key, 'memoir/star.txt');
     const resolved = resolveReadingOrder(chapters);
@@ -679,7 +684,7 @@ describe('reading order against the shipped catalog', () => {
       .map((entry) => entry.chapters[0]?.name);
     assert.deepEqual(arcModNames, [
       'ST AR-15', 'M4A1', 'UMP45', 'M4 SOPMOD II', 'UMP9', 'HK416', 'M950A',
-      'M500', 'RO635', 'G11', 'AN-94', 'AK-15', 'AK-12',
+      'M500', 'RO635', 'G11', 'AN-94', 'AK-15', 'AK-12', 'Tokarev',
     ]);
     // All listed cards have playable keys.
     standalone.forEach((entry) => {
@@ -721,8 +726,8 @@ describe('reading order against the shipped catalog', () => {
     assert.ok(!libraryUpgrading.includes('DP-12'));
     assert.ok(!libraryUpgrading.includes('Welrod MkII'));
     assert.ok(libraryUpgrading.includes('Type 56'));
-    // Six side-event/mention-only MODs are intentionally not in the GFL2 bonus.
-    ['AS Val', 'IDW', 'Lee-Enfield', 'SV-98', 'Tokarev', 'Type 56-1'].forEach((name) => {
+    // Five side-event/mention-only MODs are intentionally not in the GFL2 bonus.
+    ['AS Val', 'IDW', 'Lee-Enfield', 'SV-98', 'Type 56-1'].forEach((name) => {
       assert.ok(libraryUpgrading.includes(name), `${name} stays in Neural upgrade library`);
     });
   });

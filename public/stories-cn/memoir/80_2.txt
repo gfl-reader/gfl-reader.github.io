@@ -3,13 +3,13 @@ extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": 
 extern.preloadResources("[\"/audio/se/Stop_AVG_loop.m4a\", \"/audio/bgm/GF_2022_Summer_AVG_1.m4a\", \"/audio/bgm/GF_MAP5_BGM.m4a\", \"/images/background/17xh-404room.png\", \"/audio/se/AVG_pistol_finalshot_n.m4a\", \"/audio/se/AVG_Card_Reader.m4a\", \"/audio/se/AVG_amb_wilderness.m4a\", \"/images/background/2020summerflowerfield.png\", \"/audio/se/ClothingUp.m4a\", \"/audio/se/AVG_Rifle.m4a\", \"/images/background/metro.png\", \"/audio/se/AVG_weapon_reload.m4a\", \"/audio/bgm/m_19summer_elecwar_n.m4a\", \"/audio/se/AVG_footsteps_woodfloor.m4a\", \"/audio/se/RunStep.m4a\", \"/audio/se/AVG_Bullet_Hit_Body.m4a\", \"/images/background/black.png\", \"/audio/bgm/m_19summer_mainenemy_n.m4a\", \"/images/background/2021white_net3d.png\", \"/audio/se/AVG_Applause.m4a\", \"/images/background/2021white_rednet3d.png\", \"/audio/bgm/BGM_Empty.m4a\", \"/images/background/rednet.png\", \"/images/background/guncghdz.png\"]")
 ```
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask1,10,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/metro.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/metro.png
 
 :audio[] /audio/bgm/GF_2022_Summer_AVG_1.m4a
 
@@ -39,9 +39,9 @@ extern.preloadResources("[\"/audio/se/Stop_AVG_loop.m4a\", \"/audio/bgm/GF_2022_
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>似乎有人靠近，M1919A4迅速警戒，躲在树干后举枪。</p>
 
-:sprites[NPC-AH400/0/gradientshow] :remote[] :narrator[？？] :color[#fff] <p>很机警嘛！</p>
+:sprites[NPC-AH400/0/gradientshow=2] :remote[] :narrator[？？] :color[#fff] <p>很机警嘛！</p>
 
-:sprites[NPC-AH400/0/gradientshow] :remote[] :narrator[？？] :color[#fff] <p>小个子，我没恶意的，想和你打个招呼！</p>
+:sprites[NPC-AH400/0/gradientshow=2] :remote[] :narrator[？？] :color[#fff] <p>小个子，我没恶意的，想和你打个招呼！</p>
 
 :se[] /audio/se/AVG_footsteps_woodfloor.m4a
 
@@ -51,7 +51,7 @@ extern.preloadResources("[\"/audio/se/Stop_AVG_loop.m4a\", \"/audio/bgm/GF_2022_
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>通讯器里传来C96的嘲笑声，于是M1919A4更生气了！</p>
 
-:sprites[M1919A4/0/shake] :remote[] :narrator[M1919A4] :color[#fff] <p>我才不是小个子呢！可恶！</p>
+:sprites[M1919A4/0/shake=0.3] :remote[] :narrator[M1919A4] :color[#fff] <p>我才不是小个子呢！可恶！</p>
 
 :sprites[NPC-AH400/0/] :remote[] :narrator[？？] :color[#fff] <p>哈哈，我们队里也有个小个子，你们真该认识一下。</p>
 
@@ -93,17 +93,17 @@ extern.preloadResources("[\"/audio/se/Stop_AVG_loop.m4a\", \"/audio/bgm/GF_2022_
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……</p>
 
-:audio[] /audio/bgm/BGM_Empty.m4a
+:avg_anim[BlackMask1,1,0] :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/17xh-404room.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/17xh-404room.png
 
 :audio[] /audio/bgm/m_19summer_mainenemy_n.m4a
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:classes[!fade-in] :sprites[/0/] :remote[] :narrator[娇小人形] :color[#fff] <p><span style="font-size: 1.0em">我不同意！</span></p>
+:ctrl_shake[2,1,0.1,8] :classes[!fade-in] :sprites[/0/] :remote[] :narrator[娇小人形] :color[#fff] <p><span style="font-size: 1.0em">我不同意！</span></p>
 
 :sprites[M1919A4/0/] :remote[] :narrator[M1919A4] :color[#fff] <p>……</p>
 
@@ -131,7 +131,7 @@ extern.preloadResources("[\"/audio/se/Stop_AVG_loop.m4a\", \"/audio/bgm/GF_2022_
 
 :sprites[M1919A4/0/] :remote[] :narrator[M1919A4] :color[#fff] <p>看起来你的心智是该升级一下了。</p>
 
-:sprites[/0/] :remote[] :narrator[娇小人形] :color[#fff] <p>你再说一遍！！！</p>
+:ctrl_shake[2,1,0.1,8] :sprites[/0/] :remote[] :narrator[娇小人形] :color[#fff] <p>你再说一遍！！！</p>
 
 :sprites[NPC-AH400/0/] :remote[] :narrator[梅娜] :color[#fff] <p>够了阿丽亚，你是来赚钱的，这次再失败，你还有钱买下次的门票吗？</p>
 
@@ -143,11 +143,11 @@ extern.preloadResources("[\"/audio/se/Stop_AVG_loop.m4a\", \"/audio/bgm/GF_2022_
 
 :sprites[NPC-AH400/0/] :remote[] :narrator[梅娜] :color[#fff] <p>狩猎开始了，我们出发吧！</p>
 
-:audio[] /audio/bgm/BGM_Empty.m4a
+:avg_anim[BlackMask1,1,0] :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2020summerflowerfield.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2020summerflowerfield.png
 
 :audio[] /audio/bgm/m_19summer_elecwar_n.m4a
 
@@ -203,9 +203,9 @@ extern.preloadResources("[\"/audio/se/Stop_AVG_loop.m4a\", \"/audio/bgm/GF_2022_
 
 :sprites[M1919A4/0/] :remote[] :narrator[M1919A4] :color[#fff] <p>嘿嘿，我可是M——小姐啊！</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2021white_rednet3d.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2021white_rednet3d.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
@@ -215,21 +215,21 @@ extern.preloadResources("[\"/audio/se/Stop_AVG_loop.m4a\", \"/audio/bgm/GF_2022_
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2021white_net3d.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2021white_net3d.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:se[] /audio/se/AVG_pistol_finalshot_n.m4a
+:ctrl_shake[2,1,0.1,8] :se[] /audio/se/AVG_pistol_finalshot_n.m4a
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>树丛里，在安全区缩小前的最后一秒，M1919A4瞄准玩家的后背扣动扳机！</p>
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/rednet.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/rednet.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
@@ -237,7 +237,7 @@ extern.preloadResources("[\"/audio/se/Stop_AVG_loop.m4a\", \"/audio/bgm/GF_2022_
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>废弃厂房中，M1919A4忽然对着高挑人形开火！</p>
 
-:sprites[/0/] :remote[] :narrator[高挑人形] :color[#fff] <p>诶？</p>
+:ctrl_shake[2,1,0.1,8] :sprites[/0/] :remote[] :narrator[高挑人形] :color[#fff] <p>诶？</p>
 
 :se[] /audio/se/AVG_Bullet_Hit_Body.m4a
 
@@ -247,9 +247,9 @@ extern.preloadResources("[\"/audio/se/Stop_AVG_loop.m4a\", \"/audio/bgm/GF_2022_
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……</p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last;visual:white-in:0:1:1] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/guncghdz.png
+:cg_effect[visual:white-out:0:1:1] :background[] :classes[!night] /images/background/guncghdz.png
 
 :audio[] /audio/bgm/GF_MAP5_BGM.m4a
 
@@ -257,7 +257,7 @@ extern.preloadResources("[\"/audio/se/Stop_AVG_loop.m4a\", \"/audio/bgm/GF_2022_
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>1小时过去，游戏场上的玩家只剩下十多个。</p>
 
-:sprites[/0/] :remote[] :narrator[娇小人形] :color[#fff] <p>太好了！这次肯定能赢！</p>
+:ctrl_shake[2,1,0.1,8] :sprites[/0/] :remote[] :narrator[娇小人形] :color[#fff] <p>太好了！这次肯定能赢！</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>娇小人形一激动地抱住了M1919A4，待反应过来，又急忙撒开手，别过脸。</p>
 
@@ -331,7 +331,7 @@ extern.preloadResources("[\"/audio/se/Stop_AVG_loop.m4a\", \"/audio/bgm/GF_2022_
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>嘣——</p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>M1919A4下意识翻滚到最近的掩体。</p>
+:ctrl_shake[2,1,0.1,8] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>M1919A4下意识翻滚到最近的掩体。</p>
 
 :sprites[M1919A4/0/] :remote[] :narrator[M1919A4] :color[#fff] <p>躲避！</p>
 
@@ -347,7 +347,7 @@ extern.preloadResources("[\"/audio/se/Stop_AVG_loop.m4a\", \"/audio/bgm/GF_2022_
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>远处忽然响起一声痛呼。</p>
 
-:sprites[/0/] :remote[] :narrator[梅娜] :color[#fff] <p>阿丽亚——！！！</p>
+:ctrl_shake[2,1,0.1,8] :sprites[/0/] :remote[] :narrator[梅娜] :color[#fff] <p>阿丽亚——！！！</p>
 
 :se[] /audio/se/RunStep.m4a
 
@@ -363,6 +363,6 @@ extern.preloadResources("[\"/audio/se/Stop_AVG_loop.m4a\", \"/audio/bgm/GF_2022_
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>M1919A4举枪追了上去！</p>
 
-:audio[] /audio/bgm/BGM_Empty.m4a
+:avg_anim[BlackPoint1,1,0] :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

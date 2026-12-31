@@ -3,13 +3,13 @@ extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": 
 extern.preloadResources("[\"/audio/bgm/GF_EV4_Boss1.m4a\", \"/audio/se/AVG_Cloak_Whoosh.m4a\", \"/audio/se/AVG_doorknock_wood.m4a\", \"/audio/se/Rope.m4a\", \"/audio/se/AVG_Cut_Watermelon.m4a\", \"/audio/se/AVG_Button_Click.m4a\", \"/audio/se/AVG_Door_Hit.m4a\", \"/audio/se/AVG_20Winter_Knife_Whoosh.m4a\", \"/images/background/202408_room_c.png\", \"/audio/se/ClothingUp.m4a\", \"/audio/se/AVG_tele_connect.m4a\", \"/audio/se/AVG_Punch_Hit.m4a\", \"/audio/se/RunStep.m4a\", \"/audio/se/AVG_XXS_kick.m4a\", \"/images/background/black.png\", \"/audio/se/AVG_Combat_Hits.m4a\", \"/audio/bgm/BGM_ev2412_tranquility.m4a\", \"/audio/se/AVG_Punch.m4a\", \"/audio/se/Select.m4a\", \"/audio/se/AVG_21Winter_Open_Light.m4a\", \"/audio/bgm/BGM_Empty.m4a\", \"/audio/se/Heartbeat.m4a\"]")
 ```
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask1,10,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/202408_room_c.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/202408_room_c.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>数小时前，酒店套房内。</p>
 
@@ -25,7 +25,7 @@ extern.preloadResources("[\"/audio/bgm/GF_EV4_Boss1.m4a\", \"/audio/se/AVG_Cloak
 
 :se[] /audio/se/AVG_tele_connect.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.5] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :background[] :classes[!night] /images/background/black.png
 
@@ -39,7 +39,7 @@ extern.preloadResources("[\"/audio/bgm/GF_EV4_Boss1.m4a\", \"/audio/se/AVG_Cloak
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>紧跟着，指挥官敏锐地察觉到身后传来的细微响动。</p>
 
-:se[] /audio/se/AVG_20Winter_Knife_Whoosh.m4a
+:cg_effect[common_fx:202406_Hit:1] :se[] /audio/se/AVG_20Winter_Knife_Whoosh.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>唰——！</p>
 
@@ -49,7 +49,7 @@ extern.preloadResources("[\"/audio/bgm/GF_EV4_Boss1.m4a\", \"/audio/se/AVG_Cloak
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>一道寒光袭来，指挥官立刻翻滚躲闪，避开它的锋芒。</p>
 
-:se[] /audio/se/AVG_Cut_Watermelon.m4a
+:new_shake[Shake] :se[] /audio/se/AVG_Cut_Watermelon.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>但掌握它的黑影却在偷袭落空之后迅速跟上，冰冷的刀刃随即刺中了指挥官的左肩。</p>
 
@@ -59,13 +59,13 @@ extern.preloadResources("[\"/audio/bgm/GF_EV4_Boss1.m4a\", \"/audio/se/AVG_Cloak
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>指挥官肌肉绷紧，在刀刃即将再度刺来之前，使出全力撞开了对方。</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[night] /images/background/202408_room_c.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[night] /images/background/202408_room_c.png
 
 :se[] /audio/se/Heartbeat.m4a
 
-:classes[fade-in !blank night] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.5] :classes[fade-in !blank night] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>呼哧……呼哧……</p>
 
@@ -79,7 +79,7 @@ extern.preloadResources("[\"/audio/bgm/GF_EV4_Boss1.m4a\", \"/audio/se/AVG_Cloak
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>来不及思考更多，来者再度发起攻击。</p>
 
-:se[] /audio/se/AVG_Cloak_Whoosh.m4a
+:ctrl_shake[2,3,0,3] :se[] /audio/se/AVG_Cloak_Whoosh.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>指挥官立刻向侧边翻滚，锐利的锋芒几乎贴着自己的后颈掠过，割破了自己的衣领。</p>
 
@@ -91,7 +91,7 @@ extern.preloadResources("[\"/audio/bgm/GF_EV4_Boss1.m4a\", \"/audio/se/AVG_Cloak
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>直觉让指挥官强忍剧痛，凭着对室内布置的记忆，顺势躲入了沙发后面。</p>
 
-:se[] /audio/se/AVG_XXS_kick.m4a
+:new_shake[Shake] :se[] /audio/se/AVG_XXS_kick.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>几乎就在同时，匕首狠狠扎进沙发的声音响起。</p>
 
@@ -99,7 +99,7 @@ extern.preloadResources("[\"/audio/bgm/GF_EV4_Boss1.m4a\", \"/audio/se/AVG_Cloak
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>就在对方拔刀的瞬间，指挥官撑起身子，用右腿狠狠扫向声音来源。</p>
 
-:se[] /audio/se/AVG_Punch_Hit.m4a
+:ctrl_shake[2,2,0,4] :se[] /audio/se/AVG_Punch_Hit.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>一声结实的撞击，指挥官确信踢到了对方的脖颈。</p>
 
@@ -109,9 +109,9 @@ extern.preloadResources("[\"/audio/bgm/GF_EV4_Boss1.m4a\", \"/audio/se/AVG_Cloak
 
 :sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p><span style="color: #A9A9A9">这家伙……</span></p>
 
-:se[] /audio/se/AVG_20Winter_Knife_Whoosh.m4a
+:ctrl_shake[2,5,0,3] :se[] /audio/se/AVG_20Winter_Knife_Whoosh.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.4] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :se[] /audio/se/AVG_20Winter_Knife_Whoosh.m4a
 
@@ -121,7 +121,7 @@ extern.preloadResources("[\"/audio/bgm/GF_EV4_Boss1.m4a\", \"/audio/se/AVG_Cloak
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>刀锋在黑暗中毫无章法地挥舞，险之又险地擦过指挥官的肋下和腰侧。</p>
 
-:se[] /audio/se/AVG_Combat_Hits.m4a
+:ctrl_shake[2,5,0,3] :se[] /audio/se/AVG_Combat_Hits.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>指挥官只能利用周边的陈设来抵挡和反击，而左肩的伤口在每一次发力的时候也像被重新撕裂一般，鲜血不断涌出。</p>
 
@@ -133,7 +133,7 @@ extern.preloadResources("[\"/audio/bgm/GF_EV4_Boss1.m4a\", \"/audio/se/AVG_Cloak
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>只是，在一次次的招架当中，指挥官也感觉到自己正被逼到房间的角落当中。</p>
 
-:se[] /audio/se/AVG_XXS_kick.m4a
+:ctrl_shake[2,1,0,2] :se[] /audio/se/AVG_XXS_kick.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>砰！</p>
 
@@ -143,13 +143,13 @@ extern.preloadResources("[\"/audio/bgm/GF_EV4_Boss1.m4a\", \"/audio/se/AVG_Cloak
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>汗水已经浸湿了衣衫，血液的流失也让大脑感到严重眩晕，此时的指挥官连保持平衡也变得困难起来。</p>
 
-:se[] /audio/se/AVG_20Winter_Knife_Whoosh.m4a
+:new_shake[Shake] :se[] /audio/se/AVG_20Winter_Knife_Whoosh.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>对手似乎也捕捉到了破绽，那锐利的刀尖带着风声立刻从黑暗中捣来。</p>
 
 :sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p><span style="color: #A9A9A9">糟了……！</span></p>
 
-:se[] /audio/se/AVG_Cut_Watermelon.m4a
+:cg_effect[common_fx:202406_Hit:2] :se[] /audio/se/AVG_Cut_Watermelon.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>铮——！</p>
 
@@ -163,15 +163,15 @@ extern.preloadResources("[\"/audio/bgm/GF_EV4_Boss1.m4a\", \"/audio/se/AVG_Cloak
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>她立刻用刀砍向对方的手臂，然而先前迅猛的攻击在这一刻却没有对那身影造成任何威胁。</p>
 
-:se[] /audio/se/AVG_Punch.m4a
+:ctrl_shake[2,4,0,3] :se[] /audio/se/AVG_Punch.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.3] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :se[] /audio/se/AVG_Punch.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>每次攻击，刀锋都好像在与钢铁碰撞，激起阵阵的火花——而那身影也被火花照亮了面容。</p>
 
-:sprites[AK15MOD/0/gradientshow] :remote[] :narrator[AK-15] :color[#fff] <p>……</p>
+:sprites[AK15MOD/0/gradientshow=2] :remote[] :narrator[AK-15] :color[#fff] <p>……</p>
 
 :sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>AK15……！</p>
 
@@ -179,7 +179,7 @@ extern.preloadResources("[\"/audio/bgm/GF_EV4_Boss1.m4a\", \"/audio/se/AVG_Cloak
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>AK-15动了。</p>
 
-:se[] /audio/se/Rope.m4a
+:ctrl_shake[2,2,0,2] :se[] /audio/se/Rope.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>她的手掌稍稍用力，对方的喉咙便感觉到如液压机碾压一般的力量。</p>
 
@@ -189,9 +189,9 @@ extern.preloadResources("[\"/audio/bgm/GF_EV4_Boss1.m4a\", \"/audio/se/AVG_Cloak
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>在绝对的力量面前，那人终于丢下刀刃，转而试图用双手掰开AK-15的指节，然而这也只是徒劳。</p>
 
-:se[] /audio/se/Rope.m4a
+:ctrl_shake[2,2,0,2] :se[] /audio/se/Rope.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>AK-15手臂缓缓抬起，直到对方被她像玩具一样拎起来，任她的双腿在半空中摇摆。</p>
+:cg_delay[0.4] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>AK-15手臂缓缓抬起，直到对方被她像玩具一样拎起来，任她的双腿在半空中摇摆。</p>
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
@@ -209,7 +209,7 @@ extern.preloadResources("[\"/audio/bgm/GF_EV4_Boss1.m4a\", \"/audio/se/AVG_Cloak
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>但——AK-15没有给对方任何挣扎的机会，她一个转身，就借力将对方摔投出去。</p>
 
-:se[] /audio/se/AVG_Door_Hit.m4a
+:ctrl_shake[2,2,0,4] :se[] /audio/se/AVG_Door_Hit.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>砰！</p>
 
@@ -219,7 +219,7 @@ extern.preloadResources("[\"/audio/bgm/GF_EV4_Boss1.m4a\", \"/audio/se/AVG_Cloak
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>她甚至来不及落地，AK-15便带着破空之声逼近，单腿踢出炮弹般的一脚，直击咽喉——</p>
 
-:se[] /audio/se/AVG_Punch_Hit.m4a
+:cg_effect[sfx_drop:AVG_Dismember] :new_shake[Shake] :se[] /audio/se/AVG_Punch_Hit.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>咔！！！</p>
 
@@ -231,13 +231,13 @@ extern.preloadResources("[\"/audio/bgm/GF_EV4_Boss1.m4a\", \"/audio/se/AVG_Cloak
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>瞬间的放松，让指挥官双腿再难支撑身体。</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :se[] /audio/se/AVG_XXS_kick.m4a
 
-:classes[fade-in !blank !night] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[1] :classes[fade-in !blank !night] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>就在脱力倒下的时候，自己又被另一个人轻轻揽入怀中。</p>
 
@@ -251,9 +251,9 @@ extern.preloadResources("[\"/audio/bgm/GF_EV4_Boss1.m4a\", \"/audio/se/AVG_Cloak
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>指挥官缓缓伸出手，没能在空气中触碰到任何东西，但很快，那人轻轻扶着指挥官的手，贴在了她面颊上。</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[night] /images/background/202408_room_c.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[night] /images/background/202408_room_c.png
 
 :classes[fade-in !blank night] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>窗帘被重新拉开。</p>
 
@@ -273,11 +273,11 @@ extern.preloadResources("[\"/audio/bgm/GF_EV4_Boss1.m4a\", \"/audio/se/AVG_Cloak
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>AK-12解除隐身状态，将尸体轻轻放在了地上。</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:se[] /audio/se/AVG_Button_Click.m4a
+:avg_anim[BlackMask2,1,0] :se[] /audio/se/AVG_Button_Click.m4a
 
-:classes[fade-in !blank !night] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.5] :classes[fade-in !blank !night] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>室内的灯被重新点亮，指挥官终于看清了来袭者的真容——</p>
 
@@ -291,7 +291,7 @@ extern.preloadResources("[\"/audio/bgm/GF_EV4_Boss1.m4a\", \"/audio/se/AVG_Cloak
 
 :sprites[NPC-AK12Mod/10/] :remote[] :narrator[AK-12] :color[#fff] <p>她是……？</p>
 
-:sprites[NPC-AK12Mod/10/同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>……谁也不是。</p>
+:cg_delay[0.5] :sprites[NPC-AK12Mod/10/同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>……谁也不是。</p>
 
 :sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>只是个涅托罢了。</p>
 
@@ -335,7 +335,7 @@ extern.preloadResources("[\"/audio/bgm/GF_EV4_Boss1.m4a\", \"/audio/se/AVG_Cloak
 
 :se[] /audio/se/Select.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.7] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :sprites[/0/] :remote[] :narrator[留守特工] :color[#fff] <p>指挥官，刚才房间里是不是有什么动静？</p>
 
@@ -361,7 +361,7 @@ extern.preloadResources("[\"/audio/bgm/GF_EV4_Boss1.m4a\", \"/audio/se/AVG_Cloak
 
 :sprites[AN94MOD/3/] :remote[] :narrator[AN-94] :color[#fff] <p>您真的没事吗？</p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>AN94有些担忧的样子，但指挥官只是摇了摇头。</p>
+:cg_delay[0.5] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>AN94有些担忧的样子，但指挥官只是摇了摇头。</p>
 
 :sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>玛赫莲已经死了，我亲手埋葬了她。</p>
 
@@ -467,10 +467,10 @@ extern.preloadResources("[\"/audio/bgm/GF_EV4_Boss1.m4a\", \"/audio/se/AVG_Cloak
 
 :sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>别耍宝了，该推进计划到下一步了——</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :background[] :classes[!night] /images/background/black.png
 
-:classes[!blank] :sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>丹德莱。</p>
+:cg_delay[0.5] :classes[!blank] :sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>丹德莱。</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

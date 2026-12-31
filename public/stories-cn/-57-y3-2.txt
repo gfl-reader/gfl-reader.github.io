@@ -3,13 +3,13 @@ extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": 
 extern.preloadResources("[\"/audio/se/AVG_Creep.m4a\", \"/audio/bgm/m_wv_title.m4a\", \"/audio/bgm/BGM_Saga_AVG_Dusk.m4a\", \"/audio/se/AVG_footsteps_woodfloor.m4a\", \"/audio/se/Stop_AVG_loop.m4a\", \"/audio/se/AVG_XXS_kick.m4a\", \"/images/background/black.png\", \"/audio/bgm/BGM_Empty.m4a\", \"/images/background/2023saga_corridor.png\", \"/audio/se/ClothingUp.m4a\", \"/audio/se/AVG_20Winter_Door_Close.m4a\"]")
 ```
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask1,10,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2023saga_corridor.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2023saga_corridor.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>忙碌了一天之后，你回到了洋房。</p>
 
@@ -21,15 +21,15 @@ extern.preloadResources("[\"/audio/se/AVG_Creep.m4a\", \"/audio/bgm/m_wv_title.m
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>你走到洗漱间，正准备拉开门。</p>
 
-:se[] /audio/se/Stop_AVG_loop.m4a
+:cg_effect[sfx_drop:AVG_20Winter_Door_Open] :se[] /audio/se/Stop_AVG_loop.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>突然，门自动开了——</p>
 
 :audio[] /audio/bgm/m_wv_title.m4a
 
-:sprites[NPC-Sakura/8/position,scale,gradientshow] :remote[] :narrator[源樱] :color[#fff] <p>啊啊啊指挥官官官官官——</p>
+:sprites[NPC-Sakura/8/position=0:-270,scale=1.27,gradientshow=1] :remote[] :narrator[源樱] :color[#fff] <p>啊啊啊指挥官官官官官——</p>
 
-:sprites[NPC-Sakura/8/position,scale,gradienthide] :remote[] :narrator[源樱] :color[#fff] <p>不不不不你什么也没看到到——</p>
+:sprites[NPC-Sakura/8/position=0:-270,scale=1.27,gradienthide=1] :remote[] :narrator[源樱] :color[#fff] <p>不不不不你什么也没看到到——</p>
 
 :sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>？</p>
 
@@ -43,9 +43,9 @@ extern.preloadResources("[\"/audio/se/AVG_Creep.m4a\", \"/audio/bgm/m_wv_title.m
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>不行，一定得跟过去看看！</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>喂……源樱！</p>
 
@@ -105,100 +105,100 @@ extern.preloadResources("[\"/audio/se/AVG_Creep.m4a\", \"/audio/bgm/m_wv_title.m
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>源樱的身体缓缓地摸索过来，从你的手里接过了头。</p>
 
-:se[] /audio/se/Stop_AVG_loop.m4a
+:avg_anim[BlackMask1,1,0] :cg_effect[sfx_drop:AVG_20Winter_Open_Light] :se[] /audio/se/Stop_AVG_loop.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>顺便打开了灯。</p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>顺便打开了灯。</p>
 
-:background[] :classes[!night] /images/background/2023saga_corridor.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2023saga_corridor.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[fade-in !blank] :sprites[NPC-Sakura/10/position,scale] :remote[] :narrator[源樱] :color[#fff] <p>咳咳咳……你，你不觉得最近这一两天总是很倒霉吗？</p>
+:classes[fade-in !blank] :sprites[NPC-Sakura/10/position=0:-270,scale=1.27] :remote[] :narrator[源樱] :color[#fff] <p>咳咳咳……你，你不觉得最近这一两天总是很倒霉吗？</p>
 
-:classes[!fade-in] :sprites[NPC-Sakura/10/position,scale,同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>……真要说的话，从我见到你们那一天开始，就挺倒霉的。</p>
+:classes[!fade-in] :sprites[NPC-Sakura/10/position=0:-270,scale=1.27,同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>……真要说的话，从我见到你们那一天开始，就挺倒霉的。</p>
 
-:sprites[NPC-Sakura/10/position,scale] :remote[] :narrator[源樱] :color[#fff] <p>……</p>
+:sprites[NPC-Sakura/10/position=0:-270,scale=1.27] :remote[] :narrator[源樱] :color[#fff] <p>……</p>
 
 :audio[] /audio/bgm/BGM_Saga_AVG_Dusk.m4a
 
-:sprites[NPC-Sakura/10/position,scale] :remote[] :narrator[源樱] :color[#fff] <p>所以，不能再倒霉下去了！</p>
+:sprites[NPC-Sakura/10/position=0:-270,scale=1.27] :remote[] :narrator[源樱] :color[#fff] <p>所以，不能再倒霉下去了！</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>源樱苦笑了一下。</p>
 
-:sprites[NPC-Sakura/10/position,scale] :remote[] :narrator[源樱] :color[#fff] <p>你……你很想回到原来的世界吧。</p>
+:sprites[NPC-Sakura/10/position=0:-270,scale=1.27] :remote[] :narrator[源樱] :color[#fff] <p>你……你很想回到原来的世界吧。</p>
 
-:sprites[NPC-Sakura/10/position,scale,同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>当然。</p>
+:sprites[NPC-Sakura/10/position=0:-270,scale=1.27,同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>当然。</p>
 
-:sprites[NPC-Sakura/10/position,scale] :remote[] :narrator[源樱] :color[#fff] <p>所以，这是不能失败的演出啊。</p>
+:sprites[NPC-Sakura/10/position=0:-270,scale=1.27] :remote[] :narrator[源樱] :color[#fff] <p>所以，这是不能失败的演出啊。</p>
 
-:sprites[NPC-Sakura/10/position,scale,同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>嗯，我知道，所以我会努力。</p>
+:sprites[NPC-Sakura/10/position=0:-270,scale=1.27,同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>嗯，我知道，所以我会努力。</p>
 
-:sprites[NPC-Sakura/11/position,scale] :remote[] :narrator[源樱] :color[#fff] <p>不！你不知道！</p>
+:sprites[NPC-Sakura/11/position=0:-270,scale=1.27] :remote[] :narrator[源樱] :color[#fff] <p>不！你不知道！</p>
 
-:sprites[NPC-Sakura/11/position,scale] :remote[] :narrator[源樱] :color[#fff] <p>如果，如果总是跟我待在一块儿，可能结果会让你难过。</p>
+:sprites[NPC-Sakura/11/position=0:-270,scale=1.27] :remote[] :narrator[源樱] :color[#fff] <p>如果，如果总是跟我待在一块儿，可能结果会让你难过。</p>
 
-:sprites[NPC-Sakura/11/position,scale,同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>为什么这么说？</p>
+:sprites[NPC-Sakura/11/position=0:-270,scale=1.27,同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>为什么这么说？</p>
 
-:sprites[NPC-Sakura/10/position,scale] :remote[] :narrator[源樱] :color[#fff] <p>我……我总是很倒霉。</p>
+:sprites[NPC-Sakura/10/position=0:-270,scale=1.27] :remote[] :narrator[源樱] :color[#fff] <p>我……我总是很倒霉。</p>
 
-:sprites[NPC-Sakura/10/position,scale] :remote[] :narrator[源樱] :color[#fff] <p>越努力，反而结果越糟糕。</p>
+:sprites[NPC-Sakura/10/position=0:-270,scale=1.27] :remote[] :narrator[源樱] :color[#fff] <p>越努力，反而结果越糟糕。</p>
 
-:sprites[NPC-Sakura/10/position,scale] :remote[] :narrator[源樱] :color[#fff] <p>不知道这种情况，会不会影响你。</p>
+:sprites[NPC-Sakura/10/position=0:-270,scale=1.27] :remote[] :narrator[源樱] :color[#fff] <p>不知道这种情况，会不会影响你。</p>
 
-:sprites[NPC-Sakura/10/position,scale] :remote[] :narrator[源樱] :color[#fff] <p>我……我不想破坏这件对你来说非常重要的事情。</p>
+:sprites[NPC-Sakura/10/position=0:-270,scale=1.27] :remote[] :narrator[源樱] :color[#fff] <p>我……我不想破坏这件对你来说非常重要的事情。</p>
 
-:sprites[NPC-Sakura/10/position,scale] :remote[] :narrator[源樱] :color[#fff] <p>所以，请，请离我远一点。</p>
+:sprites[NPC-Sakura/10/position=0:-270,scale=1.27] :remote[] :narrator[源樱] :color[#fff] <p>所以，请，请离我远一点。</p>
 
-:sprites[NPC-Sakura/10/position,scale,同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>……那你跟其他人呢？</p>
+:sprites[NPC-Sakura/10/position=0:-270,scale=1.27,同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>……那你跟其他人呢？</p>
 
-:sprites[NPC-Sakura/10/position,scale] :remote[] :narrator[源樱] :color[#fff] <p>……因为我总是出状况，大家已经见怪不怪了。</p>
+:sprites[NPC-Sakura/10/position=0:-270,scale=1.27] :remote[] :narrator[源樱] :color[#fff] <p>……因为我总是出状况，大家已经见怪不怪了。</p>
 
-:sprites[NPC-Sakura/10/position,scale] :remote[] :narrator[源樱] :color[#fff] <p>而且她们……都死过了啊，可能也许大概习惯了。</p>
+:sprites[NPC-Sakura/10/position=0:-270,scale=1.27] :remote[] :narrator[源樱] :color[#fff] <p>而且她们……都死过了啊，可能也许大概习惯了。</p>
 
-:sprites[NPC-Sakura/10/position,scale] :remote[] :narrator[源樱] :color[#fff] <p>但你不一样，你不要被我传染霉运就好。</p>
+:sprites[NPC-Sakura/10/position=0:-270,scale=1.27] :remote[] :narrator[源樱] :color[#fff] <p>但你不一样，你不要被我传染霉运就好。</p>
 
-:sprites[NPC-Sakura/10/position,scale,同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>……可我从来不是一个赌运气的人啊。</p>
+:sprites[NPC-Sakura/10/position=0:-270,scale=1.27,同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>……可我从来不是一个赌运气的人啊。</p>
 
-:sprites[NPC-Sakura/8/position,scale] :remote[] :narrator[源樱] :color[#fff] <p>诶？</p>
+:sprites[NPC-Sakura/8/position=0:-270,scale=1.27] :remote[] :narrator[源樱] :color[#fff] <p>诶？</p>
 
-:sprites[NPC-Sakura/8/position,scale,同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>因为我跟樱一样，也是很倒霉的人呢。</p>
+:sprites[NPC-Sakura/8/position=0:-270,scale=1.27,同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>因为我跟樱一样，也是很倒霉的人呢。</p>
 
-:sprites[NPC-Sakura/8/position,scale,同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>或者这么说，出生在乱世的人类，都很倒霉。</p>
+:sprites[NPC-Sakura/8/position=0:-270,scale=1.27,同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>或者这么说，出生在乱世的人类，都很倒霉。</p>
 
-:sprites[NPC-Sakura/10/position,scale] :remote[] :narrator[源樱] :color[#fff] <p>……</p>
+:sprites[NPC-Sakura/10/position=0:-270,scale=1.27] :remote[] :narrator[源樱] :color[#fff] <p>……</p>
 
-:sprites[NPC-Sakura/10/position,scale,同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>所以我从不相信运气这种东西。</p>
+:sprites[NPC-Sakura/10/position=0:-270,scale=1.27,同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>所以我从不相信运气这种东西。</p>
 
-:sprites[NPC-Sakura/10/position,scale,同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>如果我的运气很好，我就不会经历这样的人生。</p>
+:sprites[NPC-Sakura/10/position=0:-270,scale=1.27,同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>如果我的运气很好，我就不会经历这样的人生。</p>
 
-:sprites[NPC-Sakura/10/position,scale] :remote[] :narrator[源樱] :color[#fff] <p>指挥官……我……</p>
+:sprites[NPC-Sakura/10/position=0:-270,scale=1.27] :remote[] :narrator[源樱] :color[#fff] <p>指挥官……我……</p>
 
-:sprites[NPC-Sakura/10/position,scale,同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>但我从不轻言放弃。</p>
+:sprites[NPC-Sakura/10/position=0:-270,scale=1.27,同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>但我从不轻言放弃。</p>
 
-:sprites[NPC-Sakura/10/position,scale,同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>因为我知道，如果运气为零的话，只能去依靠百分之百的努力。</p>
+:sprites[NPC-Sakura/10/position=0:-270,scale=1.27,同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>因为我知道，如果运气为零的话，只能去依靠百分之百的努力。</p>
 
-:sprites[NPC-Sakura/10/position,scale,同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>就像樱一样，不管别人对我什么态度，不管别人对演出什么态度。</p>
+:sprites[NPC-Sakura/10/position=0:-270,scale=1.27,同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>就像樱一样，不管别人对我什么态度，不管别人对演出什么态度。</p>
 
-:sprites[NPC-Sakura/10/position,scale,同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>你永远在训练……永远是最努力的那一个。</p>
+:sprites[NPC-Sakura/10/position=0:-270,scale=1.27,同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>你永远在训练……永远是最努力的那一个。</p>
 
-:sprites[NPC-Sakura/8/position,scale] :remote[] :narrator[源樱] :color[#fff] <p>啊……被你看到了吗？</p>
+:sprites[NPC-Sakura/8/position=0:-270,scale=1.27] :remote[] :narrator[源樱] :color[#fff] <p>啊……被你看到了吗？</p>
 
-:sprites[NPC-Sakura/8/position,scale,同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>嗯，从一开始，我就一直注意着你。</p>
+:sprites[NPC-Sakura/8/position=0:-270,scale=1.27,同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>嗯，从一开始，我就一直注意着你。</p>
 
-:sprites[NPC-Sakura/10/position,scale] :remote[] :narrator[源樱] :color[#fff] <p>我……我也一直注意着你，希望你可以回到原来的世界。</p>
+:sprites[NPC-Sakura/10/position=0:-270,scale=1.27] :remote[] :narrator[源樱] :color[#fff] <p>我……我也一直注意着你，希望你可以回到原来的世界。</p>
 
-:sprites[NPC-Sakura/10/position,scale,同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>我也希望法兰秀秀能获得成功的演出。</p>
+:sprites[NPC-Sakura/10/position=0:-270,scale=1.27,同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>我也希望法兰秀秀能获得成功的演出。</p>
 
-:sprites[NPC-Sakura/10/position,scale,同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>但你不准再说什么远离我的话，毕竟我们都很倒霉，也许，我的倒霉还会传染给你呢。</p>
+:sprites[NPC-Sakura/10/position=0:-270,scale=1.27,同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>但你不准再说什么远离我的话，毕竟我们都很倒霉，也许，我的倒霉还会传染给你呢。</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>“噗呲”，源樱笑出了声。</p>
 
-:sprites[NPC-Sakura/9/position,scale] :remote[] :narrator[源樱] :color[#fff] <p>那，就让我们一起倒霉吧。</p>
+:sprites[NPC-Sakura/9/position=0:-270,scale=1.27] :remote[] :narrator[源樱] :color[#fff] <p>那，就让我们一起倒霉吧。</p>
 
-:sprites[NPC-Sakura/9/position,scale,同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>嗯。</p>
+:sprites[NPC-Sakura/9/position=0:-270,scale=1.27,同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>嗯。</p>
 
-:sprites[NPC-Sakura/9/position,scale] :remote[] :narrator[源樱] :color[#fff] <p>也让我们一起努力！</p>
+:sprites[NPC-Sakura/9/position=0:-270,scale=1.27] :remote[] :narrator[源樱] :color[#fff] <p>也让我们一起努力！</p>
 
-:sprites[NPC-Sakura/9/position,scale,同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>当然！</p>
+:sprites[NPC-Sakura/9/position=0:-270,scale=1.27,同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>当然！</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>源樱的笑容似乎感染到了你，让你的嘴角也不由自主地上扬了起来。</p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>源樱的笑容似乎感染到了你，让你的嘴角也不由自主地上扬了起来。</p>

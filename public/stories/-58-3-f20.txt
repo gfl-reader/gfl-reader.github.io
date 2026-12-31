@@ -3,13 +3,13 @@ extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": 
 extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/bgm/BGM_23S_War_Sacrifice.m4a\", \"/audio/se/AVG_engine_speedup.m4a\", \"/images/background/2023slow_towerfall_a.png\", \"/audio/bgm/GF_22W_BGM_2.m4a\", \"/images/background/2023slow_towerfall_b.png\", \"/images/background/black.png\", \"/images/background/2023slow_towerfall_c.png\", \"/audio/se/Rope.m4a\", \"/audio/se/AVG_Jet_Passby.m4a\", \"/audio/se/AVG_lifttable.m4a\", \"/audio/se/AVG_XXS_kick.m4a\", \"/audio/se/AVG_tele_connect.m4a\", \"/images/background/2022winter_tower_inside_e.png\", \"/audio/bgm/BGM_Empty.m4a\", \"/audio/se/AVG_Creep.m4a\", \"/audio/se/AVG_tele_disconnect.m4a\", \"/images/background/2023slow_towercorridor.png\", \"/audio/se/AVG_Team_Running.m4a\", \"/audio/bgm/BGM_23S_Winter_Night_Highcut.m4a\", \"/audio/se/Stop_AVG_loop.m4a\", \"/audio/se/ClothingUp.m4a\", \"/images/background/2019summer_7.png\", \"/audio/se/RunStep.m4a\", \"/audio/se/AVG_Punch.m4a\", \"/audio/bgm/BGM_23S_ED.m4a\", \"/images/background/2022winter_blackarea_1.png\", \"/audio/se/Explode.m4a\", \"/images/background/2022winter_confinementroom.png\"]")
 ```
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask1,10,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2023slow_towercorridor.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2023slow_towercorridor.png
 
 :audio[] /audio/bgm/GF_22W_BGM_2.m4a
 
@@ -19,7 +19,7 @@ extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/bgm/B
 
 :classes[!fade-in] :sprites[RO635Mod/0/] :remote[] :narrator[RO635] :color[#fff] <p>...Ange?</p>
 
-:se[] /audio/se/AVG_Punch.m4a
+:new_shake[Shake] :se[] /audio/se/AVG_Punch.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>RO635 is stumbling along when a blurry figure bumps into her.</p>
 
@@ -27,7 +27,7 @@ extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/bgm/B
 
 :sprites[RO635Mod/3/] :remote[] :narrator[RO635] :color[#fff] <p>SOP-II! You...</p>
 
-:se[] /audio/se/AVG_XXS_kick.m4a
+:ctrl_shake[2,1,0.1,5] :se[] /audio/se/AVG_XXS_kick.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>SOP-II collapses in front of RO635. Her body is on the verge of breaking down; it's a miracle she even made it here in this state.</p>
 
@@ -71,15 +71,15 @@ extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/bgm/B
 
 :sprites[M4 SOPMOD IIMod/1/] :remote[] :narrator[M4 SOPMOD II] :color[#fff] <p>RO...</p>
 
-:audio[] /audio/bgm/BGM_Empty.m4a
+:avg_anim[BlackPoint1,1,0] :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2022winter_confinementroom.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/2022winter_confinementroom.png
 
 :audio[] /audio/bgm/BGM_23S_War_Sacrifice.m4a
 
-:se[] /audio/se/RunStep.m4a
+:cg_effect[sfx_drop:AVG_BaseDoor_Open] :se[] /audio/se/RunStep.m4a
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>RO635 hurries over to Ange's room. </p>
 
@@ -89,11 +89,11 @@ extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/bgm/B
 
 :classes[!fade-in] :sprites[RO635Mod/3/] :remote[] :narrator[RO635] :color[#fff] <p>Ange...</p>
 
-:sprites[M4 SOPMOD IIMod/1/shake] :remote[] :narrator[M4 SOPMOD II] :color[#fff] <p>I'm getting a little sleepy, RO... I'm going to nap for a bit...</p>
+:sprites[M4 SOPMOD IIMod/1/shake=0.1] :remote[] :narrator[M4 SOPMOD II] :color[#fff] <p>I'm getting a little sleepy, RO... I'm going to nap for a bit...</p>
 
 :sprites[RO635Mod/3/] :remote[] :narrator[RO635] :color[#fff] <p>SOP-II!</p>
 
-:se[] /audio/se/AVG_XXS_kick.m4a
+:ctrl_shake[2,1,0.1,5] :se[] /audio/se/AVG_XXS_kick.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>SOP-II smiles drowsily from where she's lying on the ground and promptly falls unconscious.</p>
 
@@ -111,9 +111,9 @@ extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/bgm/B
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>After taking a deep breath, RO635 carries SOP-II out of the room...</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2022winter_tower_inside_e.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2022winter_tower_inside_e.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...Near the roof of the Eastern Tower, Avernus.</p>
 
@@ -161,13 +161,13 @@ extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/bgm/B
 
 :sprites[HK416Mod/0/] :remote[] :narrator[416] :color[#fff] <p>Just go already! We don't have much time left!</p>
 
-:se[] /audio/se/AVG_Team_Running.m4a
+:ctrl_shake[2,3,0.1,5] :se[] /audio/se/AVG_Team_Running.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>416 urges UMP45 along while dragging ST AR-15 and Gr G11 out of Avernus.</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2019summer_7.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2019summer_7.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
@@ -181,23 +181,23 @@ extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/bgm/B
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Commander carefully studies each speck of light, which seem ever so tiny compared to Avernus itself.</p>
 
-:sprites[AR18/2/position] :remote[] :narrator[AR-18] :color[#fff] <p>Commander, Taraxacum has withdrawn from Avernus and reached the safe zone. We estimate they'll be back on board the Elmo in around 20 minutes. </p>
+:sprites[AR18/2/position=0:120] :remote[] :narrator[AR-18] :color[#fff] <p>Commander, Taraxacum has withdrawn from Avernus and reached the safe zone. We estimate they'll be back on board the Elmo in around 20 minutes. </p>
 
-:sprites[AR18/2/position] :remote[] :narrator[AR-18] :color[#fff] <p>Fe56 will be out of Avernus in five minutes.</p>
+:sprites[AR18/2/position=0:120] :remote[] :narrator[AR-18] :color[#fff] <p>Fe56 will be out of Avernus in five minutes.</p>
 
 :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Alright. Have them pick up the pace.</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Commander glances worriedly at the nearby countdown timer. The bombing will start very soon.</p>
 
-:sprites[AR18/2/position] :remote[] :narrator[AR-18] :color[#fff] <p>Will do. </p>
+:sprites[AR18/2/position=0:120] :remote[] :narrator[AR-18] :color[#fff] <p>Will do. </p>
 
-:sprites[AR18/2/position] :remote[] :narrator[AR-18] :color[#fff] <p>Also, ST AR-15 is requesting permission to remain in the safe zone to wait for SOP-II and RO635 to evacuate before returning to the Elmo.</p>
+:sprites[AR18/2/position=0:120] :remote[] :narrator[AR-18] :color[#fff] <p>Also, ST AR-15 is requesting permission to remain in the safe zone to wait for SOP-II and RO635 to evacuate before returning to the Elmo.</p>
 
-:sprites[AR18/2/position,同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>... </p>
+:sprites[AR18/2/position=0:120,同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>... </p>
 
-:sprites[AR18/2/position,同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>Is there still no word from RO?</p>
+:sprites[AR18/2/position=0:120,同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>Is there still no word from RO?</p>
 
-:sprites[AR18/2/position] :remote[] :narrator[AR-18] :color[#fff] <p>SCR confirmed that they had received the order to withdraw.</p>
+:sprites[AR18/2/position=0:120] :remote[] :narrator[AR-18] :color[#fff] <p>SCR confirmed that they had received the order to withdraw.</p>
 
 :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>...</p>
 
@@ -205,9 +205,9 @@ extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/bgm/B
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Commander looks back at the sand table before them. Many specks of light have been snuffed out.</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2022winter_blackarea_1.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2022winter_blackarea_1.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...On the edge of the "Dead Sea". </p>
 
@@ -223,9 +223,9 @@ extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/bgm/B
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Ruslan II sows the seeds of devastation, and she watches as the distance between the bomber and the seemingly invulnerable towers of Avernus shrinks inexorably...</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2023slow_towerfall_a.png
+:ctrl_shake[2,5,0.1,6] :avg_anim[BlackMask2,1,0] :cg_effect[common_fx:AVG_hui:1] :background[] :classes[!night] /images/background/2023slow_towerfall_a.png
 
 :se[] /audio/se/Explode.m4a
 
@@ -235,13 +235,13 @@ extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/bgm/B
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>As this awesome, terrifying scene unfolds, ST AR-15 screams with all her might, but she can't hear her voice, or any reply it may have garnered.</p>
 
-:se[] /audio/se/AVG_XXS_kick.m4a
+:new_shake[Shake] :se[] /audio/se/AVG_XXS_kick.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>UMP45 has to tackle her to the ground lest she succumb to her impulse to join the dance of obliteration.</p>
 
 :sprites[/0/] :remote[] :narrator[UMP45] :color[#fff] <p>...</p>
 
-:sprites[/0/] :remote[] :narrator[ST AR-15] :color[#fff] <p><span style="font-size: 1.0em">SOP-II! RO!</span></p>
+:ctrl_shake[2,3,0.1,5] :sprites[/0/] :remote[] :narrator[ST AR-15] :color[#fff] <p><span style="font-size: 1.0em">SOP-II! RO!</span></p>
 
 :sprites[/0/] :remote[] :narrator[416] :color[#fff] <p>Cool it!</p>
 
@@ -255,11 +255,11 @@ extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/bgm/B
 
 :sprites[/0/] :remote[] :narrator[ST AR-15] :color[#fff] <p>...RO?!</p>
 
-:audio[] /audio/bgm/BGM_Empty.m4a
+:avg_anim[BlackMask1,1,0] :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2023slow_towerfall_b.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2023slow_towerfall_b.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>As Avernus collapses and burns, two familiar figures slowly limp into view.</p>
 
@@ -267,9 +267,9 @@ extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/bgm/B
 
 :sprites[/0/] :remote[] :narrator[ST AR-15] :color[#fff] <p>RO! SOP-II!</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2023slow_towerfall_c.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2023slow_towerfall_c.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[RO635] :color[#fff] <p>SOP-II is in hibernation mode because her body is too badly damaged. </p>
 
@@ -279,11 +279,11 @@ extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/bgm/B
 
 :sprites[/0/] :remote[] :narrator[RO635] :color[#fff] <p>...</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:audio[] /audio/bgm/BGM_23S_ED.m4a
+:avg_anim[BlackMask2,1,0] :audio[] /audio/bgm/BGM_23S_ED.m4a
 
-:se[] /audio/se/Stop_AVG_loop.m4a
+:cg_effect[sfx_drop:AVG_Creep] :se[] /audio/se/Stop_AVG_loop.m4a
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>With ST AR-15's help, RO635 helps load SOP-II on the jeep heading back to the Elmo. </p>
 
@@ -301,11 +301,11 @@ extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/bgm/B
 
 :sprites[/0/] :remote[] :narrator[UMP45] :color[#fff] <p>Let's go. It's time to head home.</p>
 
-:se[] /audio/se/AVG_engine_speedup.m4a
+:avg_anim[BlackMask1,1,0] :se[] /audio/se/AVG_engine_speedup.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :se[] /audio/se/AVG_engine_speedup.m4a
 
@@ -317,6 +317,6 @@ extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/bgm/B
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>RO635 looks back through the rearview mirror. Only when Avernus finally disappears from view do her tears start flowing anew.</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>[Slow Shock - END]</p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>[Slow Shock - END]</p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[video:2023SpringEd_2:cutscene:1] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

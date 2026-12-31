@@ -3,13 +3,13 @@ extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": 
 extern.preloadResources("[\"/audio/se/AVG_wind_grass.m4a\", \"/audio/se/ShuffleCards.m4a\", \"/audio/se/AVG_whitenoise.m4a\", \"/audio/se/AVG_Cloak_Whoosh.m4a\", \"/audio/bgm/GF_EV4_Boss2.m4a\", \"/images/background/black.png\", \"/audio/se/Rope.m4a\", \"/audio/se/AVG_XXS_kick.m4a\", \"/audio/se/AVG_tele_connect.m4a\", \"/audio/bgm/BGM_Empty.m4a\", \"/audio/se/AVG_tele_disconnect.m4a\", \"/audio/se/Gunfight.m4a\", \"/images/background/bg-dorm.png\", \"/audio/bgm/BGM_Truth.m4a\", \"/audio/se/AVG_Combat_Hits.m4a\", \"/audio/se/ClothingUp.m4a\", \"/images/background/bg-beach.png\", \"/audio/se/RunStep.m4a\", \"/audio/bgm/m_wv_title.m4a\", \"/images/background/bg-wildbattle.png\", \"/audio/se/AVG_Scene_Transfer.m4a\"]")
 ```
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask1,10,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/bg-wildbattle.png
+:avg_anim[BlackMask2,1,0] :cg_effect[frame-start] :background[] :classes[!night] /images/background/bg-wildbattle.png
 
 :audio[] /audio/bgm/BGM_Truth.m4a
 
@@ -61,7 +61,7 @@ extern.preloadResources("[\"/audio/se/AVG_wind_grass.m4a\", \"/audio/se/ShuffleC
 
 :sprites[MG4/2/] :remote[] :narrator[MG4] :color[#fff] <p><span style="font-size: 1.5em"><span style="color: #990000">Right? Commander?</span></span></p>
 
-:background[] :classes[!night] /images/background/bg-dorm.png
+:new_shake[Shake] :cg_effect[frame-stop] :background[] :classes[!night] /images/background/bg-dorm.png
 
 :se[] /audio/se/AVG_Cloak_Whoosh.m4a
 
@@ -89,9 +89,9 @@ extern.preloadResources("[\"/audio/se/AVG_wind_grass.m4a\", \"/audio/se/ShuffleC
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/bg-beach.png
+:ctrl_shake[2,2,0.1,8] :avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/bg-beach.png
 
 :audio[] /audio/bgm/GF_EV4_Boss2.m4a
 
@@ -121,7 +121,7 @@ extern.preloadResources("[\"/audio/se/AVG_wind_grass.m4a\", \"/audio/se/ShuffleC
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The identity of the blurry masses spotted in the distance just then finally becomes clear—</p>
 
-:se[] /audio/se/AVG_Combat_Hits.m4a
+:new_shake[Shake] :se[] /audio/se/AVG_Combat_Hits.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>T-Dolls, all tangled and fighting. </p>
 
@@ -137,15 +137,15 @@ extern.preloadResources("[\"/audio/se/AVG_wind_grass.m4a\", \"/audio/se/ShuffleC
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Onlookers hiding in the distance suddenly wave at the Commander as if their savior has arrived.</p>
 
-:sprites[PPD40/4/shake] :remote[] :narrator[PPD-40] :color[#fff] <p>Commander! Tell these maniacs to let go of me! I have to help FAL—</p>
+:sprites[PPD40/4/shake=0.1] :remote[] :narrator[PPD-40] :color[#fff] <p>Commander! Tell these maniacs to let go of me! I have to help FAL—</p>
 
 :se[] /audio/se/AVG_Combat_Hits.m4a
 
-:sprites[CBJMS/4/shake] :remote[] :narrator[C-MS] :color[#fff] <p>Don't you dare!</p>
+:sprites[CBJMS/4/shake=0.1] :remote[] :narrator[C-MS] :color[#fff] <p>Don't you dare!</p>
 
 :se[] /audio/se/Rope.m4a
 
-:sprites[NTW20/6/shake] :remote[] :narrator[NTW-20] :color[#fff] <p>Haven't you girls had enough?! Commander, tell them to get off me!</p>
+:sprites[NTW20/6/shake=0.1] :remote[] :narrator[NTW-20] :color[#fff] <p>Haven't you girls had enough?! Commander, tell them to get off me!</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Babbles from both near and far resonate in a deafening cacophony.</p>
 
@@ -157,7 +157,7 @@ extern.preloadResources("[\"/audio/se/AVG_wind_grass.m4a\", \"/audio/se/ShuffleC
 
 :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>That's right! I'm getting out of here—</p>
 
-:audio[] /audio/bgm/BGM_Empty.m4a
+:new_shake[Shake] :audio[] /audio/bgm/BGM_Empty.m4a
 
 :se[] /audio/se/AVG_XXS_kick.m4a
 
@@ -201,7 +201,7 @@ extern.preloadResources("[\"/audio/se/AVG_wind_grass.m4a\", \"/audio/se/ShuffleC
 
 :se[] /audio/se/Rope.m4a
 
-:sprites[FN57/8/shake] :remote[] :narrator[Five-seven] :color[#fff] <p><span style="font-size: 1.0em">What did you say?!</span></p>
+:sprites[FN57/8/shake=0.1] :remote[] :narrator[Five-seven] :color[#fff] <p><span style="font-size: 1.0em">What did you say?!</span></p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The two are once again about to throw punches.</p>
 
@@ -215,7 +215,7 @@ extern.preloadResources("[\"/audio/se/AVG_wind_grass.m4a\", \"/audio/se/ShuffleC
 
 :sprites[FN57/8/] :remote[] :narrator[Five-seven] :color[#fff] <p>I've waited for years and today is the day we'll settle our differences!!!</p>
 
-:sprites[FN57/8/] :remote[] :narrator[Five-seven] :color[#fff] <p><span style="font-size: 1.1em">No one can stop me!!!</span></p>
+:ctrl_shake[2,2,0.1,8] :sprites[FN57/8/] :remote[] :narrator[Five-seven] :color[#fff] <p><span style="font-size: 1.1em">No one can stop me!!!</span></p>
 
 :sprites[FAL/6/] :remote[] :narrator[FAL] :color[#fff] <p>That makes two of us! I've waited so long to teach you a lesson!</p>
 
@@ -237,7 +237,7 @@ extern.preloadResources("[\"/audio/se/AVG_wind_grass.m4a\", \"/audio/se/ShuffleC
 
 :sprites[NPC-KalinSwim/0/] :remote[] :narrator[Kalina] :color[#fff] <p>Since FAL and Five-seven each represent the Villagers and the Werewolves, let's use these factions as the basis to set up a fun summer competition!</p>
 
-:sprites[KAC/4/position] :remote[] :narrator[K-PDW] :color[#fff] <p>And then?!</p>
+:sprites[KAC/4/position=0:135] :remote[] :narrator[K-PDW] :color[#fff] <p>And then?!</p>
 
 :se[] /audio/se/ShuffleCards.m4a
 
@@ -259,7 +259,7 @@ extern.preloadResources("[\"/audio/se/AVG_wind_grass.m4a\", \"/audio/se/ShuffleC
 
 :sprites[NPC-KalinSwim/0/] :remote[] :narrator[Kalina] :color[#fff] <p>I'm going to prepare the stalls for everyone. For the sake of fairness, I'll pick some of you to be stall masters, hehe. By the way, every tactic is on the table when advocating for your votes.</p>
 
-:sprites[KAC/4/position] :remote[] :narrator[K-PDW] :color[#fff] <p>Woah! That way I can hold Honey tightly in my hand! Leader Five-seven, I'm in!</p>
+:sprites[KAC/4/position=0:135] :remote[] :narrator[K-PDW] :color[#fff] <p>Woah! That way I can hold Honey tightly in my hand! Leader Five-seven, I'm in!</p>
 
 :sprites[PPD40/2/] :remote[] :narrator[PPD-40] :color[#fff] <p>FAL, I will support you with everything I've got! Let me help you out...</p>
 
@@ -269,4 +269,4 @@ extern.preloadResources("[\"/audio/se/AVG_wind_grass.m4a\", \"/audio/se/ShuffleC
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Survival or demise... The real battle has just begun.</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

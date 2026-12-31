@@ -6,8 +6,6 @@ import {
 } from 'vitest';
 
 import countData from '../src/data/story-line-counts.json';
-import stripCrossBaseSpoilerText from '../src/story/contentFilters';
-import { stripExcerptAdvisoryText } from '../src/story/excerpts';
 import {
   isStoryRead, loadProgress, recordStoryState, setStoriesRead,
 } from '../src/story/progress';
@@ -48,20 +46,13 @@ test('visible prose turns exclude staging, empty paragraphs and markup-only line
   assert.equal(visibleStoryText('<span>Visible</span>'), 'Visible');
 });
 
-test('reader-hidden excerpt advisories and spoiler notices are not prose turns', () => {
+test('baked hidden excerpt advisories and spoiler notices are not prose turns', () => {
   const normal = ':sprites[/0/] :narrator[] :color[#fff] <p>Normal prose.</p>';
-  const excerptAdvisory = ':sprites[/0/] :narrator[] :color[#fff] <p><span style="color: #FFFF00">For the sake of continuity, please read this excerpt after you have completed "Sweet Dreams Box - Beginning".</span></p>';
-  const cnAdvisory = ':sprites[/0/] :narrator[] :color[#fff] <p><span style="color: #FFFF00">为保证故事体验的流畅，请在阅读“美梦箱·始”章节后阅读本碎片。</span></p>';
-  const spoiler = ':sprites[/0/] :narrator[] :color[#fff] <p>【System Prompt】Spoiler alert - Please only proceed with the following battle after completing Episode 7.</p>';
-  const markdown = [normal, excerptAdvisory, cnAdvisory, spoiler].join('\n');
-
-  assert.equal(countVisibleStoryLines(markdown), 4);
-  const withoutAdvisories = stripExcerptAdvisoryText(markdown);
-  assert.equal(countVisibleStoryLines(withoutAdvisories), 2);
-  const readable = stripExcerptAdvisoryText(
-    stripCrossBaseSpoilerText(markdown, '-7-1-1.txt'),
-  );
-  assert.equal(countVisibleStoryLines(readable), 1);
+  const bakedSpoiler = fs.readFileSync('public/stories/-7-1-1.txt', 'utf-8').split(/\r?\n/)[9];
+  const bakedAdvisory = fs.readFileSync('public/stories/-41-3-8.txt', 'utf-8').split(/\r?\n/)[13];
+  assert.ok(bakedSpoiler.trim().endsWith('<p></p>'));
+  assert.ok(bakedAdvisory.trim().endsWith('<p></p>'));
+  assert.equal(countVisibleStoryLines([normal, bakedSpoiler, bakedAdvisory].join('\n')), 1);
 });
 
 test('a 25-node chapter totalling 25k lines is 25% of a 100k-line story', () => {
@@ -230,10 +221,9 @@ test('generated line counts match the current EN and CN story mirrors', () => {
     assert.deepEqual(Object.keys(generated[language]).sort(), files);
     files.forEach((key) => {
       const raw = fs.readFileSync(path.join(root, key), 'utf-8');
-      const readable = stripExcerptAdvisoryText(stripCrossBaseSpoilerText(raw, key));
       assert.equal(
         generated[language][key],
-        countVisibleStoryLines(readable),
+        countVisibleStoryLines(raw),
         `${language} ${key}`,
       );
     });

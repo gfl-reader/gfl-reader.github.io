@@ -3,17 +3,17 @@ extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": 
 extern.preloadResources("[\"/audio/se/AVG_whitenoise.m4a\", \"/audio/se/AVG_Gray_Hand_Mech.m4a\", \"/audio/se/AVG_ElecSpace.m4a\", \"/audio/se/AVG_Door_Hit.m4a\", \"/audio/se/AVG_20Winter_Door_Open.m4a\", \"/audio/se/AVG_Cloak_Whoosh.m4a\", \"/images/background/black.png\", \"/audio/se/Select.m4a\", \"/audio/se/AVG_Door_Open_Close.m4a\", \"/audio/se/AVG_20Winter_Book.m4a\", \"/audio/se/AVG_Jet_Passby.m4a\", \"/audio/se/AVG_tele_connect.m4a\", \"/audio/bgm/BGM_Empty.m4a\", \"/images/background/bg_inner.png\", \"/audio/se/AVG_tele_disconnect.m4a\", \"/audio/bgm/GF_21winter_avg_pathfinder.m4a\", \"/images/background/2022winter_office.png\", \"/audio/se/AVG_Card_Reader.m4a\", \"/audio/bgm/m_avg_tension.m4a\", \"/audio/se/ClothingUp.m4a\", \"/audio/bgm/GF_MAP11_BGM.m4a\", \"/audio/se/AVG_21Winter_Click_Keyboard.m4a\", \"/images/background/2021white_safehouse.png\", \"/audio/bgm/GF_EV6_Motor_Loop.m4a\", \"/images/background/desert.png\", \"/audio/bgm/GF_EV4_Map2.m4a\", \"/audio/bgm/GF_EV9_Intermission.m4a\"]")
 ```
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask1,10,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/desert.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/desert.png
 
 :se[] /audio/se/AVG_Jet_Passby.m4a
 
-:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Unity Day, on the Soviet-German border.</p>
+:cg_effect[narrator-mode] :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Unity Day, on the Soviet-German border.</p>
 
 :audio[] /audio/bgm/GF_EV4_Map2.m4a
 
@@ -21,9 +21,9 @@ extern.preloadResources("[\"/audio/se/AVG_whitenoise.m4a\", \"/audio/se/AVG_Gray
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[WGF Air Traffic Control] :color[#fff] <p>Beep, beep, beep, beep! Warning! Warning! Warning!</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:se[] /audio/se/AVG_tele_disconnect.m4a
+:avg_anim[BlackMask2,1,0] :se[] /audio/se/AVG_tele_disconnect.m4a
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[WGF Air Traffic Control] :color[#fff] <p><span style="color: #00CCFF">This is Air Traffic Control of the Western Group of Forces. You are about to enter a military no-fly zone. Please alter your course immediately and identity yourself, or the Soviet Air Forces will be authorized to shoot down your aircraft.</span></p>
 
@@ -75,9 +75,9 @@ extern.preloadResources("[\"/audio/se/AVG_whitenoise.m4a\", \"/audio/se/AVG_Gray
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Her voice is soon garbled and drowned out by the howling wind.</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
@@ -87,9 +87,9 @@ extern.preloadResources("[\"/audio/se/AVG_whitenoise.m4a\", \"/audio/se/AVG_Gray
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>It can be heard even through the thick and heavy door.</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2022winter_office.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/2022winter_office.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[Military Officer A] :color[#fff] <p><span style="font-size: 1.0em">You must depart immediately for Moscow!</span> </p>
 
@@ -125,7 +125,7 @@ extern.preloadResources("[\"/audio/se/AVG_whitenoise.m4a\", \"/audio/se/AVG_Gray
 
 :sprites[/0/] :remote[] :narrator[WGF Lieutenant Colonel] :color[#fff] <p>...That's enough!</p>
 
-:se[] /audio/se/AVG_Door_Hit.m4a
+:ctrl_shake[2,1,0.1,8] :se[] /audio/se/AVG_Door_Hit.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p><span style="font-size: 1.0em">THUNK!</span></p>
 
@@ -133,9 +133,9 @@ extern.preloadResources("[\"/audio/se/AVG_whitenoise.m4a\", \"/audio/se/AVG_Gray
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The sound of a large impact comes from above the command center, and all the military officers immediately draw their sidearms.</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:se[] /audio/se/AVG_20Winter_Door_Open.m4a
+:avg_anim[BlackPoint2,1,0] :se[] /audio/se/AVG_20Winter_Door_Open.m4a
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The next instant, the door to the command center is opened by a security guard. </p>
 
@@ -251,9 +251,9 @@ extern.preloadResources("[\"/audio/se/AVG_whitenoise.m4a\", \"/audio/se/AVG_Gray
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>M16 nods at the Lieutenant Colonel and turns to leave the command center.</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/bg_inner.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/bg_inner.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
@@ -269,7 +269,7 @@ extern.preloadResources("[\"/audio/se/AVG_whitenoise.m4a\", \"/audio/se/AVG_Gray
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>You have successfully logged in to the Operation Aeneas Conference Room.</p>
 
-:sprites[UMP9Mod/4/position] :remote[] :narrator[UMP9] :color[#fff] <p>Wow, this meeting venue is super fancy!</p>
+:sprites[UMP9Mod/4/position=0:-50] :remote[] :narrator[UMP9] :color[#fff] <p>Wow, this meeting venue is super fancy!</p>
 
 :sprites[M4 SOPMOD IIMod/0/] :remote[] :narrator[M4 SOPMOD II] :color[#fff] <p>Well of course! The Commander had this built just for us!</p>
 
@@ -299,7 +299,7 @@ extern.preloadResources("[\"/audio/se/AVG_whitenoise.m4a\", \"/audio/se/AVG_Gray
 
 :sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>A mythical creature, huh... Not bad.</p>
 
-:sprites[UMP9Mod/3/position] :remote[] :narrator[UMP9] :color[#fff] <p>12 slots... It'll be quite the party this time!</p>
+:sprites[UMP9Mod/3/position=0:-50] :remote[] :narrator[UMP9] :color[#fff] <p>12 slots... It'll be quite the party this time!</p>
 
 :sprites[RO635Mod/0/] :remote[] :narrator[RO635] :color[#fff] <p>Indeed, this operation is going to be quite challenging. </p>
 
@@ -307,7 +307,7 @@ extern.preloadResources("[\"/audio/se/AVG_whitenoise.m4a\", \"/audio/se/AVG_Gray
 
 :sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>Having experienced so many tragedies caused by comms breakdowns, the Commander must have learned their lesson.</p>
 
-:sprites[UMP9Mod/0/position] :remote[] :narrator[UMP9] :color[#fff] <p>Once bitten, twice shy?</p>
+:sprites[UMP9Mod/0/position=0:-50] :remote[] :narrator[UMP9] :color[#fff] <p>Once bitten, twice shy?</p>
 
 :se[] /audio/se/AVG_tele_connect.m4a
 
@@ -321,7 +321,7 @@ extern.preloadResources("[\"/audio/se/AVG_whitenoise.m4a\", \"/audio/se/AVG_Gray
 
 :sprites[M4 SOPMOD IIMod/0/] :remote[] :narrator[M4 SOPMOD II] :color[#fff] <p>Why is it you again?! Where's 15? I wanna see her! Let me see 15!</p>
 
-:se[] /audio/se/AVG_whitenoise.m4a
+:ctrl_shake[2,3,0.1,6] :cg_effect[sfx_drop:Rope] :se[] /audio/se/AVG_whitenoise.m4a
 
 :sprites[AR15Mod/8/通讯框] :remote[AR15Mod/8] :narrator[ST AR-15] :color[#fff] <p><span style="color: #00CCFF"><span style="font-size: 1.0em">DAN! DE! LION! GIVE THE COMMAND TABLET BACK!</span></span></p>
 
@@ -385,7 +385,7 @@ extern.preloadResources("[\"/audio/se/AVG_whitenoise.m4a\", \"/audio/se/AVG_Gray
 
 :sprites[BOSS-9/1/] :remote[] :narrator[???] :color[#fff] <p>Huh... What is this place?</p>
 
-:sprites[BOSS-7/1/position] :remote[] :narrator[???] :color[#fff] <p>Squad Ferrum signing in.</p>
+:sprites[BOSS-7/1/position=0:120] :remote[] :narrator[???] :color[#fff] <p>Squad Ferrum signing in.</p>
 
 :sprites[RO635Mod/0/] :remote[] :narrator[RO635] :color[#fff] <p>S.F. is here? Register over here to confirm your codename and test your connection.</p>
 
@@ -403,21 +403,21 @@ extern.preloadResources("[\"/audio/se/AVG_whitenoise.m4a\", \"/audio/se/AVG_Gray
 
 :sprites[BOSS-9/0/] :remote[] :narrator[Architect] :color[#fff] <p>Hey, Miss Knight, look at this mutt badmouthing you to your face!</p>
 
-:sprites[BOSS-9/0/|BOSS-7/0/position] :remote[] :narrator[Gager] :color[#fff] <p>... </p>
+:sprites[BOSS-9/0/|BOSS-7/0/position=0:120] :remote[] :narrator[Gager] :color[#fff] <p>... </p>
 
-:sprites[BOSS-9/0/|BOSS-7/0/position] :remote[] :narrator[Gager] :color[#fff] <p>Shut your trap. Now allow me to relay the Commander's instructions.</p>
+:sprites[BOSS-9/0/|BOSS-7/0/position=0:120] :remote[] :narrator[Gager] :color[#fff] <p>Shut your trap. Now allow me to relay the Commander's instructions.</p>
 
-:sprites[BOSS-9/0/|BOSS-7/0/position] :remote[] :narrator[Architect] :color[#fff] <p>Right, perk up your ears and listen up!</p>
+:sprites[BOSS-9/0/|BOSS-7/0/position=0:120] :remote[] :narrator[Architect] :color[#fff] <p>Right, perk up your ears and listen up!</p>
 
-:sprites[BOSS-9/0/|BOSS-7/0/position] :remote[] :narrator[Gager] :color[#fff] <p>Even though this is mainly a covert operation, the Commander has decided to deploy some mobile heavy ordnance just in case. </p>
+:sprites[BOSS-9/0/|BOSS-7/0/position=0:120] :remote[] :narrator[Gager] :color[#fff] <p>Even though this is mainly a covert operation, the Commander has decided to deploy some mobile heavy ordnance just in case. </p>
 
-:sprites[BOSS-9/0/|BOSS-7/0/position] :remote[] :narrator[Gager] :color[#fff] <p>This way, even if we end up in a direct confrontation with Paradeus, we will have enough firepower on our side.</p>
+:sprites[BOSS-9/0/|BOSS-7/0/position=0:120] :remote[] :narrator[Gager] :color[#fff] <p>This way, even if we end up in a direct confrontation with Paradeus, we will have enough firepower on our side.</p>
 
-:sprites[BOSS-9/0/|BOSS-7/0/position] :remote[] :narrator[Architect] :color[#fff] <p>Which is why I'm here!</p>
+:sprites[BOSS-9/0/|BOSS-7/0/position=0:120] :remote[] :narrator[Architect] :color[#fff] <p>Which is why I'm here!</p>
 
-:sprites[BOSS-9/0/|BOSS-7/0/position] :remote[] :narrator[Gager] :color[#fff] <p>And since nobody wants to be on the same team as this idiot, I will be directing her fire to make sure her shots actually hit our enemies. </p>
+:sprites[BOSS-9/0/|BOSS-7/0/position=0:120] :remote[] :narrator[Gager] :color[#fff] <p>And since nobody wants to be on the same team as this idiot, I will be directing her fire to make sure her shots actually hit our enemies. </p>
 
-:sprites[BOSS-9/0/|BOSS-7/0/position] :remote[] :narrator[Gager] :color[#fff] <p>I will also be providing you with some heavy ordnance myself.</p>
+:sprites[BOSS-9/0/|BOSS-7/0/position=0:120] :remote[] :narrator[Gager] :color[#fff] <p>I will also be providing you with some heavy ordnance myself.</p>
 
 :sprites[BOSS-9/0/] :remote[] :narrator[Architect] :color[#fff] <p><span style="font-size: 1.0em">You didn't have to bring that up!</span></p>
 
@@ -427,15 +427,15 @@ extern.preloadResources("[\"/audio/se/AVG_whitenoise.m4a\", \"/audio/se/AVG_Gray
 
 :sprites[RO635Mod/2/] :remote[] :narrator[RO635] :color[#fff] <p>...</p>
 
-:sprites[BOSS-9/0/shake] :remote[] :narrator[Architect] :color[#fff] <p><span style="font-size: 1.0em">Hey, are you trying to start a fight?!</span></p>
+:sprites[BOSS-9/0/shake=0.1] :remote[] :narrator[Architect] :color[#fff] <p><span style="font-size: 1.0em">Hey, are you trying to start a fight?!</span></p>
 
-:se[] /audio/se/AVG_Cloak_Whoosh.m4a
+:ctrl_shake[2,1,0.1,8] :se[] /audio/se/AVG_Cloak_Whoosh.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The lively conference room dissolves into chaos.</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2021white_safehouse.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2021white_safehouse.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
@@ -515,10 +515,10 @@ extern.preloadResources("[\"/audio/se/AVG_whitenoise.m4a\", \"/audio/se/AVG_Gray
 
 :sprites[NPC-Havel/0/] :remote[NPC-Havel/0] :narrator[Havier] :color[#fff] <p><span style="color: #00CCFF">She has already departed from Moscow and is en route to Berlin.</span></p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :classes[fade-in !blank] :sprites[NPC-Havel/0/通讯框] :remote[NPC-Havel/0] :narrator[Havier] :color[#fff] <p><span style="color: #00CCFF">Follow her. You may learn something unexpected.</span></p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

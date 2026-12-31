@@ -3,13 +3,13 @@ extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": 
 extern.preloadResources("[\"/audio/se/AVG_Button_Click.m4a\", \"/audio/bgm/m_wv_title.m4a\", \"/audio/se/AVG_footsteps_woodfloor.m4a\", \"/images/background/2023newyear_office.png\", \"/audio/se/Stop_AVG_loop.m4a\", \"/audio/se/AVG_Card_Reader.m4a\", \"/audio/se/AVG_XXS_kick.m4a\", \"/images/background/black.png\", \"/audio/se/AVG_Broken_Glass.m4a\", \"/audio/bgm/BGM_Empty.m4a\", \"/audio/bgm/GF_EV9_Story.m4a\", \"/audio/se/ClothingUp.m4a\", \"/audio/se/Rope.m4a\", \"/audio/se/AVG_Punch_Hit.m4a\", \"/audio/se/AVG_Door_Hit.m4a\"]")
 ```
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask1,10,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2023newyear_office.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2023newyear_office.png
 
 :audio[] /audio/bgm/GF_EV9_Story.m4a
 
@@ -27,7 +27,7 @@ extern.preloadResources("[\"/audio/se/AVG_Button_Click.m4a\", \"/audio/bgm/m_wv_
 
 :sprites[NPC-Persica/7/] :remote[] :narrator[帕斯卡] :color[#fff] <p>……</p>
 
-:se[] /audio/se/ClothingUp.m4a
+:new_shake[Shake] :se[] /audio/se/ClothingUp.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>唰——</p>
 
@@ -67,7 +67,7 @@ extern.preloadResources("[\"/audio/se/AVG_Button_Click.m4a\", \"/audio/bgm/m_wv_
 
 :sprites[NPC-Persica/6/] :remote[] :narrator[帕斯卡] :color[#fff] <p>……</p>
 
-:se[] /audio/se/AVG_Door_Hit.m4a
+:ctrl_shake[2,3,0.1,10] :se[] /audio/se/AVG_Door_Hit.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>咚！</p>
 
@@ -77,25 +77,25 @@ extern.preloadResources("[\"/audio/se/AVG_Button_Click.m4a\", \"/audio/bgm/m_wv_
 
 :se[] /audio/se/AVG_footsteps_woodfloor.m4a
 
-:sprites[NPC-Ange/9/position] :remote[] :narrator[安洁莉娅] :color[#fff] <p>好久不见啊，帕斯卡。</p>
+:sprites[NPC-Ange/9/position=0:-70] :remote[] :narrator[安洁莉娅] :color[#fff] <p>好久不见啊，帕斯卡。</p>
 
-:sprites[NPC-Ange/9/position] :remote[] :narrator[安洁莉娅] :color[#fff] <p>啧，你的实验室，还是跟垃圾场一样。</p>
+:sprites[NPC-Ange/9/position=0:-70] :remote[] :narrator[安洁莉娅] :color[#fff] <p>啧，你的实验室，还是跟垃圾场一样。</p>
 
 :audio[] /audio/bgm/m_wv_title.m4a
 
-:sprites[NPC-Persica/6/shake] :remote[] :narrator[帕斯卡] :color[#fff] <p><span style="font-size: 1.0em">干什么！</span></p>
+:sprites[NPC-Persica/6/shake=0.1] :remote[] :narrator[帕斯卡] :color[#fff] <p><span style="font-size: 1.0em">干什么！</span></p>
 
-:sprites[NPC-Persica/6/shake] :remote[] :narrator[帕斯卡] :color[#fff] <p>这扇门可是特殊材质，你打算拿几个月的工资来还！</p>
+:sprites[NPC-Persica/6/shake=0.1] :remote[] :narrator[帕斯卡] :color[#fff] <p>这扇门可是特殊材质，你打算拿几个月的工资来还！</p>
 
 :se[] /audio/se/Stop_AVG_loop.m4a
 
-:sprites[NPC-Ange/9/position] :remote[] :narrator[安洁莉娅] :color[#fff] <p>这一拳只是捶坏了门，下一拳可不一定捶坏什么东西了。</p>
+:sprites[NPC-Ange/9/position=0:-70] :remote[] :narrator[安洁莉娅] :color[#fff] <p>这一拳只是捶坏了门，下一拳可不一定捶坏什么东西了。</p>
 
 :sprites[NPC-Persica/6/] :remote[] :narrator[帕斯卡] :color[#fff] <p>怎么，你想用我给你做的义肢毁掉我的实验室？</p>
 
 :sprites[NPC-Persica/6/] :remote[] :narrator[帕斯卡] :color[#fff] <p>下次你的手再出事，休想我给你换义肢！</p>
 
-:sprites[NPC-Ange/9/position] :remote[] :narrator[安洁莉娅] :color[#fff] <p>所以，我的人呢？</p>
+:sprites[NPC-Ange/9/position=0:-70] :remote[] :narrator[安洁莉娅] :color[#fff] <p>所以，我的人呢？</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>面对安洁似笑非笑的表情，帕斯卡只能强装镇定。</p>
 
@@ -113,13 +113,13 @@ extern.preloadResources("[\"/audio/se/AVG_Button_Click.m4a\", \"/audio/bgm/m_wv_
 
 :se[] /audio/se/Rope.m4a
 
-:sprites[NPC-Persica/6/shake] :remote[] :narrator[帕斯卡] :color[#fff] <p><span style="font-size: 1.0em">635号助理！RO635！</span></p>
+:sprites[NPC-Persica/6/shake=0.1] :remote[] :narrator[帕斯卡] :color[#fff] <p><span style="font-size: 1.0em">635号助理！RO635！</span></p>
 
-:sprites[NPC-Persica/6/shake] :remote[] :narrator[帕斯卡] :color[#fff] <p>你、你装什么死！只有我有权限更新你的系统！</p>
+:sprites[NPC-Persica/6/shake=0.1] :remote[] :narrator[帕斯卡] :color[#fff] <p>你、你装什么死！只有我有权限更新你的系统！</p>
 
-:sprites[NPC-Ange/9/position] :remote[] :narrator[安洁莉娅] :color[#fff] <p>你慌了？</p>
+:sprites[NPC-Ange/9/position=0:-70] :remote[] :narrator[安洁莉娅] :color[#fff] <p>你慌了？</p>
 
-:sprites[NPC-Ange/9/position] :remote[] :narrator[安洁莉娅] :color[#fff] <p>她们出了什么事？</p>
+:sprites[NPC-Ange/9/position=0:-70] :remote[] :narrator[安洁莉娅] :color[#fff] <p>她们出了什么事？</p>
 
 :sprites[NPC-Persica/6/] :remote[] :narrator[帕斯卡] :color[#fff] <p>我有什么好慌的？我只是进行了几场实验而已。</p>
 
@@ -127,51 +127,51 @@ extern.preloadResources("[\"/audio/se/AVG_Button_Click.m4a\", \"/audio/bgm/m_wv_
 
 :sprites[NPC-Persica/6/] :remote[] :narrator[帕斯卡] :color[#fff] <p>你带的队伍，都跟你一样在伏特加里游泳！</p>
 
-:sprites[NPC-Ange/9/position] :remote[] :narrator[安洁莉娅] :color[#fff] <p>实验？</p>
+:sprites[NPC-Ange/9/position=0:-70] :remote[] :narrator[安洁莉娅] :color[#fff] <p>实验？</p>
 
-:sprites[NPC-Ange/9/position] :remote[] :narrator[安洁莉娅] :color[#fff] <p>你从非法实验到做合法实验也没几年吧？</p>
+:sprites[NPC-Ange/9/position=0:-70] :remote[] :narrator[安洁莉娅] :color[#fff] <p>你从非法实验到做合法实验也没几年吧？</p>
 
-:sprites[NPC-Ange/9/position] :remote[] :narrator[安洁莉娅] :color[#fff] <p>怎么，就那么喜欢偷偷摸摸？</p>
+:sprites[NPC-Ange/9/position=0:-70] :remote[] :narrator[安洁莉娅] :color[#fff] <p>怎么，就那么喜欢偷偷摸摸？</p>
 
 :sprites[NPC-Persica/6/] :remote[] :narrator[帕斯卡] :color[#fff] <p>滚！你懂什么是科学！</p>
 
-:sprites[NPC-Ange/9/position] :remote[] :narrator[安洁莉娅] :color[#fff] <p>我不懂科学，但我懂力学。</p>
+:sprites[NPC-Ange/9/position=0:-70] :remote[] :narrator[安洁莉娅] :color[#fff] <p>我不懂科学，但我懂力学。</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>安洁莉娅看了看台面上被七零八落堆放起来的咖啡杯。</p>
 
-:se[] /audio/se/AVG_Broken_Glass.m4a
+:cg_effect[sfx_drop:AVG_Punch_Hit] :new_shake[Shake] :se[] /audio/se/AVG_Broken_Glass.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>一拳下去……在力的作用下变成了粉状形态。</p>
 
 :sprites[NPC-Persica/6/] :remote[] :narrator[帕斯卡] :color[#fff] <p>……</p>
 
-:sprites[NPC-Ange/9/position|NPC-Persica/6/] :remote[] :narrator[安洁莉娅] :color[#fff] <p>在实验室里，AR小队是你的作品。</p>
+:sprites[NPC-Ange/9/position=0:-70|NPC-Persica/6/] :remote[] :narrator[安洁莉娅] :color[#fff] <p>在实验室里，AR小队是你的作品。</p>
 
-:sprites[NPC-Ange/9/position|NPC-Persica/6/] :remote[] :narrator[安洁莉娅] :color[#fff] <p>但现在，她们是我的部下——我不容许任何人不经过我的同意就动我的人。</p>
+:sprites[NPC-Ange/9/position=0:-70|NPC-Persica/6/] :remote[] :narrator[安洁莉娅] :color[#fff] <p>但现在，她们是我的部下——我不容许任何人不经过我的同意就动我的人。</p>
 
-:sprites[NPC-Ange/9/position|NPC-Persica/6/] :remote[] :narrator[安洁莉娅] :color[#fff] <p>就算是你也一样，帕斯卡。</p>
+:sprites[NPC-Ange/9/position=0:-70|NPC-Persica/6/] :remote[] :narrator[安洁莉娅] :color[#fff] <p>就算是你也一样，帕斯卡。</p>
 
-:sprites[NPC-Ange/9/position|NPC-Persica/7/] :remote[] :narrator[帕斯卡] :color[#fff] <p>……哼。</p>
+:sprites[NPC-Ange/9/position=0:-70|NPC-Persica/7/] :remote[] :narrator[帕斯卡] :color[#fff] <p>……哼。</p>
 
-:sprites[NPC-Ange/9/position|NPC-Persica/7/] :remote[] :narrator[帕斯卡] :color[#fff] <p>我事先跟你说，你会同意吗？</p>
+:sprites[NPC-Ange/9/position=0:-70|NPC-Persica/7/] :remote[] :narrator[帕斯卡] :color[#fff] <p>我事先跟你说，你会同意吗？</p>
 
-:sprites[NPC-Ange/9/position|NPC-Persica/7/] :remote[] :narrator[安洁莉娅] :color[#fff] <p>一般情况下，我不会同意。</p>
+:sprites[NPC-Ange/9/position=0:-70|NPC-Persica/7/] :remote[] :narrator[安洁莉娅] :color[#fff] <p>一般情况下，我不会同意。</p>
 
-:sprites[NPC-Ange/9/position|NPC-Persica/6/] :remote[] :narrator[帕斯卡] :color[#fff] <p><span style="font-size: 1.0em">那不就得了！</span></p>
+:sprites[NPC-Ange/9/position=0:-70|NPC-Persica/6/] :remote[] :narrator[帕斯卡] :color[#fff] <p><span style="font-size: 1.0em">那不就得了！</span></p>
 
-:sprites[NPC-Ange/9/position|NPC-Persica/6/] :remote[] :narrator[安洁莉娅] :color[#fff] <p>但你的话，我会考虑。</p>
+:sprites[NPC-Ange/9/position=0:-70|NPC-Persica/6/] :remote[] :narrator[安洁莉娅] :color[#fff] <p>但你的话，我会考虑。</p>
 
 :sprites[NPC-Persica/7/] :remote[] :narrator[帕斯卡] :color[#fff] <p>……</p>
 
-:sprites[NPC-Ange/9/position] :remote[] :narrator[安洁莉娅] :color[#fff] <p>但这次不能就这么算了。</p>
+:sprites[NPC-Ange/9/position=0:-70] :remote[] :narrator[安洁莉娅] :color[#fff] <p>但这次不能就这么算了。</p>
 
-:sprites[NPC-Ange/9/position|NPC-Persica/7/] :remote[] :narrator[帕斯卡] :color[#fff] <p>知道了，破坏大门的费用不从你那扣，下次给你换义肢我会好好打麻药，行了吧？</p>
+:sprites[NPC-Ange/9/position=0:-70|NPC-Persica/7/] :remote[] :narrator[帕斯卡] :color[#fff] <p>知道了，破坏大门的费用不从你那扣，下次给你换义肢我会好好打麻药，行了吧？</p>
 
-:sprites[NPC-Ange/9/position|NPC-Persica/7/] :remote[] :narrator[安洁莉娅] :color[#fff] <p>就这样？</p>
+:sprites[NPC-Ange/9/position=0:-70|NPC-Persica/7/] :remote[] :narrator[安洁莉娅] :color[#fff] <p>就这样？</p>
 
-:sprites[NPC-Ange/9/position|NPC-Persica/7/] :remote[] :narrator[帕斯卡] :color[#fff] <p>我都妥协了，你还想怎样……</p>
+:sprites[NPC-Ange/9/position=0:-70|NPC-Persica/7/] :remote[] :narrator[帕斯卡] :color[#fff] <p>我都妥协了，你还想怎样……</p>
 
-:sprites[NPC-Ange/9/position|NPC-Persica/7/] :remote[] :narrator[安洁莉娅] :color[#fff] <p>你上一次进食是什么时候？</p>
+:sprites[NPC-Ange/9/position=0:-70|NPC-Persica/7/] :remote[] :narrator[安洁莉娅] :color[#fff] <p>你上一次进食是什么时候？</p>
 
 :sprites[NPC-Persica/7/] :remote[] :narrator[帕斯卡] :color[#fff] <p>啥……</p>
 
@@ -187,11 +187,11 @@ extern.preloadResources("[\"/audio/se/AVG_Button_Click.m4a\", \"/audio/bgm/m_wv_
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>安洁晃了晃自己的胳膊。</p>
 
-:sprites[NPC-Ange/9/position] :remote[] :narrator[安洁莉娅] :color[#fff] <p>8个小时后，大门口见。</p>
+:sprites[NPC-Ange/9/position=0:-70] :remote[] :narrator[安洁莉娅] :color[#fff] <p>8个小时后，大门口见。</p>
 
 :sprites[NPC-Persica/6/] :remote[] :narrator[帕斯卡] :color[#fff] <p>……等等，为什么是8个小时……</p>
 
-:audio[] /audio/bgm/BGM_Empty.m4a
+:new_shake[Shake] :audio[] /audio/bgm/BGM_Empty.m4a
 
 :se[] /audio/se/AVG_Punch_Hit.m4a
 
@@ -199,9 +199,9 @@ extern.preloadResources("[\"/audio/se/AVG_Button_Click.m4a\", \"/audio/bgm/m_wv_
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>眼看着帕斯卡就这样软软地倒了下去。</p>
 
-:sprites[NPC-Persica/7/shake] :remote[] :narrator[帕斯卡] :color[#fff] <p>……下次……下次你的义肢取消……让……别人给你换……</p>
+:sprites[NPC-Persica/7/shake=0.1] :remote[] :narrator[帕斯卡] :color[#fff] <p>……下次……下次你的义肢取消……让……别人给你换……</p>
 
-:se[] /audio/se/AVG_XXS_kick.m4a
+:new_shake[Shake] :se[] /audio/se/AVG_XXS_kick.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>帕斯卡彻底失去了意识。</p>
 
@@ -229,4 +229,4 @@ extern.preloadResources("[\"/audio/se/AVG_Button_Click.m4a\", \"/audio/bgm/m_wv_
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>录下了简短的一句话，她将录音笔收好，并开始了最后的收尾工作。</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

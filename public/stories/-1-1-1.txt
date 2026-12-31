@@ -3,7 +3,7 @@ extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": 
 extern.preloadResources("[\"/audio/se/Battlefield.m4a\", \"/audio/bgm/BGM_Empty.m4a\", \"/images/background/black.png\", \"/audio/bgm/BGM_Room.m4a\", \"/images/background/cg.5-6.png\", \"/audio/bgm/GUN_CineTense_loop.m4a\", \"/images/background/街道.png\", \"/audio/se/Alarm.m4a\"]")
 ```
 
-:background[] :classes[!night] /images/background/cg.5-6.png
+:cg_effect[frame-start] :background[] :classes[!night] /images/background/cg.5-6.png
 
 :audio[] /audio/bgm/BGM_Room.m4a
 
@@ -19,11 +19,11 @@ extern.preloadResources("[\"/audio/se/Battlefield.m4a\", \"/audio/bgm/BGM_Empty.
 
 :sprites[/0/] :remote[] :narrator[Helian] :color[#fff] <p>Perhaps that jammer really is related to Parapluie.</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[Kryuger] :color[#fff] <p>Hm...</p>
+:avg_anim[BlackMask1,1,0] :classes[blank] :sprites[/0/] :remote[] :narrator[Kryuger] :color[#fff] <p>Hm...</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[Kryuger] :color[#fff] <p>Where are they now?</p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[Kryuger] :color[#fff] <p>Where are they now?</p>
 
-:background[] :classes[!night] /images/background/black.png
+:cg_effect[frame-stop] :background[] :classes[!night] /images/background/black.png
 
 :classes[!blank] :sprites[/0/] :remote[] :narrator[Helian] :color[#fff] <p>They are currently operating in Area S06.</p>
 
@@ -51,13 +51,13 @@ extern.preloadResources("[\"/audio/se/Battlefield.m4a\", \"/audio/bgm/BGM_Empty.
 
 :background[] :classes[night] /images/background/街道.png
 
-:classes[night] :sprites[UMP9/3/] :remote[] :narrator[UMP9] :color[#fff] <p>Hey! You doing okay, 416?</p>
+:cg_effect[eye-open] :classes[night] :sprites[UMP9/3/] :remote[] :narrator[UMP9] :color[#fff] <p>Hey! You doing okay, 416?</p>
 
 :sprites[/0/] :remote[] :narrator[416] :color[#fff] <p>If you want me to say "I'm doing great" then help me move this rock...</p>
 
-:classes[blank] :sprites[UMP9/3/] :remote[] :narrator[UMP9] :color[#fff] <p>Alright. We have three minutes until the S.F. clean-up teams arrive, so I'll help you out.</p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[UMP9/3/] :remote[] :narrator[UMP9] :color[#fff] <p>Alright. We have three minutes until the S.F. clean-up teams arrive, so I'll help you out.</p>
 
-:se[] /audio/se/Battlefield.m4a
+:avg_anim[BlackMask2,1,0] :se[] /audio/se/Battlefield.m4a
 
 :classes[fade-in !blank] :sprites[UMP9/0/] :remote[] :narrator[UMP9] :color[#fff] <p>(Moving rock) Do you hear that gunfire in the distance? I'm out of here if I see trouble.</p>
 
@@ -87,19 +87,19 @@ extern.preloadResources("[\"/audio/se/Battlefield.m4a\", \"/audio/bgm/BGM_Empty.
 
 :sprites[HK416/0/|UMP9/2/] :remote[] :narrator[416] :color[#fff] <p>Because it's been three minutes and you still haven't ran yet.</p>
 
-:classes[blank] :sprites[UMP9/3/] :remote[] :narrator[UMP9] :color[#fff] <p>Ha...♪</p>
+:avg_anim[BlackMask1,1,0] :classes[blank] :sprites[UMP9/3/] :remote[] :narrator[UMP9] :color[#fff] <p>Ha...♪</p>
 
-:classes[blank] :sprites[UMP9/3/] :remote[] :narrator[UMP9] :color[#fff] <p>This is the last of them. Count yourself lucky.</p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[UMP9/3/] :remote[] :narrator[UMP9] :color[#fff] <p>This is the last of them. Count yourself lucky.</p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :classes[!night fade-in !blank] :sprites[/0/] :remote[] :narrator[UMP9] :color[#fff] <p>I'll contact 45 now. You find a spot to set up an ambush.</p>
 
 :classes[!night fade-in !blank] :sprites[/0/] :remote[] :narrator[UMP9] :color[#fff] <p>But seriously though, the Sangvis are gonna be here very soon. You sure you don't wanna pray first?</p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[416] :color[#fff] <p>The Sangvis are the ones who will be praying if everything goes well with 45's plan.</p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[416] :color[#fff] <p>The Sangvis are the ones who will be praying if everything goes well with 45's plan.</p>
 
-:background[] :classes[night] /images/background/街道.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[night] /images/background/街道.png
 
 :se[] /audio/se/Battlefield.m4a
 
@@ -131,6 +131,6 @@ extern.preloadResources("[\"/audio/se/Battlefield.m4a\", \"/audio/bgm/BGM_Empty.
 
 :sprites[UMP9/3/|UMP45/0/] :remote[UMP45/0] :narrator[UMP9] :color[#fff] <p>AP ammo, HG T-Doll, and radar stations! Victory is ours as long as we have all three!</p>
 
-:classes[blank] :sprites[UMP9/3/|UMP45/0/] :remote[UMP45/0] :narrator[UMP45] :color[#fff] <p>We'll need to be extra careful as we have limited vision.</p>
+:avg_anim[BlackMask1,1,0] :classes[blank] :sprites[UMP9/3/|UMP45/0/] :remote[UMP45/0] :narrator[UMP45] :color[#fff] <p>We'll need to be extra careful as we have limited vision.</p>
 
-:classes[blank] :sprites[UMP9/3/|UMP45/0/] :remote[UMP45/0] :narrator[UMP45] :color[#fff] <p>Move out when you are ready and try not to draw enemy attention.</p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[UMP9/3/|UMP45/0/] :remote[UMP45/0] :narrator[UMP45] :color[#fff] <p>Move out when you are ready and try not to draw enemy attention.</p>

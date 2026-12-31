@@ -3,13 +3,13 @@ extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": 
 extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/bgm/GF_20HW_Scene_BPM82_loop.m4a\", \"/audio/se/AVG_20Winter_Door_Open.m4a\", \"/images/background/black.png\", \"/audio/se/AVG_21Winter_OperatingDisc_Drop.m4a\", \"/audio/se/AVG_weapon_reload.m4a\", \"/audio/se/AVG_20Winter_Book.m4a\", \"/audio/bgm/BGM_Empty.m4a\", \"/images/background/bg-sanatorium.png\", \"/audio/se/AVG_tele_disconnect.m4a\", \"/audio/se/AVG_20Winter_Drink_Tea.m4a\", \"/images/background/bg-dorm.png\", \"/audio/se/ClothingUp.m4a\", \"/images/background/bg-bar.png\", \"/audio/se/AVG_Punch.m4a\", \"/audio/se/AVG_Knock.m4a\", \"/audio/se/AVG_20Winter_Door_Close.m4a\", \"/audio/se/AVG_21Winter_Phone_Crash.m4a\", \"/audio/se/AVG_Saw_Door.m4a\"]")
 ```
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask1,10,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/bg-bar.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/bg-bar.png
 
 :se[] /audio/se/AVG_20Winter_Drink_Tea.m4a
 
@@ -35,13 +35,13 @@ extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/bgm/G
 
 :sprites[gsh18/4/] :remote[] :narrator[GSh-18] :color[#fff] <p>I'd like to see fancy sights like that in person. I'm sure it'd do my manuscripts a great deal of—</p>
 
-:se[] /audio/se/AVG_Knock.m4a
+:ctrl_shake[2,1,0.1,5] :se[] /audio/se/AVG_Knock.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Bam bam bam bam!</p>
 
 :sprites[SPS/0/] :remote[] :narrator[Serdyukov] :color[#fff] <p>Yeah, what a shame. If you could personally—</p>
 
-:se[] /audio/se/AVG_21Winter_OperatingDisc_Drop.m4a
+:new_shake[Shake] :se[] /audio/se/AVG_21Winter_OperatingDisc_Drop.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Wham!</p>
 
@@ -49,7 +49,7 @@ extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/bgm/G
 
 :sprites[m82/0/] :remote[] :narrator[FI M82] :color[#fff] <p>I'm glad Alfa's been by my side all this while.</p>
 
-:se[] /audio/se/AVG_21Winter_Phone_Crash.m4a
+:new_shake[Shake] :se[] /audio/se/AVG_21Winter_Phone_Crash.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Smack!</p>
 
@@ -57,7 +57,7 @@ extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/bgm/G
 
 :sprites[AKAlfa/0/] :remote[] :narrator[AK-Alfa] :color[#fff] <p>Could you repeat yourself?</p>
 
-:se[] /audio/se/AVG_Saw_Door.m4a
+:ctrl_shake[2,7,0.1,10] :se[] /audio/se/AVG_Saw_Door.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Scratch scratch scratch— bing bang dong!</p>
 
@@ -149,13 +149,13 @@ extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/bgm/G
 
 :se[] /audio/se/ClothingUp.m4a
 
-:sprites[mp443/0/shake] :remote[] :narrator[MP-443] :color[#fff] <p><span style="font-size: 1.0em">What...what did you— PUT THAT DOWN!</span></p>
+:sprites[mp443/0/shake=0.1] :remote[] :narrator[MP-443] :color[#fff] <p><span style="font-size: 1.0em">What...what did you— PUT THAT DOWN!</span></p>
 
 :sprites[gsh18/4/] :remote[] :narrator[GSh-18] :color[#fff] <p>Alright, alright! Quit arguing! 443, didn't you come here to find me? Well, you have! Let's go! Now!</p>
 
 :se[] /audio/se/AVG_weapon_reload.m4a
 
-:sprites[mp443/0/shake] :remote[] :narrator[MP-443] :color[#fff] <p><span style="font-size: 1.0em">Quit pulling me! I'm going to have it out with her!</span></p>
+:sprites[mp443/0/shake=0.1] :remote[] :narrator[MP-443] :color[#fff] <p><span style="font-size: 1.0em">Quit pulling me! I'm going to have it out with her!</span></p>
 
 :sprites[AKAlfa/0/] :remote[] :narrator[AK-Alfa] :color[#fff] <p>Hm? Did I say something wrong?</p>
 
@@ -165,9 +165,9 @@ extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/bgm/G
 
 :sprites[AKAlfa/0/] :remote[] :narrator[AK-Alfa] :color[#fff] <p>Er... Okay then.</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/bg-sanatorium.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/bg-sanatorium.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>In the Griffin clinic...</p>
 
@@ -247,7 +247,7 @@ extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/bgm/G
 
 :sprites[/0/] :remote[] :narrator[???] :color[#fff] <p>What's wrong? Who made you mad?</p>
 
-:se[] /audio/se/AVG_Punch.m4a
+:new_shake[Shake] :se[] /audio/se/AVG_Punch.m4a
 
 :sprites[mp443/0/] :remote[] :narrator[MP-443] :color[#fff] <p>Who else could it be?! It's that AK-Alfa, of course!</p>
 
@@ -263,4 +263,4 @@ extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/bgm/G
 
 :sprites[AKAlfa/0/] :remote[] :narrator[AK-Alfa] :color[#fff] <p>Welcome back, 443!</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

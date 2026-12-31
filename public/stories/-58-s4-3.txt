@@ -3,13 +3,13 @@ extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": 
 extern.preloadResources("[\"/audio/bgm/m_avg_labyrinth.m4a\", \"/images/background/bg-dinnernoman.png\", \"/audio/bgm/GF_21summer_avg_Demon.m4a\", \"/audio/bgm/BGM_Empty.m4a\", \"/images/background/2021summer_militaryairport.png\", \"/images/background/black.png\", \"/audio/bgm/BGM_Room.m4a\", \"/audio/bgm/GF_EV9_Story.m4a\", \"/audio/se/AVG_20Winter_Cheers.m4a\", \"/audio/se/Select.m4a\", \"/audio/se/AVG_21Winter_Open_Light.m4a\", \"/audio/se/AVG_20Winter_Drink_Tea.m4a\", \"/audio/se/AVG_Door_Hit.m4a\", \"/images/background/2023slow_towercorridor.png\", \"/audio/se/Explode.m4a\", \"/images/background/2022saros_spotlight.png\", \"/images/background/bg-kitchen.png\", \"/images/background/2022saros_petridish.png\"]")
 ```
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask1,10,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2023slow_towercorridor.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2023slow_towercorridor.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...</p>
 
@@ -47,11 +47,11 @@ extern.preloadResources("[\"/audio/bgm/m_avg_labyrinth.m4a\", \"/images/backgrou
 
 `branch = 0`
 
-:audio[] /audio/bgm/BGM_Empty.m4a
+:avg_anim[BlackMask1,1,0] :audio[] /audio/bgm/BGM_Empty.m4a
 
-`branch == 0 or branch == 1` :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] `branch == 0 or branch == 1` :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2022saros_petridish.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2022saros_petridish.png
 
 :audio[] /audio/bgm/m_avg_labyrinth.m4a
 
@@ -61,7 +61,7 @@ extern.preloadResources("[\"/audio/bgm/m_avg_labyrinth.m4a\", \"/images/backgrou
 
 `branch == 0 or branch == 1` :classes[fade-in memories !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Although the temperature inside the room is very realistic, Judge is fully aware that this is merely a virtual, projected image.</p>
 
-:se[] /audio/se/AVG_Door_Hit.m4a
+:new_shake[Shake] :se[] /audio/se/AVG_Door_Hit.m4a
 
 `branch == 0 or branch == 1` :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Thud!</p>
 
@@ -99,23 +99,23 @@ extern.preloadResources("[\"/audio/bgm/m_avg_labyrinth.m4a\", \"/images/backgrou
 
 `branch == 0 or branch == 1` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Poof!</p>
 
-`branch == 0 or branch == 1` :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The lights in the room suddenly go out. When they come back on again, everyone and everything has vanished without a trace.</p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] `branch == 0 or branch == 1` :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The lights in the room suddenly go out. When they come back on again, everyone and everything has vanished without a trace.</p>
 
-:background[] :classes[!night] /images/background/2022saros_spotlight.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2022saros_spotlight.png
 
 `branch == 0 or branch == 1` :classes[fade-in !memories !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Judge turns around. The door is still there. However, it is no longer aglow with electronic activity. </p>
 
 `branch == 0 or branch == 1` :classes[fade-in !memories !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Once the system detected Judge's presence, it automatically wiped all the data stored in the room.</p>
 
-`branch == 0 or branch == 1` :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] `branch == 0 or branch == 1` :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2023slow_towercorridor.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2023slow_towercorridor.png
 
 `branch == 0 or branch == 1` :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...</p>
 
-`branch == 0 or branch == 2` :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] `branch == 0 or branch == 2` :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/bg-dinnernoman.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/bg-dinnernoman.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
@@ -161,25 +161,25 @@ extern.preloadResources("[\"/audio/bgm/m_avg_labyrinth.m4a\", \"/images/backgrou
 
 `branch == 0 or branch == 2` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Their glasses touch, and the scene dissolves once again.</p>
 
-:audio[] /audio/bgm/BGM_Empty.m4a
+:avg_anim[BlackMask1,1,0] :audio[] /audio/bgm/BGM_Empty.m4a
 
-`branch == 0 or branch == 2` :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] `branch == 0 or branch == 2` :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2022saros_spotlight.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2022saros_spotlight.png
 
 `branch == 0 or branch == 2` :classes[fade-in !memories !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The simulation chamber has been forcibly shut down, and the room is devoid of everything in about two seconds. </p>
 
 `branch == 0 or branch == 2` :classes[fade-in !memories !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>After a quick check, Judge is certain that all the data here has been deleted, without a single trace left behind.</p>
 
-`branch == 0 or branch == 2` :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] `branch == 0 or branch == 2` :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2023slow_towercorridor.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2023slow_towercorridor.png
 
 `branch == 0 or branch == 2` :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...</p>
 
-`branch == 0 or branch == 3` :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] `branch == 0 or branch == 3` :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/bg-kitchen.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/bg-kitchen.png
 
 `branch == 0 or branch == 3` :classes[fade-in memories !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...</p>
 
@@ -193,9 +193,9 @@ extern.preloadResources("[\"/audio/bgm/m_avg_labyrinth.m4a\", \"/images/backgrou
 
 `branch == 0 or branch == 3` :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>On the far side of the room is a large screen, and there is a set of active earphones on the empty seat before it.</p>
 
-`branch == 0 or branch == 3` :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] `branch == 0 or branch == 3` :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2021summer_militaryairport.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2021summer_militaryairport.png
 
 `branch == 0 or branch == 3` :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The screen shows an airport, where a woman whose face is obscured by static and jumbled pixels is disembarking from a plane. </p>
 
@@ -213,9 +213,9 @@ extern.preloadResources("[\"/audio/bgm/m_avg_labyrinth.m4a\", \"/images/backgrou
 
 `branch == 0 or branch == 3` :sprites[NPC-Rudolf/1/] :remote[] :narrator[Von Oberstein] :color[#fff] <p>...You are most welcome, Doctor **.</p>
 
-`branch == 0 or branch == 3` :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] `branch == 0 or branch == 3` :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2023slow_towercorridor.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2023slow_towercorridor.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
@@ -225,7 +225,7 @@ extern.preloadResources("[\"/audio/bgm/m_avg_labyrinth.m4a\", \"/images/backgrou
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>She can't help but feel unnerved by this creepy situation, but at the very least, she has recorded everything she saw so she can analyze it at leisure.</p>
 
-:se[] /audio/se/Explode.m4a
+:ctrl_shake[2,1,0.1,8] :se[] /audio/se/Explode.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Kaboom!!!</p>
 
@@ -241,4 +241,4 @@ extern.preloadResources("[\"/audio/bgm/m_avg_labyrinth.m4a\", \"/images/backgrou
 
 :sprites[BOSS-5/0/] :remote[] :narrator[Alchemist] :color[#fff] <p>(Pants heavily) ...I managed to get out, then?</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...</p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...</p>

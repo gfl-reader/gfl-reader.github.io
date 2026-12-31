@@ -3,17 +3,17 @@ extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": 
 extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/se/AVG_door_storehouse.m4a\", \"/audio/se/AVG_Cut_Watermelon.m4a\", \"/audio/se/AVG_NightVision_Start.m4a\", \"/audio/se/AVG_Gray_Hand_Mech.m4a\", \"/audio/se/AVG_footsteps_woodfloor.m4a\", \"/images/background/black.png\", \"/audio/se/Select.m4a\", \"/audio/se/AVG_Camera_Focus.m4a\", \"/audio/se/Rope.m4a\", \"/audio/se/AVG_Jet_Passby.m4a\", \"/audio/se/AVG_21Winter_FT_Heel.m4a\", \"/audio/se/AVG_tele_connect.m4a\", \"/images/background/2022winter_tower_inside_e.png\", \"/audio/bgm/BGM_Empty.m4a\", \"/images/background/2022winter_bridge.png\", \"/audio/se/AVG_door_elecport.m4a\", \"/audio/se/AVG_tele_disconnect.m4a\", \"/audio/se/AVG_rifle_finalshot_h.m4a\", \"/audio/se/Stop_AVG_loop.m4a\", \"/audio/bgm/GF_22W_BGM_4.m4a\", \"/audio/se/ClothingUp.m4a\", \"/audio/se/AVG_20Winter_Gate_Close.m4a\", \"/audio/bgm/GF_EV5_Boss.m4a\", \"/audio/bgm/GF_22W_BGM_3.m4a\", \"/audio/bgm/GF_EV6_90w_pt2.m4a\", \"/audio/se/Explode.m4a\", \"/audio/se/AVG_20Winter_Knife_Whoosh.m4a\", \"/images/background/2022winter_tower.png\"]")
 ```
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask1,10,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :background[] :classes[!night] /images/background/2022winter_tower_inside_e.png
 
 :classes[!blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Bottom level, Avernus.</p>
 
-:se[] /audio/se/AVG_Cut_Watermelon.m4a
+:new_shake[Shake] :se[] /audio/se/AVG_Cut_Watermelon.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Squish. </p>
 
@@ -23,7 +23,7 @@ extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/se/AV
 
 :se[] /audio/se/ClothingUp.m4a
 
-:sprites[AK15MOD/0/gradientshow] :remote[] :narrator[???] :color[#fff] <p>...</p>
+:sprites[AK15MOD/0/gradientshow=3] :remote[] :narrator[???] :color[#fff] <p>...</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The mountainous figure in the passage seemingly pays it no heed and looks up. A pair of savage crimson eyes sweep past the spiral staircase and peer through the sealed entrance, looking upward. </p>
 
@@ -109,7 +109,7 @@ extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/se/AV
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>AK-15 lowers her center of gravity and adjusts her footing. She is like a nocked arrow, ready to launch at any second.</p>
 
-:se[] /audio/se/AVG_20Winter_Knife_Whoosh.m4a
+:ctrl_shake[2,1,0.1,8] :cg_effect[sfx_drop:AVG_Cloak_Whoosh] :se[] /audio/se/AVG_20Winter_Knife_Whoosh.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Whoosh—!</p>
 
@@ -121,9 +121,9 @@ extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/se/AV
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Bang!</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Operation Aeneas. </p>
+:avg_anim[BlackMask2,1,0] :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Operation Aeneas. </p>
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Phase 1 - 100% complete. </p>
 
@@ -135,7 +135,7 @@ extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/se/AV
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Phase 5 - 0% complete.</p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :background[] :classes[!night] /images/background/2022winter_tower.png
 
@@ -143,33 +143,33 @@ extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/se/AV
 
 :classes[!blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Main Hall, Avernus.</p>
 
-:sprites[NPC-Nemhran/0/position] :remote[] :narrator[Nemhran] :color[#fff] <p>...There are new intruders?</p>
+:sprites[NPC-Nemhran/0/position=0:100] :remote[] :narrator[Nemhran] :color[#fff] <p>...There are new intruders?</p>
 
-:sprites[NytoWhite/0/position] :remote[] :narrator[Ashley] :color[#fff] <p>Yes... Big Sister Gray has engaged the enemy.</p>
+:sprites[NytoWhite/0/position=0:50] :remote[] :narrator[Ashley] :color[#fff] <p>Yes... Big Sister Gray has engaged the enemy.</p>
 
-:sprites[NPC-Nemhran/0/position] :remote[] :narrator[Nemhran] :color[#fff] <p>...</p>
+:sprites[NPC-Nemhran/0/position=0:100] :remote[] :narrator[Nemhran] :color[#fff] <p>...</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Nemhran frowns and looks back at the statue.</p>
 
-:sprites[NPC-Nemhran/0/position] :remote[] :narrator[Nemhran] :color[#fff] <p>...So some of the intruders are unaccounted for, and we know nothing of their identity or whereabouts?</p>
+:sprites[NPC-Nemhran/0/position=0:100] :remote[] :narrator[Nemhran] :color[#fff] <p>...So some of the intruders are unaccounted for, and we know nothing of their identity or whereabouts?</p>
 
-:sprites[NPC-Nemhran/0/position] :remote[] :narrator[Nemhran] :color[#fff] <p>...Humph.</p>
+:sprites[NPC-Nemhran/0/position=0:100] :remote[] :narrator[Nemhran] :color[#fff] <p>...Humph.</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Nemhran snorts unhappily. </p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Ashley can't help but shiver.</p>
 
-:sprites[NPC-Nemhran/0/position] :remote[] :narrator[Nemhran] :color[#fff] <p>Expand the search radius to the neighboring outposts.</p>
+:sprites[NPC-Nemhran/0/position=0:100] :remote[] :narrator[Nemhran] :color[#fff] <p>Expand the search radius to the neighboring outposts.</p>
 
-:sprites[NytoWhite/0/position,shake] :remote[] :narrator[Ashley] :color[#fff] <p>Understood...!</p>
+:sprites[NytoWhite/0/position=0:50,shake=0.1] :remote[] :narrator[Ashley] :color[#fff] <p>Understood...!</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>After receiving her orders, Ashley repeatedly nods in acknowledgment.</p>
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:sprites[NytoWhite/0/position] :remote[] :narrator[Ashley] :color[#fff] <p>... </p>
+:sprites[NytoWhite/0/position=0:50] :remote[] :narrator[Ashley] :color[#fff] <p>... </p>
 
-:sprites[NytoWhite/0/position] :remote[] :narrator[Ashley] :color[#fff] <p>...Big Sister Nemhran?</p>
+:sprites[NytoWhite/0/position=0:50] :remote[] :narrator[Ashley] :color[#fff] <p>...Big Sister Nemhran?</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The surroundings are suddenly filled with an odd silence.</p>
 
@@ -177,13 +177,13 @@ extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/se/AV
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Somewhat confused, Ashley peers up nervously.</p>
 
-:sprites[NytoWhite/0/position] :remote[] :narrator[Ashley] :color[#fff] <p>...?</p>
+:sprites[NytoWhite/0/position=0:50] :remote[] :narrator[Ashley] :color[#fff] <p>...?</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The hall is empty. Nobody's there other than Ashley, who is still standing in place.</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2022winter_bridge.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2022winter_bridge.png
 
 :audio[] /audio/bgm/GF_EV6_90w_pt2.m4a
 
@@ -191,7 +191,7 @@ extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/se/AV
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>On the "Bridge of Judgment".</p>
 
-:se[] /audio/se/Explode.m4a
+:new_shake[Shake] :se[] /audio/se/Explode.m4a
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Kaboom—</p>
 
@@ -201,11 +201,11 @@ extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/se/AV
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>There is one Doll in the leading aircraft and two in the second one. A total of three Dolls land on the bridge. They use the two aircraft as cover and hold their guns at the ready while staying close, each looking in a different direction.</p>
 
-:se[] /audio/se/AVG_tele_connect.m4a
+:cg_effect[sfx_drop:ClothingUp] :se[] /audio/se/AVG_tele_connect.m4a
 
 :sprites[QBZ191/0/] :remote[] :narrator[No. 9] :color[#fff] <p><span style="color: #00CCFF">No. 9 going in. The west side has a good line of sight. No enemy units were spotted.</span></p>
 
-:se[] /audio/se/AVG_tele_connect.m4a
+:cg_effect[sfx_drop:ClothingUp] :se[] /audio/se/AVG_tele_connect.m4a
 
 :sprites[Rhino/0/] :remote[] :narrator[Rhino] :color[#fff] <p><span style="color: #00CCFF">No. 2 going in. There's a closed door on the east side. No enemy units were spotted.</span></p>
 
@@ -251,9 +251,9 @@ extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/se/AV
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>No.9 nods, puts her gun behind her, and takes out a peep scope.</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :se[] /audio/se/AVG_NightVision_Start.m4a
 
@@ -269,9 +269,9 @@ extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/se/AV
 
 :classes[!fade-in] :sprites[QBZ191/0/] :remote[] :narrator[No. 9] :color[#fff] <p><span style="color: #00CCFF">No traps, no enemy units.</span></p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2022winter_bridge.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2022winter_bridge.png
 
 :classes[fade-in !blank] :sprites[QBZ191/0/] :remote[] :narrator[No. 9] :color[#fff] <p><span style="color: #00CCFF">I suggest we break down the door and proceed down the left side.</span></p>
 
@@ -331,8 +331,8 @@ extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/se/AV
 
 :sprites[SP9/0/] :remote[] :narrator[Mona] :color[#fff] <p>Umbrella... We're canceling the meetup and going to Plan C.</p>
 
-:sprites[NPC-Nemhran/0/position] :remote[] :narrator[Nemhran] :color[#fff] <p>All three of you are here... Very good.</p>
+:sprites[NPC-Nemhran/0/position=0:100] :remote[] :narrator[Nemhran] :color[#fff] <p>All three of you are here... Very good.</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Nemhran looks icily at the trio before her and inclines her head.</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

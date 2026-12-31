@@ -3,13 +3,13 @@ extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": 
 extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/bgm/GF_EV9_Story.m4a\", \"/audio/se/AVG_Cut_Watermelon.m4a\", \"/audio/se/AVG_NightVision_Start.m4a\", \"/audio/se/AVG_engine_speedup.m4a\", \"/audio/se/AVG_20Winter_Chains_Break.m4a\", \"/images/background/17xh-networld.png\", \"/audio/se/AVG_Cloak_Whoosh.m4a\", \"/images/background/black.png\", \"/audio/se/AVG_Explo_Distance.m4a\", \"/audio/bgm/GF_MAP9_BGM.m4a\", \"/audio/bgm/GF_EV6_SF_pt3.m4a\", \"/audio/se/AVG_weapon_reload.m4a\", \"/audio/se/Rope.m4a\", \"/audio/se/AVG_Explo_Close.m4a\", \"/audio/se/AVG_lifttable.m4a\", \"/audio/se/AVG_tele_connect.m4a\", \"/images/background/2022winter_base_2.png\", \"/audio/bgm/BGM_Empty.m4a\", \"/audio/se/AVG_amb_thunderrain.m4a\", \"/audio/se/AVG_tele_disconnect.m4a\", \"/audio/se/AVG_Team_Running.m4a\", \"/audio/se/Stop_AVG_loop.m4a\", \"/audio/se/ClothingUp.m4a\", \"/audio/bgm/GF_22W_BGM_4.m4a\", \"/audio/se/RunStep.m4a\", \"/images/background/2022winter_base_1.png\", \"/audio/se/AVG_20Winter_Knife_Whoosh.m4a\", \"/audio/se/AVG_Grey_Hand_Mech.m4a\", \"/images/background/2022winter_blackarea_1.png\", \"/audio/se/Explode.m4a\", \"/audio/bgm/GF_EV4_Map2.m4a\", \"/audio/se/AVG_21Winter_Phone_Crash.m4a\"]")
 ```
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask1,10,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2022winter_blackarea_1.png
+:avg_anim[BlackMask2,1,0] :cg_effect[common_fx:CJ_rain:1] :background[] :classes[!night] /images/background/2022winter_blackarea_1.png
 
 :audio[] /audio/bgm/GF_MAP9_BGM.m4a
 
@@ -17,7 +17,7 @@ extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/bgm/G
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...At the edge of the "Dead Sea".</p>
 
-:se[] /audio/se/AVG_engine_speedup.m4a
+:ctrl_shake[2,3,0.1,6] :cg_effect[sfx_drop:AVG_Robots_Floor] :se[] /audio/se/AVG_engine_speedup.m4a
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Several jeeps exit the Elmo and race toward Avernus.</p>
 
@@ -41,7 +41,7 @@ extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/bgm/G
 
 :sprites[PM1910/0/] :remote[] :narrator[PM1910] :color[#fff] <p><span style="font-size: 1.0em">You're feeling sorry for them?! I can't wait to get out there and make them sorry they were ever born!</span></p>
 
-:se[] /audio/se/AVG_Explo_Distance.m4a
+:ctrl_shake[2,3,0.1,5] :se[] /audio/se/AVG_Explo_Distance.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Kaboom! A series of explosions come from the enemy's right flank.</p>
 
@@ -57,11 +57,11 @@ extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/bgm/G
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>VHS calmly opens a channel to the fire support command and dials in the enemy's numbers and position...</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2022winter_base_2.png
+:new_shake[Shake] :avg_anim[BlackPoint2,1,0] :cg_effect[common_fx:CJ_rain:2] :background[] :classes[!night] /images/background/2022winter_base_2.png
 
-:se[] /audio/se/Explode.m4a
+:cg_effect[sfx_drop:Alarm] :se[] /audio/se/Explode.m4a
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...On the platform outside the Western Tower, Avernus.</p>
 
@@ -81,13 +81,13 @@ extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/bgm/G
 
 :sprites[Nyto/1/] :remote[] :narrator[Black Nyto] :color[#fff] <p>Understood!</p>
 
-:se[] /audio/se/AVG_Explo_Close.m4a
+:new_shake[Shake] :se[] /audio/se/AVG_Explo_Close.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Kaboom! A cannon shell sails past the edge of the platform and instantly obliterates several Nytos.</p>
 
 :sprites[NytoWhite/0/] :remote[] :narrator[White Nyto] :color[#fff] <p><span style="font-size: 1.0em">GO NOW! Get more ammo!</span></p>
 
-:sprites[Nyto/1/shake] :remote[] :narrator[Black Nyto] :color[#fff] <p>(Winces) Yes....</p>
+:sprites[Nyto/1/shake=0.1] :remote[] :narrator[Black Nyto] :color[#fff] <p>(Winces) Yes....</p>
 
 :se[] /audio/se/AVG_20Winter_Chains_Break.m4a
 
@@ -105,7 +105,7 @@ extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/bgm/G
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Shing! It is the sound of a sharp, metallic weapon cleaving through bodies.</p>
 
-:se[] /audio/se/AVG_Cut_Watermelon.m4a
+:ctrl_shake[2,3,0.1,5] :se[] /audio/se/AVG_Cut_Watermelon.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>A white-haired figure appears behind the dismembered Nytos.</p>
 
@@ -117,11 +117,11 @@ extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/bgm/G
 
 :sprites[Nyto/1/] :remote[] :narrator[Black Nyto] :color[#fff] <p>Stop her!</p>
 
-:se[] /audio/se/AVG_Team_Running.m4a
+:ctrl_shake[2,3,0.1,4] :se[] /audio/se/AVG_Team_Running.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Several black-clad girls surround Alchemist, trying to hem her in and buy more time for Narciss to arrive.</p>
 
-:se[] /audio/se/Explode.m4a
+:new_shake[Shake] :se[] /audio/se/Explode.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Kaboom! </p>
 
@@ -131,11 +131,11 @@ extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/bgm/G
 
 :sprites[BOSS-5/0/] :remote[] :narrator[Alchemist] :color[#fff] <p>I thought you'd have gotten used to it by now, my dear buddy?</p>
 
-:se[] /audio/se/Explode.m4a
+:new_shake[Shake] :se[] /audio/se/Explode.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Boom!</p>
 
-:se[] /audio/se/Explode.m4a
+:new_shake[Shake] :se[] /audio/se/Explode.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Kaboom! </p>
 
@@ -153,13 +153,13 @@ extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/bgm/G
 
 :sprites[BOSS-6/0/] :remote[] :narrator[Destroyer] :color[#fff] <p>No problem! Just go ahead!</p>
 
-:se[] /audio/se/RunStep.m4a
+:ctrl_shake[2,3,0.1,4] :cg_effect[sfx_drop:Explode] :se[] /audio/se/RunStep.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Covered by Destroyer, Alchemist rushes toward the warehouse that's broadcasting the signal...</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/17xh-networld.png
+:avg_anim[BlackMask2,1,0] :cg_effect[frame-start] :background[] :classes[!night] /images/background/17xh-networld.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
@@ -225,17 +225,17 @@ extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/bgm/G
 
 :sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>Yes. Even though it was just the two of them, they went out guns blazing.</p>
 
-:sprites[BossJustice/0/] :remote[] :narrator[Judge] :color[#fff] <p>That's good enough.</p>
+:cg_effect[frame-stop] :sprites[BossJustice/0/] :remote[] :narrator[Judge] :color[#fff] <p>That's good enough.</p>
 
-:classes[blank !memories] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank !memories] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2022winter_base_1.png
+:avg_anim[BlackMask2,1,0] :cg_effect[common_fx:CJ_rain:3] :background[] :classes[!night] /images/background/2022winter_base_1.png
 
 :se[] /audio/se/AVG_amb_thunderrain.m4a
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...On the platform outside the Western Tower, Avernus.</p>
 
-:se[] /audio/se/AVG_Explo_Close.m4a
+:ctrl_shake[2,3,0.1,5] :se[] /audio/se/AVG_Explo_Close.m4a
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>(Rumble) The continuous bombardments make the ground tremble.</p>
 
@@ -283,51 +283,51 @@ extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/bgm/G
 
 :sprites[BOSS-11/0/] :remote[] :narrator[Dreamer] :color[#fff] <p>Make her pay in blood.</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :background[] :classes[!night] /images/background/black.png
 
 :classes[!blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2022winter_base_2.png
+:avg_anim[BlackPoint2,1,0] :cg_effect[common_fx:CJ_rain:4] :background[] :classes[!night] /images/background/2022winter_base_2.png
 
 :audio[] /audio/bgm/GF_22W_BGM_4.m4a
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...On the platform outside the Western Tower, Avernus.</p>
 
-:se[] /audio/se/Explode.m4a
+:new_shake[Shake] :se[] /audio/se/Explode.m4a
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Kaboom!</p>
 
-:se[] /audio/se/AVG_lifttable.m4a
+:ctrl_shake[2,4,0.1,5] :se[] /audio/se/AVG_lifttable.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>There is a loud explosion, and the entrance which Destroyer blew up once again explodes in a shower of debris. </p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Alchemist, who is standing nearby, is caught by the blast and sent sprawling to the ground, further from her objective.</p>
 
-:sprites[Narciss/1/speaker,position] :remote[] :narrator[] :color[#fff] <p>And here I was wondering who it was. </p>
+:sprites[Narciss/1/speaker,position=0:-100] :remote[] :narrator[] :color[#fff] <p>And here I was wondering who it was. </p>
 
-:sprites[Narciss/1/speaker,position] :remote[] :narrator[] :color[#fff] <p>I take a look outside and it's the same old rubbish; ambushes, blowing the entrance up, fighting me head-on in close combat... </p>
+:sprites[Narciss/1/speaker,position=0:-100] :remote[] :narrator[] :color[#fff] <p>I take a look outside and it's the same old rubbish; ambushes, blowing the entrance up, fighting me head-on in close combat... </p>
 
-:sprites[Narciss/1/speaker,position] :remote[] :narrator[] :color[#fff] <p>I have to say, birds of a feather really do flock together, and it seems your stupidity runs in the family.</p>
+:sprites[Narciss/1/speaker,position=0:-100] :remote[] :narrator[] :color[#fff] <p>I have to say, birds of a feather really do flock together, and it seems your stupidity runs in the family.</p>
 
 :sprites[BOSS-6/0/] :remote[] :narrator[Destroyer] :color[#fff] <p>Who the hell are you?! Are you Narciss?!</p>
 
-:sprites[Narciss/1/speaker,position] :remote[] :narrator[] :color[#fff] <p>That's my name. Make sure you remember it!</p>
+:sprites[Narciss/1/speaker,position=0:-100] :remote[] :narrator[] :color[#fff] <p>That's my name. Make sure you remember it!</p>
 
-:se[] /audio/se/AVG_20Winter_Knife_Whoosh.m4a
+:ctrl_shake[2,2,0.1,8] :se[] /audio/se/AVG_20Winter_Knife_Whoosh.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Whoosh! Several floating blades streak toward Destroyer, but she nimbly avoids them. </p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>At the same time...</p>
 
-:se[] /audio/se/AVG_Cut_Watermelon.m4a
+:new_shake[Shake] :se[] /audio/se/AVG_Cut_Watermelon.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Shing! Alchemist suddenly appears behind her and slashes down.</p>
 
-:sprites[Narciss/0/speaker,position] :remote[] :narrator[] :color[#fff] <p>That's cheap!</p>
+:sprites[Narciss/0/speaker,position=0:-100] :remote[] :narrator[] :color[#fff] <p>That's cheap!</p>
 
 :sprites[BOSS-5/0/] :remote[] :narrator[Alchemist] :color[#fff] <p>Anything goes as long as it lets me take you down.</p>
 
@@ -335,17 +335,17 @@ extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/bgm/G
 
 :sprites[BOSS-6/0/] :remote[] :narrator[Destroyer] :color[#fff] <p>Now watch this!</p>
 
-:se[] /audio/se/Explode.m4a
+:new_shake[Shake] :se[] /audio/se/Explode.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Boom! The shell impacts at close range, sending Narciss flying through the air and crashing into a wall.</p>
 
-:se[] /audio/se/AVG_Cloak_Whoosh.m4a
+:ctrl_shake[2,3,0.1,5] :se[] /audio/se/AVG_Cloak_Whoosh.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>She immediately responds by leaping to a high point and getting out of the Sangvis Dolls' range.</p>
 
-:sprites[Narciss/1/speaker,position] :remote[] :narrator[] :color[#fff] <p>The two of you are exactly like those two pieces of trash from before. </p>
+:sprites[Narciss/1/speaker,position=0:-100] :remote[] :narrator[] :color[#fff] <p>The two of you are exactly like those two pieces of trash from before. </p>
 
-:sprites[Narciss/1/speaker,position] :remote[] :narrator[] :color[#fff] <p>You may look coordinated, but you're anything but when going up against my floating blades!</p>
+:sprites[Narciss/1/speaker,position=0:-100] :remote[] :narrator[] :color[#fff] <p>You may look coordinated, but you're anything but when going up against my floating blades!</p>
 
 :sprites[BOSS-5/0/] :remote[] :narrator[Alchemist] :color[#fff] <p>...</p>
 
@@ -359,9 +359,9 @@ extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/bgm/G
 
 :sprites[BOSS-6/0/] :remote[] :narrator[Destroyer] :color[#fff] <p>We can handle it!</p>
 
-:sprites[Narciss/2/speaker,position] :remote[] :narrator[] :color[#fff] <p>NOW DIE!</p>
+:sprites[Narciss/2/speaker,position=0:-100] :remote[] :narrator[] :color[#fff] <p>NOW DIE!</p>
 
-:se[] /audio/se/AVG_NightVision_Start.m4a
+:new_shake[Shake] :cg_effect[sfx_drop:AVG_Explo_Close] :se[] /audio/se/AVG_NightVision_Start.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Boom! A ruthlessly accurate beam of light strikes home.</p>
 
@@ -373,11 +373,11 @@ extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/bgm/G
 
 :sprites[BOSS-11/0/] :remote[] :narrator[Dreamer] :color[#fff] <p>Aw, I missed.</p>
 
-:sprites[Narciss/2/speaker,position] :remote[] :narrator[] :color[#fff] <p>Why is there another bug?!</p>
+:sprites[Narciss/2/speaker,position=0:-100] :remote[] :narrator[] :color[#fff] <p>Why is there another bug?!</p>
 
 :sprites[BOSS-6/0/] :remote[] :narrator[Destroyer] :color[#fff] <p>Dreamer! Back us up!</p>
 
-:se[] /audio/se/AVG_Explo_Close.m4a
+:new_shake[Shake] :cg_effect[sfx_drop:AVG_NightVision_Start] :se[] /audio/se/AVG_Explo_Close.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Boom! Another deadly beam blasts through an entire row of Nytos.</p>
 
@@ -391,9 +391,9 @@ extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/bgm/G
 
 :se[] /audio/se/AVG_20Winter_Knife_Whoosh.m4a
 
-:sprites[Narciss/2/speaker,position] :remote[] :narrator[] :color[#fff] <p>Die already, all of you! You're nothing but cheap pieces of trash!</p>
+:sprites[Narciss/2/speaker,position=0:-100] :remote[] :narrator[] :color[#fff] <p>Die already, all of you! You're nothing but cheap pieces of trash!</p>
 
-:se[] /audio/se/AVG_NightVision_Start.m4a
+:ctrl_shake[2,1,0.1,5] :cg_effect[sfx_drop:AVG_XXS_kick] :se[] /audio/se/AVG_NightVision_Start.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Bang!</p>
 
@@ -403,7 +403,7 @@ extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/bgm/G
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Narciss immediately darts away from her previous position and stares down Dreamer, who is far off in the distance.</p>
 
-:sprites[Narciss/2/speaker,position] :remote[] :narrator[] :color[#fff] <p>You again!</p>
+:sprites[Narciss/2/speaker,position=0:-100] :remote[] :narrator[] :color[#fff] <p>You again!</p>
 
 :sprites[BOSS-11/0/] :remote[] :narrator[Dreamer] :color[#fff] <p>Now, I'd also describe that lot as "trash". </p>
 
@@ -417,7 +417,7 @@ extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/bgm/G
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:sprites[Narciss/0/speaker,position] :remote[] :narrator[] :color[#fff] <p>...</p>
+:sprites[Narciss/0/speaker,position=0:-100] :remote[] :narrator[] :color[#fff] <p>...</p>
 
 :audio[] /audio/bgm/GF_EV6_SF_pt3.m4a
 
@@ -427,25 +427,25 @@ extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/bgm/G
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>At last, she bends down and bursts into creepy laughter.</p>
 
-:sprites[Narciss/2/speaker,position,shake] :remote[] :narrator[] :color[#fff] <p>Hahahahaha... </p>
+:sprites[Narciss/2/speaker,position=0:-100,shake=0.1] :remote[] :narrator[] :color[#fff] <p>Hahahahaha... </p>
 
-:sprites[Narciss/2/speaker,position,shake] :remote[] :narrator[] :color[#fff] <p>Trash? So I don't even get to call others trash?!</p>
+:sprites[Narciss/2/speaker,position=0:-100,shake=0.1] :remote[] :narrator[] :color[#fff] <p>Trash? So I don't even get to call others trash?!</p>
 
-:sprites[Narciss/2/speaker,position] :remote[] :narrator[] :color[#fff] <p><span style="font-size: 1.0em">Why is that?! Is it because I'm not the perfect one?!</span></p>
+:sprites[Narciss/2/speaker,position=0:-100] :remote[] :narrator[] :color[#fff] <p><span style="font-size: 1.0em">Why is that?! Is it because I'm not the perfect one?!</span></p>
 
 :se[] /audio/se/AVG_Grey_Hand_Mech.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Narciss suddenly fires off all her floating blades, sending them across the platform at high speed...</p>
 
-:sprites[Narciss/2/speaker,position,shake] :remote[] :narrator[] :color[#fff] <p><span style="font-size: 1.0em">I put so much effort into killing! Because I wanted to escape the fate of being trash! I'm a great killer, aren't I?</span> </p>
+:sprites[Narciss/2/speaker,position=0:-100,shake=0.1] :remote[] :narrator[] :color[#fff] <p><span style="font-size: 1.0em">I put so much effort into killing! Because I wanted to escape the fate of being trash! I'm a great killer, aren't I?</span> </p>
 
-:sprites[Narciss/2/speaker,position,shake] :remote[] :narrator[] :color[#fff] <p><span style="font-size: 1.0em">So why do you keep looking down on me?! Why do you keep pissing me off?!</span></p>
+:sprites[Narciss/2/speaker,position=0:-100,shake=0.1] :remote[] :narrator[] :color[#fff] <p><span style="font-size: 1.0em">So why do you keep looking down on me?! Why do you keep pissing me off?!</span></p>
 
 :sprites[BOSS-6/0/] :remote[] :narrator[Destroyer] :color[#fff] <p>What the hell is she doing?</p>
 
 :sprites[BOSS-5/0/] :remote[] :narrator[Alchemist] :color[#fff] <p>...</p>
 
-:se[] /audio/se/AVG_20Winter_Knife_Whoosh.m4a
+:ctrl_shake[2,1,0.1,8] :se[] /audio/se/AVG_20Winter_Knife_Whoosh.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Whoosh! </p>
 
@@ -457,4 +457,4 @@ extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/bgm/G
 
 :sprites[BOSS-11/0/] :remote[] :narrator[Dreamer] :color[#fff] <p>We're going to show her the meaning of "blood for blood".</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

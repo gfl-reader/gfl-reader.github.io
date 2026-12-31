@@ -3,13 +3,13 @@ extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": 
 extern.preloadResources("[\"/audio/bgm/m_va_shine_spark.m4a\", \"/audio/bgm/BGM_Empty.m4a\", \"/images/background/black.png\", \"/images/background/va11_bar.png\", \"/audio/bgm/m_va_snowfall.m4a\", \"/audio/bgm/m_va_where_do_i_go_from_here_.m4a\", \"/audio/bgm/m_va_youve_got_me.m4a\", \"/audio/bgm/m_va_welcome_to_va11_hall_a.m4a\", \"/audio/bgm/m_va_drive_me_wild.m4a\", \"/audio/bgm/m_va_your_love_is_a_drug.m4a\", \"/audio/bgm/m_va_hopes_and_dreams.m4a\"]")
 ```
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask1,10,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/va11_bar.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/va11_bar.png
 
 :audio[] /audio/bgm/m_va_hopes_and_dreams.m4a
 
@@ -27,7 +27,7 @@ extern.preloadResources("[\"/audio/bgm/m_va_shine_spark.m4a\", \"/audio/bgm/BGM_
 
 :sprites[Dana/0/] :remote[] :narrator[Dana] :color[#fff] <p>Alright, back to work with you. Also, you'd better get a Griffin Doll to come over tonight, or else you can kiss Gillian's bonus goodbye.</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>Fine, fine (cough)...leave it to me.</p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>Fine, fine (cough)...leave it to me.</p>
 
 :background[] :classes[!night] /images/background/black.png
 
@@ -45,19 +45,19 @@ extern.preloadResources("[\"/audio/bgm/m_va_shine_spark.m4a\", \"/audio/bgm/BGM_
 
   `branch = 3`
 
-:audio[] /audio/bgm/m_va_welcome_to_va11_hall_a.m4a
+:avg_anim[BlackMask1,1,0] :audio[] /audio/bgm/m_va_welcome_to_va11_hall_a.m4a
 
-`branch == 0 or branch == 1` :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] `branch == 0 or branch == 1` :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:audio[] /audio/bgm/m_va_your_love_is_a_drug.m4a
+:avg_anim[BlackMask1,1,0] :audio[] /audio/bgm/m_va_your_love_is_a_drug.m4a
 
-`branch == 0 or branch == 2` :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] `branch == 0 or branch == 2` :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:audio[] /audio/bgm/m_va_where_do_i_go_from_here_.m4a
+:avg_anim[BlackMask1,1,0] :audio[] /audio/bgm/m_va_where_do_i_go_from_here_.m4a
 
-`branch == 0 or branch == 3` :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] `branch == 0 or branch == 3` :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/va11_bar.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/va11_bar.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>Time to mix drinks and change lives. </p>
 
@@ -211,9 +211,9 @@ extern.preloadResources("[\"/audio/bgm/m_va_shine_spark.m4a\", \"/audio/bgm/BGM_
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:sprites[Jill/2/position] :remote[] :narrator[Jill] :color[#fff] <p>I don't think not being able to finish an entire can of anti-wolf pepper spray counts as not being able to handle spicy stuff. </p>
+:sprites[Jill/2/position=0:8000] :remote[] :narrator[Jill] :color[#fff] <p>I don't think not being able to finish an entire can of anti-wolf pepper spray counts as not being able to handle spicy stuff. </p>
 
-:sprites[Jill/2/position] :remote[] :narrator[Jill] :color[#fff] <p>Alright, they're in her office now. That actually makes me a little jealous...</p>
+:sprites[Jill/2/position=0:8000] :remote[] :narrator[Jill] :color[#fff] <p>Alright, they're in her office now. That actually makes me a little jealous...</p>
 
 :audio[] /audio/bgm/m_va_youve_got_me.m4a
 
@@ -469,7 +469,7 @@ extern.preloadResources("[\"/audio/bgm/m_va_shine_spark.m4a\", \"/audio/bgm/BGM_
 
 :sprites[K2/0/|Dana/0/] :remote[] :narrator[K2] :color[#fff] <p>We wanted to reach a mutual understanding with each other about a lot of things — in particular, regarding the management of one's subordinates.</p>
 
-:sprites[Jill/2/position] :remote[] :narrator[Jill] :color[#fff] <p>(The first half of that sentence could very easily be misunderstood... If only Dorothy were here.)</p>
+:sprites[Jill/2/position=0:8000] :remote[] :narrator[Jill] :color[#fff] <p>(The first half of that sentence could very easily be misunderstood... If only Dorothy were here.)</p>
 
 :sprites[TMP/0/] :remote[] :narrator[TMP] :color[#fff] <p>Mutual...understanding...!</p>
 
@@ -479,9 +479,9 @@ extern.preloadResources("[\"/audio/bgm/m_va_shine_spark.m4a\", \"/audio/bgm/BGM_
 
 :sprites[TMP/0/] :remote[] :narrator[TMP] :color[#fff] <p>Thank you for hearing me out...Jill.</p>
 
-:classes[blank] :sprites[AEK999/0/] :remote[] :narrator[AEK-999] :color[#fff] <p>I'll come again, and not just for the "Death Track"!</p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[AEK999/0/] :remote[] :narrator[AEK-999] :color[#fff] <p>I'll come again, and not just for the "Death Track"!</p>
 
-:audio[] /audio/bgm/BGM_Empty.m4a
+:avg_anim[BlackPoint2,1,0] :audio[] /audio/bgm/BGM_Empty.m4a
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...</p>
 
@@ -507,4 +507,4 @@ extern.preloadResources("[\"/audio/bgm/m_va_shine_spark.m4a\", \"/audio/bgm/BGM_
 
 :sprites[Dana/3/] :remote[] :narrator[Dana] :color[#fff] <p>That's another ten points off. Go out back and reflect on your actions, Jill.</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>Got it, Boss.</p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>Got it, Boss.</p>

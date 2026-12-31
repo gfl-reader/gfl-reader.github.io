@@ -3,13 +3,13 @@ extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": 
 extern.preloadResources("[\"/images/background/black.png\", \"/audio/bgm/BGM_Empty.m4a\", \"/images/background/202509_inside_a.png\", \"/audio/se/AVG_Lunasia_Born.m4a\", \"/audio/se/ClothingUp.m4a\", \"/audio/se/AVG_footsteps_woodfloor.m4a\", \"/audio/se/AVG_20Winter_Knife_Whoosh.m4a\", \"/audio/se/AVG_XXS_kick.m4a\", \"/audio/se/Stop_AVG_loop.m4a\", \"/audio/se/AVG_Cloak_Whoosh.m4a\", \"/audio/bgm/BGM_ev2408_DanceWithDeath.m4a\", \"/audio/se/AVG_Dismember.m4a\", \"/audio/se/Rope.m4a\", \"/audio/se/AVG_Punch_Hit.m4a\", \"/audio/se/AVG_Door_Hit.m4a\", \"/audio/se/AVG_Combat_Hits.m4a\", \"/audio/se/AVG_weapon_reload.m4a\", \"/audio/se/AVG_rifle_finalshot_h.m4a\", \"/audio/se/AVG_Bullet_Hit_Body.m4a\", \"/audio/bgm/BGM_ev2412_tranquility.m4a\", \"/images/background/202509_lunasia.png\", \"/images/background/cg.2-6.png\", \"/images/background/202509_lunasia2.png\", \"/audio/se/AVG_tele_connect.m4a\", \"/audio/se/AVG_2023Slow_Keyboard_Correct.m4a\"]")
 ```
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask1,10,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/202509_inside_a.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/202509_inside_a.png
 
 :se[] /audio/se/AVG_Lunasia_Born.m4a
 
@@ -45,7 +45,7 @@ extern.preloadResources("[\"/images/background/black.png\", \"/audio/bgm/BGM_Emp
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>William screams hysterically, grabbing a broken metal pipe with his remaining arm and swinging it wildly.</p>
 
-:se[] /audio/se/AVG_XXS_kick.m4a
+:ctrl_shake[2,1,0,3] :se[] /audio/se/AVG_XXS_kick.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Bang!</p>
 
@@ -53,15 +53,15 @@ extern.preloadResources("[\"/images/background/black.png\", \"/audio/bgm/BGM_Emp
 
 :se[] /audio/se/Stop_AVG_loop.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.1] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :se[] /audio/se/AVG_Cloak_Whoosh.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>In the next instant, the Commander slams the butt of their gun into William's wrist.</p>
 
-:audio[] /audio/bgm/BGM_ev2408_DanceWithDeath.m4a
+:new_shake[Shake] :audio[] /audio/bgm/BGM_ev2408_DanceWithDeath.m4a
 
-:se[] /audio/se/AVG_Dismember.m4a
+:cg_effect[sfx_drop:AVG_Punch_Hit] :se[] /audio/se/AVG_Dismember.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Crack!</p>
 
@@ -73,7 +73,7 @@ extern.preloadResources("[\"/images/background/black.png\", \"/audio/bgm/BGM_Emp
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Commander discards their pistol in the same motion, seizes William by the collar, and drives a brutal right hook into his face.</p>
 
-:se[] /audio/se/AVG_Punch_Hit.m4a
+:new_shake[Shake] :se[] /audio/se/AVG_Punch_Hit.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Thunk!</p>
 
@@ -81,7 +81,7 @@ extern.preloadResources("[\"/images/background/black.png\", \"/audio/bgm/BGM_Emp
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>They do not stop at that. Grabbing William by the hair, they smash his face into the nearby display.</p>
 
-:se[] /audio/se/AVG_Door_Hit.m4a
+:new_shake[Shake] :cg_effect[sfx_drop:AVG_bigglassbreak] :se[] /audio/se/AVG_Door_Hit.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Crash!</p>
 
@@ -103,9 +103,9 @@ extern.preloadResources("[\"/images/background/black.png\", \"/audio/bgm/BGM_Emp
 
 :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Because of the ideals you defiled and the work you trampled.</p>
 
-:se[] /audio/se/AVG_Combat_Hits.m4a
+:ctrl_shake[2,4,0,4] :se[] /audio/se/AVG_Combat_Hits.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The dull, wet impacts echo through the vast laboratory. William's curses weaken into broken groans.</p>
+:cg_delay[0.5] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The dull, wet impacts echo through the vast laboratory. William's curses weaken into broken groans.</p>
 
 :se[] /audio/se/ClothingUp.m4a
 
@@ -135,9 +135,9 @@ extern.preloadResources("[\"/images/background/black.png\", \"/audio/bgm/BGM_Emp
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>A rasping sound escapes William's ruined throat. The dark muzzle of the gun is reflected in his eyes.</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :classes[!blank fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Facing the Commander's resolute expression and that hollow, endless darkness, Ballard finally understands. </p>
 
@@ -149,13 +149,13 @@ extern.preloadResources("[\"/images/background/black.png\", \"/audio/bgm/BGM_Emp
 
 :classes[!fade-in] :sprites[NPC-William/19/shake] :remote[] :narrator[William] :color[#fff] <p>How could I be cornered by someone like you?! A nobody! A worm! Trash!!</p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[hide-dialogue;shoot-panel:41] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask1,10,0] :background[] :classes[!night] /images/background/black.png
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :classes[!blank fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The smell of fuel, blood, and gunpowder fills the air. The sight of Ballard's face, so twisted with pain, reminds the Commander of many things. </p>
 
@@ -181,21 +181,21 @@ extern.preloadResources("[\"/images/background/black.png\", \"/audio/bgm/BGM_Emp
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>At some point, the hand holding the gun has become slick with sweat. Yet it has never been steadier.</p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[hide-dialogue;shoot-panel:53] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask1,10,0] :background[] :classes[!night] /images/background/black.png
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :classes[!blank fade-in] :sprites[NPC-William/20/] :remote[] :narrator[William] :color[#fff] <p>Bas... Bastard... Stop... stop it...</p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask1,10,0] :background[] :classes[!night] /images/background/black.png
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :classes[!blank fade-in] :sprites[NPC-Kalin/1/] :remote[] :narrator[Kalina] :color[#fff] <p>All you need to do is perform your duties and fend off the occasional minor attacks initiated by S.F.!</p>
 
@@ -207,17 +207,17 @@ extern.preloadResources("[\"/images/background/black.png\", \"/audio/bgm/BGM_Emp
 
 :sprites[NPC-Griffin/1/] :remote[] :narrator[Earl] :color[#fff] <p>Which will you be, the fox or the hedgehog?</p>
 
-:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>...</p>
+:cg_delay[0.5] :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>...</p>
 
 :sprites[/0/] :remote[] :narrator[???] :color[#fff] <p>Head forward and don't look back.</p>
 
 :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>.......</p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask1,10,0] :background[] :classes[!night] /images/background/black.png
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :classes[!blank fade-in] :sprites[NPC-William/20/shake] :remote[] :narrator[William] :color[#fff] <p>...How... could I...</p>
 
@@ -227,25 +227,25 @@ extern.preloadResources("[\"/images/background/black.png\", \"/audio/bgm/BGM_Emp
 
 :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>"William".</p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[hide-dialogue;shoot-panel:69] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :classes[!blank fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/202509_inside_a.png
+:ctrl_shake[2,3,0,3] :background[] :classes[!night] /images/background/202509_inside_a.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
 :se[] /audio/se/AVG_rifle_finalshot_h.m4a
 
-:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.6] :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :se[] /audio/se/AVG_Bullet_Hit_Body.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The final gunshot rings out. The bullet pierces William's forehead, erasing the last remnants of his consciousness.</p>
+:cg_delay[0.5] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The final gunshot rings out. The bullet pierces William's forehead, erasing the last remnants of his consciousness.</p>
 
 :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>...</p>
 
@@ -255,13 +255,13 @@ extern.preloadResources("[\"/images/background/black.png\", \"/audio/bgm/BGM_Emp
 
 :background[] :classes[!night] /images/background/black.png
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.2] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>William is dead.</p>
+:cg_delay[0.4] :cg_effect[narrator-mode] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>William is dead.</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/202509_inside_a.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/202509_inside_a.png
 
 :audio[] /audio/bgm/BGM_ev2412_tranquility.m4a
 
@@ -269,11 +269,11 @@ extern.preloadResources("[\"/images/background/black.png\", \"/audio/bgm/BGM_Emp
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>A cool, familiar voice sounds from behind them. The reborn Dandelion stands quietly, watching.</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/202509_lunasia.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/202509_lunasia.png
 
-:classes[!blank fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.5] :classes[!blank fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>...What I sought was never the thrill of killing someone. </p>
 
@@ -289,19 +289,19 @@ extern.preloadResources("[\"/images/background/black.png\", \"/audio/bgm/BGM_Emp
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>And more than that...</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/cg.2-6.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/cg.2-6.png
 
-:classes[!blank memories fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.3] :classes[!blank memories fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:classes[!fade-in] :sprites[/0/] :remote[] :narrator[M4A1] :color[#fff] <p>Is it you... Commander?</p>
+:cg_delay[0.7] :classes[!fade-in] :sprites[/0/] :remote[] :narrator[M4A1] :color[#fff] <p>Is it you... Commander?</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/202509_lunasia.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/202509_lunasia.png
 
-:classes[!blank !memories fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.3] :classes[!blank !memories fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>...</p>
 
@@ -309,15 +309,15 @@ extern.preloadResources("[\"/images/background/black.png\", \"/audio/bgm/BGM_Emp
 
 :se[] /audio/se/ClothingUp.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Commander's free hand brushes the corner of their grinning lips out of reflex.</p>
+:cg_delay[0.5] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Commander's free hand brushes the corner of their grinning lips out of reflex.</p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>This brings me back.</p>
+:cg_delay[0.4] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>This brings me back.</p>
 
-:se[] /audio/se/AVG_Lunasia_Born.m4a
+:cg_effect[visual:white-in:0:1:1] :se[] /audio/se/AVG_Lunasia_Born.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/202509_lunasia2.png
+:cg_effect[visual:white-out:0:1:1] :background[] :classes[!night] /images/background/202509_lunasia2.png
 
 :sprites[/0/] :remote[] :narrator[Dandelion] :color[#fff] <p>...</p>
 
@@ -381,7 +381,7 @@ extern.preloadResources("[\"/images/background/black.png\", \"/audio/bgm/BGM_Emp
 
 :sprites[/0/] :remote[] :narrator[Dandelion] :color[#fff] <p>If a world was altered by the "goddess", did it ever truly exist?</p>
 
-:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>...</p>
+:cg_delay[0.3] :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>...</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Commander cannot answer a single one of the questions.</p>
 
@@ -397,15 +397,15 @@ extern.preloadResources("[\"/images/background/black.png\", \"/audio/bgm/BGM_Emp
 
 :sprites[/0/] :remote[] :narrator[Dandelion] :color[#fff] <p>Good. </p>
 
-:sprites[/0/] :remote[] :narrator[Dandelion] :color[#fff] <p>Then...</p>
+:cg_delay[0.5] :sprites[/0/] :remote[] :narrator[Dandelion] :color[#fff] <p>Then...</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Dandelion performs a perfect curtsy, then gestures toward the silent main control terminal.</p>
 
 :sprites[/0/] :remote[] :narrator[Dandelion] :color[#fff] <p>Please embark on your next journey.</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/202509_inside_a.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/202509_inside_a.png
 
 :se[] /audio/se/AVG_tele_connect.m4a
 
@@ -419,7 +419,7 @@ extern.preloadResources("[\"/images/background/black.png\", \"/audio/bgm/BGM_Emp
 
 :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>...</p>
 
-:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>...It's me.</p>
+:cg_delay[0.5] :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>...It's me.</p>
 
 :sprites[/0/] :remote[] :narrator[Elderly Voice] :color[#fff] <p><span style="color: #00CCFF">...Congratulations, Commander.</span></p>
 
@@ -459,7 +459,7 @@ extern.preloadResources("[\"/images/background/black.png\", \"/audio/bgm/BGM_Emp
 
 :sprites[/0/] :remote[] :narrator[Elderly Voice] :color[#fff] <p><span style="color: #00CCFF">...</span></p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The old man falls silent for a moment.</p>
+:cg_delay[0.5] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The old man falls silent for a moment.</p>
 
 :sprites[/0/] :remote[] :narrator[Elderly Voice] :color[#fff] <p><span style="color: #00CCFF">...There is no precedent for such a request.</span> </p>
 
@@ -467,8 +467,8 @@ extern.preloadResources("[\"/images/background/black.png\", \"/audio/bgm/BGM_Emp
 
 :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>...Thank you.</p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Commander takes a deep breath.</p>
+:cg_delay[0.5] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Commander takes a deep breath.</p>
 
-:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>...Goodbye.</p>
+:cg_delay[0.5] :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>...Goodbye.</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

@@ -3,19 +3,19 @@ extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": 
 extern.preloadResources("[\"/images/background/2022summer_joint.png\", \"/audio/se/AVG_Jukebox.m4a\", \"/images/background/2022summer_diningcar.png\", \"/audio/se/AVG_ElecSpace.m4a\", \"/audio/se/AVG_footsteps_woodfloor.m4a\", \"/audio/se/DealCards.m4a\", \"/audio/se/AVG_Cloak_Whoosh.m4a\", \"/images/background/black.png\", \"/audio/se/AVG_20Winter_Door_Car_Open.m4a\", \"/audio/se/AVG_BaseDoor_Open.m4a\", \"/audio/se/Rope.m4a\", \"/audio/se/AVG_20Winter_Book.m4a\", \"/audio/se/AVG_XXS_kick.m4a\", \"/audio/se/AVG_tele_connect.m4a\", \"/audio/bgm/BGM_Empty.m4a\", \"/audio/se/AVG_door_elecport.m4a\", \"/audio/se/AVG_Creep.m4a\", \"/audio/se/AVG_tele_disconnect.m4a\", \"/audio/se/AVG_20Winter_Doorbell.m4a\", \"/images/background/2022summer_secondclass.png\", \"/audio/se/ClothingUp.m4a\", \"/audio/bgm/BGM_Sneak.m4a\", \"/audio/bgm/GF_21winter_avg_nightbar.m4a\", \"/audio/se/AVG_21Winter_Phone_Crash.m4a\"]")
 ```
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask1,10,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2022summer_secondclass.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2022summer_secondclass.png
 
 :audio[] /audio/bgm/BGM_Sneak.m4a
 
 :se[] /audio/se/AVG_ElecSpace.m4a
 
-:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Carriage F17, Intercontinental Railway train "Future".</p>
+:cg_effect[narrator-mode] :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Carriage F17, Intercontinental Railway train "Future".</p>
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Beep-beep-beep!!!! </p>
 
@@ -43,7 +43,7 @@ extern.preloadResources("[\"/images/background/2022summer_joint.png\", \"/audio/
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>After being pushed around by the crowd and being constantly nagged, Catherine can take it no longer and erupts with a shout.</p>
 
-:sprites[NPC-Scalper/3/] :remote[] :narrator[Catherine] :color[#fff] <p><span style="font-size: 1.0em">Catherine's dead! Quit bothering me! God, you're such a pain in the ass!!!</span> </p>
+:new_shake[Shake] :sprites[NPC-Scalper/3/] :remote[] :narrator[Catherine] :color[#fff] <p><span style="font-size: 1.0em">Catherine's dead! Quit bothering me! God, you're such a pain in the ass!!!</span> </p>
 
 :sprites[NPC-Scalper/3/] :remote[] :narrator[Catherine] :color[#fff] <p>Erma, all I did was buy you a ticket, I didn't agree to be your full-time babysitter!</p>
 
@@ -143,7 +143,7 @@ extern.preloadResources("[\"/images/background/2022summer_joint.png\", \"/audio/
 
 :sprites[NPC-Scalper/3/] :remote[] :narrator[Catherine] :color[#fff] <p>Are you really treating her like a human kid just because she looks short?</p>
 
-:se[] /audio/se/AVG_21Winter_Phone_Crash.m4a
+:new_shake[Shake] :cg_effect[sfx_drop:AVG_whitenoise] :se[] /audio/se/AVG_21Winter_Phone_Crash.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Snap. </p>
 
@@ -163,7 +163,7 @@ extern.preloadResources("[\"/images/background/2022summer_joint.png\", \"/audio/
 
 :sprites[NPC-Scalper/3/] :remote[] :narrator[Catherine] :color[#fff] <p>God, I don't know what to say... When they ask you to pay for damages, we'll see—</p>
 
-:se[] /audio/se/AVG_XXS_kick.m4a
+:ctrl_shake[2,2,0.1,8] :se[] /audio/se/AVG_XXS_kick.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Stomp. </p>
 
@@ -171,9 +171,9 @@ extern.preloadResources("[\"/images/background/2022summer_joint.png\", \"/audio/
 
 :se[] /audio/se/Rope.m4a
 
-:sprites[NPC-Scalper/3/shake] :remote[] :narrator[Catherine] :color[#fff] <p><span style="font-size: 1.0em">OWWWWWW—Hey!! Quit pushing!</span> </p>
+:sprites[NPC-Scalper/3/shake=0.1] :remote[] :narrator[Catherine] :color[#fff] <p><span style="font-size: 1.0em">OWWWWWW—Hey!! Quit pushing!</span> </p>
 
-:sprites[NPC-Scalper/3/shake] :remote[] :narrator[Catherine] :color[#fff] <p><span style="font-size: 1.0em">Ahhhh—!! I'm so pissed off, why do I have to be the one squeezing with people in the second-class carriage anyway?!</span></p>
+:sprites[NPC-Scalper/3/shake=0.1] :remote[] :narrator[Catherine] :color[#fff] <p><span style="font-size: 1.0em">Ahhhh—!! I'm so pissed off, why do I have to be the one squeezing with people in the second-class carriage anyway?!</span></p>
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
@@ -243,7 +243,7 @@ extern.preloadResources("[\"/images/background/2022summer_joint.png\", \"/audio/
 
 :sprites[NPC-TD_Worker/2/] :remote[] :narrator[Pavel] :color[#fff] <p>...Let me lead the way.</p>
 
-:se[] /audio/se/AVG_Creep.m4a
+:ctrl_shake[2,5,0.1,5] :se[] /audio/se/AVG_Creep.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Pavel pushes the crowd out of his way as he moves forward. </p>
 
@@ -251,9 +251,9 @@ extern.preloadResources("[\"/images/background/2022summer_joint.png\", \"/audio/
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>And so, the group slowly make their way toward Dining Carriage 9.</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2022summer_joint.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/2022summer_joint.png
 
 :se[] /audio/se/AVG_door_elecport.m4a
 
@@ -279,15 +279,15 @@ extern.preloadResources("[\"/images/background/2022summer_joint.png\", \"/audio/
 
 :sprites[NPC-Scalper/3/] :remote[] :narrator[Catherine] :color[#fff] <p>...That's the Colt Express ticket I sold you!</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2022summer_diningcar.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/2022summer_diningcar.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
 :se[] /audio/se/AVG_BaseDoor_Open.m4a
 
-:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Carriage F09, Intercontinental Railway train "Future".</p>
+:cg_effect[narrator-mode] :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Carriage F09, Intercontinental Railway train "Future".</p>
 
 :se[] /audio/se/AVG_Jukebox.m4a
 
@@ -429,4 +429,4 @@ extern.preloadResources("[\"/images/background/2022summer_joint.png\", \"/audio/
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

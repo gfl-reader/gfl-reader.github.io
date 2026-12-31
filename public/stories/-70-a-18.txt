@@ -3,19 +3,19 @@ extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": 
 extern.preloadResources("[\"/audio/se/AVG_Gunfire.m4a\", \"/images/background/202407_opera_b.png\", \"/images/background/202407_rpk_tv_a.png\", \"/audio/se/Battlefield.m4a\", \"/images/background/2022saros_cybercitystreet.png\", \"/audio/se/AVG_door_storehouse.m4a\", \"/audio/se/AVG_whitenoise.m4a\", \"/images/background/202407_ak12_tv.png\", \"/audio/bgm/GF_MAP7_BGM.m4a\", \"/audio/se/AVG_The_Division_Grenade.m4a\", \"/audio/se/AVG_Water_Drip.m4a\", \"/audio/se/AVG_footsteps_woodfloor.m4a\", \"/audio/se/AVG_Cloak_Whoosh.m4a\", \"/audio/se/AVG_The_Division_Flash_Bomb_Explosion.m4a\", \"/images/background/202407_embla.png\", \"/images/background/black.png\", \"/audio/bgm/BGM_Si.m4a\", \"/audio/se/AVG_weapon_reload.m4a\", \"/audio/se/AVG_Bullet_Hit_Body.m4a\", \"/audio/se/AVG_lifttable.m4a\", \"/audio/se/AVG_XXS_kick.m4a\", \"/audio/se/AVG_tele_connect.m4a\", \"/audio/bgm/BGM_Hume_ImFutue_Main.m4a\", \"/audio/bgm/BGM_Empty.m4a\", \"/audio/bgm/GF_22W_SFX_chant.m4a\", \"/audio/bgm/BGM_TalesofTheBlackFreighter.m4a\", \"/audio/se/AVG_tele_disconnect.m4a\", \"/audio/se/Gunfight.m4a\", \"/audio/se/AVG_pistol_finalshot_n.m4a\", \"/images/background/202407_rpk_tv_c.png\", \"/images/background/bg-theatre.png\", \"/audio/se/AVG_Team_Running.m4a\", \"/audio/se/AVG_rifle_finalshot_n.m4a\", \"/audio/se/Stop_AVG_loop.m4a\", \"/images/background/19winter_inbg_2.png\", \"/audio/bgm/m_avg_labyrinth.m4a\", \"/audio/se/ClothingUp.m4a\", \"/images/background/202407_opera_a.png\", \"/audio/se/AVG_Pause.m4a\", \"/audio/se/AVG_Button_Click.m4a\", \"/audio/se/AVG_21Winter_Open_Light.m4a\", \"/images/background/202407_rpk_tv_b.png\", \"/audio/bgm/GF_22W_BGM_3.m4a\", \"/audio/se/AVG_21Winter_Fire_Alarm.m4a\", \"/audio/se/Explode.m4a\", \"/audio/bgm/BGM_23S_Winter_Night.m4a\"]")
 ```
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask1,10,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/202407_opera_b.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/202407_opera_b.png
 
 :audio[] /audio/bgm/GF_MAP7_BGM.m4a
 
-:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.5] :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:se[] /audio/se/AVG_Gunfire.m4a
+:ctrl_shake[2,5,0.1,4] :se[] /audio/se/AVG_Gunfire.m4a
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Bang-bang-bang! </p>
 
@@ -35,7 +35,7 @@ extern.preloadResources("[\"/audio/se/AVG_Gunfire.m4a\", \"/images/background/20
 
 :sprites[Nyto/1/通讯框] :remote[Nyto/1] :narrator[Leader of Team "Bramedb"] :color[#fff] <p><span style="color: #00CCFF">...Sister Graff.</span></p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.1] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :sprites[Nyto/1/通讯框] :remote[Nyto/1] :narrator[Leader of Team "Morridow"] :color[#fff] <p><span style="color: #00CCFF">Please give us our orders soon. Things really aren't looking good.</span></p>
 
@@ -45,7 +45,7 @@ extern.preloadResources("[\"/audio/se/AVG_Gunfire.m4a\", \"/images/background/20
 
 :sprites[Nyto/1/通讯框] :remote[Nyto/1] :narrator[Leader of Team "Bramedb"] :color[#fff] <p><span style="color: #00CCFF">Copy that.</span></p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.1] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :sprites[Nyto/1/通讯框] :remote[Nyto/1] :narrator[Leader of Team "Morridow"] :color[#fff] <p><span style="color: #00CCFF">Understood.</span></p>
 
@@ -69,15 +69,15 @@ extern.preloadResources("[\"/audio/se/AVG_Gunfire.m4a\", \"/images/background/20
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Click.</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Out on the streets in Frankfurt.</p>
+:cg_delay[0.7] :avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Out on the streets in Frankfurt.</p>
 
-:background[] :classes[!night] /images/background/2022saros_cybercitystreet.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2022saros_cybercitystreet.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:se[] /audio/se/AVG_The_Division_Flash_Bomb_Explosion.m4a
+:ctrl_shake[2,2,0.1,3] :se[] /audio/se/AVG_The_Division_Flash_Bomb_Explosion.m4a
 
-:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Bam!</p>
+:cg_delay[0.4] :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Bam!</p>
 
 :audio[] /audio/bgm/m_avg_labyrinth.m4a
 
@@ -103,13 +103,13 @@ extern.preloadResources("[\"/audio/se/AVG_Gunfire.m4a\", \"/images/background/20
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Several white specks falls onto the "blood bag".</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.7] :avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.5] :avg_anim[BlackMask2,1,0] :cg_effect[common_fx:AVG_xiaxue:1] :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[Vampiress] :color[#fff] <p>Oh, it's snowing.</p>
 
-:audio[] /audio/bgm/BGM_Empty.m4a
+:ctrl_shake[2,1,0.1,2] :audio[] /audio/bgm/BGM_Empty.m4a
 
 :se[] /audio/se/AVG_Bullet_Hit_Body.m4a
 
@@ -123,7 +123,7 @@ extern.preloadResources("[\"/audio/se/AVG_Gunfire.m4a\", \"/images/background/20
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Her vision is also obscured in a blood-red haze. Then comes the pain—</p>
 
-:se[] /audio/se/AVG_XXS_kick.m4a
+:new_shake[Shake] :se[] /audio/se/AVG_XXS_kick.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The vampiress collapses on the ground.</p>
 
@@ -133,9 +133,9 @@ extern.preloadResources("[\"/audio/se/AVG_Gunfire.m4a\", \"/images/background/20
 
 :se[] /audio/se/Gunfight.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.2] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:se[] /audio/se/Battlefield.m4a
+:ctrl_shake[2,5,0.1,4] :se[] /audio/se/Battlefield.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Bang-bang-bang! </p>
 
@@ -147,45 +147,45 @@ extern.preloadResources("[\"/audio/se/AVG_Gunfire.m4a\", \"/images/background/20
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Halloween video clip stops playing on the large display screen in the square.</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.7] :avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/GF_22W_SFX_chant.m4a
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The screen goes dark like it's broken, and only the sound of a chorus can be heard.</p>
 
-:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...Through me you pass into the city of woe, </p>
+:cg_effect[narrator-mode] :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...Through me you pass into the city of woe, </p>
 
-:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Through me you pass into eternal pain, </p>
+:cg_effect[narrator-mode] :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Through me you pass into eternal pain, </p>
 
-:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Through me among the people lost for aye.</p>
+:cg_effect[narrator-mode] :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Through me among the people lost for aye.</p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...Justice the founder of my fabric mov'd, </p>
+:cg_effect[narrator-mode] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...Justice the founder of my fabric mov'd, </p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>To rear me was the task of power divine, </p>
+:cg_effect[narrator-mode] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>To rear me was the task of power divine, </p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Supremest wisdom, and primeval love. </p>
+:cg_effect[narrator-mode] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Supremest wisdom, and primeval love. </p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Before me things create were none, save things eternal, </p>
+:cg_effect[narrator-mode] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Before me things create were none, save things eternal, </p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>And eternal I endure.</p>
+:cg_effect[narrator-mode] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>And eternal I endure.</p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...Love led us to one life. </p>
+:cg_effect[narrator-mode] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...Love led us to one life. </p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Love led us to one death.</p>
+:cg_effect[narrator-mode] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Love led us to one death.</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Snowflakes flutter across the square, juxtaposing with the crimson on the ground in a cold and gruesome image.</p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.4] :cg_effect[common_fx:Snowstorm_03:2] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.7] :cg_effect[box-gone-last;visual:white-in:0:1:1] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/bg-theatre.png
+:cg_effect[visual:white-out:0:1:1] :background[] :classes[!night] /images/background/bg-theatre.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.5] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :audio[] /audio/bgm/BGM_23S_Winter_Night.m4a
 
@@ -201,13 +201,13 @@ extern.preloadResources("[\"/audio/se/AVG_Gunfire.m4a\", \"/images/background/20
 
 :sprites[NPC_Embla_RPK/3/] :remote[] :narrator[Embla] :color[#fff] <p>Did we thrust ourselves upon thee, or thou thyself upon us?</p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last;visual:white-in:0:1:1] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :background[] :classes[!night] /images/background/202407_opera_a.png
 
 :se[] /audio/se/ClothingUp.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>A followspot shines upon Embla. </p>
+:cg_effect[visual:white-out:0:1:1] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>A followspot shines upon Embla. </p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>She can sense AK-12's presence even if she cannot see her.</p>
 
@@ -221,7 +221,7 @@ extern.preloadResources("[\"/audio/se/AVG_Gunfire.m4a\", \"/images/background/20
 
 :se[] /audio/se/ClothingUp.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.2] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :se[] /audio/se/AVG_weapon_reload.m4a
 
@@ -233,13 +233,13 @@ extern.preloadResources("[\"/audio/se/AVG_Gunfire.m4a\", \"/images/background/20
 
 :sprites[NPC_Embla_RPK/3/] :remote[] :narrator[Embla] :color[#fff] <p>Now let Act Three—Mephistopheles' Sacrifice—begin!</p>
 
-:audio[] /audio/bgm/BGM_Empty.m4a
+:new_shake[Shake] :audio[] /audio/bgm/BGM_Empty.m4a
 
 :se[] /audio/se/AVG_pistol_finalshot_n.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Bang! Embla raises the MP-433 and pulls the trigger, firing a bullet into the auditorium.</p>
 
-:background[] :classes[!night] /images/background/black.png
+:new_shake[Shake] :background[] :classes[!night] /images/background/black.png
 
 :se[] /audio/se/AVG_21Winter_Open_Light.m4a
 
@@ -251,9 +251,9 @@ extern.preloadResources("[\"/audio/se/AVG_Gunfire.m4a\", \"/images/background/20
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>But darkness is no obstacle to AK-12's Eye of the Snow Wolf.</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[night] /images/background/bg-theatre.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[night] /images/background/bg-theatre.png
 
 :audio[] /audio/bgm/GF_22W_BGM_3.m4a
 
@@ -291,7 +291,7 @@ extern.preloadResources("[\"/audio/se/AVG_Gunfire.m4a\", \"/images/background/20
 
 :se[] /audio/se/Gunfight.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.5] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :sprites[AN94MOD/0/通讯框] :remote[AN94MOD/0] :narrator[AN-94] :color[#fff] <p><span style="color: #00CCFF">12, get out of there!</span></p>
 
@@ -315,7 +315,7 @@ extern.preloadResources("[\"/audio/se/AVG_Gunfire.m4a\", \"/images/background/20
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The silence in the comms channel lasts only a few short seconds, but it feels incredibly long.</p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.4] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :sprites[AN94MOD/0/通讯框] :remote[AN94MOD/0] :narrator[AN-94] :color[#fff] <p><span style="color: #00CCFF">Alright.</span></p>
 
@@ -345,7 +345,7 @@ extern.preloadResources("[\"/audio/se/AVG_Gunfire.m4a\", \"/images/background/20
 
 :sprites[AK15MOD/3/通讯框] :remote[AK15MOD/3] :narrator[AK-15] :color[#fff] <p><span style="color: #00CCFF">...</span></p>
 
-:audio[] /audio/bgm/BGM_Empty.m4a
+:new_shake[Shake] :audio[] /audio/bgm/BGM_Empty.m4a
 
 :se[] /audio/se/Gunfight.m4a
 
@@ -355,9 +355,9 @@ extern.preloadResources("[\"/audio/se/AVG_Gunfire.m4a\", \"/images/background/20
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>AN-94 and AK-15 start making for the exit of the Alte Oper.</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>With the withdrawal of the two DEFY members, the spacious and battered theater grows still and quiet again. </p>
+:avg_anim[BlackPoint2,1,0] :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>With the withdrawal of the two DEFY members, the spacious and battered theater grows still and quiet again. </p>
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>All that's left in here are several erect fire barriers, Embla, who is nowhere to be seen, and AK-12, who is lurking in the shadows.</p>
 
@@ -373,7 +373,7 @@ extern.preloadResources("[\"/audio/se/AVG_Gunfire.m4a\", \"/images/background/20
 
 :se[] /audio/se/AVG_21Winter_Open_Light.m4a
 
-:classes[!night] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Snap—a followspot shines upon the stage. </p>
+:cg_effect[visual:white-out:0:1:1] :classes[!night] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Snap—a followspot shines upon the stage. </p>
 
 :classes[!night] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Embla is captured in a harsh beam of light.</p>
 
@@ -389,7 +389,7 @@ extern.preloadResources("[\"/audio/se/AVG_Gunfire.m4a\", \"/images/background/20
 
 :se[] /audio/se/AVG_The_Division_Grenade.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[1.2] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :se[] /audio/se/Stop_AVG_loop.m4a
 
@@ -397,7 +397,7 @@ extern.preloadResources("[\"/audio/se/AVG_Gunfire.m4a\", \"/images/background/20
 
 :sprites[NPC_Embla_RPK/3/] :remote[] :narrator[Embla] :color[#fff] <p>And you—nowhere may you go, for this world has long since cast us out, leaving no place for our weary souls to dwe—</p>
 
-:se[] /audio/se/AVG_rifle_finalshot_n.m4a
+:new_shake[Shake] :cg_effect[visual:white-out:0:1:1] :se[] /audio/se/AVG_rifle_finalshot_n.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
@@ -405,13 +405,13 @@ extern.preloadResources("[\"/audio/se/AVG_Gunfire.m4a\", \"/images/background/20
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Before Embla can finish her final phrase, a 5.45x39mm round tears through the air and hits her in the chest—where her neural cloud would have been.</p>
 
+:new_shake[Shake] :se[] /audio/se/AVG_pistol_finalshot_n.m4a
+
+:cg_delay[0.1] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
 :se[] /audio/se/AVG_pistol_finalshot_n.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
-
-:se[] /audio/se/AVG_pistol_finalshot_n.m4a
-
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.2] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :se[] /audio/se/AVG_pistol_finalshot_n.m4a
 
@@ -419,29 +419,29 @@ extern.preloadResources("[\"/audio/se/AVG_Gunfire.m4a\", \"/images/background/20
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>She seems to have hit something... or maybe not.</p>
 
-:se[] /audio/se/AVG_lifttable.m4a
+:ctrl_shake[2,5,0.1,4] :se[] /audio/se/AVG_lifttable.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Following her gunshots, the chandelier shatters into a million pieces that rain down on the auditorium in a crystalline cascade. Then finally, like a rose pulverized by a rainstorm, the entire light fixture crashes to the floor— </p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Embla lifts her face toward the sky with a radiant and expectant smile, completely oblivious to the red that has spilled all over her dress...</p>
 
-:background[] :classes[!night] /images/background/black.png
+:ctrl_shake[2,4,0.1,5] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
 :se[] /audio/se/Explode.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Bang! Boom! The fragmentation grenades thrown onto the stage explode simultaneously, pushing the opera to its climax.</p>
+:cg_effect[visual:white-out:0:1:1] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Bang! Boom! The fragmentation grenades thrown onto the stage explode simultaneously, pushing the opera to its climax.</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.7] :avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:classes[fade-in !blank] :sprites[NPC-AK12Mod/3/gradientshow,stealth] :remote[] :narrator[AK-12] :color[#fff] <p></p>
+:cg_delay[1] :avg_anim[BlackMask2,1,0] :classes[fade-in !blank] :sprites[NPC-AK12Mod/3/gradientshow=2,stealth] :remote[] :narrator[AK-12] :color[#fff] <p></p>
 
 :audio[] /audio/bgm/BGM_TalesofTheBlackFreighter.m4a
 
 :classes[!fade-in] :sprites[NPC-AK12Mod/3/stealth] :remote[] :narrator[AK-12] :color[#fff] <p>You will meet your end today. Right now.</p>
 
-:sprites[NPC_Embla_RPK/5/shake] :remote[] :narrator[Embla] :color[#fff] <p>I have been waiting for this moment the whole time.</p>
+:cg_delay[0.5] :sprites[NPC_Embla_RPK/5/shake] :remote[] :narrator[Embla] :color[#fff] <p>I have been waiting for this moment the whole time.</p>
 
 :background[] :classes[!night] /images/background/black.png
 
@@ -449,13 +449,13 @@ extern.preloadResources("[\"/audio/se/AVG_Gunfire.m4a\", \"/images/background/20
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>BOOM...</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.7] :avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :cg_effect[common_fx:2024074_RPKDeath:3] :background[] :classes[!night] /images/background/black.png
 
 :se[] /audio/se/AVG_Water_Drip.m4a
 
-:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[7] :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :se[] /audio/se/AVG_footsteps_woodfloor.m4a
 
@@ -529,19 +529,19 @@ extern.preloadResources("[\"/audio/se/AVG_Gunfire.m4a\", \"/images/background/20
 
 :sprites[/0/] :remote[] :narrator[Embla] :color[#fff] <p>It is absolutely perfect for this stage... this performance... this dramatic stand-off between you and me.</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:se[] /audio/se/AVG_weapon_reload.m4a
+:cg_effect[common_fx:202407_AK12:4] :se[] /audio/se/AVG_weapon_reload.m4a
 
-:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[3] :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :sprites[/0/] :remote[] :narrator[Embla] :color[#fff] <p>I don't think I've ever seen you so angry.</p>
 
-:sprites[/0/] :remote[] :narrator[Embla] :color[#fff] <p>Bit of a shame that Ange never got to see it.</p>
+:cg_delay[0.6] :sprites[/0/] :remote[] :narrator[Embla] :color[#fff] <p>Bit of a shame that Ange never got to see it.</p>
 
 :sprites[/0/] :remote[] :narrator[AK-12] :color[#fff] <p>Back then... why did you take my neural cloud? </p>
 
@@ -573,47 +573,47 @@ extern.preloadResources("[\"/audio/se/AVG_Gunfire.m4a\", \"/images/background/20
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>"Pandora".</p>
+:cg_effect[narrator-mode] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>"Pandora".</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.7] :avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2022saros_cybercitystreet.png
+:avg_anim[BlackMask2,1,0] :cg_effect[common_fx:AVG_xiaxue:5] :background[] :classes[!night] /images/background/2022saros_cybercitystreet.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Large display screen, Roemerberg, Frankfurt District.</p>
 
 :audio[] /audio/bgm/GF_22W_SFX_chant.m4a
 
-:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...Through me you pass into the city of woe, </p>
+:cg_effect[narrator-mode] :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...Through me you pass into the city of woe, </p>
 
-:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Through me you pass into eternal pain, </p>
+:cg_effect[narrator-mode] :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Through me you pass into eternal pain, </p>
 
-:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Through me among the people lost for aye.</p>
+:cg_effect[narrator-mode] :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Through me among the people lost for aye.</p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...Justice the founder of my fabric mov'd, </p>
+:cg_effect[narrator-mode] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...Justice the founder of my fabric mov'd, </p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>To rear me was the task of power divine, </p>
+:cg_effect[narrator-mode] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>To rear me was the task of power divine, </p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Supremest wisdom, and primeval love. </p>
+:cg_effect[narrator-mode] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Supremest wisdom, and primeval love. </p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Before me things create were none, save things eternal, </p>
+:cg_effect[narrator-mode] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Before me things create were none, save things eternal, </p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>And eternal I endure.</p>
+:cg_effect[narrator-mode] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>And eternal I endure.</p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...Love led us to one life. </p>
+:cg_effect[narrator-mode] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...Love led us to one life. </p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Love led us to one death.</p>
+:cg_effect[narrator-mode] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Love led us to one death.</p>
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The repeating chant comes to an end.</p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.7] :cg_effect[box-gone-last;visual:white-in:0:1:1] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :background[] :classes[!night] /images/background/202407_rpk_tv_b.png
 
 :se[] /audio/se/AVG_whitenoise.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Pzzzt... The large screen flickers back to life.</p>
+:cg_effect[visual:white-out:0:1:1] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Pzzzt... The large screen flickers back to life.</p>
 
 :audio[] /audio/bgm/BGM_Hume_ImFutue_Main.m4a
 
@@ -631,45 +631,45 @@ extern.preloadResources("[\"/audio/se/AVG_Gunfire.m4a\", \"/images/background/20
 
 :sprites[/0/] :remote[] :narrator[Embla] :color[#fff] <p>I am also RPK-16, a tactical Doll created by Doctor Samantha Shaw.</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.7] :avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/202407_rpk_tv_c.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/202407_rpk_tv_c.png
 
-:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.3] :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[Embla] :color[#fff] <p>But now, I have decided to name myself Embla Petrovskaya.</p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.5] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.7] :avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/202407_rpk_tv_a.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/202407_rpk_tv_a.png
 
-:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[Embla] :color[#fff] <p>Because I have been reborn.</p>
+:cg_delay[0.5] :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[Embla] :color[#fff] <p>Because I have been reborn.</p>
 
-:classes[!fade-in] :sprites[/0/] :remote[] :narrator[Embla] :color[#fff] <p>And I have gained immortality.</p>
+:cg_delay[0.5] :classes[!fade-in] :sprites[/0/] :remote[] :narrator[Embla] :color[#fff] <p>And I have gained immortality.</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.7] :avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/19winter_inbg_2.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/19winter_inbg_2.png
 
-:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.5] :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:classes[!fade-in] :sprites[NPC-Nemhran/0/position] :remote[] :narrator[Nemhran] :color[#fff] <p>...Good, she has completed our mission. </p>
+:classes[!fade-in] :sprites[NPC-Nemhran/0/position=80:90] :remote[] :narrator[Nemhran] :color[#fff] <p>...Good, she has completed our mission. </p>
 
-:classes[!fade-in] :sprites[NPC-Nemhran/0/position] :remote[] :narrator[Nemhran] :color[#fff] <p>The moment is finally upon us.</p>
+:classes[!fade-in] :sprites[NPC-Nemhran/0/position=80:90] :remote[] :narrator[Nemhran] :color[#fff] <p>The moment is finally upon us.</p>
 
 :sprites[NPC-MorridowNew/0/] :remote[] :narrator[Morridow] :color[#fff] <p>Something's not right! Look, she's bleeding!</p>
 
-:sprites[NPC-Nemhran/0/position] :remote[] :narrator[Nemhran] :color[#fff] <p>...Haven't Task Force DEFY been drawn away...?</p>
+:sprites[NPC-Nemhran/0/position=80:90] :remote[] :narrator[Nemhran] :color[#fff] <p>...Haven't Task Force DEFY been drawn away...?</p>
 
 :sprites[NPC-MorridowNew/0/] :remote[] :narrator[Morridow] :color[#fff] <p>One of them stayed behind.</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.7] :avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/202407_embla.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/202407_embla.png
 
-:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.3] :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[Embla] :color[#fff] <p>I have a face that will never be ravaged by age... </p>
 
@@ -701,13 +701,13 @@ extern.preloadResources("[\"/audio/se/AVG_Gunfire.m4a\", \"/images/background/20
 
 :se[] /audio/se/AVG_rifle_finalshot_n.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Bang!</p>
+:cg_delay[0.6] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Bang!</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>A gunshot rings out, and a fountain of blood spurts out of the woman named Embla.</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/202407_ak12_tv.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/202407_ak12_tv.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
@@ -721,9 +721,9 @@ extern.preloadResources("[\"/audio/se/AVG_Gunfire.m4a\", \"/images/background/20
 
 :sprites[/0/] :remote[] :narrator[AK-12] :color[#fff] <p>These are Shaw's last words—</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.7] :avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :se[] /audio/se/AVG_whitenoise.m4a
 
@@ -731,10 +731,10 @@ extern.preloadResources("[\"/audio/se/AVG_Gunfire.m4a\", \"/images/background/20
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>An audio recording starts playing...</p>
 
-:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p><span style="color: #00CCFF">I'm against using Relic technology of any sort. It will inevitably become the weapon that humanity uses to bring about its own demise.</span> </p>
+:cg_effect[narrator-mode] :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p><span style="color: #00CCFF">I'm against using Relic technology of any sort. It will inevitably become the weapon that humanity uses to bring about its own demise.</span> </p>
 
-:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p><span style="color: #00CCFF">The sad thing is... I'm a human myself.</span></p>
+:cg_effect[narrator-mode] :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p><span style="color: #00CCFF">The sad thing is... I'm a human myself.</span></p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.6] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

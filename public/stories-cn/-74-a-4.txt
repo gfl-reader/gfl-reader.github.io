@@ -3,13 +3,13 @@ extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": 
 extern.preloadResources("[\"/images/background/bg-ruinedcity.png\", \"/audio/se/AVG_2023Slow_Keyboard_Input.m4a\", \"/audio/se/Stop_AVG_loop.m4a\", \"/audio/se/AVG_tinnitus_0.m4a\", \"/images/background/202412_metro.png\", \"/audio/se/AVG_20Winter_People_Panic.m4a\", \"/audio/se/Rope.m4a\", \"/audio/se/AVG_lifttable.m4a\", \"/images/background/2024ab_ware.png\", \"/audio/se/AVG_brake.m4a\", \"/audio/se/ClothingUp.m4a\", \"/audio/se/AVG_Car_Crash.m4a\", \"/audio/se/AVG_tele_disconnect.m4a\", \"/audio/se/AVG_tele_connect.m4a\", \"/audio/bgm/m_19summer_zombie_n.m4a\", \"/audio/se/AVG_Creep.m4a\", \"/audio/se/AVG_Strike_Single_Loop.m4a\", \"/audio/se/RunStep.m4a\", \"/images/background/black.png\", \"/audio/bgm/GF_MAP13_1_BGM.m4a\", \"/audio/se/AVG_Car_Crash_1.m4a\", \"/audio/se/AVG_Strike_Loop.m4a\", \"/audio/se/AVG_Explo_Distance.m4a\", \"/audio/bgm/BGM_ev2412_tranquility.m4a\", \"/audio/se/AirRaidWarning.m4a\", \"/audio/se/AVG_Strike_Single.m4a\", \"/audio/se/AVG_Broken_Glass.m4a\", \"/audio/bgm/BGM_Empty.m4a\", \"/audio/se/Heartbeat.m4a\", \"/images/background/202412_hand_b.png\"]")
 ```
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask1,10,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/GF_MAP13_1_BGM.m4a
 
@@ -71,13 +71,13 @@ extern.preloadResources("[\"/images/background/bg-ruinedcity.png\", \"/audio/se/
 
 :se[] /audio/se/AVG_tinnitus_0.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>隆……</p>
+:cg_delay[1] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>隆……</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>仿佛过去了一个世纪，崩塌声渐渐沉寂，奈乐的心跳也跟着重归平静。</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2024ab_ware.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2024ab_ware.png
 
 :se[] /audio/se/ClothingUp.m4a
 
@@ -137,7 +137,7 @@ extern.preloadResources("[\"/images/background/bg-ruinedcity.png\", \"/audio/se/
 
 :sprites[NPC-SCAR-H/0/] :remote[] :narrator[阿玛瑞丝] :color[#fff] <p>跑起来的话，我们暴露在地面的时间不会超过五分钟。</p>
 
-:audio[] /audio/bgm/BGM_Empty.m4a
+:new_shake[Shake] :audio[] /audio/bgm/BGM_Empty.m4a
 
 :se[] /audio/se/AVG_Strike_Single.m4a
 
@@ -149,11 +149,11 @@ extern.preloadResources("[\"/images/background/bg-ruinedcity.png\", \"/audio/se/
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>嘭嘭嘭！</p>
 
-:se[] /audio/se/AVG_brake.m4a
+:ctrl_shake[2,5,0,3] :se[] /audio/se/AVG_brake.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>紧接着一辆失控的燃烧着的车直勾勾冲着面包店而来——</p>
 
-:se[] /audio/se/AVG_Car_Crash.m4a
+:new_shake[Shake] :se[] /audio/se/AVG_Car_Crash.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>嘭！</p>
 
@@ -205,7 +205,7 @@ extern.preloadResources("[\"/images/background/bg-ruinedcity.png\", \"/audio/se/
 
 :sprites[NPC-SCAR-H/0/] :remote[] :narrator[阿玛瑞丝] :color[#fff] <p>我知道了。</p>
 
-:se[] /audio/se/AVG_Broken_Glass.m4a
+:new_shake[Shake] :se[] /audio/se/AVG_Broken_Glass.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>阿玛瑞丝小心地敲碎车窗玻璃，爬进副驾驶的位置，来到店面外。</p>
 
@@ -213,15 +213,15 @@ extern.preloadResources("[\"/images/background/bg-ruinedcity.png\", \"/audio/se/
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>奈乐紧随其后，在阿玛瑞丝的配合下，将司机小心翼翼地抬出车外。</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/bg-ruinedcity.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/bg-ruinedcity.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……</p>
 
@@ -273,13 +273,13 @@ extern.preloadResources("[\"/images/background/bg-ruinedcity.png\", \"/audio/se/
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>奈乐的双手上染满司机的鲜血，她愣愣地看着自己的双手。</p>
 
-:audio[] /audio/bgm/BGM_Empty.m4a
+:cg_effect[visual:white-in:0:1:1] :audio[] /audio/bgm/BGM_Empty.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:ctrl_shake[2,500000,0,2] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/202412_hand_b.png
+:cg_effect[visual:white-out:0:1:1] :background[] :classes[!night] /images/background/202412_hand_b.png
 
 :se[] /audio/se/Heartbeat.m4a
 
@@ -287,21 +287,21 @@ extern.preloadResources("[\"/images/background/bg-ruinedcity.png\", \"/audio/se/
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>双手染上的血红像是有了呼吸，在眼里震颤着。</p>
 
-:sprites[/0/] :remote[] :narrator[拉普拉斯] :color[#fff] <p>医学生和连环变态杀手的区别是什么？</p>
+:cg_effect[narrator-mode] :sprites[/0/] :remote[] :narrator[拉普拉斯] :color[#fff] <p>医学生和连环变态杀手的区别是什么？</p>
 
-:sprites[/0/] :remote[] :narrator[拉普拉斯] :color[#fff] <p>小姑娘，答案是——没有区别。</p>
+:cg_effect[narrator-mode] :sprites[/0/] :remote[] :narrator[拉普拉斯] :color[#fff] <p>小姑娘，答案是——没有区别。</p>
 
-:sprites[/0/] :remote[] :narrator[拉普拉斯] :color[#fff] <p>肾上腺素和内啡肽分泌给她们带来的快感毫无二致。</p>
+:cg_effect[narrator-mode] :sprites[/0/] :remote[] :narrator[拉普拉斯] :color[#fff] <p>肾上腺素和内啡肽分泌给她们带来的快感毫无二致。</p>
 
-:sprites[/0/] :remote[] :narrator[拉普拉斯] :color[#fff] <p>……知识即诅咒。</p>
+:cg_effect[narrator-mode;visual:white-in:0:1:1] :sprites[/0/] :remote[] :narrator[拉普拉斯] :color[#fff] <p>……知识即诅咒。</p>
 
-:sprites[/0/] :remote[] :narrator[拉普拉斯] :color[#fff] <p>……天赋即诅咒。</p>
+:cg_effect[narrator-mode] :sprites[/0/] :remote[] :narrator[拉普拉斯] :color[#fff] <p>……天赋即诅咒。</p>
 
-:sprites[/0/] :remote[] :narrator[拉普拉斯] :color[#fff] <p>总有一天，你会承认……从我这里得到的，才是你毕生追求的……</p>
+:cg_effect[narrator-mode;box-gone-last] :sprites[/0/] :remote[] :narrator[拉普拉斯] :color[#fff] <p>总有一天，你会承认……从我这里得到的，才是你毕生追求的……</p>
 
-:background[] :classes[!night] /images/background/bg-ruinedcity.png
+:ctrl_shake[2,1,0,2] :background[] :classes[!night] /images/background/bg-ruinedcity.png
 
-:sprites[/0/] :remote[] :narrator[阿玛瑞丝] :color[#fff] <p>现在我们无法处理尸体，先找出他的身份信息，尝试从数据库中找出他的家人。</p>
+:cg_effect[visual:white-out:0:1:1] :sprites[/0/] :remote[] :narrator[阿玛瑞丝] :color[#fff] <p>现在我们无法处理尸体，先找出他的身份信息，尝试从数据库中找出他的家人。</p>
 
 :sprites[/0/] :remote[] :narrator[阿玛瑞丝] :color[#fff] <p>不过现在可能因为通讯问题联络不上，倒是可以先发个邮件。</p>
 
@@ -333,17 +333,17 @@ extern.preloadResources("[\"/images/background/bg-ruinedcity.png\", \"/audio/se/
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>拽着魂不守舍的奈乐，阿玛瑞丝朝着最近的地铁站快步走去。</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/202412_metro.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/202412_metro.png
 
-:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.5] :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>走下混乱的楼梯，地铁站内的喧嚣和吵闹就像被解开封印的冤魂一样扑向两人。</p>
+:avg_anim[BlackMask1,1,0] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>走下混乱的楼梯，地铁站内的喧嚣和吵闹就像被解开封印的冤魂一样扑向两人。</p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>而奈乐的心中……却根本听不见地铁站内的嘈杂。</p>
+:cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>而奈乐的心中……却根本听不见地铁站内的嘈杂。</p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :classes[fade-in memories !blank] :sprites[/0/] :remote[] :narrator[陌生的男人] :color[#fff] <p><span style="color: #00CCFF">恶心的女人，你怎么不去死！</span></p>
 
@@ -351,11 +351,11 @@ extern.preloadResources("[\"/images/background/bg-ruinedcity.png\", \"/audio/se/
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[陌生的女人] :color[#fff] <p><span style="color: #00CCFF">下地狱去吧害人精！都是因为你，难民才不相信政府！</span></p>
 
-:se[] /audio/se/AVG_tele_connect.m4a
+:avg_anim[BlackMask1,1,0] :se[] /audio/se/AVG_tele_connect.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[陌生的男人] :color[#fff] <p><span style="color: #00CCFF">你是间谍吗？愚蠢的女人滚回你的老家！</span></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[陌生的男人] :color[#fff] <p><span style="color: #00CCFF">你是间谍吗？愚蠢的女人滚回你的老家！</span></p>
 
-:background[] :classes[!night] /images/background/202412_metro.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/202412_metro.png
 
 :classes[fade-in !blank !memories] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>黑暗的情绪爬上她的身躯，犹如爬山虎般紧紧攀附着。</p>
 
@@ -371,9 +371,9 @@ extern.preloadResources("[\"/images/background/bg-ruinedcity.png\", \"/audio/se/
 
 :sprites[NPC-SCAR-H/0/] :remote[] :narrator[阿玛瑞丝] :color[#fff] <p>奈乐！来这边。</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask2,1,0] :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :se[] /audio/se/AVG_Creep.m4a
 
@@ -387,7 +387,7 @@ extern.preloadResources("[\"/images/background/bg-ruinedcity.png\", \"/audio/se/
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>即便挤在熙熙攘攘的人群中，奈乐手上和实验服上沾染的血迹还是有些显眼。</p>
 
-:se[] /audio/se/AVG_Explo_Distance.m4a
+:ctrl_shake[2,3,0,3] :se[] /audio/se/AVG_Explo_Distance.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>轰隆——！</p>
 
@@ -397,15 +397,15 @@ extern.preloadResources("[\"/images/background/bg-ruinedcity.png\", \"/audio/se/
 
 :sprites[/0/] :remote[] :narrator[童稚的哭声] :color[#fff] <p>呜呜……哇啊啊啊……</p>
 
-:se[] /audio/se/AVG_Strike_Single_Loop.m4a
+:ctrl_shake[2,5,0,3] :se[] /audio/se/AVG_Strike_Single_Loop.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>轰隆！轰隆！</p>
 
-:se[] /audio/se/Stop_AVG_loop.m4a
+:avg_anim[BlackMask2,1,0] :se[] /audio/se/Stop_AVG_loop.m4a
 
 :classes[fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>在大地的震颤中，地铁站的照明系统摇曳着，人群惊恐的脸忽明忽暗……</p>
 
-:se[] /audio/se/AVG_lifttable.m4a
+:new_shake[Shake] :se[] /audio/se/AVG_lifttable.m4a
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>啪嗒——嘭——</p>
 
@@ -515,11 +515,11 @@ extern.preloadResources("[\"/images/background/bg-ruinedcity.png\", \"/audio/se/
 
 :sprites[NPC-Nele/5/] :remote[] :narrator[奈乐] :color[#fff] <p>嗯……</p>
 
-:se[] /audio/se/RunStep.m4a
+:avg_anim[BlackPoint1,1,0] :se[] /audio/se/RunStep.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.5] :avg_anim[BlackPoint2,1,0] :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>阿玛瑞丝快步离开，去寻找一些应急物资。</p>
 
@@ -535,9 +535,9 @@ extern.preloadResources("[\"/images/background/bg-ruinedcity.png\", \"/audio/se/
 
 :sprites[NPC-Nele/5/] :remote[] :narrator[奈乐] :color[#fff] <p>这是罪恶的烙印……</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[拉普拉斯] :color[#fff] <p>……知识即诅咒。</p>
 
@@ -557,11 +557,11 @@ extern.preloadResources("[\"/images/background/bg-ruinedcity.png\", \"/audio/se/
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>急促的通讯声打断了奈乐的沉思。</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/202412_metro.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/202412_metro.png
 
-:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.3] :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :classes[!fade-in] :sprites[NPC-Keven/12/通讯框] :remote[NPC-Keven/12] :narrator[J] :color[#fff] <p><span style="color: #00CCFF">奈乐！</span></p>
 
@@ -621,7 +621,7 @@ extern.preloadResources("[\"/images/background/bg-ruinedcity.png\", \"/audio/se/
 
 :sprites[NPC-Nele/5/] :remote[] :narrator[奈乐] :color[#fff] <p><span style="color: #A9A9A9">戴上手套能解决问题吗……</span></p>
 
-:sprites[NPC-People_Female/0/gradientshow] :remote[] :narrator[？？？] :color[#fff] <p>您、您好……</p>
+:sprites[NPC-People_Female/0/gradientshow=2] :remote[] :narrator[？？？] :color[#fff] <p>您、您好……</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>一声畏缩的问好再次打断了她。</p>
 
@@ -657,6 +657,6 @@ extern.preloadResources("[\"/images/background/bg-ruinedcity.png\", \"/audio/se/
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>但是，她抬起头，给出了自己的回答——</p>
 
-:sprites[NPC-Nele/7/] :remote[] :narrator[奈乐] :color[#fff] <p>您好，我的手有点脏，能帮我从口袋里拿一双医用手套吗？</p>
+:cg_delay[0.5] :sprites[NPC-Nele/7/] :remote[] :narrator[奈乐] :color[#fff] <p>您好，我的手有点脏，能帮我从口袋里拿一双医用手套吗？</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

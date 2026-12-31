@@ -3,13 +3,13 @@ extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": 
 extern.preloadResources("[\"/audio/se/AVG_splash_water.m4a\", \"/audio/bgm/GF_22W_BGM_2.m4a\", \"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/se/ClothingUp.m4a\", \"/audio/bgm/BGM_Empty.m4a\", \"/images/background/2022winter_confinementroom.png\", \"/images/background/black.png\", \"/audio/bgm/GF_2022_Summer_AVG_2.m4a\", \"/images/background/2022saros_seasurface_b.png\", \"/images/background/2022winter_nitrogenteam.png\", \"/audio/se/AVG_tele_disconnect.m4a\", \"/audio/bgm/BGM_23S_Crossroads_Warrior.m4a\", \"/audio/se/Rope.m4a\", \"/audio/bgm/GF_22W_BGM_3.m4a\", \"/audio/se/AVG_21Winter_Error.m4a\", \"/audio/se/AVG_tele_connect.m4a\", \"/images/background/2023slow_record.png\", \"/audio/bgm/BGM_23S_Winter_Night.m4a\"]")
 ```
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask1,10,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2022saros_seasurface_b.png
+:avg_anim[BlackMask2,1,0] :cg_effect[common_fx:AVG_qipao:1] :background[] :classes[!night] /images/background/2022saros_seasurface_b.png
 
 :audio[] /audio/bgm/BGM_23S_Crossroads_Warrior.m4a
 
@@ -23,9 +23,9 @@ extern.preloadResources("[\"/audio/se/AVG_splash_water.m4a\", \"/audio/bgm/GF_22
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Dreaming about being on a boat sailing in Heaven—the last place she should be going to.</p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:classes[fade-in !blank] :sprites[NPC-Ange/8/] :remote[] :narrator[Ange] :color[#fff] <p>What is this... spectacle?</p>
+:avg_anim[BlackMask2,1,0] :classes[fade-in !blank] :sprites[NPC-Ange/8/] :remote[] :narrator[Ange] :color[#fff] <p>What is this... spectacle?</p>
 
 :classes[!fade-in] :sprites[NPC-MrsGray/6/] :remote[] :narrator[Gray] :color[#fff] <p>Have you heard of "Nirvana"?</p>
 
@@ -47,13 +47,13 @@ extern.preloadResources("[\"/audio/se/AVG_splash_water.m4a\", \"/audio/bgm/GF_22
 
 :sprites[NPC-MrsGray/6/] :remote[] :narrator[Gray] :color[#fff] <p>This... is the deepest part of all Nytos' consciousness—the Lake of Cognition.</p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last;visual:white-in:0:1:1] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :background[] :classes[!night] /images/background/2022winter_nitrogenteam.png
 
 :se[] /audio/se/ClothingUp.m4a
 
-:sprites[/0/] :remote[] :narrator[Ange] :color[#fff] <p>What's that iceberg up there?</p>
+:cg_effect[visual:white-out:0:1:1] :sprites[/0/] :remote[] :narrator[Ange] :color[#fff] <p>What's that iceberg up there?</p>
 
 :sprites[/0/] :remote[] :narrator[Gray] :color[#fff] <p>...Martha encountered a lot of setbacks in her research. There was a time when one could move freely among the three layers... </p>
 
@@ -83,11 +83,11 @@ extern.preloadResources("[\"/audio/se/AVG_splash_water.m4a\", \"/audio/bgm/GF_22
 
 :sprites[/0/] :remote[] :narrator[Gray] :color[#fff] <p>And now... it has become an entire iceberg.</p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last;visual:white-in:0:1:1] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :background[] :classes[!night] /images/background/2022saros_seasurface_b.png
 
-:sprites[NPC-Ange/8/] :remote[] :narrator[Ange] :color[#fff] <p>...Why are you here?</p>
+:cg_effect[visual:white-out:0:1:1] :sprites[NPC-Ange/8/] :remote[] :narrator[Ange] :color[#fff] <p>...Why are you here?</p>
 
 :sprites[NPC-MrsGray/6/] :remote[] :narrator[Gray] :color[#fff] <p>...Call it the experimenter's weird quirk. </p>
 
@@ -193,7 +193,7 @@ extern.preloadResources("[\"/audio/se/AVG_splash_water.m4a\", \"/audio/bgm/GF_22
 
 :se[] /audio/se/Rope.m4a
 
-:sprites[NPC-Ange/8/shake] :remote[] :narrator[Ange] :color[#fff] <p>...How could you design something so abominable?!</p>
+:sprites[NPC-Ange/8/shake=0.1] :remote[] :narrator[Ange] :color[#fff] <p>...How could you design something so abominable?!</p>
 
 :sprites[NPC-MrsGray/6/] :remote[] :narrator[Gray] :color[#fff] <p>...As I said, Sertürner's first experimented on isolating morphine to create an analgesic. No one could foresee the opening of Pandora's box. </p>
 
@@ -265,35 +265,35 @@ extern.preloadResources("[\"/audio/se/AVG_splash_water.m4a\", \"/audio/bgm/GF_22
 
 :sprites[NPC-Ange/8/] :remote[] :narrator[Ange] :color[#fff] <p>...</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2023slow_record.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2023slow_record.png
 
-:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Dear Blackwell, It has been a long time since our last correspondence. </p>
+:cg_effect[narrator-mode] :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Dear Blackwell, It has been a long time since our last correspondence. </p>
 
-:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>For whatever reason, even in this technologically advanced age, I still prefer maintaining our relationship using more traditional means. </p>
+:cg_effect[narrator-mode] :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>For whatever reason, even in this technologically advanced age, I still prefer maintaining our relationship using more traditional means. </p>
 
-:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>You probably don't want to hear any more about this, but I've got to share with you how I feel right now. Perhaps I was too weak and cowardly. It was already technologically feasible back then, but I was simply too scared. I considered waiting until all the preparations were complete, but... the situation doesn't allow it. </p>
+:cg_effect[narrator-mode] :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>You probably don't want to hear any more about this, but I've got to share with you how I feel right now. Perhaps I was too weak and cowardly. It was already technologically feasible back then, but I was simply too scared. I considered waiting until all the preparations were complete, but... the situation doesn't allow it. </p>
 
-:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>It is time I gave up some things. Giving up does not lead to losses. On the contrary, we gain more by giving up. This is my latest epiphany. </p>
+:cg_effect[narrator-mode] :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>It is time I gave up some things. Giving up does not lead to losses. On the contrary, we gain more by giving up. This is my latest epiphany. </p>
 
-:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>When all human morality, our very sense of good and evil, is utterly lost, I do not see any hope in saving humanity. </p>
+:cg_effect[narrator-mode] :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>When all human morality, our very sense of good and evil, is utterly lost, I do not see any hope in saving humanity. </p>
 
-:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Dear Martha... </p>
+:cg_effect[narrator-mode] :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Dear Martha... </p>
 
-:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>This is a betrayal of our ideals. We are no longer fellow travelers sharing the same adventure. I'm sorry.</p>
+:cg_effect[narrator-mode] :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>This is a betrayal of our ideals. We are no longer fellow travelers sharing the same adventure. I'm sorry.</p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...</p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2022winter_confinementroom.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2022winter_confinementroom.png
 
 :audio[] /audio/bgm/GF_22W_BGM_3.m4a
 
@@ -423,9 +423,9 @@ extern.preloadResources("[\"/audio/se/AVG_splash_water.m4a\", \"/audio/bgm/GF_22
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Aeneas Conference Room falls silent again, but RO635 now finds calm in this silence.</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2022saros_seasurface_b.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2022saros_seasurface_b.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
@@ -529,4 +529,4 @@ extern.preloadResources("[\"/audio/se/AVG_splash_water.m4a\", \"/audio/bgm/GF_22
 
 :sprites[NPC-MrsGray/6/] :remote[] :narrator[Gray] :color[#fff] <p>Take my hand... Don't let go.</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

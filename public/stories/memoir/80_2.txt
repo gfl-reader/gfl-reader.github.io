@@ -3,13 +3,13 @@ extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": 
 extern.preloadResources("[\"/images/background/2021white_net3d.png\", \"/audio/bgm/m_19summer_mainenemy_n.m4a\", \"/audio/se/AVG_footsteps_woodfloor.m4a\", \"/images/background/black.png\", \"/images/background/guncghdz.png\", \"/audio/bgm/GF_MAP5_BGM.m4a\", \"/audio/se/AVG_Rifle.m4a\", \"/audio/se/AVG_weapon_reload.m4a\", \"/audio/bgm/m_19summer_elecwar_n.m4a\", \"/audio/se/AVG_Bullet_Hit_Body.m4a\", \"/images/background/2021white_rednet3d.png\", \"/audio/bgm/BGM_Empty.m4a\", \"/audio/se/AVG_pistol_finalshot_n.m4a\", \"/images/background/metro.png\", \"/images/background/17xh-404room.png\", \"/audio/se/AVG_Card_Reader.m4a\", \"/audio/se/Stop_AVG_loop.m4a\", \"/images/background/2020summerflowerfield.png\", \"/audio/se/ClothingUp.m4a\", \"/audio/se/RunStep.m4a\", \"/images/background/rednet.png\", \"/audio/se/AVG_Applause.m4a\", \"/audio/bgm/GF_2022_Summer_AVG_1.m4a\", \"/audio/se/AVG_amb_wilderness.m4a\"]")
 ```
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask1,10,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/metro.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/metro.png
 
 :audio[] /audio/bgm/GF_2022_Summer_AVG_1.m4a
 
@@ -39,9 +39,9 @@ extern.preloadResources("[\"/images/background/2021white_net3d.png\", \"/audio/b
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>M1919A4 is promptly alerted when someone appears to be approaching. She ducks behind a tree trunk, her gun raised.</p>
 
-:sprites[NPC-AH400/0/gradientshow] :remote[] :narrator[？？] :color[#fff] <p>Wow, you're quick on your feet! </p>
+:sprites[NPC-AH400/0/gradientshow=2] :remote[] :narrator[？？] :color[#fff] <p>Wow, you're quick on your feet! </p>
 
-:sprites[NPC-AH400/0/gradientshow] :remote[] :narrator[？？] :color[#fff] <p>I didn't mean any harm, little one. I just wanted to say hi!</p>
+:sprites[NPC-AH400/0/gradientshow=2] :remote[] :narrator[？？] :color[#fff] <p>I didn't mean any harm, little one. I just wanted to say hi!</p>
 
 :se[] /audio/se/AVG_footsteps_woodfloor.m4a
 
@@ -51,7 +51,7 @@ extern.preloadResources("[\"/images/background/2021white_net3d.png\", \"/audio/b
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>C96's taunting voice can be heard over the comms, so M1919A4 got even angrier!</p>
 
-:sprites[M1919A4/0/shake] :remote[] :narrator[M1919A4] :color[#fff] <p>I'm not a "little one"! Damn you!</p>
+:sprites[M1919A4/0/shake=0.3] :remote[] :narrator[M1919A4] :color[#fff] <p>I'm not a "little one"! Damn you!</p>
 
 :sprites[NPC-AH400/0/] :remote[] :narrator[？？] :color[#fff] <p>Haha, we've also got a "little one" on our team. Maybe you two should get to know each other.</p>
 
@@ -93,17 +93,17 @@ extern.preloadResources("[\"/images/background/2021white_net3d.png\", \"/audio/b
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...</p>
 
-:audio[] /audio/bgm/BGM_Empty.m4a
+:avg_anim[BlackMask1,1,0] :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/17xh-404room.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/17xh-404room.png
 
 :audio[] /audio/bgm/m_19summer_mainenemy_n.m4a
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:classes[!fade-in] :sprites[/0/] :remote[] :narrator[Petite Doll] :color[#fff] <p><span style="font-size: 1.0em">I disagree!</span></p>
+:ctrl_shake[2,1,0.1,8] :classes[!fade-in] :sprites[/0/] :remote[] :narrator[Petite Doll] :color[#fff] <p><span style="font-size: 1.0em">I disagree!</span></p>
 
 :sprites[M1919A4/0/] :remote[] :narrator[M1919A4] :color[#fff] <p>...</p>
 
@@ -131,7 +131,7 @@ extern.preloadResources("[\"/images/background/2021white_net3d.png\", \"/audio/b
 
 :sprites[M1919A4/0/] :remote[] :narrator[M1919A4] :color[#fff] <p>You sure do look like you're in need of a neural upgrade.</p>
 
-:sprites[/0/] :remote[] :narrator[Petite Doll] :color[#fff] <p>Say that again?!!!</p>
+:ctrl_shake[2,1,0.1,8] :sprites[/0/] :remote[] :narrator[Petite Doll] :color[#fff] <p>Say that again?!!!</p>
 
 :sprites[NPC-AH400/0/] :remote[] :narrator[Mena] :color[#fff] <p>That's enough, Aria. You're here to make money. Another failure, and you won't even be able to buy your next ticket.</p>
 
@@ -143,11 +143,11 @@ extern.preloadResources("[\"/images/background/2021white_net3d.png\", \"/audio/b
 
 :sprites[NPC-AH400/0/] :remote[] :narrator[Mena] :color[#fff] <p>The hunt is on. Let's go!</p>
 
-:audio[] /audio/bgm/BGM_Empty.m4a
+:avg_anim[BlackMask1,1,0] :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2020summerflowerfield.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2020summerflowerfield.png
 
 :audio[] /audio/bgm/m_19summer_elecwar_n.m4a
 
@@ -203,9 +203,9 @@ extern.preloadResources("[\"/images/background/2021white_net3d.png\", \"/audio/b
 
 :sprites[M1919A4/0/] :remote[] :narrator[M1919A4] :color[#fff] <p>Hehe, I'm M19—"M" after all!</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2021white_rednet3d.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2021white_rednet3d.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
@@ -215,21 +215,21 @@ extern.preloadResources("[\"/images/background/2021white_net3d.png\", \"/audio/b
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2021white_net3d.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2021white_net3d.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:se[] /audio/se/AVG_pistol_finalshot_n.m4a
+:ctrl_shake[2,1,0.1,8] :se[] /audio/se/AVG_pistol_finalshot_n.m4a
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>In the bushes, just as the safe zone is about to shrink, M1919A4 takes aim at another player and pulls the trigger! </p>
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/rednet.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/rednet.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
@@ -237,7 +237,7 @@ extern.preloadResources("[\"/images/background/2021white_net3d.png\", \"/audio/b
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>In the abandoned factory, M1919A4 suddenly opens fire on the tall Doll!</p>
 
-:sprites[/0/] :remote[] :narrator[Tall Doll] :color[#fff] <p>Eh?</p>
+:ctrl_shake[2,1,0.1,8] :sprites[/0/] :remote[] :narrator[Tall Doll] :color[#fff] <p>Eh?</p>
 
 :se[] /audio/se/AVG_Bullet_Hit_Body.m4a
 
@@ -247,9 +247,9 @@ extern.preloadResources("[\"/images/background/2021white_net3d.png\", \"/audio/b
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...</p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last;visual:white-in:0:1:1] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/guncghdz.png
+:cg_effect[visual:white-out:0:1:1] :background[] :classes[!night] /images/background/guncghdz.png
 
 :audio[] /audio/bgm/GF_MAP5_BGM.m4a
 
@@ -257,7 +257,7 @@ extern.preloadResources("[\"/images/background/2021white_net3d.png\", \"/audio/b
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>An hour has passed, and only a dozen players remain on the field.</p>
 
-:sprites[/0/] :remote[] :narrator[Petite Doll] :color[#fff] <p>Great! We'll surely win this time!</p>
+:ctrl_shake[2,1,0.1,8] :sprites[/0/] :remote[] :narrator[Petite Doll] :color[#fff] <p>Great! We'll surely win this time!</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The petite Doll hugs M1919A4 in a flurry of excitement. Realizing what she's done, she quickly lets go of her arms and turns her head away.</p>
 
@@ -331,7 +331,7 @@ extern.preloadResources("[\"/images/background/2021white_net3d.png\", \"/audio/b
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Bang—</p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>M1919A4 subconsciously rolls into the nearest cover.</p>
+:ctrl_shake[2,1,0.1,8] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>M1919A4 subconsciously rolls into the nearest cover.</p>
 
 :sprites[M1919A4/0/] :remote[] :narrator[M1919A4] :color[#fff] <p>Take cover!</p>
 
@@ -347,7 +347,7 @@ extern.preloadResources("[\"/images/background/2021white_net3d.png\", \"/audio/b
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>A sudden cry of pain rings out in the distance.</p>
 
-:sprites[/0/] :remote[] :narrator[Mena] :color[#fff] <p>Aria——!!!</p>
+:ctrl_shake[2,1,0.1,8] :sprites[/0/] :remote[] :narrator[Mena] :color[#fff] <p>Aria——!!!</p>
 
 :se[] /audio/se/RunStep.m4a
 
@@ -363,6 +363,6 @@ extern.preloadResources("[\"/images/background/2021white_net3d.png\", \"/audio/b
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>M1919A4 readies her gun and goes after them.</p>
 
-:audio[] /audio/bgm/BGM_Empty.m4a
+:avg_anim[BlackPoint1,1,0] :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

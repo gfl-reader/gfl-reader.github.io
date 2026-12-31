@@ -81,6 +81,8 @@ export interface NativeOldEdMedia {
   creditsStartedAt: number;
   /** performance.now() timestamp when a non-looping ED song ends naturally. */
   songEndsAt?: number;
+  /** Whether sparks were already running in the story before credits opened. */
+  sparkCarried?: boolean;
 }
 
 export type StoryMedia = (
@@ -350,6 +352,7 @@ export class StoryVideoRuntime {
     songStartedAt: number,
     creditsStartedAt: number,
     songEndsAt?: number,
+    sparkCarried?: boolean,
   ): NativeOldEdMedia {
     if (!this.isIdle || this.waiting) {
       this.finish();
@@ -361,6 +364,7 @@ export class StoryVideoRuntime {
       songStartedAt,
       creditsStartedAt,
       ...(songEndsAt !== undefined && Number.isFinite(songEndsAt) ? { songEndsAt } : {}),
+      ...(sparkCarried === true ? { sparkCarried: true } : {}),
     };
     this.nativeOldEd = request;
     this.creditsAtEnd = false;

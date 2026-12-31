@@ -3,19 +3,19 @@ extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": 
 extern.preloadResources("[\"/audio/se/AVG_Cloak_Whoosh.m4a\", \"/audio/se/AVG_21Winter_Phone_Crash.m4a\", \"/audio/se/Rope.m4a\", \"/audio/se/ClothingUp.m4a\", \"/audio/se/AVG_tele_disconnect.m4a\", \"/images/background/2022summer_secondclass.png\", \"/audio/se/AVG_tele_connect.m4a\", \"/audio/se/DealCards.m4a\", \"/audio/se/AVG_Creep.m4a\", \"/audio/se/AVG_20Winter_Door_Car_Open.m4a\", \"/audio/se/AVG_footsteps_woodfloor.m4a\", \"/audio/se/AVG_20Winter_Book.m4a\", \"/audio/se/AVG_XXS_kick.m4a\", \"/images/background/black.png\", \"/audio/se/AVG_Jukebox.m4a\", \"/audio/bgm/GF_21winter_avg_nightbar.m4a\", \"/audio/se/AVG_door_elecport.m4a\", \"/images/background/2022summer_diningcar.png\", \"/audio/se/AVG_ElecSpace.m4a\", \"/audio/se/AVG_BaseDoor_Open.m4a\", \"/images/background/2022summer_joint.png\", \"/audio/bgm/BGM_Empty.m4a\", \"/audio/bgm/BGM_Sneak.m4a\", \"/audio/se/AVG_20Winter_Doorbell.m4a\"]")
 ```
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask1,10,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2022summer_secondclass.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2022summer_secondclass.png
 
 :audio[] /audio/bgm/BGM_Sneak.m4a
 
 :se[] /audio/se/AVG_ElecSpace.m4a
 
-:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>“未来号”洲际列车 F17车厢</p>
+:cg_effect[narrator-mode] :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>“未来号”洲际列车 F17车厢</p>
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>滴滴滴——！！！！</p>
 
@@ -43,7 +43,7 @@ extern.preloadResources("[\"/audio/se/AVG_Cloak_Whoosh.m4a\", \"/audio/se/AVG_21
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>一边在人群的拥挤中，一边不堪其扰，凯瑟琳忍无可忍地大吼了一声。</p>
 
-:sprites[NPC-Scalper/3/] :remote[] :narrator[凯瑟琳] :color[#fff] <p><span style="font-size: 1.0em">凯瑟琳死了！别再喊我了！烦死了！！！</span></p>
+:new_shake[Shake] :sprites[NPC-Scalper/3/] :remote[] :narrator[凯瑟琳] :color[#fff] <p><span style="font-size: 1.0em">凯瑟琳死了！别再喊我了！烦死了！！！</span></p>
 
 :sprites[NPC-Scalper/3/] :remote[] :narrator[凯瑟琳] :color[#fff] <p>艾尔玛，我只是卖了张票给你，不是你的全职保姆！</p>
 
@@ -143,7 +143,7 @@ extern.preloadResources("[\"/audio/se/AVG_Cloak_Whoosh.m4a\", \"/audio/se/AVG_21
 
 :sprites[NPC-Scalper/3/] :remote[] :narrator[凯瑟琳] :color[#fff] <p>她也就是素体看起来矮了点，你还真把她当人类小孩了？</p>
 
-:se[] /audio/se/AVG_21Winter_Phone_Crash.m4a
+:cg_effect[sfx_drop:AVG_whitenoise] :new_shake[Shake] :se[] /audio/se/AVG_21Winter_Phone_Crash.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>啪嚓。</p>
 
@@ -163,7 +163,7 @@ extern.preloadResources("[\"/audio/se/AVG_Cloak_Whoosh.m4a\", \"/audio/se/AVG_21
 
 :sprites[NPC-Scalper/3/] :remote[] :narrator[凯瑟琳] :color[#fff] <p>真不知道说你什么好，等叫你赔钱的时候有你哭——</p>
 
-:se[] /audio/se/AVG_XXS_kick.m4a
+:ctrl_shake[2,2,0.1,8] :se[] /audio/se/AVG_XXS_kick.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>噗咚。</p>
 
@@ -171,9 +171,9 @@ extern.preloadResources("[\"/audio/se/AVG_Cloak_Whoosh.m4a\", \"/audio/se/AVG_21
 
 :se[] /audio/se/Rope.m4a
 
-:sprites[NPC-Scalper/3/shake] :remote[] :narrator[凯瑟琳] :color[#fff] <p><span style="font-size: 1.0em">痛痛痛——喂！！别挤我！</span></p>
+:sprites[NPC-Scalper/3/shake=0.1] :remote[] :narrator[凯瑟琳] :color[#fff] <p><span style="font-size: 1.0em">痛痛痛——喂！！别挤我！</span></p>
 
-:sprites[NPC-Scalper/3/shake] :remote[] :narrator[凯瑟琳] :color[#fff] <p><span style="font-size: 1.0em">啊——！！气死我了，为什么我就得在二等车厢人挤人啊！</span></p>
+:sprites[NPC-Scalper/3/shake=0.1] :remote[] :narrator[凯瑟琳] :color[#fff] <p><span style="font-size: 1.0em">啊——！！气死我了，为什么我就得在二等车厢人挤人啊！</span></p>
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
@@ -245,7 +245,7 @@ extern.preloadResources("[\"/audio/se/AVG_Cloak_Whoosh.m4a\", \"/audio/se/AVG_21
 
 :sprites[NPC-TD_Worker/2/] :remote[] :narrator[保尔] :color[#fff] <p>……让我来开路。</p>
 
-:se[] /audio/se/AVG_Creep.m4a
+:ctrl_shake[2,5,0.1,5] :se[] /audio/se/AVG_Creep.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>保尔推挤着人群在前方行走。</p>
 
@@ -253,9 +253,9 @@ extern.preloadResources("[\"/audio/se/AVG_Cloak_Whoosh.m4a\", \"/audio/se/AVG_21
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>一行人缓缓地朝着9号餐车移动。</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2022summer_joint.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/2022summer_joint.png
 
 :se[] /audio/se/AVG_door_elecport.m4a
 
@@ -281,15 +281,15 @@ extern.preloadResources("[\"/audio/se/AVG_Cloak_Whoosh.m4a\", \"/audio/se/AVG_21
 
 :sprites[NPC-Scalper/3/] :remote[] :narrator[凯瑟琳] :color[#fff] <p>……就是我卖给你们的“柯尔特快车”门票！</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2022summer_diningcar.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/2022summer_diningcar.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
 :se[] /audio/se/AVG_BaseDoor_Open.m4a
 
-:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>“未来号”洲际列车 F09车厢</p>
+:cg_effect[narrator-mode] :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>“未来号”洲际列车 F09车厢</p>
 
 :se[] /audio/se/AVG_Jukebox.m4a
 
@@ -431,4 +431,4 @@ extern.preloadResources("[\"/audio/se/AVG_Cloak_Whoosh.m4a\", \"/audio/se/AVG_21
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

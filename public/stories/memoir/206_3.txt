@@ -3,15 +3,15 @@ extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": 
 extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/images/background/2021white_factory_old.png\", \"/audio/se/AVG_Power_Down.m4a\", \"/images/background/black.png\", \"/audio/se/AVG_BaseDoor_Open.m4a\", \"/audio/se/AVG_magic_circle_start.m4a\", \"/audio/se/Rope.m4a\", \"/audio/se/AVG_tele_connect.m4a\", \"/audio/bgm/BGM_Empty.m4a\", \"/audio/se/AVG_door_elecport.m4a\", \"/audio/se/AVG_2023Slow_Keyboard_Correct.m4a\", \"/audio/bgm/BGM_TalesofTheBlackFreighter.m4a\", \"/audio/bgm/GF_21winter_avg_pathfinder.m4a\", \"/audio/se/AVG_tele_disconnect.m4a\", \"/audio/bgm/BGM_23S_Winter_Night_Slow_3.m4a\", \"/images/background/2021white_bar.png\", \"/audio/se/ClothingUp.m4a\", \"/audio/bgm/BGM_23S_Winter_Night_Bayan_Version.m4a\", \"/audio/se/AVG_Grey_Hand_Mech.m4a\", \"/images/background/2022winter_confinementroom.png\"]")
 ```
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask1,10,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[night] /images/background/2021white_bar.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[night] /images/background/2021white_bar.png
 
-:classes[fade-in night !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.3] :classes[fade-in night !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :se[] /audio/se/AVG_tele_connect.m4a
 
@@ -77,17 +77,17 @@ extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/images/back
 
 :sprites[NPC-AK12Mod/10/] :remote[] :narrator[AK-12] :color[#fff] <p>You are the only thing that's left of her in this world.</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :classes[!night fade-in !blank] :sprites[/0/] :remote[] :narrator[AK-12] :color[#fff] <p>And you're about to disappear, just like her...</p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.7] :avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2021white_factory_old.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2021white_factory_old.png
 
-:classes[fade-in memories !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.5] :classes[fade-in memories !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :se[] /audio/se/AVG_BaseDoor_Open.m4a
 
@@ -127,7 +127,7 @@ extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/images/back
 
 :sprites[NPC-MorridowNew/0/] :remote[] :narrator[Morridow] :color[#fff] <p>So, what is it going to be, Miss Koleda?</p>
 
-:sprites[NPC-Koleda/0/] :remote[] :narrator[Koleda] :color[#fff] <p></p>
+:cg_delay[0.5] :sprites[NPC-Koleda/0/] :remote[] :narrator[Koleda] :color[#fff] <p></p>
 
 :sprites[NPC-Koleda/0/] :remote[] :narrator[Koleda] :color[#fff] <p>...Fine, I'll take it.</p>
 
@@ -139,7 +139,7 @@ extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/images/back
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Koleda lies on the cold operating table. She can feel the tremors and explosions coming from all directions.</p>
 
-:se[] /audio/se/AVG_Grey_Hand_Mech.m4a
+:cg_effect[sfx_drop:AVG_Shield_Startup] :se[] /audio/se/AVG_Grey_Hand_Mech.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>After applying the restraints and attaching several apparatus to Koleda, Morridow leans in with a loathsome grin.</p>
 
@@ -157,21 +157,21 @@ extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/images/back
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Oblivion claims her before she can unleash it.</p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.5] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :classes[fade-in !memories !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[night] /images/background/2021white_bar.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[night] /images/background/2021white_bar.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[fade-in night !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.5] :classes[fade-in night !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :se[] /audio/se/AVG_magic_circle_start.m4a
 
@@ -203,7 +203,7 @@ extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/images/back
 
 :sprites[NPC-AK12Mod/4/同时置暗] :remote[] :narrator[Nadia] :color[#fff] <p><span style="color: #00CCFF">...Doctor Shaw used to talk to me about you and other scientists.</span></p>
 
-:sprites[NPC-AK12Mod/10/] :remote[] :narrator[AK-12] :color[#fff] <p>...About us? What about us?</p>
+:cg_delay[0.8] :sprites[NPC-AK12Mod/10/] :remote[] :narrator[AK-12] :color[#fff] <p>...About us? What about us?</p>
 
 :sprites[NPC-AK12Mod/4/] :remote[] :narrator[AK-12] :color[#fff] <p>No... You can't deceive me again, Nadia. </p>
 
@@ -217,13 +217,13 @@ extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/images/back
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Nadia's words bring to mind a memory that AK-12 would rather forget.</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.7] :avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2022winter_confinementroom.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2022winter_confinementroom.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[!night fade-in memories !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.6] :classes[!night fade-in memories !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :audio[] /audio/bgm/BGM_23S_Winter_Night_Bayan_Version.m4a
 
@@ -233,7 +233,7 @@ extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/images/back
 
 :se[] /audio/se/ClothingUp.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.2] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :se[] /audio/se/ClothingUp.m4a
 
@@ -245,7 +245,7 @@ extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/images/back
 
 :sprites[NPC-Koleda/0/] :remote[] :narrator[Koleda] :color[#fff] <p>...</p>
 
-:sprites[NPC-AngeDamage/3/scale] :remote[] :narrator[Angelia] :color[#fff] <p>Who are you?</p>
+:sprites[NPC-AngeDamage/3/scale=1.07] :remote[] :narrator[Angelia] :color[#fff] <p>Who are you?</p>
 
 :sprites[NPC-Koleda/0/] :remote[] :narrator[Koleda] :color[#fff] <p>...</p>
 
@@ -259,55 +259,55 @@ extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/images/back
 
 :sprites[NPC-Koleda/0/] :remote[] :narrator[Koleda] :color[#fff] <p>Who do you think I am?</p>
 
-:sprites[NPC-AngeDamage/0/scale] :remote[] :narrator[Angelia] :color[#fff] <p>...</p>
+:sprites[NPC-AngeDamage/0/scale=1.07] :remote[] :narrator[Angelia] :color[#fff] <p>...</p>
 
-:sprites[NPC-AngeDamage/0/scale] :remote[] :narrator[Angelia] :color[#fff] <p>12, why are you here?</p>
+:sprites[NPC-AngeDamage/0/scale=1.07] :remote[] :narrator[Angelia] :color[#fff] <p>12, why are you here?</p>
 
-:sprites[NPC-AngeDamage/0/scale|NPC-Koleda/0/] :remote[] :narrator[Koleda] :color[#fff] <p>...</p>
+:sprites[NPC-AngeDamage/0/scale=1.07|NPC-Koleda/0/] :remote[] :narrator[Koleda] :color[#fff] <p>...</p>
 
-:sprites[NPC-AngeDamage/0/scale|NPC-Koleda/0/] :remote[] :narrator[Angelia] :color[#fff] <p>Did 16 bring you here?</p>
+:sprites[NPC-AngeDamage/0/scale=1.07|NPC-Koleda/0/] :remote[] :narrator[Angelia] :color[#fff] <p>Did 16 bring you here?</p>
 
-:sprites[NPC-AngeDamage/0/scale|NPC-Koleda/0/] :remote[] :narrator[Koleda] :color[#fff] <p>... </p>
+:sprites[NPC-AngeDamage/0/scale=1.07|NPC-Koleda/0/] :remote[] :narrator[Koleda] :color[#fff] <p>... </p>
 
-:sprites[NPC-AngeDamage/0/scale|NPC-Koleda/0/] :remote[] :narrator[Koleda] :color[#fff] <p>Angelia, I am Koleda.</p>
+:sprites[NPC-AngeDamage/0/scale=1.07|NPC-Koleda/0/] :remote[] :narrator[Koleda] :color[#fff] <p>Angelia, I am Koleda.</p>
 
-:sprites[NPC-AngeDamage/3/scale|NPC-Koleda/0/] :remote[] :narrator[Angelia] :color[#fff] <p>I've taken a lot of beatings lately, but my head didn't get stuffed with cotton. </p>
+:sprites[NPC-AngeDamage/3/scale=1.07|NPC-Koleda/0/] :remote[] :narrator[Angelia] :color[#fff] <p>I've taken a lot of beatings lately, but my head didn't get stuffed with cotton. </p>
 
-:sprites[NPC-AngeDamage/3/scale|NPC-Koleda/0/] :remote[] :narrator[Angelia] :color[#fff] <p>I'd recognize you even if you were a pile of ash, AK-12.</p>
+:sprites[NPC-AngeDamage/3/scale=1.07|NPC-Koleda/0/] :remote[] :narrator[Angelia] :color[#fff] <p>I'd recognize you even if you were a pile of ash, AK-12.</p>
 
-:sprites[NPC-AngeDamage/3/scale|NPC-Koleda/0/] :remote[] :narrator[Koleda] :color[#fff] <p>...</p>
+:sprites[NPC-AngeDamage/3/scale=1.07|NPC-Koleda/0/] :remote[] :narrator[Koleda] :color[#fff] <p>...</p>
 
-:sprites[NPC-AngeDamage/0/scale|NPC-Koleda/0/] :remote[] :narrator[Angelia] :color[#fff] <p>Ask 16 to get you out of here and bring a message to the Commander for me.</p>
+:sprites[NPC-AngeDamage/0/scale=1.07|NPC-Koleda/0/] :remote[] :narrator[Angelia] :color[#fff] <p>Ask 16 to get you out of here and bring a message to the Commander for me.</p>
 
-:sprites[NPC-AngeDamage/0/scale|NPC-Koleda/0/] :remote[] :narrator[Koleda] :color[#fff] <p>What about you?</p>
+:sprites[NPC-AngeDamage/0/scale=1.07|NPC-Koleda/0/] :remote[] :narrator[Koleda] :color[#fff] <p>What about you?</p>
 
-:sprites[NPC-AngeDamage/0/scale|NPC-Koleda/0/] :remote[] :narrator[Angelia] :color[#fff] <p>I'm staying.</p>
+:sprites[NPC-AngeDamage/0/scale=1.07|NPC-Koleda/0/] :remote[] :narrator[Angelia] :color[#fff] <p>I'm staying.</p>
 
-:sprites[NPC-AngeDamage/0/scale|NPC-Koleda/0/] :remote[] :narrator[Koleda] :color[#fff] <p>Are you really going through with the plan with 16?</p>
+:sprites[NPC-AngeDamage/0/scale=1.07|NPC-Koleda/0/] :remote[] :narrator[Koleda] :color[#fff] <p>Are you really going through with the plan with 16?</p>
 
-:sprites[NPC-AngeDamage/0/scale|NPC-Koleda/0/] :remote[] :narrator[Angelia] :color[#fff] <p>Yes.</p>
+:sprites[NPC-AngeDamage/0/scale=1.07|NPC-Koleda/0/] :remote[] :narrator[Angelia] :color[#fff] <p>Yes.</p>
 
 :sprites[NPC-Koleda/0/] :remote[] :narrator[Koleda] :color[#fff] <p>...</p>
 
-:sprites[NPC-AngeDamage/0/scale] :remote[] :narrator[Angelia] :color[#fff] <p>Stay out of this. Find a way to get out of here and find the Griffin Commander.</p>
+:sprites[NPC-AngeDamage/0/scale=1.07] :remote[] :narrator[Angelia] :color[#fff] <p>Stay out of this. Find a way to get out of here and find the Griffin Commander.</p>
 
-:sprites[NPC-AngeDamage/0/scale|NPC-Koleda/0/] :remote[] :narrator[Koleda] :color[#fff] <p>...I refuse. </p>
+:sprites[NPC-AngeDamage/0/scale=1.07|NPC-Koleda/0/] :remote[] :narrator[Koleda] :color[#fff] <p>...I refuse. </p>
 
-:sprites[NPC-AngeDamage/0/scale|NPC-Koleda/0/] :remote[] :narrator[Koleda] :color[#fff] <p>Wherever you go, I go.</p>
+:sprites[NPC-AngeDamage/0/scale=1.07|NPC-Koleda/0/] :remote[] :narrator[Koleda] :color[#fff] <p>Wherever you go, I go.</p>
 
-:sprites[NPC-AngeDamage/2/scale|NPC-Koleda/0/] :remote[] :narrator[Angelia] :color[#fff] <p>...I'm sorry, but I must walk this path without you.</p>
+:sprites[NPC-AngeDamage/2/scale=1.07|NPC-Koleda/0/] :remote[] :narrator[Angelia] :color[#fff] <p>...I'm sorry, but I must walk this path without you.</p>
 
-:sprites[NPC-Koleda/0/] :remote[] :narrator[Koleda] :color[#fff] <p></p>
+:cg_delay[0.5] :sprites[NPC-Koleda/0/] :remote[] :narrator[Koleda] :color[#fff] <p></p>
 
 :sprites[NPC-Koleda/0/] :remote[] :narrator[Koleda] :color[#fff] <p>Wherever you go, I go.</p>
 
-:sprites[NPC-AngeDamage/0/scale] :remote[] :narrator[Angelia] :color[#fff] <p>DEFY... Such an apt name. </p>
+:sprites[NPC-AngeDamage/0/scale=1.07] :remote[] :narrator[Angelia] :color[#fff] <p>DEFY... Such an apt name. </p>
 
-:sprites[NPC-AngeDamage/0/scale] :remote[] :narrator[Angelia] :color[#fff] <p>None of you ever listen to me...</p>
+:sprites[NPC-AngeDamage/0/scale=1.07] :remote[] :narrator[Angelia] :color[#fff] <p>None of you ever listen to me...</p>
 
 :sprites[NPC-Koleda/0/] :remote[] :narrator[Koleda] :color[#fff] <p>I'm staying, but that doesn't mean I support your plan.</p>
 
-:sprites[NPC-AngeDamage/0/scale] :remote[] :narrator[Angelia] :color[#fff] <p>Your support doesn't mean much in your current state.</p>
+:sprites[NPC-AngeDamage/0/scale=1.07] :remote[] :narrator[Angelia] :color[#fff] <p>Your support doesn't mean much in your current state.</p>
 
 :sprites[NPC-Koleda/0/] :remote[] :narrator[Koleda] :color[#fff] <p>...</p>
 
@@ -315,35 +315,35 @@ extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/images/back
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Koleda gathers up all the used gauze and bandages.</p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.5] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :sprites[NPC-Koleda/0/] :remote[] :narrator[Koleda] :color[#fff] <p>Ange, after we're out of here, let's go for another drink.</p>
 
-:sprites[NPC-AngeDamage/0/scale] :remote[] :narrator[Angelia] :color[#fff] <p>Have you busted open Shaw's safe?</p>
+:sprites[NPC-AngeDamage/0/scale=1.07] :remote[] :narrator[Angelia] :color[#fff] <p>Have you busted open Shaw's safe?</p>
 
 :sprites[NPC-Koleda/0/] :remote[] :narrator[Koleda] :color[#fff] <p>I won't forget, Ange.</p>
 
-:sprites[NPC-Koleda/0/] :remote[] :narrator[Koleda] :color[#fff] <p></p>
+:cg_delay[0.5] :sprites[NPC-Koleda/0/] :remote[] :narrator[Koleda] :color[#fff] <p></p>
 
 :se[] /audio/se/AVG_door_elecport.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Koleda slowly exits the room.</p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.5] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.7] :avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :classes[fade-in !memories !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[night] /images/background/2021white_bar.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[night] /images/background/2021white_bar.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[fade-in night !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.5] :classes[fade-in night !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :audio[] /audio/bgm/BGM_TalesofTheBlackFreighter.m4a
 
@@ -351,7 +351,7 @@ extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/images/back
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[Nadia] :color[#fff] <p><span style="color: #00CCFF">...are the real oppressors of their freedom.</span></p>
 
-:sprites[NPC-AK12Mod/4/] :remote[] :narrator[AK-12] :color[#fff] <p></p>
+:cg_delay[0.3] :sprites[NPC-AK12Mod/4/] :remote[] :narrator[AK-12] :color[#fff] <p></p>
 
 :sprites[NPC-AK12Mod/4/] :remote[] :narrator[AK-12] :color[#fff] <p>...Are you done?</p>
 
@@ -395,17 +395,17 @@ extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/images/back
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Nadia forwards the message to AK-12.</p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.2] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>I tasted vodka using Ange's body. </p>
+:cg_effect[narrator-mode] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>I tasted vodka using Ange's body. </p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>I could feel a fire burning in my throat. A fire that's utterly irresistible to a moth. </p>
+:cg_effect[narrator-mode] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>I could feel a fire burning in my throat. A fire that's utterly irresistible to a moth. </p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The vodka was neither sweet nor bitter, neither thin nor tart. </p>
+:cg_effect[narrator-mode] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The vodka was neither sweet nor bitter, neither thin nor tart. </p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>It was pure. Fiery. </p>
+:cg_effect[narrator-mode] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>It was pure. Fiery. </p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>To me, you are all vodka.</p>
+:cg_effect[narrator-mode] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>To me, you are all vodka.</p>
 
 :sprites[NPC-AK12Mod/4/] :remote[] :narrator[AK-12] :color[#fff] <p>...</p>
 
@@ -413,7 +413,7 @@ extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/images/back
 
 :sprites[NPC-AK12Mod/10/] :remote[] :narrator[AK-12] :color[#fff] <p>...Nadia, you can go right to hell.</p>
 
-:sprites[NPC-AK12Mod/10/] :remote[] :narrator[AK-12] :color[#fff] <p></p>
+:cg_delay[0.5] :sprites[NPC-AK12Mod/10/] :remote[] :narrator[AK-12] :color[#fff] <p></p>
 
 :sprites[NPC-AK12Mod/7/] :remote[] :narrator[AK-12] :color[#fff] <p>For both Shaw and Ange.</p>
 
@@ -423,16 +423,16 @@ extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/images/back
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>AK-12 initiates the purge without the slightest hint of hesitation.</p>
 
-:background[] :classes[!night] /images/background/black.png
+:cg_effect[common_fx:202407_TVOff:1] :background[] :classes[!night] /images/background/black.png
 
 :se[] /audio/se/AVG_tele_disconnect.m4a
 
-:classes[!night] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.8] :classes[!night] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :background[] :classes[!night] /images/background/black.png
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The AI named "Nadia" and all its data are thus thoroughly erased from this world.</p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.5] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

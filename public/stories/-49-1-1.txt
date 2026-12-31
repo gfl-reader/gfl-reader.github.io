@@ -3,13 +3,13 @@ extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": 
 extern.preloadResources("[\"/audio/se/AVG_wind_grass.m4a\", \"/audio/bgm/GF_20HW_Scene_BPM82_loop.m4a\", \"/audio/bgm/m_avg_casual.m4a\", \"/audio/se/AVG_Door_Hit.m4a\", \"/audio/se/AVG_20Winter_Door_Open.m4a\", \"/audio/se/AVG_Cloak_Whoosh.m4a\", \"/images/background/树林.png\", \"/images/background/black.png\", \"/images/background/bg-corridor.png\", \"/audio/bgm/BGM_21Christmas_Christmas.m4a\", \"/images/background/bg-djmaxlight.png\", \"/audio/se/AVG_Door_Open_Close.m4a\", \"/audio/se/Rope.m4a\", \"/audio/se/AVG_XXS_kick.m4a\", \"/images/background/bg-barxmas.png\", \"/audio/se/AVG_tele_connect.m4a\", \"/audio/bgm/BGM_Empty.m4a\", \"/audio/bgm/m_wv_scenario.m4a\", \"/audio/se/AVG_door_elecport.m4a\", \"/images/background/bg-warehouseon.png\", \"/audio/bgm/GF_Daily02_loop.m4a\", \"/images/background/bg-dorm.png\", \"/audio/se/Stop_AVG_loop.m4a\", \"/audio/se/ClothingUp.m4a\", \"/audio/bgm/GF_Memorial.m4a\", \"/audio/se/AVG_flag.m4a\", \"/audio/bgm/m_wv_title.m4a\", \"/audio/se/AVG_20Winter_Door_Close.m4a\", \"/audio/se/AVG_21Winter_Clock.m4a\"]")
 ```
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask1,10,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/bg-barxmas.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/bg-barxmas.png
 
 :audio[] /audio/bgm/BGM_21Christmas_Christmas.m4a
 
@@ -29,11 +29,11 @@ extern.preloadResources("[\"/audio/se/AVG_wind_grass.m4a\", \"/audio/bgm/GF_20HW
 
 :sprites[M21/2/] :remote[] :narrator[M21] :color[#fff] <p><span style="color: #A9A9A9">If I can get M14's...that means...</span></p>
 
-:audio[] /audio/bgm/BGM_Empty.m4a
+:avg_anim[BlackPoint1,1,0] :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/bg-djmaxlight.png
+:avg_anim[BlackPoint2,1,0] :cg_effect[frame-start] :background[] :classes[!night] /images/background/bg-djmaxlight.png
 
 :audio[] /audio/bgm/GF_Memorial.m4a
 
@@ -49,11 +49,11 @@ extern.preloadResources("[\"/audio/se/AVG_wind_grass.m4a\", \"/audio/bgm/GF_20HW
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The two Dolls grip each other's hands tightly, trying to convey their feelings to each other...</p>
 
-:audio[] /audio/bgm/BGM_Empty.m4a
+:avg_anim[BlackPoint1,1,0] :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/bg-barxmas.png
+:avg_anim[BlackPoint2,1,0] :cg_effect[frame-stop] :background[] :classes[!night] /images/background/bg-barxmas.png
 
 :audio[] /audio/bgm/m_wv_scenario.m4a
 
@@ -83,7 +83,7 @@ extern.preloadResources("[\"/audio/se/AVG_wind_grass.m4a\", \"/audio/bgm/GF_20HW
 
 :sprites[M21/2/] :remote[] :narrator[M21] :color[#fff] <p>Who would want to put so much thought into giving away this coin, hahaha...</p>
 
-:se[] /audio/se/AVG_XXS_kick.m4a
+:ctrl_shake[2,1,0.1,5] :se[] /audio/se/AVG_XXS_kick.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>M21 laughs sheepishly. Suddenly, she feels a tap on her shoulder, but when she turns to look, nobody is there.</p>
 
@@ -105,7 +105,7 @@ extern.preloadResources("[\"/audio/se/AVG_wind_grass.m4a\", \"/audio/bgm/GF_20HW
 
 :sprites[M14/2/|M9/0/] :remote[] :narrator[M14] :color[#fff] <p>Hm, sure.</p>
 
-:sprites[M14/2/|M21/4/shake] :remote[] :narrator[M21] :color[#fff] <p>What... Hold on a sec!</p>
+:sprites[M14/2/|M21/4/shake=0.1] :remote[] :narrator[M21] :color[#fff] <p>What... Hold on a sec!</p>
 
 :sprites[M14/2/|M21/4/] :remote[] :narrator[M14] :color[#fff] <p>What's wrong, M21?</p>
 
@@ -127,17 +127,17 @@ extern.preloadResources("[\"/audio/se/AVG_wind_grass.m4a\", \"/audio/bgm/GF_20HW
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Heads, tails, good, evil...</p>
 
-:se[] /audio/se/Stop_AVG_loop.m4a
+:cg_effect[sfx_drop:Rope] :se[] /audio/se/Stop_AVG_loop.m4a
 
 :sprites[M9/0/] :remote[] :narrator[M9] :color[#fff] <p>Yay! The tails side with M14's name on it!</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>As M9 proudly reveals the result of the "coin flip", an evil plan slowly hatches within M21's neural cloud.</p>
 
-:audio[] /audio/bgm/BGM_Empty.m4a
+:avg_anim[BlackPoint1,1,0] :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[night] /images/background/树林.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[night] /images/background/树林.png
 
 :audio[] /audio/bgm/GF_20HW_Scene_BPM82_loop.m4a
 
@@ -157,11 +157,11 @@ extern.preloadResources("[\"/audio/se/AVG_wind_grass.m4a\", \"/audio/bgm/GF_20HW
 
 :sprites[M21/5/] :remote[] :narrator[M21] :color[#fff] <p><span style="color: #A9A9A9">But don't worry, at least I picked red—your favorite color—for the gunny sack...</span></p>
 
-:se[] /audio/se/AVG_Cloak_Whoosh.m4a
+:new_shake[Shake] :se[] /audio/se/AVG_Cloak_Whoosh.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>M21 takes a few deep breaths... Then M9, who has suddenly got a gunny sack stuffed over her head, lets out a startled scream that pierces through the night.</p>
 
-:se[] /audio/se/AVG_flag.m4a
+:ctrl_shake[2,4,0.1,10] :se[] /audio/se/AVG_flag.m4a
 
 :sprites[/0/] :remote[] :narrator[M9] :color[#fff] <p>Who are you?! Who has the nerve to stuff a sack over my head?! I'm the most popular Doll at Griffin! My fans will doxx you!</p>
 
@@ -175,7 +175,7 @@ extern.preloadResources("[\"/audio/se/AVG_wind_grass.m4a\", \"/audio/bgm/GF_20HW
 
 :sprites[M21/5/] :remote[] :narrator[M21] :color[#fff] <p><span style="color: #A9A9A9">I will take a bullet for you on our next mission!</span></p>
 
-:se[] /audio/se/AVG_Cloak_Whoosh.m4a
+:ctrl_shake[2,2,0.1,10] :se[] /audio/se/AVG_Cloak_Whoosh.m4a
 
 :sprites[/0/] :remote[] :narrator[M9] :color[#fff] <p>Show yourself, jerk!</p>
 
@@ -183,9 +183,9 @@ extern.preloadResources("[\"/audio/se/AVG_wind_grass.m4a\", \"/audio/bgm/GF_20HW
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>M21 buries her conscience as she tightens the ties of the gunny sack on M9's head and flees the crime scene without a backward glance...</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/bg-barxmas.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/bg-barxmas.png
 
 :audio[] /audio/bgm/BGM_21Christmas_Christmas.m4a
 
@@ -213,7 +213,7 @@ extern.preloadResources("[\"/audio/se/AVG_wind_grass.m4a\", \"/audio/bgm/GF_20HW
 
 :sprites[M1911Mod/0/] :remote[] :narrator[M1911] :color[#fff] <p>In this case, why don't you guys give me yours?</p>
 
-:sprites[M21/5/] :remote[] :narrator[M21] :color[#fff] <p>Not in a million years!</p>
+:new_shake[Shake] :sprites[M21/5/] :remote[] :narrator[M21] :color[#fff] <p>Not in a million years!</p>
 
 :sprites[M14/2/] :remote[] :narrator[M14] :color[#fff] <p>Sorry, but I've already given mine to—</p>
 
@@ -223,7 +223,7 @@ extern.preloadResources("[\"/audio/se/AVG_wind_grass.m4a\", \"/audio/bgm/GF_20HW
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>But much to her surprise, her fingers feel a round bulk through the fabric.</p>
 
-:sprites[M14/4/shake] :remote[] :narrator[M14] :color[#fff] <p>Huh?! Why is it back in my pocket?!</p>
+:sprites[M14/4/shake=0.1] :remote[] :narrator[M14] :color[#fff] <p>Huh?! Why is it back in my pocket?!</p>
 
 :sprites[M1911Mod/0/] :remote[] :narrator[M1911] :color[#fff] <p>Oh my, this must be fate!</p>
 
@@ -239,11 +239,11 @@ extern.preloadResources("[\"/audio/se/AVG_wind_grass.m4a\", \"/audio/bgm/GF_20HW
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>M21 comes up with a random excuse to leave the Café and goes after her with a blue gunny sack in hand and another bruise on her conscience...</p>
 
-:audio[] /audio/bgm/BGM_Empty.m4a
+:avg_anim[BlackPoint1,1,0] :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/bg-barxmas.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/bg-barxmas.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>9.45pm, December 23—two more days till Christmas. At the lively Café.</p>
 
@@ -337,9 +337,9 @@ extern.preloadResources("[\"/audio/se/AVG_wind_grass.m4a\", \"/audio/bgm/GF_20HW
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The heartbroken M21 forces a dreadful smile.</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[night] /images/background/树林.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[night] /images/background/树林.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
@@ -381,7 +381,7 @@ extern.preloadResources("[\"/audio/se/AVG_wind_grass.m4a\", \"/audio/bgm/GF_20HW
 
 :sprites[/0/] :remote[] :narrator[M21] :color[#fff] <p><span style="font-size: 1.0em">Help! I'm being kidnapped!!!</span></p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :background[] :classes[!night] /images/background/bg-warehouseon.png
 
@@ -389,7 +389,7 @@ extern.preloadResources("[\"/audio/se/AVG_wind_grass.m4a\", \"/audio/bgm/GF_20HW
 
 :se[] /audio/se/ClothingUp.m4a
 
-:classes[!blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>When the gunny sack is lifted off her head, M21 finds herself tied up in the depot. </p>
+:cg_effect[eye-open] :classes[!blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>When the gunny sack is lifted off her head, M21 finds herself tied up in the depot. </p>
 
 :classes[!blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Seated right in front of her is Thompson, who is toying with the purple gunny sack that almost ended up going over her head.</p>
 
@@ -471,7 +471,7 @@ extern.preloadResources("[\"/audio/se/AVG_wind_grass.m4a\", \"/audio/bgm/GF_20HW
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The coin has reached the height of M9's nose and is getting closer and closer to her maws...</p>
 
-:sprites[M21/4/shake] :remote[] :narrator[M21] :color[#fff] <p>Stop it!</p>
+:sprites[M21/4/shake=0.1] :remote[] :narrator[M21] :color[#fff] <p>Stop it!</p>
 
 :sprites[M1928A1/0/] :remote[] :narrator[Thompson] :color[#fff] <p>Finally telling the truth?</p>
 
@@ -481,7 +481,7 @@ extern.preloadResources("[\"/audio/se/AVG_wind_grass.m4a\", \"/audio/bgm/GF_20HW
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The small Christmas Coin has all but disappeared into M9's mouth.</p>
 
-:sprites[M21/4/] :remote[] :narrator[M21] :color[#fff] <p>Alright! I'll tell you everything!!!</p>
+:new_shake[Shake] :sprites[M21/4/] :remote[] :narrator[M21] :color[#fff] <p>Alright! I'll tell you everything!!!</p>
 
 :sprites[M1928A1/0/] :remote[] :narrator[Thompson] :color[#fff] <p>Good. Thank you, M9.</p>
 
@@ -533,11 +533,11 @@ extern.preloadResources("[\"/audio/se/AVG_wind_grass.m4a\", \"/audio/bgm/GF_20HW
 
 :sprites[/0/] :remote[] :narrator[M9] :color[#fff] <p>(Wheezes and gags)</p>
 
-:sprites[M21/4/] :remote[] :narrator[M21] :color[#fff] <p><span style="font-size: 1.0em">HEY! SHE SWALLOWED IT!!!</span></p>
+:new_shake[Shake] :sprites[M21/4/] :remote[] :narrator[M21] :color[#fff] <p><span style="font-size: 1.0em">HEY! SHE SWALLOWED IT!!!</span></p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[night] /images/background/bg-dorm.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[night] /images/background/bg-dorm.png
 
 :audio[] /audio/bgm/GF_Daily02_loop.m4a
 
@@ -561,15 +561,15 @@ extern.preloadResources("[\"/audio/se/AVG_wind_grass.m4a\", \"/audio/bgm/GF_20HW
 
 :sprites[M21/5/] :remote[] :narrator[M21] :color[#fff] <p><span style="color: #A9A9A9">Maybe I've really been doing it all wrong...</span></p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :classes[!night fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Drowsiness sweeps over M21 and her eyelids grow heavy. </p>
 
 :classes[!night fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>But memories of the evening keep buzzing inside her head...</p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :background[] :classes[night] /images/background/bg-dorm.png
 
@@ -581,17 +581,17 @@ extern.preloadResources("[\"/audio/se/AVG_wind_grass.m4a\", \"/audio/bgm/GF_20HW
 
 :sprites[M21/2/] :remote[] :narrator[M21] :color[#fff] <p>I'm telling M14 tomorrow that I want her Christmas Coin!</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
 :classes[!night fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>I'm telling her the moment she wakes up!</p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/bg-dorm.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/bg-dorm.png
 
 :audio[] /audio/bgm/m_avg_casual.m4a
 
@@ -641,7 +641,7 @@ extern.preloadResources("[\"/audio/se/AVG_wind_grass.m4a\", \"/audio/bgm/GF_20HW
 
 :sprites[M21/2/] :remote[] :narrator[M21] :color[#fff] <p>M14, please give your Christmas Coin to—</p>
 
-:audio[] /audio/bgm/BGM_Empty.m4a
+:new_shake[Shake] :audio[] /audio/bgm/BGM_Empty.m4a
 
 :se[] /audio/se/AVG_Door_Hit.m4a
 
@@ -703,7 +703,7 @@ extern.preloadResources("[\"/audio/se/AVG_wind_grass.m4a\", \"/audio/bgm/GF_20HW
 
 :sprites[Px4Storm/2/] :remote[] :narrator[Px4 Storm] :color[#fff] <p>We'll let you get on with your day, then. Ciao~ ♪</p>
 
-:se[] /audio/se/AVG_20Winter_Door_Close.m4a
+:cg_effect[sfx_drop:RunStep] :se[] /audio/se/AVG_20Winter_Door_Close.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Px4 Storm and CAWS prance out of the dorm, leaving behind a petrified M21 and a joyous M14.</p>
 
@@ -727,9 +727,9 @@ extern.preloadResources("[\"/audio/se/AVG_wind_grass.m4a\", \"/audio/bgm/GF_20HW
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>M21 drifts out of the dorm absent-mindedly...</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/bg-corridor.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/bg-corridor.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>M21 follows closely behind Px4 Storm and CAWS with more gunny sacks in hand. </p>
 
@@ -759,13 +759,13 @@ extern.preloadResources("[\"/audio/se/AVG_wind_grass.m4a\", \"/audio/bgm/GF_20HW
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>But just as her hand is about reach the gift, a foot comes out of nowhere and steps right onto M21's hand.</p>
 
-:audio[] /audio/bgm/BGM_Empty.m4a
+:new_shake[Shake] :audio[] /audio/bgm/BGM_Empty.m4a
 
 :se[] /audio/se/AVG_XXS_kick.m4a
 
 :sprites[M21/4/] :remote[] :narrator[M21] :color[#fff] <p>Ow!</p>
 
-:sprites[KP31/2/] :remote[] :narrator[Suomi] :color[#fff] <p>Oh!</p>
+:new_shake[Shake] :sprites[KP31/2/] :remote[] :narrator[Suomi] :color[#fff] <p>Oh!</p>
 
 :audio[] /audio/bgm/GF_20HW_Scene_BPM82_loop.m4a
 
@@ -835,11 +835,11 @@ extern.preloadResources("[\"/audio/se/AVG_wind_grass.m4a\", \"/audio/bgm/GF_20HW
 
 :sprites[M21/5/] :remote[] :narrator[M21] :color[#fff] <p><span style="color: #A9A9A9">Then, when I finally pop my question to M14, she'll...</span></p>
 
-:audio[] /audio/bgm/BGM_Empty.m4a
+:avg_anim[BlackPoint1,1,0] :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/bg-djmaxlight.png
+:avg_anim[BlackPoint2,1,0] :cg_effect[frame-start] :background[] :classes[!night] /images/background/bg-djmaxlight.png
 
 :classes[fade-in !blank] :sprites[M14/2/] :remote[] :narrator[M14] :color[#fff] <p>M21, thank you so much! If it hadn't been for you, our Christmas Coin would've been lost... </p>
 
@@ -849,9 +849,9 @@ extern.preloadResources("[\"/audio/se/AVG_wind_grass.m4a\", \"/audio/bgm/GF_20HW
 
 :sprites[M14/2/] :remote[] :narrator[M14] :color[#fff] <p>Please take our Christmas Coin!</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/bg-corridor.png
+:avg_anim[BlackPoint2,1,0] :cg_effect[frame-stop] :background[] :classes[!night] /images/background/bg-corridor.png
 
 :classes[fade-in !blank] :sprites[M21/2/] :remote[] :narrator[M21] :color[#fff] <p><span style="color: #A9A9A9">Hahahaha... I think I'm laughing a bit prematurely.</span></p>
 
@@ -867,9 +867,9 @@ extern.preloadResources("[\"/audio/se/AVG_wind_grass.m4a\", \"/audio/bgm/GF_20HW
 
 :sprites[M21/2/] :remote[] :narrator[M21] :color[#fff] <p>Hey, is this FP-6? I would like to make an urgent report...</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/bg-corridor.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/bg-corridor.png
 
 :audio[] /audio/bgm/m_avg_casual.m4a
 
@@ -933,4 +933,4 @@ extern.preloadResources("[\"/audio/se/AVG_wind_grass.m4a\", \"/audio/bgm/GF_20HW
 
 :sprites[M21/5/] :remote[] :narrator[M21] :color[#fff] <p><span style="color: #A9A9A9">I'll complete the task first. Then I'll find another chance to bring this up!</span></p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

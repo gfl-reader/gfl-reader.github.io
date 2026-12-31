@@ -3,13 +3,13 @@ extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": 
 extern.preloadResources("[\"/audio/bgm/m_va_snowfall.m4a\", \"/audio/bgm/m_va_where_do_i_go_from_here_.m4a\", \"/audio/bgm/m_va_shine_spark.m4a\", \"/audio/bgm/m_va_youve_got_me.m4a\", \"/audio/bgm/m_va_drive_me_wild.m4a\", \"/audio/bgm/m_va_hopes_and_dreams.m4a\", \"/images/background/black.png\", \"/audio/bgm/BGM_Empty.m4a\", \"/audio/bgm/m_va_welcome_to_va11_hall_a.m4a\", \"/images/background/va11_bar.png\", \"/audio/bgm/m_va_your_love_is_a_drug.m4a\"]")
 ```
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask1,10,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/va11_bar.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/va11_bar.png
 
 :audio[] /audio/bgm/m_va_hopes_and_dreams.m4a
 
@@ -27,7 +27,7 @@ extern.preloadResources("[\"/audio/bgm/m_va_snowfall.m4a\", \"/audio/bgm/m_va_wh
 
 :sprites[Dana/0/] :remote[] :narrator[达娜] :color[#fff] <p>好啦，去工作吧。另外你最好今晚能招来一个格里芬人形，不然小心吉莲（Gillian）的奖金哦。</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>好的好的，咳……交给我。</p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>好的好的，咳……交给我。</p>
 
 :background[] :classes[!night] /images/background/black.png
 
@@ -45,19 +45,19 @@ extern.preloadResources("[\"/audio/bgm/m_va_snowfall.m4a\", \"/audio/bgm/m_va_wh
 
   `branch = 3`
 
-:audio[] /audio/bgm/m_va_welcome_to_va11_hall_a.m4a
+:avg_anim[BlackMask1,1,0] :audio[] /audio/bgm/m_va_welcome_to_va11_hall_a.m4a
 
-`branch == 0 or branch == 1` :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] `branch == 0 or branch == 1` :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:audio[] /audio/bgm/m_va_your_love_is_a_drug.m4a
+:avg_anim[BlackMask1,1,0] :audio[] /audio/bgm/m_va_your_love_is_a_drug.m4a
 
-`branch == 0 or branch == 2` :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] `branch == 0 or branch == 2` :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:audio[] /audio/bgm/m_va_where_do_i_go_from_here_.m4a
+:avg_anim[BlackMask1,1,0] :audio[] /audio/bgm/m_va_where_do_i_go_from_here_.m4a
 
-`branch == 0 or branch == 3` :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] `branch == 0 or branch == 3` :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/va11_bar.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/va11_bar.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>调制饮料，改变生活。</p>
 
@@ -211,9 +211,9 @@ extern.preloadResources("[\"/audio/bgm/m_va_snowfall.m4a\", \"/audio/bgm/m_va_wh
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:sprites[Jill/2/position] :remote[] :narrator[吉尔] :color[#fff] <p>我不认为无法干掉一整罐防狼喷雾等同于不能吃辣。</p>
+:sprites[Jill/2/position=0:8000] :remote[] :narrator[吉尔] :color[#fff] <p>我不认为无法干掉一整罐防狼喷雾等同于不能吃辣。</p>
 
-:sprites[Jill/2/position] :remote[] :narrator[吉尔] :color[#fff] <p>好吧，她们去办公室了，这让我有点嫉妒……</p>
+:sprites[Jill/2/position=0:8000] :remote[] :narrator[吉尔] :color[#fff] <p>好吧，她们去办公室了，这让我有点嫉妒……</p>
 
 :audio[] /audio/bgm/m_va_youve_got_me.m4a
 
@@ -471,7 +471,7 @@ extern.preloadResources("[\"/audio/bgm/m_va_snowfall.m4a\", \"/audio/bgm/m_va_wh
 
 :sprites[K2/0/|Dana/0/] :remote[] :narrator[K2] :color[#fff] <p>我们有很多想互相了解的东西——尤其是在管理下属的方面。</p>
 
-:sprites[Jill/2/position] :remote[] :narrator[吉尔] :color[#fff] <p>（前半句听起来很容易让人误会……要是多萝西在这里就好了。）</p>
+:sprites[Jill/2/position=0:8000] :remote[] :narrator[吉尔] :color[#fff] <p>（前半句听起来很容易让人误会……要是多萝西在这里就好了。）</p>
 
 :sprites[TMP/0/] :remote[] :narrator[TMP] :color[#fff] <p>互相……了解……！</p>
 
@@ -481,9 +481,9 @@ extern.preloadResources("[\"/audio/bgm/m_va_snowfall.m4a\", \"/audio/bgm/m_va_wh
 
 :sprites[TMP/0/] :remote[] :narrator[TMP] :color[#fff] <p>谢谢你听我说……吉尔。</p>
 
-:classes[blank] :sprites[AEK999/0/] :remote[] :narrator[AEK999] :color[#fff] <p>我会再来的，不仅是为了“死亡赛道”！</p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[AEK999/0/] :remote[] :narrator[AEK999] :color[#fff] <p>我会再来的，不仅是为了“死亡赛道”！</p>
 
-:audio[] /audio/bgm/BGM_Empty.m4a
+:avg_anim[BlackPoint2,1,0] :audio[] /audio/bgm/BGM_Empty.m4a
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……</p>
 
@@ -509,4 +509,4 @@ extern.preloadResources("[\"/audio/bgm/m_va_snowfall.m4a\", \"/audio/bgm/m_va_wh
 
 :sprites[Dana/3/] :remote[] :narrator[达娜] :color[#fff] <p>那再扣你十分，去后门反省一下吧，吉尔。</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>遵命，BOSS。</p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>遵命，BOSS。</p>

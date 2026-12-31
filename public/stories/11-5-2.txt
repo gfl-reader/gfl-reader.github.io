@@ -3,13 +3,13 @@ extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": 
 extern.preloadResources("[\"/audio/bgm/BGM_Empty.m4a\", \"/images/background/black.png\", \"/images/background/工厂背景avg.png\", \"/audio/bgm/BGM_Room.m4a\", \"/images/background/bg-contaminatedzone.png\", \"/images/background/bg_inner.png\", \"/audio/se/Gunfight.m4a\", \"/audio/bgm/BGM_Sneak.m4a\"]")
 ```
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask1,10,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask1,1,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Sneak.m4a
 
@@ -17,15 +17,15 @@ extern.preloadResources("[\"/audio/bgm/BGM_Empty.m4a\", \"/images/background/bla
 
 :classes[blank !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Bang bang! Bang bang! </p>
 
-:classes[blank !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...</p>
+:cg_effect[box-gone-last] :classes[blank !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...</p>
 
-:background[] :classes[!night] /images/background/bg-contaminatedzone.png
+:avg_anim[BlackMask2,1,0;BlackPoint1,1,0] :background[] :classes[!night] /images/background/bg-contaminatedzone.png
 
 :classes[blank fade-in !blank] :sprites[RO635-NoArmor/0/] :remote[] :narrator[RO635] :color[#fff] <p>That's much better. </p>
 
-:classes[blank fade-in !blank] :sprites[RO635-NoArmor/0/] :remote[] :narrator[RO635] :color[#fff] <p>I knew it. This isn't just a hard disk. It's connected to an even larger database.</p>
+:cg_effect[box-gone-last] :classes[blank fade-in !blank] :sprites[RO635-NoArmor/0/] :remote[] :narrator[RO635] :color[#fff] <p>I knew it. This isn't just a hard disk. It's connected to an even larger database.</p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :classes[fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Click! </p>
 
@@ -33,11 +33,11 @@ extern.preloadResources("[\"/audio/bgm/BGM_Empty.m4a\", \"/images/background/bla
 
 :classes[fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...!</p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[??] :color[#fff] <p>Please do not go any further.</p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[??] :color[#fff] <p>Please do not go any further.</p>
 
-:background[] :classes[night] /images/background/工厂背景avg.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[night] /images/background/工厂背景avg.png
 
-:classes[fade-in night !blank] :sprites[M1903/4/position|RO635-NoArmor/0/position] :remote[] :narrator[RO635] :color[#fff] <p>Another wall...? You're just not going to make this easy for me, are you?</p>
+:classes[fade-in night !blank] :sprites[M1903/4/position=0:8000|RO635-NoArmor/0/position=-450:0] :remote[] :narrator[RO635] :color[#fff] <p>Another wall...? You're just not going to make this easy for me, are you?</p>
 
 :classes[!fade-in] :sprites[M1903/4/|RO635-NoArmor/0/] :remote[] :narrator[??] :color[#fff] <p>...</p>
 
@@ -77,17 +77,17 @@ extern.preloadResources("[\"/audio/bgm/BGM_Empty.m4a\", \"/images/background/bla
 
 :sprites[NPC-Maid/0/|RO635-NoArmor/4/] :remote[] :narrator[Maid] :color[#fff] <p>I hope it will prove useful to you. Now please go. You are about to trespass where you're not supposed to.</p>
 
-:sprites[NPC-Maid/0/|RO635-NoArmor/4/] :remote[] :narrator[RO635] :color[#fff] <p>Uh, wait! I—</p>
+:avg_anim[Shake,1,0] :cg_effect[box-gone-last;visual:white-in:0:1:1] :sprites[NPC-Maid/0/|RO635-NoArmor/4/] :remote[] :narrator[RO635] :color[#fff] <p>Uh, wait! I—</p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask1,1,0] :cg_effect[visual:white-out:0:1:1] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
 :classes[blank !night] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>... </p>
 
-:classes[blank !night] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>......</p>
+:cg_effect[box-gone-last] :classes[blank !night] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>......</p>
 
-:background[] :classes[night] /images/background/bg_inner.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[night] /images/background/bg_inner.png
 
 :audio[] /audio/bgm/BGM_Room.m4a
 
@@ -95,7 +95,7 @@ extern.preloadResources("[\"/audio/bgm/BGM_Empty.m4a\", \"/images/background/bla
 
 :classes[!fade-in] :sprites[M4 SOPMOD IIMod-Noarmor/0/|RO635-NoArmor/3/] :remote[] :narrator[RO635] :color[#fff] <p>The maid shooed me away... Even the hard disk is destroyed...</p>
 
-:sprites[M4 SOPMOD IIMod-Noarmor/0/|RO635-NoArmor/3/] :remote[] :narrator[M4 SOPMOD II] :color[#fff] <p>Shooed? You sure your neural cloud isn't fried?</p>
+:avg_anim[Shake,1,0] :sprites[M4 SOPMOD IIMod-Noarmor/0/|RO635-NoArmor/3/] :remote[] :narrator[M4 SOPMOD II] :color[#fff] <p>Shooed? You sure your neural cloud isn't fried?</p>
 
 :sprites[M4 SOPMOD IIMod-Noarmor/0/|RO635-NoArmor/0/] :remote[] :narrator[RO635] :color[#fff] <p>Of course not. And the neural module is in my chest. Why are you patting my head?</p>
 
@@ -115,8 +115,8 @@ extern.preloadResources("[\"/audio/bgm/BGM_Empty.m4a\", \"/images/background/bla
 
 :sprites[RO635-NoArmor/2/] :remote[] :narrator[RO635] :color[#fff] <p>The activation code seems to be correct. That should do it.</p>
 
-:sprites[M4 SOPMOD IIMod-Noarmor/0/] :remote[] :narrator[M4 SOPMOD II] :color[#fff] <p>Whoa!</p>
+:avg_anim[Shake,1,0] :sprites[M4 SOPMOD IIMod-Noarmor/0/] :remote[] :narrator[M4 SOPMOD II] :color[#fff] <p>Whoa!</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The desk piled with equipment slides slowly to the side and reveals a small doorway that a person can barely fit through.</p>
 
-:classes[blank] :sprites[RO635-NoArmor/4/] :remote[] :narrator[RO635] :color[#fff] <p>Open sesame. Looks like we're finally getting closer to finding our target.</p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[RO635-NoArmor/4/] :remote[] :narrator[RO635] :color[#fff] <p>Open sesame. Looks like we're finally getting closer to finding our target.</p>

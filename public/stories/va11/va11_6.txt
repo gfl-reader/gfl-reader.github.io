@@ -3,13 +3,13 @@ extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": 
 extern.preloadResources("[\"/audio/bgm/m_va_shine_spark.m4a\", \"/audio/bgm/BGM_Empty.m4a\", \"/images/background/black.png\", \"/images/background/va11_bar.png\", \"/audio/bgm/m_va_snowfall.m4a\", \"/audio/bgm/m_va_every_day_is_night.m4a\", \"/audio/bgm/m_va_youve_got_me.m4a\", \"/audio/bgm/m_va_welcome_to_va11_hall_a.m4a\", \"/audio/bgm/m_va_hopes_and_dreams.m4a\"]")
 ```
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask1,10,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/va11_bar.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/va11_bar.png
 
 :audio[] /audio/bgm/m_va_hopes_and_dreams.m4a
 
@@ -59,7 +59,7 @@ extern.preloadResources("[\"/audio/bgm/m_va_shine_spark.m4a\", \"/audio/bgm/BGM_
 
 :sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>Of course I don't mind, Miss M16. Just give me a bit to shift into working mode.</p>
 
-:classes[blank] :sprites[Dana/0/|M16/0/] :remote[] :narrator[M16A1] :color[#fff] <p>I'll wait.</p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[Dana/0/|M16/0/] :remote[] :narrator[M16A1] :color[#fff] <p>I'll wait.</p>
 
 :background[] :classes[!night] /images/background/black.png
 
@@ -77,19 +77,19 @@ extern.preloadResources("[\"/audio/bgm/m_va_shine_spark.m4a\", \"/audio/bgm/BGM_
 
   `branch = 3`
 
-:audio[] /audio/bgm/m_va_every_day_is_night.m4a
+:avg_anim[BlackMask1,1,0] :audio[] /audio/bgm/m_va_every_day_is_night.m4a
 
-`branch == 0 or branch == 1` :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] `branch == 0 or branch == 1` :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:audio[] /audio/bgm/m_va_snowfall.m4a
+:avg_anim[BlackMask1,1,0] :audio[] /audio/bgm/m_va_snowfall.m4a
 
-`branch == 0 or branch == 2` :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] `branch == 0 or branch == 2` :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:audio[] /audio/bgm/m_va_welcome_to_va11_hall_a.m4a
+:avg_anim[BlackMask1,1,0] :audio[] /audio/bgm/m_va_welcome_to_va11_hall_a.m4a
 
-`branch == 0 or branch == 3` :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] `branch == 0 or branch == 3` :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/va11_bar.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/va11_bar.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>Time to serve mix and change lives... </p>
 
@@ -483,11 +483,11 @@ extern.preloadResources("[\"/audio/bgm/m_va_shine_spark.m4a\", \"/audio/bgm/BGM_
 
 :sprites[M16/0/] :remote[] :narrator[M16A1] :color[#fff] <p>Incidentally, when 416 wakes up, tell her I came around. That'll definitely get her mad.</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>Then I probably won't, it's too dangerous. </p>
+:avg_anim[BlackPoint1,1,0] :classes[blank] :sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>Then I probably won't, it's too dangerous. </p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>Goodnight, everyone, and have fun.</p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>Goodnight, everyone, and have fun.</p>
 
-:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>...</p>
+:avg_anim[BlackPoint2,1,0] :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>...</p>
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>Next up... I should probably tidy up and go home... </p>
 
@@ -495,7 +495,7 @@ extern.preloadResources("[\"/audio/bgm/m_va_shine_spark.m4a\", \"/audio/bgm/BGM_
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>Alright then... But she's sleeping like a Doll...so it should be okay to abandon her here...</p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>Wait a minute... I... Why do I feel so tired... </p>
+:avg_anim[BlackMask1,1,0] :cg_effect[eye-open] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>Wait a minute... I... Why do I feel so tired... </p>
 
 :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>My brain feels like...it can't keep up... </p>
 
@@ -503,4 +503,4 @@ extern.preloadResources("[\"/audio/bgm/m_va_shine_spark.m4a\", \"/audio/bgm/BGM_
 
 :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>Dammit...I... </p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>...</p>
+:cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>...</p>

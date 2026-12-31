@@ -3,13 +3,13 @@ extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": 
 extern.preloadResources("[\"/images/background/作战室avg.png\", \"/audio/bgm/m_avg_casual.m4a\", \"/audio/se/AVG_Cloak_Whoosh.m4a\", \"/images/background/black.png\", \"/audio/se/AVG_BaseDoor_Open.m4a\", \"/audio/bgm/m_wv_battle.m4a\", \"/audio/se/Rope.m4a\", \"/audio/se/AVG_20Winter_Book.m4a\", \"/audio/se/AVG_Thunder_Dry.m4a\", \"/audio/bgm/GF_MAP2_BGM.m4a\", \"/audio/se/AVG_tele_connect.m4a\", \"/audio/bgm/BGM_Empty.m4a\", \"/audio/se/AVG_door_elecport.m4a\", \"/audio/se/ClothingUp.m4a\", \"/audio/se/RunStep.m4a\", \"/audio/bgm/GF_Memorial.m4a\", \"/audio/bgm/BGM_Sneak.m4a\", \"/audio/se/AVG_21Winter_Open_Light.m4a\", \"/audio/bgm/m_wv_title.m4a\", \"/audio/se/AVG_20Winter_Metal_Break.m4a\", \"/audio/se/AVG_Knock.m4a\"]")
 ```
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask1,10,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/作战室avg.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/作战室avg.png
 
 :audio[] /audio/bgm/m_wv_title.m4a
 
@@ -67,11 +67,11 @@ extern.preloadResources("[\"/images/background/作战室avg.png\", \"/audio/bgm/
 
 :sprites[NPC-Kalin/4/] :remote[] :narrator[Kalina] :color[#fff] <p>I'll look into it at once, Commander!</p>
 
-:audio[] /audio/bgm/BGM_Empty.m4a
+:avg_anim[BlackPoint1,1,0] :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:se[] /audio/se/AVG_tele_connect.m4a
+:avg_anim[BlackPoint2,1,0] :se[] /audio/se/AVG_tele_connect.m4a
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>30 minutes later, the Commander finds a comm request from Kalina flashing urgently on his monitor.</p>
 
@@ -95,9 +95,9 @@ extern.preloadResources("[\"/images/background/作战室avg.png\", \"/audio/bgm/
 
 :sprites[NPC-Kalin/4/通讯框] :remote[NPC-Kalin/4] :narrator[Kalina] :color[#fff] <p><span style="color: #00CCFF">Don't scare me, OBR...</span></p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:se[] /audio/se/RunStep.m4a
+:avg_anim[BlackPoint2,1,0] :cg_effect[sfx_drop:AVG_BaseDoor_Open] :se[] /audio/se/RunStep.m4a
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>10 minutes later, Kalina storms into the Ops Room.</p>
 
@@ -131,15 +131,15 @@ extern.preloadResources("[\"/images/background/作战室avg.png\", \"/audio/bgm/
 
 :sprites[NPC-Kalin/0/] :remote[] :narrator[Kalina] :color[#fff] <p>Ehehehe... Commander, I know how to catch OBR now!</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Two minutes later. </p>
+:avg_anim[BlackPoint2,1,0] :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Two minutes later. </p>
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Commander rests their chin on their hands, staring in confusion at the Griffin Channel. </p>
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The once flowery and green backdrop is now replaced with a tacky, bright red logistics ad that fills the screen—</p>
 
-:classes[!fade-in] :sprites[/0/] :remote[] :narrator[Kalina] :color[#fff] <p><span style="color: #FF0000"><span style="font-size: 1.0em">BREAKING NEWS! BREAKING NEWS! NOW ANNOUNCING THE HIGHEST-PAYING LOGISTICS ASSIGNMENT EVER!</span></span> </p>
+:new_shake[Shake] :classes[!fade-in] :sprites[/0/] :remote[] :narrator[Kalina] :color[#fff] <p><span style="color: #FF0000"><span style="font-size: 1.0em">BREAKING NEWS! BREAKING NEWS! NOW ANNOUNCING THE HIGHEST-PAYING LOGISTICS ASSIGNMENT EVER!</span></span> </p>
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[Kalina] :color[#fff] <p><span style="color: #FF0000"><span style="font-size: 1.0em">GENEROUS PAYMENT WITH A $10,000 SIGNING BONUS! ALSO INCLUDES SURPRISE GIFTS FOR YOU!!!</span></span> </p>
 
@@ -173,31 +173,31 @@ extern.preloadResources("[\"/images/background/作战室avg.png\", \"/audio/bgm/
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Kalina smiles wickedly, then puts on a playful expression before picking up the comms.</p>
 
-:sprites[OBR/0/position,通讯框] :remote[OBR/0] :narrator[OBR] :color[#fff] <p><span style="color: #00CCFF">Miss Kalina! Miss Kalina, are you there?</span></p>
+:sprites[OBR/0/position=0:190,通讯框] :remote[OBR/0] :narrator[OBR] :color[#fff] <p><span style="color: #00CCFF">Miss Kalina! Miss Kalina, are you there?</span></p>
 
-:sprites[OBR/0/position|NPC-Kalin/1/] :remote[OBR/0] :narrator[Kalina] :color[#fff] <p>Hello, Miss OBR! Is something the matter?</p>
+:sprites[OBR/0/position=0:190|NPC-Kalin/1/] :remote[OBR/0] :narrator[Kalina] :color[#fff] <p>Hello, Miss OBR! Is something the matter?</p>
 
-:sprites[OBR/0/position,通讯框|NPC-Kalin/1/] :remote[OBR/0] :narrator[OBR] :color[#fff] <p><span style="color: #00CCFF">Miss Kalina... Is that dispatch assignment you announced just now still available? I-I'd like to take part in it very much!</span></p>
+:sprites[OBR/0/position=0:190,通讯框|NPC-Kalin/1/] :remote[OBR/0] :narrator[OBR] :color[#fff] <p><span style="color: #00CCFF">Miss Kalina... Is that dispatch assignment you announced just now still available? I-I'd like to take part in it very much!</span></p>
 
-:sprites[OBR/0/position|NPC-Kalin/1/] :remote[OBR/0] :narrator[Kalina] :color[#fff] <p>Yup, we still have places open, and you were the first to contact me, Miss OBR!</p>
+:sprites[OBR/0/position=0:190|NPC-Kalin/1/] :remote[OBR/0] :narrator[Kalina] :color[#fff] <p>Yup, we still have places open, and you were the first to contact me, Miss OBR!</p>
 
-:sprites[OBR/0/position,通讯框|NPC-Kalin/1/] :remote[OBR/0] :narrator[OBR] :color[#fff] <p><span style="color: #00CCFF">Oh thank goodness! I got it at last!</span> </p>
+:sprites[OBR/0/position=0:190,通讯框|NPC-Kalin/1/] :remote[OBR/0] :narrator[OBR] :color[#fff] <p><span style="color: #00CCFF">Oh thank goodness! I got it at last!</span> </p>
 
-:sprites[OBR/0/position,通讯框|NPC-Kalin/1/] :remote[OBR/0] :narrator[OBR] :color[#fff] <p><span style="color: #00CCFF">Miss Kalina, please send me the mission details!</span></p>
+:sprites[OBR/0/position=0:190,通讯框|NPC-Kalin/1/] :remote[OBR/0] :narrator[OBR] :color[#fff] <p><span style="color: #00CCFF">Miss Kalina, please send me the mission details!</span></p>
 
-:sprites[OBR/0/position,通讯框|NPC-Kalin/0/] :remote[OBR/0] :narrator[Kalina] :color[#fff] <p>Hang on. This mission is a little complicated, so you'll need special equipment for it. </p>
+:sprites[OBR/0/position=0:190,通讯框|NPC-Kalin/0/] :remote[OBR/0] :narrator[Kalina] :color[#fff] <p>Hang on. This mission is a little complicated, so you'll need special equipment for it. </p>
 
-:sprites[OBR/0/position,通讯框|NPC-Kalin/0/] :remote[OBR/0] :narrator[Kalina] :color[#fff] <p>Head over to the Ops Room now to pick it up.</p>
+:sprites[OBR/0/position=0:190,通讯框|NPC-Kalin/0/] :remote[OBR/0] :narrator[Kalina] :color[#fff] <p>Head over to the Ops Room now to pick it up.</p>
 
-:sprites[OBR/0/position,通讯框|NPC-Kalin/0/] :remote[OBR/0] :narrator[OBR] :color[#fff] <p><span style="color: #00CCFF">Right now? I'm sorry, but I can't spare the time...</span></p>
+:sprites[OBR/0/position=0:190,通讯框|NPC-Kalin/0/] :remote[OBR/0] :narrator[OBR] :color[#fff] <p><span style="color: #00CCFF">Right now? I'm sorry, but I can't spare the time...</span></p>
 
-:sprites[OBR/0/position,通讯框|NPC-Kalin/3/] :remote[OBR/0] :narrator[Kalina] :color[#fff] <p>I see... We'll just have to consider another Doll for the position, then...</p>
+:sprites[OBR/0/position=0:190,通讯框|NPC-Kalin/3/] :remote[OBR/0] :narrator[Kalina] :color[#fff] <p>I see... We'll just have to consider another Doll for the position, then...</p>
 
-:sprites[OBR/0/position,通讯框] :remote[OBR/0] :narrator[OBR] :color[#fff] <p><span style="color: #00CCFF">Nonononono! I really need the mon—I mean, this dispatch assignment! </span> </p>
+:sprites[OBR/0/position=0:190,通讯框] :remote[OBR/0] :narrator[OBR] :color[#fff] <p><span style="color: #00CCFF">Nonononono! I really need the mon—I mean, this dispatch assignment! </span> </p>
 
-:sprites[OBR/0/position,通讯框] :remote[OBR/0] :narrator[OBR] :color[#fff] <p><span style="color: #00CCFF">Ah... Could I come over to the Ops Room at 3 AM to collect the mission items?</span> </p>
+:sprites[OBR/0/position=0:190,通讯框] :remote[OBR/0] :narrator[OBR] :color[#fff] <p><span style="color: #00CCFF">Ah... Could I come over to the Ops Room at 3 AM to collect the mission items?</span> </p>
 
-:sprites[OBR/0/position,通讯框] :remote[OBR/0] :narrator[OBR] :color[#fff] <p><span style="color: #00CCFF">Please, please, I'm begging you~ Miss Kalina...</span></p>
+:sprites[OBR/0/position=0:190,通讯框] :remote[OBR/0] :narrator[OBR] :color[#fff] <p><span style="color: #00CCFF">Please, please, I'm begging you~ Miss Kalina...</span></p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>3 AM? </p>
 
@@ -209,17 +209,17 @@ extern.preloadResources("[\"/images/background/作战室avg.png\", \"/audio/bgm/
 
 :sprites[NPC-Kalin/3/] :remote[] :narrator[Kalina] :color[#fff] <p>Alright, Miss OBR. 3 AM in the Ops Room. Don't be late!</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...</p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[night] /images/background/作战室avg.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[night] /images/background/作战室avg.png
 
 :audio[] /audio/bgm/m_avg_casual.m4a
 
@@ -269,11 +269,11 @@ extern.preloadResources("[\"/images/background/作战室avg.png\", \"/audio/bgm/
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Before she can finish, the Ops Room door swiftly opens.</p>
 
-:audio[] /audio/bgm/m_wv_battle.m4a
+:new_shake[Shake] :audio[] /audio/bgm/m_wv_battle.m4a
 
 :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p><span style="font-size: 1.0em">–Kalina!</span></p>
 
-:se[] /audio/se/AVG_Cloak_Whoosh.m4a
+:ctrl_shake[2,2,0.1,8] :cg_effect[sfx_drop:AVG_BaseDoor_Close] :se[] /audio/se/AVG_Cloak_Whoosh.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Before the person outside can react, Kalina suddenly jumps up, drags the frail Doll that's about to fall apart into the room, and slams the door shut with a thud.</p>
 
@@ -293,7 +293,7 @@ extern.preloadResources("[\"/images/background/作战室avg.png\", \"/audio/bgm/
 
 :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Tell us! Why?!</p>
 
-:sprites[OBR/0/position] :remote[] :narrator[OBR] :color[#fff] <p>Ehhh?! Ah... I, was I not supposed to come here to collect equipment for a dispatch assignment...</p>
+:sprites[OBR/0/position=0:190] :remote[] :narrator[OBR] :color[#fff] <p>Ehhh?! Ah... I, was I not supposed to come here to collect equipment for a dispatch assignment...</p>
 
 :sprites[NPC-Kalin/3/] :remote[] :narrator[Kalina] :color[#fff] <p>Heh, don't even think about it! You won't be getting any missions until you finish your neural upgrade!</p>
 
@@ -305,7 +305,7 @@ extern.preloadResources("[\"/images/background/作战室avg.png\", \"/audio/bgm/
 
 :se[] /audio/se/ClothingUp.m4a
 
-:sprites[OBR/0/position] :remote[] :narrator[OBR] :color[#fff] <p>I... I'm sorry, Commander!</p>
+:sprites[OBR/0/position=0:190] :remote[] :narrator[OBR] :color[#fff] <p>I... I'm sorry, Commander!</p>
 
 :se[] /audio/se/AVG_20Winter_Metal_Break.m4a
 
@@ -315,11 +315,11 @@ extern.preloadResources("[\"/images/background/作战室avg.png\", \"/audio/bgm/
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Commander and Kalina frown in unison.</p>
 
-:sprites[OBR/0/position] :remote[] :narrator[OBR] :color[#fff] <p>Commander, Miss Kalina, I'm sorry! I can't complete the upgrade!</p>
+:sprites[OBR/0/position=0:190] :remote[] :narrator[OBR] :color[#fff] <p>Commander, Miss Kalina, I'm sorry! I can't complete the upgrade!</p>
 
 :sprites[NPC-Kalin/3/] :remote[] :narrator[Kalina] :color[#fff] <p>And why is that?</p>
 
-:sprites[OBR/0/position] :remote[] :narrator[OBR] :color[#fff] <p>Huh? Why...? I—I can't say!</p>
+:sprites[OBR/0/position=0:190] :remote[] :narrator[OBR] :color[#fff] <p>Huh? Why...? I—I can't say!</p>
 
 :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Are you having some kind of difficulty? Should I...</p>
 
@@ -331,7 +331,7 @@ extern.preloadResources("[\"/images/background/作战室avg.png\", \"/audio/bgm/
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Kalina flashes the Commander an urgent look.</p>
 
-:sprites[OBR/0/position] :remote[] :narrator[OBR] :color[#fff] <p>Ex... extraordinary measures? What do you mean by extraordinary measures?!</p>
+:sprites[OBR/0/position=0:190] :remote[] :narrator[OBR] :color[#fff] <p>Ex... extraordinary measures? What do you mean by extraordinary measures?!</p>
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
@@ -353,9 +353,9 @@ extern.preloadResources("[\"/images/background/作战室avg.png\", \"/audio/bgm/
 
 :se[] /audio/se/AVG_20Winter_Metal_Break.m4a
 
-:sprites[OBR/0/position,shake] :remote[] :narrator[OBR] :color[#fff] <p>Ehhh?! But won't that mean writing me off?! I, I... How... I can't... I... </p>
+:sprites[OBR/0/position=0:190,shake=0.1] :remote[] :narrator[OBR] :color[#fff] <p>Ehhh?! But won't that mean writing me off?! I, I... How... I can't... I... </p>
 
-:sprites[OBR/0/position,shake] :remote[] :narrator[OBR] :color[#fff] <p>C-Commander, please don't throw me away... Uwaaahhhh—</p>
+:sprites[OBR/0/position=0:190,shake=0.1] :remote[] :narrator[OBR] :color[#fff] <p>C-Commander, please don't throw me away... Uwaaahhhh—</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>OBR clings to the Commander's thigh and wails loudly as snot runs down her face. </p>
 
@@ -365,15 +365,15 @@ extern.preloadResources("[\"/images/background/作战室avg.png\", \"/audio/bgm/
 
 :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Don't cry, OBR... Let us know if you have any problems. I'll definitely help you!</p>
 
-:sprites[OBR/0/position] :remote[] :narrator[OBR] :color[#fff] <p>(Sob) I'm, I'm sorry, Commander! The truth is, I've been ducking my creditors all this time... </p>
+:sprites[OBR/0/position=0:190] :remote[] :narrator[OBR] :color[#fff] <p>(Sob) I'm, I'm sorry, Commander! The truth is, I've been ducking my creditors all this time... </p>
 
-:sprites[OBR/0/position] :remote[] :narrator[OBR] :color[#fff] <p>I don't know why, but no matter how hard I work, I always end up owing more and more money... </p>
+:sprites[OBR/0/position=0:190] :remote[] :narrator[OBR] :color[#fff] <p>I don't know why, but no matter how hard I work, I always end up owing more and more money... </p>
 
-:sprites[OBR/0/position] :remote[] :narrator[OBR] :color[#fff] <p>So in order to pay my debts I have to borrow money from other Dolls, but even that's not enough to fill the gap... I'm always afraid that they'll come asking me for their money back, so I have to hide here and there and wander around outside because I don't dare to go home... </p>
+:sprites[OBR/0/position=0:190] :remote[] :narrator[OBR] :color[#fff] <p>So in order to pay my debts I have to borrow money from other Dolls, but even that's not enough to fill the gap... I'm always afraid that they'll come asking me for their money back, so I have to hide here and there and wander around outside because I don't dare to go home... </p>
 
-:sprites[OBR/0/position] :remote[] :narrator[OBR] :color[#fff] <p>I'm debt-ridden as it is, and if I go for a neural upgrade I'm afraid my maintenance expenses will go up... But I can't borrow money from others anymore, and I just can't take out any more loans... </p>
+:sprites[OBR/0/position=0:190] :remote[] :narrator[OBR] :color[#fff] <p>I'm debt-ridden as it is, and if I go for a neural upgrade I'm afraid my maintenance expenses will go up... But I can't borrow money from others anymore, and I just can't take out any more loans... </p>
 
-:sprites[OBR/0/position] :remote[] :narrator[OBR] :color[#fff] <p>(Sob) I can't live like this anymore, Commander! If you abandon me too, I don't know how I can carry on...</p>
+:sprites[OBR/0/position=0:190] :remote[] :narrator[OBR] :color[#fff] <p>(Sob) I can't live like this anymore, Commander! If you abandon me too, I don't know how I can carry on...</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>OBR's tearful confession of her woes deeply moves Kalina and the Commander.</p>
 
@@ -381,7 +381,7 @@ extern.preloadResources("[\"/images/background/作战室avg.png\", \"/audio/bgm/
 
 :sprites[NPC-Kalin/4/] :remote[] :narrator[Kalina] :color[#fff] <p>Maintenance expenses tend to go up quite a lot after a neural upgrade. This amount might not be much to others, but for OBR, it's probably disastrous...</p>
 
-:sprites[OBR/0/position] :remote[] :narrator[OBR] :color[#fff] <p>Yes, Miss Kalina. I can't keep doing this anymore...</p>
+:sprites[OBR/0/position=0:190] :remote[] :narrator[OBR] :color[#fff] <p>Yes, Miss Kalina. I can't keep doing this anymore...</p>
 
 :sprites[NPC-Kalin/3/] :remote[] :narrator[Kalina] :color[#fff] <p>(Sigh) To think a loyal employee of Griffin would have fallen to this state because of debts... </p>
 
@@ -393,13 +393,13 @@ extern.preloadResources("[\"/images/background/作战室avg.png\", \"/audio/bgm/
 
 :sprites[NPC-Kalin/4/] :remote[] :narrator[Kalina] :color[#fff] <p>Com-Commander...?</p>
 
-:sprites[OBR/0/position] :remote[] :narrator[OBR] :color[#fff] <p>Commander, please, don't cry...</p>
+:sprites[OBR/0/position=0:190] :remote[] :narrator[OBR] :color[#fff] <p>Commander, please, don't cry...</p>
 
-:sprites[OBR/0/position,同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>It's alright, OBR... It's all my fault for being too busy and not doing my duty of showing you the proper care... </p>
+:sprites[OBR/0/position=0:190,同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>It's alright, OBR... It's all my fault for being too busy and not doing my duty of showing you the proper care... </p>
 
-:sprites[OBR/0/position,同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>This is my fault, and I will make up for it! Trust me, OBR! I will free you from your crushing debt!</p>
+:sprites[OBR/0/position=0:190,同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>This is my fault, and I will make up for it! Trust me, OBR! I will free you from your crushing debt!</p>
 
-:sprites[OBR/0/position] :remote[] :narrator[OBR] :color[#fff] <p>Commander...</p>
+:sprites[OBR/0/position=0:190] :remote[] :narrator[OBR] :color[#fff] <p>Commander...</p>
 
 :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Kalina!</p>
 
@@ -415,6 +415,6 @@ extern.preloadResources("[\"/images/background/作战室avg.png\", \"/audio/bgm/
 
 :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>OBR, make sure you come to me for any difficulties you have in the future. Don't worry about it, and let me handle them... After all, I AM the Commander that you all trust!</p>
 
-:sprites[OBR/0/position] :remote[] :narrator[OBR] :color[#fff] <p>(Sob) Commander, you're so nice...</p>
+:sprites[OBR/0/position=0:190] :remote[] :narrator[OBR] :color[#fff] <p>(Sob) Commander, you're so nice...</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

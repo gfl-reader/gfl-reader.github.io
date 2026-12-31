@@ -694,6 +694,7 @@ onUnmounted(() => {
       :song-started-at="nativeOldEd.songStartedAt"
       :credits-started-at="nativeOldEd.creditsStartedAt"
       :song-ends-at="nativeOldEd.songEndsAt ?? null"
+      :spark-carried="nativeOldEd.sparkCarried === true"
       @complete="finish('ended')" />
   <video v-else-if="native" :key="native.video" ref="videoEl" class="pv-video"
     :src="nativeSrc" autoplay

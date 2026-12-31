@@ -604,7 +604,7 @@ export class Navigation {
     return entry ? this.readingEntryForChapter(entry.chapter) : undefined;
   }
 
-  /** Optional side reading entries (night stages, Audio Files) are skipped by navigation. */
+  /** Optional side reading entries (bonus night stages) are skipped by navigation. */
   private isOptionalChapter(chapter: Chapter): boolean {
     const reading = this.readingEntryForChapter(chapter);
     if (reading) {

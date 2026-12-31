@@ -3,13 +3,13 @@ extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": 
 extern.preloadResources("[\"/images/background/2023saga_livehouse.png\", \"/audio/se/ClothingUp.m4a\", \"/audio/bgm/BGM_Empty.m4a\", \"/images/background/2022winter_bedroom.png\", \"/audio/bgm/BGM_Room.m4a\", \"/images/background/black.png\", \"/audio/se/AVG_20Winter_Book.m4a\", \"/images/background/2021summer_toilet.png\", \"/images/background/2023saga_livingroom_b.png\", \"/audio/se/AVG_Door_Open_Close.m4a\", \"/audio/bgm/GF_Daily02_loop.m4a\", \"/audio/se/AVG_TurnOverCard.m4a\", \"/audio/se/AVG_20Winter_Door_Close.m4a\", \"/audio/bgm/BGM_22Swim_langrensha.m4a\", \"/audio/se/Stop_AVG_loop.m4a\", \"/audio/se/AVG_footsteps_woodfloor.m4a\", \"/audio/se/AVG_20Winter_Door_Open.m4a\"]")
 ```
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask1,10,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2023saga_livehouse.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2023saga_livehouse.png
 
 :audio[] /audio/bgm/BGM_Room.m4a
 
@@ -31,11 +31,11 @@ extern.preloadResources("[\"/images/background/2023saga_livehouse.png\", \"/audi
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>So you've decided to return to the scene and search for whatever clues Kalina may have left for you.</p>
 
-:se[] /audio/se/AVG_20Winter_Door_Open.m4a
+:avg_anim[BlackMask1,1,0] :se[] /audio/se/AVG_20Winter_Door_Open.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2022winter_bedroom.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/2022winter_bedroom.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
@@ -57,9 +57,9 @@ extern.preloadResources("[\"/images/background/2023saga_livehouse.png\", \"/audi
 
   `branch = 3`
 
-`branch == 0 or branch == 2` :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] `branch == 0 or branch == 2` :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:audio[] /audio/bgm/BGM_22Swim_langrensha.m4a
+:avg_anim[BlackPoint2,1,0] :audio[] /audio/bgm/BGM_22Swim_langrensha.m4a
 
 `branch == 0 or branch == 2` :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>You walk up to the dressing table. A myriad of makeup products are strewn all over the surface, which has also been graffitied. </p>
 
@@ -105,9 +105,9 @@ extern.preloadResources("[\"/images/background/2023saga_livehouse.png\", \"/audi
 
 `branch == 0 or branch == 2` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>You can hear the cleaners' footsteps coming from outside. You must withdraw for now.</p>
 
-`branch == 0 or branch == 1` :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] `branch == 0 or branch == 1` :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:audio[] /audio/bgm/BGM_22Swim_langrensha.m4a
+:avg_anim[BlackPoint2,1,0] :audio[] /audio/bgm/BGM_22Swim_langrensha.m4a
 
 `branch == 0 or branch == 1` :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>You walk up to the desk where you confronted Kalina last night. Kalina's leftover coffee and her messy notes are still on the desk.</p>
 
@@ -141,9 +141,9 @@ extern.preloadResources("[\"/images/background/2023saga_livehouse.png\", \"/audi
 
 `branch == 0 or branch == 1` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>You can hear the cleaners' footsteps coming from outside. You must withdraw for now.</p>
 
-`branch == 0 or branch == 3` :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] `branch == 0 or branch == 3` :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2021summer_toilet.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/2021summer_toilet.png
 
 :audio[] /audio/bgm/BGM_22Swim_langrensha.m4a
 
@@ -177,11 +177,11 @@ extern.preloadResources("[\"/images/background/2023saga_livehouse.png\", \"/audi
 
 `branch == 0 or branch == 3` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>You haven't found any clues, but you can hear the cleaners' footsteps coming from outside. You must withdraw for now.</p>
 
-:se[] /audio/se/Stop_AVG_loop.m4a
+:avg_anim[BlackMask1,1,0] :se[] /audio/se/Stop_AVG_loop.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2023saga_livingroom_b.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2023saga_livingroom_b.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
@@ -197,24 +197,24 @@ extern.preloadResources("[\"/images/background/2023saga_livehouse.png\", \"/audi
 
 :audio[] /audio/bgm/GF_Daily02_loop.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Dear Commander, </p>
+:cg_effect[narrator-mode] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Dear Commander, </p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>We will not be able to have lunch with you at the agreed time because we want to practice a bit longer. We apologize, but you may have to eat alone. </p>
+:cg_effect[narrator-mode] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>We will not be able to have lunch with you at the agreed time because we want to practice a bit longer. We apologize, but you may have to eat alone. </p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The bento is on the table, so just pop it into the microwave. </p>
+:cg_effect[narrator-mode] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The bento is on the table, so just pop it into the microwave. </p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>See you in the afternoon. </p>
+:cg_effect[narrator-mode] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>See you in the afternoon. </p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Yours, Yugiri.</p>
+:cg_effect[narrator-mode] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Yours, Yugiri.</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>You sit before the chilled bento in a daze as memories of how the girls have been working so hard trying to follow your extremely demanding training regimen. </p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>You resolve to stay and fight with them until the very end.</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>You won't run away and leave them behind ever again.</p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

@@ -3,13 +3,13 @@ extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": 
 extern.preloadResources("[\"/audio/se/ClothingUp.m4a\", \"/audio/bgm/BGM_Empty.m4a\", \"/audio/se/AVG_door_elecport.m4a\", \"/audio/bgm/BGM_Room.m4a\", \"/images/background/black.png\", \"/audio/se/AVG_Punch.m4a\", \"/images/background/bg-warehouseon.png\", \"/audio/se/AVG_Door_Hit.m4a\", \"/audio/se/Rope.m4a\", \"/audio/se/AVG_Combat_Hits.m4a\", \"/images/background/单挑.png\", \"/audio/bgm/BGM_Brain.m4a\"]")
 ```
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask1,10,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/bg-warehouseon.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/bg-warehouseon.png
 
 :audio[] /audio/bgm/BGM_Room.m4a
 
@@ -79,11 +79,11 @@ extern.preloadResources("[\"/audio/se/ClothingUp.m4a\", \"/audio/bgm/BGM_Empty.m
 
 :sprites[Px4Storm/2/] :remote[] :narrator[Px4 Storm] :color[#fff] <p>Understood.</p>
 
-:audio[] /audio/bgm/BGM_Empty.m4a
+:avg_anim[BlackPoint1,1,0] :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/单挑.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/单挑.png
 
 :audio[] /audio/bgm/BGM_Brain.m4a
 
@@ -99,7 +99,7 @@ extern.preloadResources("[\"/audio/se/ClothingUp.m4a\", \"/audio/bgm/BGM_Empty.m
 
 :sprites[hkcaws/2/|Px4Storm/6/] :remote[] :narrator[Px4 Storm] :color[#fff] <p>The Christmas Coins have been with you the whole time, haven't they?</p>
 
-:sprites[hkcaws/2/shake|Px4Storm/6/] :remote[] :narrator[CAWS] :color[#fff] <p><span style="font-size: 1.0em">What?!</span></p>
+:sprites[hkcaws/2/shake=0.1|Px4Storm/6/] :remote[] :narrator[CAWS] :color[#fff] <p><span style="font-size: 1.0em">What?!</span></p>
 
 :sprites[hkcaws/2/|Px4Storm/2/] :remote[] :narrator[Px4 Storm] :color[#fff] <p>Our plan seems to have failed, but thank you for your hard work. </p>
 
@@ -123,7 +123,7 @@ extern.preloadResources("[\"/audio/se/ClothingUp.m4a\", \"/audio/bgm/BGM_Empty.m
 
 :sprites[Px4Storm/2/] :remote[] :narrator[Px4 Storm] :color[#fff] <p>Well, same here. Happiness always comes at a price.</p>
 
-:se[] /audio/se/AVG_Punch.m4a
+:new_shake[Shake] :se[] /audio/se/AVG_Punch.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Px4 Storm's nonchalant smirk galls CAWS so much she punches Px4 Storm right in the abdomen. </p>
 
@@ -137,13 +137,13 @@ extern.preloadResources("[\"/audio/se/ClothingUp.m4a\", \"/audio/bgm/BGM_Empty.m
 
 :sprites[hkcaws/5/] :remote[] :narrator[CAWS] :color[#fff] <p>Take this, you racketeer.</p>
 
-:se[] /audio/se/AVG_Combat_Hits.m4a
+:new_shake[Shake] :se[] /audio/se/AVG_Combat_Hits.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>CAWS unleashes all her pent-up rage on Px4 Storm...</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...A few minutes later.</p>
+:avg_anim[BlackPoint2,1,0] :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...A few minutes later.</p>
 
 :classes[!fade-in] :sprites[hkcaws/5/] :remote[] :narrator[CAWS] :color[#fff] <p>Is this all you've got?</p>
 
@@ -155,7 +155,7 @@ extern.preloadResources("[\"/audio/se/ClothingUp.m4a\", \"/audio/bgm/BGM_Empty.m
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Px4 Storm tightens the thick wrapping ribbon she has tied around CAWS.</p>
 
-:sprites[hkcaws/5/shake] :remote[] :narrator[CAWS] :color[#fff] <p>Untie me.</p>
+:sprites[hkcaws/5/shake=0.1] :remote[] :narrator[CAWS] :color[#fff] <p>Untie me.</p>
 
 :sprites[Px4Storm/2/] :remote[] :narrator[Px4 Storm] :color[#fff] <p>I'm sure you can get out of that in 10 minutes.</p>
 
@@ -179,15 +179,15 @@ extern.preloadResources("[\"/audio/se/ClothingUp.m4a\", \"/audio/bgm/BGM_Empty.m
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>CAWS grinds her teeth angrily, but another Doll's fury burns even brighter than hers.</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/bg-warehouseon.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/bg-warehouseon.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Meanwhile, in the depot.</p>
 
-:se[] /audio/se/AVG_Door_Hit.m4a
+:new_shake[Shake] :se[] /audio/se/AVG_Door_Hit.m4a
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Slam! FP-6 punches the desk ferociously.</p>
 
@@ -199,4 +199,4 @@ extern.preloadResources("[\"/audio/se/ClothingUp.m4a\", \"/audio/bgm/BGM_Empty.m
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>It would seem that a certain crime will forever remain a secret...</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

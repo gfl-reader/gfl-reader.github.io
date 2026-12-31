@@ -1,31 +1,23 @@
 ```lua global
-extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": \"\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"M4A1\", \"sprites\": [{\"name\": \"2\", \"url\": \"/images/m4a1/M4A1_SAD.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"3\", \"url\": \"/images/m4a1/M4A1_T.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"0\", \"url\": \"/images/m4a1/pic_M4A1.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"P08\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/p08/pic_P08.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"SR3MP\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/sr3mp/pic_SR3MP.png\", \"scale\": -1, \"center\": [-1, -1]}]}]")
+extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": \"\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"M4A1\", \"sprites\": [{\"name\": \"2\", \"url\": \"/images/m4a1/M4A1_SAD.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"3\", \"url\": \"/images/m4a1/M4A1_T.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"0\", \"url\": \"/images/m4a1/pic_M4A1.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"P08\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/p08/pic_P08.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"SR3MP\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/sr3mp/pic_SR3MP.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"M99\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/m99/pic_M99.png\", \"scale\": -1, \"center\": [-1, -1]}]}]")
 extern.preloadResources("[\"/images/background/white.png\", \"/images/background/sp2.2.4.png\", \"/images/background/cg7-3.png\", \"/images/background/black.png\", \"/images/background/cg-2017winter2.png\", \"/audio/bgm/BGM_Empty.m4a\", \"/images/background/eliza0.png\", \"/images/background/cg4n.png\", \"/audio/bgm/BGM_Room.m4a\", \"/audio/bgm/GUN_CineTense_loop.m4a\"]")
 ```
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask1,1,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Room.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>【系统提示】剧透警告，请在第七战役完成后，或在阅览第七战役以及失温症行动的作战记录后再进行该项战役。</p>
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>未完成第七战役的指挥者，建议您点击SKIP按钮退出，如继续点击，将视为您已接受建议。</p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>【系统提示】正在读取战役记录。</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……3</p>
+:avg_anim[BlackMask2,1,0;BlackMask1,1,0] :background[] :classes[!night] /images/background/cg7-3.png
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……2</p>
+:cg_effect[box-gone-last] :classes[fade-in blank !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……铁血主脑现身S05区，导致M4A1遇袭且【烙印】脱离。</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……1</p>
+:avg_anim[BlackMask2,1,0;BlackMask1,1,0] :background[] :classes[!night] /images/background/cg-2017winter2.png
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>【系统提示】正在读取战役记录。</p>
-
-:background[] :classes[!night] /images/background/cg7-3.png
-
-:classes[fade-in blank !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……铁血主脑现身S05区，导致M4A1遇袭且【烙印】脱离。</p>
-
-:background[] :classes[!night] /images/background/cg-2017winter2.png
-
-:classes[fade-in blank !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……格里芬在失温症行动中于铁血基地成功俘获敌方人形头目【建筑师】。</p>
+:cg_effect[box-gone-last] :classes[fade-in blank !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……格里芬在失温症行动中于铁血基地成功俘获敌方人形头目【建筑师】。</p>
 
 :background[] :classes[!night] /images/background/black.png
 
@@ -45,17 +37,17 @@ extern.preloadResources("[\"/images/background/white.png\", \"/images/background
 
 :audio[] /audio/bgm/GUN_CineTense_loop.m4a
 
-:sprites[/0/] :remote[] :narrator[M4A1] :color[#fff] <p>唔…………</p>
+:cg_effect[eye-open] :sprites[/0/] :remote[] :narrator[M4A1] :color[#fff] <p>唔…………</p>
 
 :sprites[/0/] :remote[] :narrator[M4A1] :color[#fff] <p>我怎么了……</p>
 
-:classes[blank] :sprites[M4A1/2/] :remote[] :narrator[M4A1] :color[#fff] <p>……？</p>
+:avg_anim[BlackMask1,1,0] :classes[blank] :sprites[M4A1/2/] :remote[] :narrator[M4A1] :color[#fff] <p>……？</p>
 
 :classes[blank] :sprites[M4A1/2/] :remote[] :narrator[M4A1] :color[#fff] <p>…………</p>
 
-:classes[blank] :sprites[M4A1/2/] :remote[] :narrator[M4A1] :color[#fff] <p>这里是……铁血的指挥室？</p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[M4A1/2/] :remote[] :narrator[M4A1] :color[#fff] <p>这里是……铁血的指挥室？</p>
 
-:background[] :classes[!night] /images/background/eliza0.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/eliza0.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[M4A1] :color[#fff] <p>…………</p>
 
@@ -63,11 +55,11 @@ extern.preloadResources("[\"/images/background/white.png\", \"/images/background
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[M4A1] :color[#fff] <p>为什么我会在这里……</p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[？？] :color[#fff] <p>M4！M4A1！</p>
+:avg_anim[BlackMask1,1,0] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[？？] :color[#fff] <p>M4！M4A1！</p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[？？] :color[#fff] <p>你醒来了吗！</p>
+:cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[？？] :color[#fff] <p>你醒来了吗！</p>
 
-:background[] :classes[!night] /images/background/sp2.2.4.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/sp2.2.4.png
 
 :classes[fade-in !blank] :sprites[M4A1/2/] :remote[] :narrator[M4A1] :color[#fff] <p>……通讯请求？</p>
 
@@ -79,11 +71,11 @@ extern.preloadResources("[\"/images/background/white.png\", \"/images/background
 
 :sprites[M4A1/2/|P08/0/] :remote[P08/0] :narrator[M4A1] :color[#fff] <p>诶？什么……协助？</p>
 
-:classes[blank] :sprites[M4A1/2/|P08/0/] :remote[P08/0] :narrator[P08] :color[#fff] <p>M4A1，你那边有指挥平台吧？</p>
+:avg_anim[BlackMask1,1,0] :classes[blank] :sprites[M4A1/2/|P08/0/] :remote[P08/0] :narrator[P08] :color[#fff] <p>M4A1，你那边有指挥平台吧？</p>
 
-:classes[blank] :sprites[M4A1/2/|P08/0/] :remote[P08/0] :narrator[P08] :color[#fff] <p>请打开电子地图，看看外面的环境。</p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[M4A1/2/|P08/0/] :remote[P08/0] :narrator[P08] :color[#fff] <p>请打开电子地图，看看外面的环境。</p>
 
-:background[] :classes[!night] /images/background/cg4n.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/cg4n.png
 
 :audio[] /audio/bgm/GUN_CineTense_loop.m4a
 
@@ -137,9 +129,9 @@ extern.preloadResources("[\"/images/background/white.png\", \"/images/background
 
 :sprites[M4A1/2/|P08/0/] :remote[P08/0] :narrator[M4A1] :color[#fff] <p>我知道了，如果只有我能做到的话……</p>
 
-:classes[blank] :sprites[P08/0/] :remote[P08/0] :narrator[P08] :color[#fff] <p>感谢你，M4A1，至少我们现在有一线生机了。</p>
+:avg_anim[BlackMask1,1,0] :classes[blank] :sprites[P08/0/] :remote[P08/0] :narrator[P08] :color[#fff] <p>感谢你，M4A1，至少我们现在有一线生机了。</p>
 
-:classes[blank] :sprites[P08/0/] :remote[P08/0] :narrator[P08] :color[#fff] <p>请看电子地图，我作为你的临时副官，将会说明一下当前的作战计划。</p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[P08/0/] :remote[P08/0] :narrator[P08] :color[#fff] <p>请看电子地图，我作为你的临时副官，将会说明一下当前的作战计划。</p>
 
 :background[] :classes[!night] /images/background/white.png
 
@@ -174,3 +166,23 @@ extern.preloadResources("[\"/images/background/white.png\", \"/images/background
 :sprites[M4A1/0/] :remote[] :narrator[M4A1] :color[#fff] <p>虽然没有太多经验，不过基本的夜间战术我是知道的。</p>
 
 :sprites[M4A1/0/] :remote[] :narrator[M4A1] :color[#fff] <p>请交给我吧，我会尽力完成任务的。</p>
+
+:background[] :classes[!night] /images/background/white.png
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>…………</p>
+
+:sprites[M99/0/通讯框] :remote[M99/0] :narrator[M99] :color[#fff] <p>M99报告，M99报告！</p>
+
+:sprites[M99/0/通讯框] :remote[M99/0] :narrator[M99] :color[#fff] <p>铁血先锋头目【猎手】已经出现在指挥据点附近，请各梯队加快搜索进程。</p>
+
+:sprites[M4A1/0/通讯框] :remote[M4A1/0] :narrator[M4A1] :color[#fff] <p>M99，就是负责搜索任务的人形吗……</p>
+
+:sprites[M4A1/0/通讯框] :remote[M4A1/0] :narrator[M4A1] :color[#fff] <p>P08，你们是依靠什么方式搜索铁血的通讯装置的？</p>
+
+:sprites[P08/0/通讯框] :remote[P08/0] :narrator[P08] :color[#fff] <p>铁血的通讯信号被新技术加密了，必须在近距离才能被侦测到。</p>
+
+:sprites[P08/0/通讯框] :remote[P08/0] :narrator[P08] :color[#fff] <p>所以现在我们只能地毯式搜索，盲目地撞运气了。</p>
+
+:sprites[P08/0/通讯框] :remote[P08/0] :narrator[P08] :color[#fff] <p>虽然这样很危险，但是已经没有更好的办法了。</p>
+
+:sprites[SR3MP/0/通讯框] :remote[SR3MP/0] :narrator[SR3MP] :color[#fff] <p>哼，所以你啊……最好快点帮大家解除危机哦。</p>

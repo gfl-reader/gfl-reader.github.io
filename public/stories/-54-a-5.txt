@@ -3,21 +3,21 @@ extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": 
 extern.preloadResources("[\"/audio/bgm/GF_EV6_90w_pt3.m4a\", \"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/se/AVG_wind_grass.m4a\", \"/audio/se/AVG_whitenoise.m4a\", \"/audio/se/AVG_NightVision_Start.m4a\", \"/audio/bgm/GF_EV6_G&K_pt1.m4a\", \"/audio/se/AVG_engine_speedup.m4a\", \"/audio/se/AVG_Cloak_Whoosh.m4a\", \"/images/background/black.png\", \"/images/background/主界面背景.png\", \"/audio/se/AVG_20Winter_Door_Car_Open.m4a\", \"/audio/se/Select.m4a\", \"/audio/se/AVG_weapon_reload.m4a\", \"/audio/se/AVG_Camera_Focus.m4a\", \"/audio/se/AVG_brake.m4a\", \"/audio/se/Heartbeat.m4a\", \"/audio/se/AVG_Spanner.m4a\", \"/audio/se/AVG_20Winter_Book.m4a\", \"/audio/se/AVG_Geiger_Counter.m4a\", \"/audio/se/AVG_Shield_Startup.m4a\", \"/audio/se/AVG_tele_connect.m4a\", \"/audio/bgm/GF_EV5_BattleL2.m4a\", \"/audio/se/AVG_doorknock_wood.m4a\", \"/audio/bgm/BGM_Empty.m4a\", \"/audio/se/AVG_Creep.m4a\", \"/audio/se/Gunfight.m4a\", \"/audio/se/AVG_rifle_finalshot_h.m4a\", \"/audio/se/ClothingUp.m4a\", \"/audio/bgm/BGM_Sneak.m4a\", \"/images/background/desert.png\", \"/audio/se/Explode.m4a\"]")
 ```
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask1,10,0] :cg_effect[frame-start] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/desert.png
+:avg_anim[BlackMask2,1,0] :cg_effect[frame-stop] :background[] :classes[!night] /images/background/desert.png
 
 :audio[] /audio/bgm/BGM_Sneak.m4a
 
 :se[] /audio/se/AVG_wind_grass.m4a
 
-:classes[fade-in memories !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>On a special operation in the Tserkov Special Administrative Region, Neo-Soviet Union.</p>
+:cg_effect[narrator-mode] :classes[fade-in memories !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>On a special operation in the Tserkov Special Administrative Region, Neo-Soviet Union.</p>
 
-:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>It is nighttime. Stifling winds that carry a nauseating smell are blowing over the fields of Tserkov.</p>
+:cg_effect[frame-start] :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>It is nighttime. Stifling winds that carry a nauseating smell are blowing over the fields of Tserkov.</p>
 
 :se[] /audio/se/AVG_engine_speedup.m4a
 
@@ -51,7 +51,7 @@ extern.preloadResources("[\"/audio/bgm/GF_EV6_90w_pt3.m4a\", \"/audio/se/AVG_key
 
 :sprites[Ash127/0/] :remote[] :narrator[ASh-12.7] :color[#fff] <p>...</p>
 
-:se[] /audio/se/AVG_Spanner.m4a
+:cg_effect[sfx_drop:ClothingUp] :se[] /audio/se/AVG_Spanner.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Doll who has been sitting wordlessly in the corner gets to her feet and takes a drone out of its case with practiced ease.</p>
 
@@ -63,7 +63,7 @@ extern.preloadResources("[\"/audio/bgm/GF_EV6_90w_pt3.m4a\", \"/audio/se/AVG_key
 
 :sprites[RPD/0/] :remote[] :narrator[RPD] :color[#fff] <p>Tsk... These scumbags.</p>
 
-:se[] /audio/se/AVG_Cloak_Whoosh.m4a
+:ctrl_shake[2,2,0.1,6] :se[] /audio/se/AVG_Cloak_Whoosh.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Whirrrr... </p>
 
@@ -79,7 +79,7 @@ extern.preloadResources("[\"/audio/bgm/GF_EV6_90w_pt3.m4a\", \"/audio/se/AVG_key
 
 :se[] /audio/se/AVG_20Winter_Door_Car_Open.m4a
 
-:sprites[AR18/6/position] :remote[] :narrator[Instructor Я] :color[#fff] <p>Yulia, prepare to set up a temporary camp here.</p>
+:sprites[AR18/6/position=0:70] :remote[] :narrator[Instructor Я] :color[#fff] <p>Yulia, prepare to set up a temporary camp here.</p>
 
 :sprites[PP2000/0/] :remote[] :narrator[PP-2000] :color[#fff] <p>Yes, ma'am.</p>
 
@@ -111,27 +111,27 @@ extern.preloadResources("[\"/audio/bgm/GF_EV6_90w_pt3.m4a\", \"/audio/se/AVG_key
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>PP-2000 has just pulled up the reflective cloth, while Instructor Я is already sitting at the conference table.</p>
 
-:sprites[AR18/6/position] :remote[] :narrator[Instructor Я] :color[#fff] <p>...Ash, set up the equipment. </p>
+:sprites[AR18/6/position=0:70] :remote[] :narrator[Instructor Я] :color[#fff] <p>...Ash, set up the equipment. </p>
 
-:sprites[AR18/6/position] :remote[] :narrator[Instructor Я] :color[#fff] <p>Sergey...</p>
+:sprites[AR18/6/position=0:70] :remote[] :narrator[Instructor Я] :color[#fff] <p>Sergey...</p>
 
 :sprites[RPD/0/] :remote[] :narrator[RPD] :color[#fff] <p>Yeah?</p>
 
-:sprites[AR18/6/position] :remote[] :narrator[Instructor Я] :color[#fff] <p>Shut your mouth.</p>
+:sprites[AR18/6/position=0:70] :remote[] :narrator[Instructor Я] :color[#fff] <p>Shut your mouth.</p>
 
 :sprites[RPD/0/] :remote[] :narrator[RPD] :color[#fff] <p>...Yes, ma'am!</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
-:se[] /audio/se/AVG_Creep.m4a
+:cg_effect[sfx_drop:AVG_tableware] :se[] /audio/se/AVG_Creep.m4a
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...</p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/主界面背景.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/主界面背景.png
 
 :classes[fade-in memories !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>In the temporary camp on a field only 3km away from the target village, the soldiers' solemn faces are lit up by the yellow light.</p>
 
@@ -147,43 +147,43 @@ extern.preloadResources("[\"/audio/bgm/GF_EV6_90w_pt3.m4a\", \"/audio/se/AVG_key
 
 :sprites[RPD/0/] :remote[] :narrator[RPD] :color[#fff] <p>We haven't spotted any unusual activity.</p>
 
-:sprites[AR18/6/position] :remote[] :narrator[Instructor Я] :color[#fff] <p>...</p>
+:sprites[AR18/6/position=0:70] :remote[] :narrator[Instructor Я] :color[#fff] <p>...</p>
 
 :sprites[PP2000/0/] :remote[] :narrator[PP-2000] :color[#fff] <p>Maybe they've already moved somewhere else.</p>
 
-:sprites[AR18/6/position] :remote[] :narrator[Instructor Я] :color[#fff] <p>With all the villagers?</p>
+:sprites[AR18/6/position=0:70] :remote[] :narrator[Instructor Я] :color[#fff] <p>With all the villagers?</p>
 
 :sprites[PP2000/0/] :remote[] :narrator[PP-2000] :color[#fff] <p>Well...</p>
 
-:sprites[AR18/6/position] :remote[] :narrator[Instructor Я] :color[#fff] <p>The drone hasn't detected any human activity at all. </p>
+:sprites[AR18/6/position=0:70] :remote[] :narrator[Instructor Я] :color[#fff] <p>The drone hasn't detected any human activity at all. </p>
 
-:sprites[AR18/6/position] :remote[] :narrator[Instructor Я] :color[#fff] <p>But this is a village, not a military base. That alone is ominously unusual.</p>
+:sprites[AR18/6/position=0:70] :remote[] :narrator[Instructor Я] :color[#fff] <p>But this is a village, not a military base. That alone is ominously unusual.</p>
 
 :se[] /audio/se/ClothingUp.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Instructor Я turns around and points at the map on the whiteboard with her cane.</p>
 
-:sprites[AR18/6/position] :remote[] :narrator[Instructor Я] :color[#fff] <p>The village is encircled by our line of defense. </p>
+:sprites[AR18/6/position=0:70] :remote[] :narrator[Instructor Я] :color[#fff] <p>The village is encircled by our line of defense. </p>
 
-:sprites[AR18/6/position] :remote[] :narrator[Instructor Я] :color[#fff] <p>The direction in which we came from is the only opening. </p>
+:sprites[AR18/6/position=0:70] :remote[] :narrator[Instructor Я] :color[#fff] <p>The direction in which we came from is the only opening. </p>
 
-:sprites[AR18/6/position] :remote[] :narrator[Instructor Я] :color[#fff] <p>They have nowhere to run unless they want to risk a direct confrontation with us. They're right here, and they knew we're coming.</p>
+:sprites[AR18/6/position=0:70] :remote[] :narrator[Instructor Я] :color[#fff] <p>They have nowhere to run unless they want to risk a direct confrontation with us. They're right here, and they knew we're coming.</p>
 
 :sprites[Ash127/0/] :remote[] :narrator[ASh-12.7] :color[#fff] <p>...So what do we do?</p>
 
-:sprites[AR18/6/position] :remote[] :narrator[Instructor Я] :color[#fff] <p>As per our original plan, we enter the village. </p>
+:sprites[AR18/6/position=0:70] :remote[] :narrator[Instructor Я] :color[#fff] <p>As per our original plan, we enter the village. </p>
 
-:sprites[AR18/6/position] :remote[] :narrator[Instructor Я] :color[#fff] <p>We search for the targets and eliminate them. </p>
+:sprites[AR18/6/position=0:70] :remote[] :narrator[Instructor Я] :color[#fff] <p>We search for the targets and eliminate them. </p>
 
-:sprites[AR18/6/position] :remote[] :narrator[Instructor Я] :color[#fff] <p>If they have somehow given us the slip, we must still collect evidence that they've left behind.</p>
+:sprites[AR18/6/position=0:70] :remote[] :narrator[Instructor Я] :color[#fff] <p>If they have somehow given us the slip, we must still collect evidence that they've left behind.</p>
 
 :sprites[/0/] :remote[] :narrator[Trio] :color[#fff] <p>Yes, ma'am!</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/desert.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/desert.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
@@ -203,7 +203,7 @@ extern.preloadResources("[\"/audio/bgm/GF_EV6_90w_pt3.m4a\", \"/audio/se/AVG_key
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>But even so, she keeps running her computations.</p>
 
-:sprites[AR18/6/position] :remote[] :narrator[Instructor Я] :color[#fff] <p>...</p>
+:sprites[AR18/6/position=0:70] :remote[] :narrator[Instructor Я] :color[#fff] <p>...</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>This is a special operation assigned to Advanced Combat Team Я under the 7th Directorate of the Neo-Soviet Ministry of State Security. </p>
 
@@ -217,7 +217,7 @@ extern.preloadResources("[\"/audio/bgm/GF_EV6_90w_pt3.m4a\", \"/audio/se/AVG_key
 
 :se[] /audio/se/AVG_tele_connect.m4a
 
-:sprites[AR18/6/position] :remote[] :narrator[Instructor Я] :color[#fff] <p>Sitrep.</p>
+:sprites[AR18/6/position=0:70] :remote[] :narrator[Instructor Я] :color[#fff] <p>Sitrep.</p>
 
 :sprites[PP2000/0/通讯框] :remote[PP2000/0] :narrator[PP-2000] :color[#fff] <p><span style="color: #00CCFF">We have entered the target area. No enemy units detected so far.</span></p>
 
@@ -231,7 +231,7 @@ extern.preloadResources("[\"/audio/bgm/GF_EV6_90w_pt3.m4a\", \"/audio/se/AVG_key
 
 :se[] /audio/se/AVG_tele_connect.m4a
 
-:sprites[AR18/6/position] :remote[] :narrator[Instructor Я] :color[#fff] <p>Yulia, what's the situation?</p>
+:sprites[AR18/6/position=0:70] :remote[] :narrator[Instructor Я] :color[#fff] <p>Yulia, what's the situation?</p>
 
 :sprites[PP2000/0/通讯框] :remote[PP2000/0] :narrator[PP-2000] :color[#fff] <p><span style="color: #00CCFF">Ma'am, we've found some familiar-looking injuries on the bodies.</span> </p>
 
@@ -243,17 +243,17 @@ extern.preloadResources("[\"/audio/bgm/GF_EV6_90w_pt3.m4a\", \"/audio/se/AVG_key
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>ELID patients...</p>
 
-:se[] /audio/se/AVG_Camera_Focus.m4a
+:cg_effect[frame-stop] :se[] /audio/se/AVG_Camera_Focus.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Having come to some sort of realization, Instructor Я lowers the altitude of her drone.</p>
 
-:sprites[AR18/6/position] :remote[] :narrator[Instructor Я] :color[#fff] <p>The radiation readings at your location are unusually high. </p>
+:cg_effect[frame-start] :sprites[AR18/6/position=0:70] :remote[] :narrator[Instructor Я] :color[#fff] <p>The radiation readings at your location are unusually high. </p>
 
-:sprites[AR18/6/position] :remote[] :narrator[Instructor Я] :color[#fff] <p>Be careful not to overload your air purifiers.</p>
+:sprites[AR18/6/position=0:70] :remote[] :narrator[Instructor Я] :color[#fff] <p>Be careful not to overload your air purifiers.</p>
 
 :sprites[PP2000/0/通讯框] :remote[PP2000/0] :narrator[PP-2000] :color[#fff] <p><span style="color: #00CCFF">Radiation levels are much higher than outside the village...</span></p>
 
-:sprites[AR18/6/position] :remote[] :narrator[Instructor Я] :color[#fff] <p>Probably the handiwork of those cultists.</p>
+:sprites[AR18/6/position=0:70] :remote[] :narrator[Instructor Я] :color[#fff] <p>Probably the handiwork of those cultists.</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The instructor deliberates as her gaze remains fixed on the map on the table. </p>
 
@@ -261,11 +261,11 @@ extern.preloadResources("[\"/audio/bgm/GF_EV6_90w_pt3.m4a\", \"/audio/se/AVG_key
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>It's all inside her head.</p>
 
-:sprites[AR18/6/position] :remote[] :narrator[Instructor Я] :color[#fff] <p>...</p>
+:sprites[AR18/6/position=0:70] :remote[] :narrator[Instructor Я] :color[#fff] <p>...</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...A mysterious cult armed with hot weapons, inexplicably high levels of radiation, and massacred civilians.</p>
 
-:sprites[AR18/6/position] :remote[] :narrator[Instructor Я] :color[#fff] <p><span style="color: #A9A9A9">Who could they be...? What's their motive...?</span></p>
+:sprites[AR18/6/position=0:70] :remote[] :narrator[Instructor Я] :color[#fff] <p><span style="color: #A9A9A9">Who could they be...? What's their motive...?</span></p>
 
 :se[] /audio/se/AVG_20Winter_Book.m4a
 
@@ -281,19 +281,19 @@ extern.preloadResources("[\"/audio/bgm/GF_EV6_90w_pt3.m4a\", \"/audio/se/AVG_key
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The trio stop their advance as she voices her concern.</p>
 
-:sprites[AR18/6/position] :remote[] :narrator[Instructor Я] :color[#fff] <p>What do you mean?</p>
+:sprites[AR18/6/position=0:70] :remote[] :narrator[Instructor Я] :color[#fff] <p>What do you mean?</p>
 
-:sprites[AR18/6/position|PP2000/0/通讯框] :remote[PP2000/0] :narrator[PP-2000] :color[#fff] <p><span style="color: #00CCFF">The situation is even more complex than what we've learned from the initial recon.</span> </p>
+:sprites[AR18/6/position=0:70|PP2000/0/通讯框] :remote[PP2000/0] :narrator[PP-2000] :color[#fff] <p><span style="color: #00CCFF">The situation is even more complex than what we've learned from the initial recon.</span> </p>
 
-:sprites[AR18/6/position|PP2000/0/通讯框] :remote[PP2000/0] :narrator[PP-2000] :color[#fff] <p><span style="color: #00CCFF">Should we still proceed with the original plan?</span></p>
+:sprites[AR18/6/position=0:70|PP2000/0/通讯框] :remote[PP2000/0] :narrator[PP-2000] :color[#fff] <p><span style="color: #00CCFF">Should we still proceed with the original plan?</span></p>
 
-:sprites[AR18/6/position] :remote[] :narrator[Instructor Я] :color[#fff] <p>...According to the command handbook, when information is lacking... </p>
+:sprites[AR18/6/position=0:70] :remote[] :narrator[Instructor Я] :color[#fff] <p>...According to the command handbook, when information is lacking... </p>
 
-:sprites[AR18/6/position] :remote[] :narrator[Instructor Я] :color[#fff] <p>Advancing recklessly would be a big mistake. Prepare to withdraw.</p>
+:sprites[AR18/6/position=0:70] :remote[] :narrator[Instructor Я] :color[#fff] <p>Advancing recklessly would be a big mistake. Prepare to withdraw.</p>
 
 :sprites[Ash127/0/通讯框] :remote[Ash127/0] :narrator[ASh-12.7] :color[#fff] <p><span style="color: #00CCFF">Hold on...</span></p>
 
-:sprites[AR18/6/position] :remote[] :narrator[Instructor Я] :color[#fff] <p>What's the problem?</p>
+:sprites[AR18/6/position=0:70] :remote[] :narrator[Instructor Я] :color[#fff] <p>What's the problem?</p>
 
 :sprites[Ash127/0/通讯框] :remote[Ash127/0] :narrator[ASh-12.7] :color[#fff] <p><span style="color: #00CCFF">Although... the target area is indeed a lot larger than what was indicated in our intel...</span> </p>
 
@@ -305,9 +305,9 @@ extern.preloadResources("[\"/audio/bgm/GF_EV6_90w_pt3.m4a\", \"/audio/se/AVG_key
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Instructor Я weighs her choices for a little while.</p>
 
-:sprites[AR18/6/position] :remote[] :narrator[Instructor Я] :color[#fff] <p>No... </p>
+:sprites[AR18/6/position=0:70] :remote[] :narrator[Instructor Я] :color[#fff] <p>No... </p>
 
-:sprites[AR18/6/position] :remote[] :narrator[Instructor Я] :color[#fff] <p>Under these circumstances, withdrawing is the safest choice.</p>
+:sprites[AR18/6/position=0:70] :remote[] :narrator[Instructor Я] :color[#fff] <p>Under these circumstances, withdrawing is the safest choice.</p>
 
 :sprites[Ash127/0/通讯框] :remote[Ash127/0] :narrator[ASh-12.7] :color[#fff] <p><span style="color: #00CCFF">Understood...</span></p>
 
@@ -325,11 +325,11 @@ extern.preloadResources("[\"/audio/bgm/GF_EV6_90w_pt3.m4a\", \"/audio/se/AVG_key
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Instructor Я looks down to check the channel with a frown.</p>
 
-:sprites[AR18/6/position] :remote[] :narrator[Instructor Я] :color[#fff] <p>...Comms interference! </p>
+:sprites[AR18/6/position=0:70] :remote[] :narrator[Instructor Я] :color[#fff] <p>...Comms interference! </p>
 
-:sprites[AR18/6/position] :remote[] :narrator[Instructor Я] :color[#fff] <p>Get out of there! Right n—</p>
+:sprites[AR18/6/position=0:70] :remote[] :narrator[Instructor Я] :color[#fff] <p>Get out of there! Right n—</p>
 
-:se[] /audio/se/Explode.m4a
+:ctrl_shake[2,2,0.1,8] :se[] /audio/se/Explode.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p><span style="font-size: 1.0em">BOOM!!</span></p>
 
@@ -339,7 +339,7 @@ extern.preloadResources("[\"/audio/bgm/GF_EV6_90w_pt3.m4a\", \"/audio/se/AVG_key
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Pzzzzt...</p>
 
-:sprites[AR18/6/position] :remote[] :narrator[Instructor Я] :color[#fff] <p><span style="font-size: 1.0em">Yulia!</span></p>
+:new_shake[Shake] :sprites[AR18/6/position=0:70] :remote[] :narrator[Instructor Я] :color[#fff] <p><span style="font-size: 1.0em">Yulia!</span></p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Instructor Я's furious cry rings over the deafening boom.</p>
 
@@ -357,7 +357,7 @@ extern.preloadResources("[\"/audio/bgm/GF_EV6_90w_pt3.m4a\", \"/audio/se/AVG_key
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Geiger counter starts blinking red and shrieking to warn about the lethal amount of radiation.</p>
 
-:sprites[AR18/6/position] :remote[] :narrator[Instructor Я] :color[#fff] <p>Calm down. Follow our tactical plan and set up a defensive position!</p>
+:sprites[AR18/6/position=0:70] :remote[] :narrator[Instructor Я] :color[#fff] <p>Calm down. Follow our tactical plan and set up a defensive position!</p>
 
 :se[] /audio/se/AVG_whitenoise.m4a
 
@@ -381,19 +381,19 @@ extern.preloadResources("[\"/audio/bgm/GF_EV6_90w_pt3.m4a\", \"/audio/se/AVG_key
 
 :sprites[Ash127/0/通讯框] :remote[Ash127/0] :narrator[ASh-12.7] :color[#fff] <p><span style="color: #00CCFF">...We should make a break for it to the northwest right now.</span></p>
 
-:sprites[AR18/6/position] :remote[] :narrator[Instructor Я] :color[#fff] <p>But that's the direction from which the enemy is attacking you. </p>
+:sprites[AR18/6/position=0:70] :remote[] :narrator[Instructor Я] :color[#fff] <p>But that's the direction from which the enemy is attacking you. </p>
 
-:sprites[AR18/6/position] :remote[] :narrator[Instructor Я] :color[#fff] <p>How did you come to that conclusion?</p>
+:sprites[AR18/6/position=0:70] :remote[] :narrator[Instructor Я] :color[#fff] <p>How did you come to that conclusion?</p>
 
 :sprites[Ash127/0/通讯框] :remote[Ash127/0] :narrator[ASh-12.7] :color[#fff] <p><span style="color: #00CCFF">I'm banking on the hypothesis that such firepower cannot be sustained perpetually... An opening will probably come up soon.</span></p>
 
-:sprites[AR18/6/position] :remote[] :narrator[Instructor Я] :color[#fff] <p>...That's way too risky.</p>
+:sprites[AR18/6/position=0:70] :remote[] :narrator[Instructor Я] :color[#fff] <p>...That's way too risky.</p>
 
-:se[] /audio/se/Explode.m4a
+:ctrl_shake[2,2,0.1,8] :se[] /audio/se/Explode.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p><span style="font-size: 1.0em">BOOM!</span></p>
 
-:se[] /audio/se/AVG_weapon_reload.m4a
+:cg_effect[sfx_drop:AVG_tele_connect;sfx_drop:Gunfight] :se[] /audio/se/AVG_weapon_reload.m4a
 
 :sprites[PP2000/0/通讯框] :remote[PP2000/0] :narrator[PP-2000] :color[#fff] <p><span style="color: #00CCFF">We're in defensive formation... Incoming fire from the east, west, and southwest.</span> </p>
 
@@ -401,9 +401,9 @@ extern.preloadResources("[\"/audio/bgm/GF_EV6_90w_pt3.m4a\", \"/audio/se/AVG_key
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Instructor Я takes a deep breath as she desperately tries to remain calm.</p>
 
-:sprites[AR18/6/position] :remote[] :narrator[Instructor Я] :color[#fff] <p>Don't panic. We're the ones going after them here. </p>
+:sprites[AR18/6/position=0:70] :remote[] :narrator[Instructor Я] :color[#fff] <p>Don't panic. We're the ones going after them here. </p>
 
-:sprites[AR18/6/position] :remote[] :narrator[Instructor Я] :color[#fff] <p>Prepare to make a stand. They'll call off the attack sooner or later!</p>
+:sprites[AR18/6/position=0:70] :remote[] :narrator[Instructor Я] :color[#fff] <p>Prepare to make a stand. They'll call off the attack sooner or later!</p>
 
 :sprites[RPD/0/通讯框] :remote[RPD/0] :narrator[RPD] :color[#fff] <p><span style="color: #00CCFF">But...</span></p>
 
@@ -411,9 +411,9 @@ extern.preloadResources("[\"/audio/bgm/GF_EV6_90w_pt3.m4a\", \"/audio/se/AVG_key
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Instructor Я can tell just from the silence of her subordinates just how dire the situation is.</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Think... She's got to think. There must be something...</p>
 
@@ -421,7 +421,7 @@ extern.preloadResources("[\"/audio/bgm/GF_EV6_90w_pt3.m4a\", \"/audio/se/AVG_key
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Beep...</p>
 
-:background[] :classes[!night] /images/background/desert.png
+:new_shake[Shake] :background[] :classes[!night] /images/background/desert.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
@@ -431,7 +431,7 @@ extern.preloadResources("[\"/audio/bgm/GF_EV6_90w_pt3.m4a\", \"/audio/se/AVG_key
 
 :sprites[PP2000/0/通讯框] :remote[PP2000/0] :narrator[PP-2000] :color[#fff] <p><span style="color: #00CCFF">W... what?</span></p>
 
-:sprites[AR18/6/position] :remote[] :narrator[Instructor Я] :color[#fff] <p>What was that? Report!</p>
+:sprites[AR18/6/position=0:70] :remote[] :narrator[Instructor Я] :color[#fff] <p>What was that? Report!</p>
 
 :se[] /audio/se/AVG_tele_connect.m4a
 
@@ -453,13 +453,13 @@ extern.preloadResources("[\"/audio/bgm/GF_EV6_90w_pt3.m4a\", \"/audio/se/AVG_key
 
 :sprites[NPC-Ange/8/通讯框] :remote[NPC-Ange/8] :narrator[???] :color[#fff] <p><span style="color: #00CCFF">Keep fighting, don't lose your cool.</span></p>
 
-:sprites[AR18/6/position] :remote[] :narrator[Instructor Я] :color[#fff] <p>...?!</p>
+:sprites[AR18/6/position=0:70] :remote[] :narrator[Instructor Я] :color[#fff] <p>...?!</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>An unfamiliar but assertive female voice suddenly interrupts the conversation. </p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Following her appearance, the exchange of fire grows even more intense on the frontlines.</p>
 
-:sprites[AR18/6/position] :remote[] :narrator[Instructor Я] :color[#fff] <p>Who are you?</p>
+:sprites[AR18/6/position=0:70] :remote[] :narrator[Instructor Я] :color[#fff] <p>Who are you?</p>
 
 :sprites[NPC-Ange/0/通讯框] :remote[NPC-Ange/0] :narrator[Angelia] :color[#fff] <p><span style="color: #00CCFF">I am Angelia, commander of the "Wolf Pack".</span> </p>
 
@@ -469,4 +469,4 @@ extern.preloadResources("[\"/audio/bgm/GF_EV6_90w_pt3.m4a\", \"/audio/se/AVG_key
 
 :sprites[Ash127/0/通讯框] :remote[Ash127/0] :narrator[ASh-12.7] :color[#fff] <p><span style="color: #00CCFF">...Roger that.</span></p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

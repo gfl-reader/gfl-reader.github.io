@@ -3,13 +3,13 @@ extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": 
 extern.preloadResources("[\"/images/background/机场.png\", \"/images/background/white.png\", \"/audio/se/AVG_rifle_finalshot_n.m4a\", \"/images/background/雪地.png\", \"/images/background/black.png\", \"/audio/se/AVG_rifle_finalshot_h.m4a\", \"/audio/bgm/GF_MAP11_BGM.m4a\", \"/audio/bgm/BGM_Empty.m4a\", \"/audio/se/Gunfight.m4a\", \"/audio/bgm/GF_EV6_G&K_pt2.m4a\", \"/audio/bgm/BGM_War.m4a\", \"/audio/se/AVG_Rifle.m4a\", \"/audio/se/AVG_weapon_reload.m4a\", \"/audio/se/AVG_rifle_finalshot_3h.m4a\", \"/audio/bgm/GUN_CineTense_loop.m4a\", \"/audio/se/AVG_tele_connect.m4a\"]")
 ```
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask1,10,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[night] /images/background/机场.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[night] /images/background/机场.png
 
 :audio[] /audio/bgm/GF_EV6_G&K_pt2.m4a
 
@@ -71,9 +71,9 @@ extern.preloadResources("[\"/images/background/机场.png\", \"/images/backgroun
 
 :sprites[BOSS-7/0/] :remote[] :narrator[计量官] :color[#fff] <p>是远距离射击吗？还有别的精锐人形！？</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>计量官在触碰到地面的前一秒，它看到了……</p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>计量官在触碰到地面的前一秒，它看到了……</p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
@@ -81,9 +81,9 @@ extern.preloadResources("[\"/images/background/机场.png\", \"/images/backgroun
 
 :classes[fade-in !blank !night] :sprites[98k/0/] :remote[] :narrator[] :color[#fff] <p>Kar98k正举着枪向它瞄准。</p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>几分钟前……</p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>几分钟前……</p>
 
-:background[] :classes[night] /images/background/雪地.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[night] /images/background/雪地.png
 
 :se[] /audio/se/AVG_tele_connect.m4a
 
@@ -215,15 +215,15 @@ extern.preloadResources("[\"/images/background/机场.png\", \"/images/backgroun
 
 :sprites[STG44Mod/0/|98k/0/通讯框] :remote[98k/0] :narrator[Kar98k] :color[#fff] <p><span style="color: #00CCFF">嗯，我相信你。</span></p>
 
-:classes[blank] :sprites[98k/0/通讯框] :remote[98k/0] :narrator[Kar98k] :color[#fff] <p><span style="color: #00CCFF">那么我要走出掩体了，祝我们好运。</span></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[98k/0/通讯框] :remote[98k/0] :narrator[Kar98k] :color[#fff] <p><span style="color: #00CCFF">那么我要走出掩体了，祝我们好运。</span></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0;BlackMask1,1,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[fade-in blank !blank !night] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>回到现在……</p>
+:cg_effect[box-gone-last] :classes[fade-in blank !blank !night] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>回到现在……</p>
 
-:background[] :classes[night] /images/background/机场.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[night] /images/background/机场.png
 
 :se[] /audio/se/AVG_rifle_finalshot_h.m4a
 
@@ -233,7 +233,7 @@ extern.preloadResources("[\"/images/background/机场.png\", \"/images/backgroun
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>也就是铁血核心的位置。</p>
 
-:sprites[BOSS-7/0/] :remote[] :narrator[计量官] :color[#fff] <p>——！</p>
+:avg_anim[Shake,1,0] :sprites[BOSS-7/0/] :remote[] :narrator[计量官] :color[#fff] <p>——！</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>计量官倒在了地上，不再动弹。</p>
 
@@ -315,9 +315,9 @@ extern.preloadResources("[\"/images/background/机场.png\", \"/images/backgroun
 
 :sprites[MP41/0/通讯框|98k/1/] :remote[MP41/0] :narrator[MP41] :color[#fff] <p><span style="color: #00CCFF">我啊……是那种紧抓胜利的人形哦。</span></p>
 
-:classes[blank] :sprites[MP41/0/通讯框|98k/1/] :remote[MP41/0] :narrator[MP41] :color[#fff] <p><span style="color: #00CCFF">请卡尔前辈找一个好的射击位置，然后等我的信号！</span></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[MP41/0/通讯框|98k/1/] :remote[MP41/0] :narrator[MP41] :color[#fff] <p><span style="color: #00CCFF">请卡尔前辈找一个好的射击位置，然后等我的信号！</span></p>
 
-:background[] :classes[night] /images/background/雪地.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[night] /images/background/雪地.png
 
 :classes[fade-in !blank night] :sprites[MP41/0/] :remote[MP41/0] :narrator[MP41] :color[#fff] <p>我知道一条小路，可以很快就靠近到计量官那边，拜托你们了！</p>
 
@@ -329,12 +329,12 @@ extern.preloadResources("[\"/images/background/机场.png\", \"/images/backgroun
 
 :sprites[g43/0/] :remote[] :narrator[G43] :color[#fff] <p>好的，我会努力的！</p>
 
-:classes[blank] :sprites[MP41/0/] :remote[] :narrator[MP41] :color[#fff] <p>这次一定可以成功……</p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[MP41/0/] :remote[] :narrator[MP41] :color[#fff] <p>这次一定可以成功……</p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0;BlackMask1,1,0] :background[] :classes[!night] /images/background/black.png
 
-:classes[fade-in blank !blank !night] :sprites[/0/] :remote[] :narrator[MP41] :color[#fff] <p>这份功劳我绝对不会放手的！</p>
+:cg_effect[box-gone-last] :classes[fade-in blank !blank !night] :sprites[/0/] :remote[] :narrator[MP41] :color[#fff] <p>这份功劳我绝对不会放手的！</p>
 
-:background[] :classes[!night] /images/background/white.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/white.png
 
 :classes[fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

@@ -3,13 +3,13 @@ extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": 
 extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/bgm/GF_EV9_Story.m4a\", \"/audio/bgm/GF_Bingocard_loop.m4a\", \"/audio/bgm/m_avg_casual.m4a\", \"/audio/se/AVG_ElecSpace.m4a\", \"/audio/se/AVG_Door_Hit.m4a\", \"/audio/se/AVG_Cloak_Whoosh.m4a\", \"/images/background/black.png\", \"/audio/bgm/BGM_21Christmas_Christmas.m4a\", \"/audio/se/AVG_magic_circle_start.m4a\", \"/audio/se/Rope.m4a\", \"/audio/se/AVG_Thunder_Dry.m4a\", \"/audio/bgm/GF_Cafe.m4a\", \"/audio/se/AVG_XXS_kick.m4a\", \"/images/background/bg-barxmas.png\", \"/audio/se/AVG_tele_connect.m4a\", \"/audio/bgm/BGM_Empty.m4a\", \"/audio/bgm/m_wv_scenario.m4a\", \"/audio/se/AVG_door_elecport.m4a\", \"/audio/se/AVG_tele_disconnect.m4a\", \"/audio/se/Gunfight.m4a\", \"/audio/bgm/BGM_21Christmas_DeathMetal.m4a\", \"/audio/bgm/GF_Daily02_loop.m4a\", \"/images/background/bg-dorm.png\", \"/images/background/bg-theatre.png\", \"/audio/se/AVG_20Winter_Cheers_People.m4a\", \"/audio/se/ClothingUp.m4a\", \"/images/background/bg-bar.png\", \"/audio/bgm/m_19christmas_theme.m4a\", \"/audio/se/AVG_Knock.m4a\", \"/audio/bgm/m_wv_title.m4a\", \"/audio/se/AVG_20Winter_Door_Close.m4a\", \"/audio/bgm/GF_Room_Rocktheme.m4a\"]")
 ```
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask1,10,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_21Christmas_Christmas.m4a
 
@@ -19,9 +19,9 @@ extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/bgm/G
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>However, this problem isn't any less relevant even for relationship where physical distance is not an obstacle.</p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/bg-barxmas.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/bg-barxmas.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>8pm, December 23—two more days till Christmas. In the lively Café. </p>
 
@@ -37,11 +37,11 @@ extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/bgm/G
 
 :sprites[KP31/10/] :remote[] :narrator[Suomi] :color[#fff] <p>...</p>
 
-:audio[] /audio/bgm/BGM_Empty.m4a
+:avg_anim[BlackPoint1,1,0] :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/bg-bar.png
+:avg_anim[BlackPoint2,1,0] :cg_effect[frame-start] :background[] :classes[!night] /images/background/bg-bar.png
 
 :audio[] /audio/bgm/m_wv_scenario.m4a
 
@@ -59,13 +59,13 @@ extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/bgm/G
 
 :classes[!fade-in] :sprites[KP31/0/] :remote[] :narrator[Suomi] :color[#fff] <p>Once my ammo is replenished, these monsters won't be an issue at all!</p>
 
-:se[] /audio/se/Gunfight.m4a
+:ctrl_shake[2,2,0.1,5] :se[] /audio/se/Gunfight.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The character on the monitor is expertly running and dodging among a group of monsters, but her health bar is clearly plummeting.</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>At last, the character dies amid the monsters after being ambushed by another wave of mobs hiding around the corner...</p>
 
-:se[] /audio/se/AVG_XXS_kick.m4a
+:ctrl_shake[2,1,0.1,5] :se[] /audio/se/AVG_XXS_kick.m4a
 
 :sprites[KP31/0/] :remote[] :narrator[Suomi] :color[#fff] <p>So close! I almost made it! The supply point was just ahead!</p>
 
@@ -91,7 +91,7 @@ extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/bgm/G
 
 :sprites[RFB/0/] :remote[] :narrator[Am RFB] :color[#fff] <p>That's fine. You can be the damage dealer and I'll play support!</p>
 
-:se[] /audio/se/AVG_Thunder_Dry.m4a
+:ctrl_shake[2,1,0.1,5] :se[] /audio/se/AVG_Thunder_Dry.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Theory of Team Composition! Am RFB's reply made Suomi do a mental double take. </p>
 
@@ -103,9 +103,9 @@ extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/bgm/G
 
 :sprites[RFB/0/] :remote[] :narrator[Am RFB] :color[#fff] <p>Then let's begin!</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/bg-bar.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/bg-bar.png
 
 :se[] /audio/se/AVG_magic_circle_start.m4a
 
@@ -117,11 +117,11 @@ extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/bgm/G
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Ever since then, Suomi has been very eager to share her Theory of Team Composition with Am RFB, but she never got the chance.</p>
 
-:audio[] /audio/bgm/BGM_Empty.m4a
+:avg_anim[BlackMask1,1,0] :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/bg-barxmas.png
+:avg_anim[BlackMask2,1,0] :cg_effect[frame-stop] :background[] :classes[!night] /images/background/bg-barxmas.png
 
 :audio[] /audio/bgm/BGM_21Christmas_Christmas.m4a
 
@@ -177,19 +177,19 @@ extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/bgm/G
 
 :sprites[KP31/8/同时置暗] :remote[] :narrator[] :color[#fff] <p>Suomi proceeds to knock back all three Tender Woods as Kalina smiles cryptically.</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>That is the last thing she remembers that evening.</p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :background[] :classes[!night] /images/background/bg-dorm.png
 
-:classes[!blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Around 2pm, December 24—one more day till Christmas. In Suomi's dorm. </p>
+:cg_effect[eye-open] :classes[!blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Around 2pm, December 24—one more day till Christmas. In Suomi's dorm. </p>
 
 :classes[!blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>When Suomi finally regains consciousness, she finds herself lying underneath her warm comforter. </p>
 
@@ -213,15 +213,15 @@ extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/bgm/G
 
 :sprites[KP31/2/] :remote[] :narrator[Suomi] :color[#fff] <p>...</p>
 
-:audio[] /audio/bgm/GF_Bingocard_loop.m4a
+:new_shake[Shake] :audio[] /audio/bgm/GF_Bingocard_loop.m4a
 
-:sprites[KP31/8/shake] :remote[] :narrator[Suomi] :color[#fff] <p><span style="font-size: 1.0em">Aaaaaaaah!</span> </p>
+:sprites[KP31/8/shake=0.1] :remote[] :narrator[Suomi] :color[#fff] <p><span style="font-size: 1.0em">Aaaaaaaah!</span> </p>
 
-:sprites[KP31/8/shake] :remote[] :narrator[Suomi] :color[#fff] <p>What the heck happened?! Why is there a girl in my bed?! </p>
+:sprites[KP31/8/shake=0.1] :remote[] :narrator[Suomi] :color[#fff] <p>What the heck happened?! Why is there a girl in my bed?! </p>
 
-:sprites[KP31/8/shake] :remote[] :narrator[Suomi] :color[#fff] <p>Who the hell is she? Is she still alive...? </p>
+:sprites[KP31/8/shake=0.1] :remote[] :narrator[Suomi] :color[#fff] <p>Who the hell is she? Is she still alive...? </p>
 
-:sprites[KP31/8/shake] :remote[] :narrator[Suomi] :color[#fff] <p>What on earth did I do last night?!</p>
+:sprites[KP31/8/shake=0.1] :remote[] :narrator[Suomi] :color[#fff] <p>What on earth did I do last night?!</p>
 
 :se[] /audio/se/AVG_tele_connect.m4a
 
@@ -251,9 +251,9 @@ extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/bgm/G
 
 :sprites[KP31/10/] :remote[] :narrator[Suomi] :color[#fff] <p>But it should still be stored within my neural cloud...</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/bg-dorm.png
+:avg_anim[BlackMask2,1,0] :cg_effect[frame-start] :background[] :classes[!night] /images/background/bg-dorm.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
@@ -285,7 +285,7 @@ extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/bgm/G
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Click.</p>
 
-:audio[] /audio/bgm/BGM_21Christmas_DeathMetal.m4a
+:ctrl_shake[2,7,0.1,10] :audio[] /audio/bgm/BGM_21Christmas_DeathMetal.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Powerful music started blaring, and Suomi's eyes snapped open.</p>
 
@@ -295,21 +295,21 @@ extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/bgm/G
 
 :sprites[/0/] :remote[] :narrator[Suomi] :color[#fff] <p>THIS IS THE NIGHT...OF HEAVY METAL!!!</p>
 
-:audio[] /audio/bgm/BGM_Empty.m4a
+:new_shake[Shake] :audio[] /audio/bgm/BGM_Empty.m4a
 
 :se[] /audio/se/AVG_Door_Hit.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Suomi grabbed her speakers and with a maniacal cackle, she kicked open the door and left her dorm.</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/bg-barxmas.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/bg-barxmas.png
 
 :audio[] /audio/bgm/GF_Cafe.m4a
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>10.30pm, December 23—two more days till Christmas. In the empty and quiet Café.</p>
 
-:se[] /audio/se/AVG_Door_Hit.m4a
+:new_shake[Shake] :se[] /audio/se/AVG_Door_Hit.m4a
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Upon learning from passers-by that Am RFB had been spotted in the Café, Suomi tore into the shop like a hurricane, startling all the patrons. Springfield walked up to her, looking rather concerned.</p>
 
@@ -317,15 +317,15 @@ extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/bgm/G
 
 :sprites[/0/] :remote[] :narrator[System] :color[#fff] <p><span style="color: #FFFF00">Event triggered – Springfield's assist.</span></p>
 
-:sprites[M1903bar/0/position] :remote[] :narrator[Springfield] :color[#fff] <p>Suomi, I thought Miss Kalina had you brought back to your dorm?</p>
+:sprites[M1903bar/0/position=0:200] :remote[] :narrator[Springfield] :color[#fff] <p>Suomi, I thought Miss Kalina had you brought back to your dorm?</p>
 
-:sprites[M1903bar/0/position,同时置暗] :remote[] :narrator[Suomi] :color[#fff] <p>Three Tender Woods.</p>
+:sprites[M1903bar/0/position=0:200,同时置暗] :remote[] :narrator[Suomi] :color[#fff] <p>Three Tender Woods.</p>
 
-:sprites[M1903bar/0/position] :remote[] :narrator[Springfield] :color[#fff] <p>Are you sure about that?</p>
+:sprites[M1903bar/0/position=0:200] :remote[] :narrator[Springfield] :color[#fff] <p>Are you sure about that?</p>
 
-:sprites[M1903bar/0/position,同时置暗] :remote[] :narrator[] :color[#fff] <p>Suomi pointed towards Am RFB and TMP, who were playing video games in the corner.</p>
+:sprites[M1903bar/0/position=0:200,同时置暗] :remote[] :narrator[] :color[#fff] <p>Suomi pointed towards Am RFB and TMP, who were playing video games in the corner.</p>
 
-:sprites[M1903bar/0/position] :remote[] :narrator[Springfield] :color[#fff] <p>I see.</p>
+:sprites[M1903bar/0/position=0:200] :remote[] :narrator[Springfield] :color[#fff] <p>I see.</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Springfield walked behind the bar with an enigmatic smile while Suomi stumbled over to the corner. </p>
 
@@ -367,7 +367,7 @@ extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/bgm/G
 
 :sprites[/0/] :remote[] :narrator[Suomi] :color[#fff] <p>No, I forbid you to be unhappy.</p>
 
-:audio[] /audio/bgm/BGM_21Christmas_DeathMetal.m4a
+:ctrl_shake[2,5,0.1,10] :audio[] /audio/bgm/BGM_21Christmas_DeathMetal.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Suomi switched on her portable speakers, which started blasting music with a strong, pulsing beat.</p>
 
@@ -393,15 +393,15 @@ extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/bgm/G
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Knock knock. Springfield rapped her knuckle against a nearby table to announce her approach.</p>
 
-:sprites[M1903bar/0/position] :remote[] :narrator[Springfield] :color[#fff] <p>Here are your Tender Woods.</p>
+:sprites[M1903bar/0/position=0:200] :remote[] :narrator[Springfield] :color[#fff] <p>Here are your Tender Woods.</p>
 
-:sprites[RFB/2/|M1903bar/0/position] :remote[] :narrator[Am RFB] :color[#fff] <p>We didn't order them.</p>
+:sprites[RFB/2/|M1903bar/0/position=0:200] :remote[] :narrator[Am RFB] :color[#fff] <p>We didn't order them.</p>
 
-:sprites[RFB/2/|M1903bar/0/position] :remote[] :narrator[Springfield] :color[#fff] <p>Suomi did.</p>
+:sprites[RFB/2/|M1903bar/0/position=0:200] :remote[] :narrator[Springfield] :color[#fff] <p>Suomi did.</p>
 
-:sprites[TMP/2/|M1903bar/0/position] :remote[] :narrator[TMP] :color[#fff] <p>Thank you, Miss Suomi.</p>
+:sprites[TMP/2/|M1903bar/0/position=0:200] :remote[] :narrator[TMP] :color[#fff] <p>Thank you, Miss Suomi.</p>
 
-:sprites[M1903bar/0/position] :remote[] :narrator[Springfield] :color[#fff] <p>Please enjoy.</p>
+:sprites[M1903bar/0/position=0:200] :remote[] :narrator[Springfield] :color[#fff] <p>Please enjoy.</p>
 
 :se[] /audio/se/ClothingUp.m4a
 
@@ -413,7 +413,7 @@ extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/bgm/G
 
 :sprites[RFB/2/] :remote[] :narrator[Am RFB] :color[#fff] <p>Same here.</p>
 
-:audio[] /audio/bgm/BGM_21Christmas_DeathMetal.m4a
+:new_shake[Shake] :audio[] /audio/bgm/BGM_21Christmas_DeathMetal.m4a
 
 :se[] /audio/se/AVG_tele_connect.m4a
 
@@ -427,17 +427,17 @@ extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/bgm/G
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Under the combined force of the deafening music and Suomi's threatening gaze, Am RFB and TMP have no choice but to drink their Tender Woods.</p>
 
-:sprites[RFB/6/shake] :remote[] :narrator[Am RFB] :color[#fff] <p>...Well that just knocked out a chunk out of my health bar.</p>
+:sprites[RFB/6/shake=0.1] :remote[] :narrator[Am RFB] :color[#fff] <p>...Well that just knocked out a chunk out of my health bar.</p>
 
-:sprites[TMP/2/shake] :remote[] :narrator[TMP] :color[#fff] <p>Ugh... I feel dizzy...</p>
+:sprites[TMP/2/shake=0.1] :remote[] :narrator[TMP] :color[#fff] <p>Ugh... I feel dizzy...</p>
 
-:se[] /audio/se/AVG_XXS_kick.m4a
+:ctrl_shake[2,1,0.1,5] :se[] /audio/se/AVG_XXS_kick.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>TMP's face slammed right onto the table.</p>
 
-:sprites[RFB/2/shake] :remote[] :narrator[Am RFB] :color[#fff] <p>Hahaha, you're such a lightweight.</p>
+:sprites[RFB/2/shake=0.1] :remote[] :narrator[Am RFB] :color[#fff] <p>Hahaha, you're such a lightweight.</p>
 
-:se[] /audio/se/AVG_XXS_kick.m4a
+:ctrl_shake[2,1,0.1,5] :se[] /audio/se/AVG_XXS_kick.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Then Am RFB collapsed as well.</p>
 
@@ -451,15 +451,15 @@ extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/bgm/G
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Knock knock. Springfield came over with a glass of warm water.</p>
 
-:sprites[M1903bar/0/position] :remote[] :narrator[Springfield] :color[#fff] <p>Do you need any help?</p>
+:sprites[M1903bar/0/position=0:200] :remote[] :narrator[Springfield] :color[#fff] <p>Do you need any help?</p>
 
-:sprites[M1903bar/0/position,同时置暗] :remote[] :narrator[Suomi] :color[#fff] <p>Yeah.</p>
+:sprites[M1903bar/0/position=0:200,同时置暗] :remote[] :narrator[Suomi] :color[#fff] <p>Yeah.</p>
 
-:sprites[M1903bar/0/position,同时置暗] :remote[] :narrator[] :color[#fff] <p>Suomi downed her own Tender Wood in one go.</p>
+:sprites[M1903bar/0/position=0:200,同时置暗] :remote[] :narrator[] :color[#fff] <p>Suomi downed her own Tender Wood in one go.</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :cg_effect[frame-stop] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
@@ -467,9 +467,9 @@ extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/bgm/G
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[Suomi] :color[#fff] <p>I want these two as takeaway.</p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/bg-dorm.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/bg-dorm.png
 
 :audio[] /audio/bgm/m_wv_title.m4a
 
@@ -491,9 +491,9 @@ extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/bgm/G
 
 :sprites[RFB/6/] :remote[] :narrator[Am RFB] :color[#fff] <p>...Suomi, can I please have some water?</p>
 
-:sprites[KP31/2/shake] :remote[] :narrator[Suomi] :color[#fff] <p><span style="font-size: 1.0em">RFB?!</span> </p>
+:sprites[KP31/2/shake=0.1] :remote[] :narrator[Suomi] :color[#fff] <p><span style="font-size: 1.0em">RFB?!</span> </p>
 
-:sprites[KP31/2/shake] :remote[] :narrator[Suomi] :color[#fff] <p><span style="color: #A9A9A9">Wait, if RFB is under the table, then the one in my bed is...</span></p>
+:sprites[KP31/2/shake=0.1] :remote[] :narrator[Suomi] :color[#fff] <p><span style="color: #A9A9A9">Wait, if RFB is under the table, then the one in my bed is...</span></p>
 
 :se[] /audio/se/ClothingUp.m4a
 
@@ -505,7 +505,7 @@ extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/bgm/G
 
 :sprites[RFB/2/] :remote[] :narrator[Am RFB] :color[#fff] <p>And that's TMP. You insisted that she put on a brown wig and cosplay me 'cause you apparently needed two of me to win the group battle. Don't you remember?</p>
 
-:se[] /audio/se/AVG_Thunder_Dry.m4a
+:ctrl_shake[2,1,0.1,5] :se[] /audio/se/AVG_Thunder_Dry.m4a
 
 :sprites[KP31/10/] :remote[] :narrator[Suomi] :color[#fff] <p>...</p>
 
@@ -549,9 +549,9 @@ extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/bgm/G
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>And just like that day, Suomi gives the exact same answer.</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/bg-theatre.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/bg-theatre.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>4pm, December 24—one more day till Christmas. At the banquet hall. </p>
 
@@ -583,7 +583,7 @@ extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/bgm/G
 
 :sprites[/0/] :remote[] :narrator[Griffin Music] :color[#fff] <p>User recognized – Suomi. Welcome to Griffin Music. Your request has been received. Now playing...</p>
 
-:audio[] /audio/bgm/GF_Room_Rocktheme.m4a
+:ctrl_shake[2,5,0.1,10] :audio[] /audio/bgm/GF_Room_Rocktheme.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Rambunctious music comes crashing in like a wave.</p>
 
@@ -593,11 +593,11 @@ extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/bgm/G
 
 :sprites[TMP/2/] :remote[] :narrator[TMP] :color[#fff] <p>I'm sure AEK and the others will love it!</p>
 
-:sprites[RFB/2/shake] :remote[] :narrator[Am RFB] :color[#fff] <p>Everybody put your hands up!</p>
+:sprites[RFB/2/shake=0.1] :remote[] :narrator[Am RFB] :color[#fff] <p>Everybody put your hands up!</p>
 
-:sprites[KP31/2/shake] :remote[] :narrator[Suomi] :color[#fff] <p>Huh? Wait—</p>
+:sprites[KP31/2/shake=0.1] :remote[] :narrator[Suomi] :color[#fff] <p>Huh? Wait—</p>
 
-:se[] /audio/se/AVG_Cloak_Whoosh.m4a
+:new_shake[Shake] :se[] /audio/se/AVG_Cloak_Whoosh.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Am RFB grabs Suomi and TMP by the hand and the trio starts whirling around in a frenzy. </p>
 
@@ -659,17 +659,17 @@ extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/bgm/G
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>A realization strikes Suomi like lightning.</p>
 
-:audio[] /audio/bgm/BGM_21Christmas_DeathMetal.m4a
+:ctrl_shake[2,5,0.1,10] :audio[] /audio/bgm/BGM_21Christmas_DeathMetal.m4a
 
 :se[] /audio/se/AVG_tele_connect.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>She smashes the play button on Griffin Music and cranks the volume all the way to the max.</p>
 
-:sprites[KP31/8/shake] :remote[] :narrator[Suomi] :color[#fff] <p>Enough with the nonsense! This is meant to be a happy day! Let us appreciate this music!</p>
+:sprites[KP31/8/shake=0.1] :remote[] :narrator[Suomi] :color[#fff] <p>Enough with the nonsense! This is meant to be a happy day! Let us appreciate this music!</p>
 
-:sprites[RFB/2/shake] :remote[] :narrator[Am RFB] :color[#fff] <p>Hahaha, you're right!</p>
+:sprites[RFB/2/shake=0.1] :remote[] :narrator[Am RFB] :color[#fff] <p>Hahaha, you're right!</p>
 
-:sprites[TMP/2/shake] :remote[] :narrator[TMP] :color[#fff] <p>Yeah!</p>
+:sprites[TMP/2/shake=0.1] :remote[] :narrator[TMP] :color[#fff] <p>Yeah!</p>
 
 :se[] /audio/se/AVG_Cloak_Whoosh.m4a
 
@@ -717,9 +717,9 @@ extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/bgm/G
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>None of them notices a T-Doll wearing a pair of protective earmuffs entering the banquet hall cautiously.</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:classes[fade-in !blank] :sprites[Type100/0/] :remote[] :narrator[100 Shiki] :color[#fff] <p>Attention! You have been surrounded!</p>
+:avg_anim[BlackPoint2,1,0] :classes[fade-in !blank] :sprites[Type100/0/] :remote[] :narrator[100 Shiki] :color[#fff] <p>Attention! You have been surrounded!</p>
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>100 Shiki issues a verbal warning to the three Dolls on the stage, but her voice is completely drowned out by the thunderous music.</p>
 
@@ -853,4 +853,4 @@ extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/bgm/G
 
 :sprites[TMP/2/] :remote[] :narrator[TMP] :color[#fff] <p>Off we go!</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

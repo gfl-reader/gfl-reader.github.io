@@ -3,19 +3,19 @@ extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": 
 extern.preloadResources("[\"/audio/bgm/GF_21summer_avg_Demon.m4a\", \"/audio/se/AVG_wind_grass.m4a\", \"/images/background/6cg-m4.png\", \"/images/background/cg10-6-2.png\", \"/audio/se/AVG_whitenoise.m4a\", \"/images/background/cg10-5-2.png\", \"/images/background/cg7-3.png\", \"/images/background/6cg-ar15a.png\", \"/audio/se/AVG_tableware.m4a\", \"/audio/se/AVG_footsteps_woodfloor.m4a\", \"/audio/se/AVG_Cloak_Whoosh.m4a\", \"/audio/bgm/GF_22W_BGM_2.m4a\", \"/images/background/202406_maze.png\", \"/images/background/black.png\", \"/images/background/工厂背景avg.png\", \"/audio/bgm/BGM_Scar_Shenzhizi.m4a\", \"/audio/bgm/GF_2022_Summer_AVG_2.m4a\", \"/audio/se/AVG_Rifle.m4a\", \"/audio/se/AVG_Slap.m4a\", \"/images/background/2019summer_11.png\", \"/images/background/2020white-2.png\", \"/audio/se/Select.m4a\", \"/audio/se/AVG_Broken_Glass.m4a\", \"/audio/bgm/BGM_Hume_LibraryAdventure.m4a\", \"/audio/se/AVG_weapon_reload.m4a\", \"/images/background/2022winter_family_3.png\", \"/audio/se/Rope.m4a\", \"/audio/se/AVG_lifttable.m4a\", \"/audio/se/AVG_PPT_Switch.m4a\", \"/audio/se/AVG_XXS_kick.m4a\", \"/audio/se/AVG_Thunder_Dry.m4a\", \"/audio/bgm/BGM_Empty.m4a\", \"/audio/se/AVG_door_elecport.m4a\", \"/audio/bgm/GF_22W_BGM_1.m4a\", \"/audio/bgm/GF_22W_SFX_chant.m4a\", \"/images/background/fullwhite.png\", \"/audio/se/Gunfight.m4a\", \"/audio/bgm/BGM_DescartesInTheTheatre.m4a\", \"/images/background/2022winter_chesskingteam.png\", \"/audio/se/AVG_20Winter_Drink_Tea.m4a\", \"/audio/se/AVG_TurnOverCard.m4a\", \"/audio/se/AVG_rifle_finalshot_h.m4a\", \"/audio/se/AVG_rifle_finalshot_n.m4a\", \"/audio/se/Stop_AVG_loop.m4a\", \"/images/background/2020summerflowerfield.png\", \"/audio/se/AVG_footsteps_cave.m4a\", \"/audio/bgm/GF_21summer_intro_DemonVariation.m4a\", \"/audio/bgm/m_avg_labyrinth.m4a\", \"/audio/se/AVG_20Winter_Cheers_People.m4a\", \"/audio/se/ClothingUp.m4a\", \"/audio/se/RunStep.m4a\", \"/audio/se/AVG_Punch.m4a\", \"/audio/se/AVG_20Winter_Gate_Close.m4a\", \"/audio/se/AVG_Pause.m4a\", \"/images/background/2018summercg2-2.png\", \"/audio/se/AVG_flag.m4a\", \"/audio/se/AVG_Bubble.m4a\", \"/audio/se/AVG_Bell.m4a\", \"/audio/se/Explode.m4a\", \"/images/background/2022summer_garden.png\", \"/images/background/6cg-ar15b.png\"]")
 ```
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask1,10,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2022summer_garden.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2022summer_garden.png
 
 :audio[] /audio/bgm/m_avg_labyrinth.m4a
 
@@ -49,11 +49,11 @@ extern.preloadResources("[\"/audio/bgm/GF_21summer_avg_Demon.m4a\", \"/audio/se/
 
 :se[] /audio/se/AVG_XXS_kick.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.3] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:se[] /audio/se/AVG_XXS_kick.m4a
+:ctrl_shake[2,2,0.1,3] :se[] /audio/se/AVG_XXS_kick.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.1] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :se[] /audio/se/AVG_XXS_kick.m4a
 
@@ -67,9 +67,9 @@ extern.preloadResources("[\"/audio/bgm/GF_21summer_avg_Demon.m4a\", \"/audio/se/
 
 :sprites[NPC-lnxy/1/] :remote[] :narrator[M4A1] :color[#fff] <p>...Let me out! Let me out right now!</p>
 
-:se[] /audio/se/AVG_XXS_kick.m4a
+:ctrl_shake[2,2,0.1,5] :se[] /audio/se/AVG_XXS_kick.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.1] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :se[] /audio/se/AVG_XXS_kick.m4a
 
@@ -83,21 +83,21 @@ extern.preloadResources("[\"/audio/bgm/GF_21summer_avg_Demon.m4a\", \"/audio/se/
 
 :sprites[NPC-Bill/0/] :remote[] :narrator[???] :color[#fff] <p>Are you stupid? Why have you trapped yourself in such a place?!</p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.7] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:se[] /audio/se/AVG_Broken_Glass.m4a
+:new_shake[Shake] :se[] /audio/se/AVG_Broken_Glass.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Crash!</p>
+:cg_effect[visual:white-out:0:1:1] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Crash!</p>
 
-:audio[] /audio/bgm/BGM_Empty.m4a
+:ctrl_shake[2,2,0.1,3] :audio[] /audio/bgm/BGM_Empty.m4a
 
 :se[] /audio/se/ClothingUp.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The glass shatters, and M4 tumbles out of the case and into the warm embrace of a small figure.</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.8] :avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:audio[] /audio/bgm/BGM_DescartesInTheTheatre.m4a
+:avg_anim[BlackMask2,1,0] :audio[] /audio/bgm/BGM_DescartesInTheTheatre.m4a
 
 :classes[fade-in !blank] :sprites[NPC-lnxy/1/] :remote[] :narrator[M4A1] :color[#fff] <p>(Pants)</p>
 
@@ -139,9 +139,9 @@ extern.preloadResources("[\"/audio/bgm/GF_21summer_avg_Demon.m4a\", \"/audio/se/
 
 :sprites[NPC-Bill/0/] :remote[] :narrator[Bill] :color[#fff] <p>This is our home! Come with me!</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The inexplicably angry little boy drags M4 to the other end of the garden. </p>
+:avg_anim[BlackPoint2,1,0] :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The inexplicably angry little boy drags M4 to the other end of the garden. </p>
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>M4 takes in the verdant garden, but feels only a pang of melancholy. </p>
 
@@ -153,13 +153,13 @@ extern.preloadResources("[\"/audio/bgm/GF_21summer_avg_Demon.m4a\", \"/audio/se/
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Beneath a large parasol, an armed girl is setting some afternoon tea on the table. At the sight of the boy and M4, she drops what she is doing and bobs them a small curtsy.</p>
 
-:sprites[NPC-MartiniHenry/1/position] :remote[] :narrator[Martini-Henry] :color[#fff] <p>Good afternoon, young master, my lady.</p>
+:sprites[NPC-MartiniHenry/1/position=200:150] :remote[] :narrator[Martini-Henry] :color[#fff] <p>Good afternoon, young master, my lady.</p>
 
 :sprites[NPC-lnxy/1/] :remote[] :narrator[M4A1] :color[#fff] <p>Who are you...? Why did you call me a lady?</p>
 
-:sprites[NPC-MartiniHenry/1/position] :remote[] :narrator[Martini-Henry] :color[#fff] <p>My lady...? Are you feeling alright? </p>
+:sprites[NPC-MartiniHenry/1/position=200:150] :remote[] :narrator[Martini-Henry] :color[#fff] <p>My lady...? Are you feeling alright? </p>
 
-:sprites[NPC-MartiniHenry/1/position] :remote[] :narrator[Martini-Henry] :color[#fff] <p>I am Martini-Henry, your maid. I am in charge of your personal care and safety.</p>
+:sprites[NPC-MartiniHenry/1/position=200:150] :remote[] :narrator[Martini-Henry] :color[#fff] <p>I am Martini-Henry, your maid. I am in charge of your personal care and safety.</p>
 
 :sprites[NPC-lnxy/1/] :remote[] :narrator[M4A1] :color[#fff] <p>My maid...?</p>
 
@@ -167,33 +167,33 @@ extern.preloadResources("[\"/audio/bgm/GF_21summer_avg_Demon.m4a\", \"/audio/se/
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The girl who claims to be a maid runs her fingers through M4's tousled hair with concern.</p>
 
-:sprites[NPC-MartiniHenry/1/position] :remote[] :narrator[Martini-Henry] :color[#fff] <p>You're finally back. Everybody has been looking for you.</p>
+:sprites[NPC-MartiniHenry/1/position=200:150] :remote[] :narrator[Martini-Henry] :color[#fff] <p>You're finally back. Everybody has been looking for you.</p>
 
 :sprites[NPC-lnxy/1/] :remote[] :narrator[M4A1] :color[#fff] <p>Looking for me?</p>
 
 :sprites[NPC-Bill/0/] :remote[] :narrator[Bill] :color[#fff] <p>Where is Mother?</p>
 
-:sprites[NPC-MartiniHenry/1/position] :remote[] :narrator[Martini-Henry] :color[#fff] <p>Her Ladyship has taken ill after moving about under the sun and has retired to her room. </p>
+:sprites[NPC-MartiniHenry/1/position=200:150] :remote[] :narrator[Martini-Henry] :color[#fff] <p>Her Ladyship has taken ill after moving about under the sun and has retired to her room. </p>
 
-:sprites[NPC-MartiniHenry/1/position] :remote[] :narrator[Martini-Henry] :color[#fff] <p>If there is anything you need, please let me know.</p>
+:sprites[NPC-MartiniHenry/1/position=200:150] :remote[] :narrator[Martini-Henry] :color[#fff] <p>If there is anything you need, please let me know.</p>
 
 :sprites[NPC-Bill/0/] :remote[] :narrator[Bill] :color[#fff] <p>Luci has suddenly lost her memory. She doesn't even know who I am.</p>
 
 :sprites[NPC-lnxy/1/] :remote[] :narrator[M4A1] :color[#fff] <p>...</p>
 
-:sprites[NPC-MartiniHenry/1/position] :remote[] :narrator[Martini-Henry] :color[#fff] <p>What on earth happened, my lady?</p>
+:sprites[NPC-MartiniHenry/1/position=200:150] :remote[] :narrator[Martini-Henry] :color[#fff] <p>What on earth happened, my lady?</p>
 
 :se[] /audio/se/ClothingUp.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The maid fishes out a clean handkerchief and dabs gently at the many light scratches all over M4's face and body.</p>
 
-:sprites[NPC-MartiniHenry/1/position] :remote[] :narrator[Martini-Henry] :color[#fff] <p>Did you fight with the young master again?</p>
+:sprites[NPC-MartiniHenry/1/position=200:150] :remote[] :narrator[Martini-Henry] :color[#fff] <p>Did you fight with the young master again?</p>
 
 :sprites[NPC-Bill/0/shake] :remote[] :narrator[Bill] :color[#fff] <p><span style="font-size: 1.0em">Shut it already! Stop making it sound like it was my fault!</span> </p>
 
 :sprites[NPC-Bill/0/shake] :remote[] :narrator[Bill] :color[#fff] <p>None of you imbeciles found her! It was I who found her trapped inside that glass case!</p>
 
-:sprites[NPC-MartiniHenry/1/position] :remote[] :narrator[Martini-Henry] :color[#fff] <p>Trapped inside a case?</p>
+:sprites[NPC-MartiniHenry/1/position=200:150] :remote[] :narrator[Martini-Henry] :color[#fff] <p>Trapped inside a case?</p>
 
 :sprites[NPC-Bill/0/] :remote[] :narrator[Bill] :color[#fff] <p>Stay here and watch her closely! Don't let her run off and get into trouble again! I'm getting Mother.</p>
 
@@ -201,9 +201,9 @@ extern.preloadResources("[\"/audio/bgm/GF_21summer_avg_Demon.m4a\", \"/audio/se/
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The boy with the perpetual scowl storms off and disappears.</p>
 
-:sprites[NPC-MartiniHenry/1/position] :remote[] :narrator[Martini-Henry] :color[#fff] <p>My lady, you can now speak truthfully. </p>
+:sprites[NPC-MartiniHenry/1/position=200:150] :remote[] :narrator[Martini-Henry] :color[#fff] <p>My lady, you can now speak truthfully. </p>
 
-:sprites[NPC-MartiniHenry/1/position] :remote[] :narrator[Martini-Henry] :color[#fff] <p>What really happened?</p>
+:sprites[NPC-MartiniHenry/1/position=200:150] :remote[] :narrator[Martini-Henry] :color[#fff] <p>What really happened?</p>
 
 :sprites[NPC-lnxy/1/] :remote[] :narrator[M4A1] :color[#fff] <p>...</p>
 
@@ -213,49 +213,49 @@ extern.preloadResources("[\"/audio/bgm/GF_21summer_avg_Demon.m4a\", \"/audio/se/
 
 :sprites[NPC-lnxy/1/] :remote[] :narrator[M4A1] :color[#fff] <p>No...</p>
 
-:sprites[NPC-MartiniHenry/1/position] :remote[] :narrator[Martini-Henry] :color[#fff] <p>Lady Lunasia?</p>
+:sprites[NPC-MartiniHenry/1/position=200:150] :remote[] :narrator[Martini-Henry] :color[#fff] <p>Lady Lunasia?</p>
 
 :sprites[NPC-lnxy/1/] :remote[] :narrator[M4A1] :color[#fff] <p>No... This isn't right... </p>
 
 :sprites[NPC-lnxy/1/] :remote[] :narrator[M4A1] :color[#fff] <p>I'm not Lunasia. I'm M4A1.</p>
 
-:sprites[NPC-MartiniHenry/1/position] :remote[] :narrator[Martini-Henry] :color[#fff] <p>M4A1?</p>
+:sprites[NPC-MartiniHenry/1/position=200:150] :remote[] :narrator[Martini-Henry] :color[#fff] <p>M4A1?</p>
 
 :se[] /audio/se/ClothingUp.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The maid visibly relaxes. She takes M4's hands with a smile.</p>
 
-:sprites[NPC-MartiniHenry/1/position] :remote[] :narrator[Martini-Henry] :color[#fff] <p>I thought you had forgotten all about M4A1.</p>
+:sprites[NPC-MartiniHenry/1/position=200:150] :remote[] :narrator[Martini-Henry] :color[#fff] <p>I thought you had forgotten all about M4A1.</p>
 
 :sprites[NPC-lnxy/1/] :remote[] :narrator[M4A1] :color[#fff] <p>What do you mean?</p>
 
-:sprites[NPC-MartiniHenry/1/position] :remote[] :narrator[Martini-Henry] :color[#fff] <p>When you were little, you read a storybook about androids and started saying you were M4A1, the main character in the story. </p>
+:sprites[NPC-MartiniHenry/1/position=200:150] :remote[] :narrator[Martini-Henry] :color[#fff] <p>When you were little, you read a storybook about androids and started saying you were M4A1, the main character in the story. </p>
 
-:sprites[NPC-MartiniHenry/1/position] :remote[] :narrator[Martini-Henry] :color[#fff] <p>Do you also remember being the leader of the "AR Team" and serving under the Commander of the "Griffin base"?</p>
+:sprites[NPC-MartiniHenry/1/position=200:150] :remote[] :narrator[Martini-Henry] :color[#fff] <p>Do you also remember being the leader of the "AR Team" and serving under the Commander of the "Griffin base"?</p>
 
 :sprites[NPC-lnxy/1/] :remote[] :narrator[M4A1] :color[#fff] <p>Yes.</p>
 
-:sprites[NPC-MartiniHenry/1/position] :remote[] :narrator[Martini-Henry] :color[#fff] <p>Is the big baddie a man called William? He created a lot of scary monsters dressed all in white to fight Griffin, didn't he?</p>
+:sprites[NPC-MartiniHenry/1/position=200:150] :remote[] :narrator[Martini-Henry] :color[#fff] <p>Is the big baddie a man called William? He created a lot of scary monsters dressed all in white to fight Griffin, didn't he?</p>
 
 :sprites[NPC-lnxy/1/] :remote[] :narrator[M4A1] :color[#fff] <p>How did you know...</p>
 
-:sprites[NPC-MartiniHenry/1/position] :remote[] :narrator[Martini-Henry] :color[#fff] <p>Hahaha, they're all your childhood fantasies. By the way, the young master always played William in your role-playing games. </p>
+:sprites[NPC-MartiniHenry/1/position=200:150] :remote[] :narrator[Martini-Henry] :color[#fff] <p>Hahaha, they're all your childhood fantasies. By the way, the young master always played William in your role-playing games. </p>
 
-:sprites[NPC-MartiniHenry/1/position] :remote[] :narrator[Martini-Henry] :color[#fff] <p>He may look mean, but he is still the younger brother who loves you very dearly.</p>
+:sprites[NPC-MartiniHenry/1/position=200:150] :remote[] :narrator[Martini-Henry] :color[#fff] <p>He may look mean, but he is still the younger brother who loves you very dearly.</p>
 
 :sprites[NPC-lnxy/1/] :remote[] :narrator[M4A1] :color[#fff] <p>...Bill is my younger brother?</p>
 
-:sprites[NPC-MartiniHenry/1/position] :remote[] :narrator[Martini-Henry] :color[#fff] <p>Don't panic, my lady. Perhaps the heatstroke is making you temporarily delusional, so you're confusing fantasy with reality. </p>
+:sprites[NPC-MartiniHenry/1/position=200:150] :remote[] :narrator[Martini-Henry] :color[#fff] <p>Don't panic, my lady. Perhaps the heatstroke is making you temporarily delusional, so you're confusing fantasy with reality. </p>
 
-:sprites[NPC-MartiniHenry/1/position] :remote[] :narrator[Martini-Henry] :color[#fff] <p>But that's alright, just sit and rest for a while under this parasol.</p>
+:sprites[NPC-MartiniHenry/1/position=200:150] :remote[] :narrator[Martini-Henry] :color[#fff] <p>But that's alright, just sit and rest for a while under this parasol.</p>
 
 :sprites[NPC-lnxy/1/] :remote[] :narrator[M4A1] :color[#fff] <p>That can't be! I'm M4A1, leader of the AR Team!</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The maid smiles indulgently.</p>
 
-:sprites[NPC-MartiniHenry/1/position] :remote[] :narrator[Martini-Henry] :color[#fff] <p>Alright, M4A1, then summon your teammates. </p>
+:sprites[NPC-MartiniHenry/1/position=200:150] :remote[] :narrator[Martini-Henry] :color[#fff] <p>Alright, M4A1, then summon your teammates. </p>
 
-:sprites[NPC-MartiniHenry/1/position] :remote[] :narrator[Martini-Henry] :color[#fff] <p>I'm sure it must be very hard for them to hide in this heat. Why don't we all have an afternoon tea together?</p>
+:sprites[NPC-MartiniHenry/1/position=200:150] :remote[] :narrator[Martini-Henry] :color[#fff] <p>I'm sure it must be very hard for them to hide in this heat. Why don't we all have an afternoon tea together?</p>
 
 :sprites[NPC-lnxy/1/] :remote[] :narrator[M4A1] :color[#fff] <p>...</p>
 
@@ -267,7 +267,7 @@ extern.preloadResources("[\"/audio/bgm/GF_21summer_avg_Demon.m4a\", \"/audio/se/
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Clear, delicate, blue veins.</p>
 
-:sprites[NPC-MartiniHenry/1/position] :remote[] :narrator[Martini-Henry] :color[#fff] <p>Would you like to sit down, my lady?</p>
+:sprites[NPC-MartiniHenry/1/position=200:150] :remote[] :narrator[Martini-Henry] :color[#fff] <p>Would you like to sit down, my lady?</p>
 
 :sprites[NPC-lnxy/1/] :remote[] :narrator[M4A1] :color[#fff] <p>No.</p>
 
@@ -281,7 +281,7 @@ extern.preloadResources("[\"/audio/bgm/GF_21summer_avg_Demon.m4a\", \"/audio/se/
 
 :sprites[NPC-lnxy/1/] :remote[] :narrator[M4A1] :color[#fff] <p>Now I must go find my friends.</p>
 
-:sprites[NPC-MartiniHenry/1/position] :remote[] :narrator[Martini-Henry] :color[#fff] <p>Lady Lunasia...</p>
+:sprites[NPC-MartiniHenry/1/position=200:150] :remote[] :narrator[Martini-Henry] :color[#fff] <p>Lady Lunasia...</p>
 
 :se[] /audio/se/RunStep.m4a
 
@@ -291,13 +291,13 @@ extern.preloadResources("[\"/audio/bgm/GF_21summer_avg_Demon.m4a\", \"/audio/se/
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>It seems to be deliberately herding her in that direction.</p>
 
-:sprites[NPC-MartiniHenry/1/position] :remote[] :narrator[Martini-Henry] :color[#fff] <p>Your mother and the young master are very worried about you...</p>
+:sprites[NPC-MartiniHenry/1/position=200:150] :remote[] :narrator[Martini-Henry] :color[#fff] <p>Your mother and the young master are very worried about you...</p>
 
 :sprites[NPC-lnxy/1/] :remote[] :narrator[M4A1] :color[#fff] <p>I'm going. Stop following me.</p>
 
-:sprites[NPC-MartiniHenry/1/position] :remote[] :narrator[Martini-Henry] :color[#fff] <p>Could you at least let the young master know before you go?</p>
+:sprites[NPC-MartiniHenry/1/position=200:150] :remote[] :narrator[Martini-Henry] :color[#fff] <p>Could you at least let the young master know before you go?</p>
 
-:se[] /audio/se/AVG_Punch.m4a
+:new_shake[Shake] :se[] /audio/se/AVG_Punch.m4a
 
 :sprites[NPC-lnxy/1/shake] :remote[] :narrator[M4A1] :color[#fff] <p>Go away!</p>
 
@@ -305,13 +305,13 @@ extern.preloadResources("[\"/audio/bgm/GF_21summer_avg_Demon.m4a\", \"/audio/se/
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>M4 shoves the maid aside and takes off running.</p>
 
-:audio[] /audio/bgm/BGM_Empty.m4a
+:avg_anim[BlackPoint1,1,0] :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[1] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2020summerflowerfield.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/2020summerflowerfield.png
 
-:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.5] :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :audio[] /audio/bgm/BGM_Hume_LibraryAdventure.m4a
 
@@ -383,9 +383,9 @@ extern.preloadResources("[\"/audio/bgm/GF_21summer_avg_Demon.m4a\", \"/audio/se/
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>She turns around and runs down the foggy path...</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.7] :avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.5] :avg_anim[BlackMask2,1,0] :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :classes[!fade-in] :sprites[NPC-lnxy/1/] :remote[] :narrator[M4A1] :color[#fff] <p>16! 15! SOP-II! </p>
 
@@ -415,7 +415,7 @@ extern.preloadResources("[\"/audio/bgm/GF_21summer_avg_Demon.m4a\", \"/audio/se/
 
 :sprites[/0/] :remote[] :narrator[???] :color[#fff] <p><span style="color: #FFCCCC">Because you... keep causing me trouble.</span></p>
 
-:se[] /audio/se/AVG_XXS_kick.m4a
+:new_shake[Shake] :se[] /audio/se/AVG_XXS_kick.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Thud! One of the blurry figures collapses on the ground.</p>
 
@@ -427,13 +427,13 @@ extern.preloadResources("[\"/audio/bgm/GF_21summer_avg_Demon.m4a\", \"/audio/se/
 
 :sprites[NPC-lnxy/1/] :remote[] :narrator[M4A1] :color[#fff] <p>15...? What are you doing?</p>
 
-:sprites[AR15/0/gradientshow] :remote[] :narrator[] :color[#fff] <p>The fog gathers to form a threatening figure.</p>
+:sprites[AR15/0/gradientshow=2] :remote[] :narrator[] :color[#fff] <p>The fog gathers to form a threatening figure.</p>
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
 :sprites[AR15/0/] :remote[] :narrator[ST AR-15] :color[#fff] <p><span style="color: #FFCCCC">I'm putting on... a touching scene of reunion.</span></p>
 
-:se[] /audio/se/AVG_lifttable.m4a
+:ctrl_shake[2,50000,0.1,4] :se[] /audio/se/AVG_lifttable.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The green walls in the maze suddenly collapse over M4's head...</p>
 
@@ -447,19 +447,19 @@ extern.preloadResources("[\"/audio/bgm/GF_21summer_avg_Demon.m4a\", \"/audio/se/
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The disorienting force throws M4 into the dark abyss...</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.7] :avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:ctrl_shake[2,1,0.1,1] :background[] :classes[!night] /images/background/black.png
 
 :classes[!blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/GF_22W_BGM_1.m4a
 
 :classes[fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:se[] /audio/se/AVG_flag.m4a
+:cg_effect[common_fx:CJ_suduxian:1] :se[] /audio/se/AVG_flag.m4a
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>She falls... and falls...</p>
 
@@ -469,7 +469,7 @@ extern.preloadResources("[\"/audio/bgm/GF_21summer_avg_Demon.m4a\", \"/audio/se/
 
 :se[] /audio/se/AVG_whitenoise.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Buzzzz... </p>
+:cg_effect[visual:white-out:0:1:1] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Buzzzz... </p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>A sharp pain suddenly shoots through the back of her head. </p>
 
@@ -477,7 +477,7 @@ extern.preloadResources("[\"/audio/bgm/GF_21summer_avg_Demon.m4a\", \"/audio/se/
 
 :sprites[NPC-lnxy/1/shake] :remote[] :narrator[M4A1] :color[#fff] <p><span style="font-size: 1.0em">Argh!!</span></p>
 
-:se[] /audio/se/Explode.m4a
+:cg_effect[common_fx:CJ_suduxian_destroy:2] :se[] /audio/se/Explode.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Bang! </p>
 
@@ -485,9 +485,9 @@ extern.preloadResources("[\"/audio/bgm/GF_21summer_avg_Demon.m4a\", \"/audio/se/
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>All sensations and awareness dissolve into eternal silence and nothingness as the girl gets torn apart...</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[1] :avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :classes[fade-in memories !blank] :sprites[AR15/0/] :remote[] :narrator[ST AR-15] :color[#fff] <p>Then... last question. Answer me truthfully.</p>
 
@@ -507,11 +507,11 @@ extern.preloadResources("[\"/audio/bgm/GF_21summer_avg_Demon.m4a\", \"/audio/se/
 
 :sprites[AR15/0/] :remote[] :narrator[ST AR-15] :color[#fff] <p>...Who the hell are you?</p>
 
-:classes[blank !memories] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.7] :avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank !memories] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/202406_maze.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/202406_maze.png
 
-:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.5] :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :classes[!fade-in] :sprites[NPC-lnxy/1/shake] :remote[] :narrator[M4A1] :color[#fff] <p><span style="font-size: 1.0em">I am M4A1! M4A1 of Griffin's AR Team!</span></p>
 
@@ -523,7 +523,7 @@ extern.preloadResources("[\"/audio/bgm/GF_21summer_avg_Demon.m4a\", \"/audio/se/
 
 :sprites[NPC-lnxy/1/] :remote[] :narrator[M4A1] :color[#fff] <p>15?</p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>In the disorienting fog, ST AR-15's face is the only thing that M4 can see clearly. </p>
+:cg_effect[common_fx:AVG_chuxian_yan:3] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>In the disorienting fog, ST AR-15's face is the only thing that M4 can see clearly. </p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>She is standing right there, her features as aloof as ever.</p>
 
@@ -557,55 +557,55 @@ extern.preloadResources("[\"/audio/bgm/GF_21summer_avg_Demon.m4a\", \"/audio/se/
 
 :sprites[NPC-lnxy/1/] :remote[] :narrator[M4A1] :color[#fff] <p>Liar! 15 would never say something like that!</p>
 
-:se[] /audio/se/Gunfight.m4a
+:new_shake[Shake] :se[] /audio/se/Gunfight.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Bang-bang-bang! </p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Bullets spray from her weapon, dispelling the fog.</p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>But almost right away, new fog starts rolling in, along with new, writhing despair.</p>
+:cg_effect[common_fx:AVG_chuxian_yan:4] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>But almost right away, new fog starts rolling in, along with new, writhing despair.</p>
+
+:cg_effect[box-gone-last;visual:white-in:0:1:1] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:cg_effect[visual:white-out:0:1:1] :background[] :classes[!night] /images/background/fullwhite.png
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/fullwhite.png
+:ctrl_shake[2,50000,0.1,1] :cg_effect[box-gone-last;visual:white-in:0:1:1] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
-
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
-
-:background[] :classes[!night] /images/background/6cg-ar15b.png
+:cg_effect[visual:white-out:0:1:1] :background[] :classes[!night] /images/background/6cg-ar15b.png
 
 :se[] /audio/se/AVG_PPT_Switch.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[1] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :background[] :classes[!night] /images/background/6cg-ar15a.png
 
 :se[] /audio/se/AVG_PPT_Switch.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[1.6] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:sprites[/0/] :remote[] :narrator[ST AR-15 (?)] :color[#fff] <p>I really do hate you after all...</p>
+:cg_delay[1] :sprites[/0/] :remote[] :narrator[ST AR-15 (?)] :color[#fff] <p>I really do hate you after all...</p>
 
 :background[] :classes[!night] /images/background/fullwhite.png
 
 :se[] /audio/se/Explode.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[1] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:ctrl_shake[2,1,0.1,1] :cg_effect[box-gone-last;visual:white-in:0:1:1] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :background[] :classes[!night] /images/background/fullwhite.png
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:bg_move[1] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/6cg-m4.png
+:cg_effect[visual:white-out:0:1:1] :background[] :classes[!night] /images/background/6cg-m4.png
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:bg_move[2] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:sprites[/0/] :remote[] :narrator[M4A1] :color[#fff] <p><span style="font-size: 1.0em">15!</span></p>
+:new_shake[Shake] :sprites[/0/] :remote[] :narrator[M4A1] :color[#fff] <p><span style="font-size: 1.0em">15!</span></p>
 
 :background[] :classes[!night] /images/background/black.png
 
@@ -613,13 +613,13 @@ extern.preloadResources("[\"/audio/bgm/GF_21summer_avg_Demon.m4a\", \"/audio/se/
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>M4 sprints toward ST AR-15, who is about to be consumed by fire, but instead of reaching her, she falls through time and space and into the void...</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.7] :avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:ctrl_shake[2,1,0.1,1] :avg_anim[BlackMask2,1,0] :cg_effect[common_fx:CJ_suduxian:5] :background[] :classes[!night] /images/background/black.png
 
 :se[] /audio/se/AVG_flag.m4a
 
-:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.5] :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>She falls... </p>
 
@@ -637,31 +637,31 @@ extern.preloadResources("[\"/audio/bgm/GF_21summer_avg_Demon.m4a\", \"/audio/se/
 
 :sprites[/0/] :remote[] :narrator[M4A1] :color[#fff] <p>M16...?</p>
 
-:se[] /audio/se/AVG_Cloak_Whoosh.m4a
+:avg_anim[BlackMask1,1,0] :cg_effect[common_fx:CJ_suduxian_destroy:6] :se[] /audio/se/AVG_Cloak_Whoosh.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.7] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :background[] :classes[!night] /images/background/202406_maze.png
 
-:classes[!blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.7] :cg_effect[eye-open] :classes[!blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :sprites[NPC-lnxy/1/shake] :remote[] :narrator[M4A1] :color[#fff] <p>(Coughs)</p>
 
-:sprites[M16/0/position|NPC-lnxy/1/] :remote[] :narrator[M16A1 (?)] :color[#fff] <p>Yeah, thank me. Death's scythe missed you by a hair's breadth yet again.</p>
+:sprites[M16/0/position=0:80|NPC-lnxy/1/] :remote[] :narrator[M16A1 (?)] :color[#fff] <p>Yeah, thank me. Death's scythe missed you by a hair's breadth yet again.</p>
 
-:sprites[M16/0/position|NPC-lnxy/1/] :remote[] :narrator[M4A1] :color[#fff] <p>M16!</p>
+:sprites[M16/0/position=0:80|NPC-lnxy/1/] :remote[] :narrator[M4A1] :color[#fff] <p>M16!</p>
 
-:sprites[M16/0/position|NPC-lnxy/1/] :remote[] :narrator[M16A1 (?)] :color[#fff] <p>M4, you all right issuing commands? You seem to be in pretty bad shape.</p>
+:sprites[M16/0/position=0:80|NPC-lnxy/1/] :remote[] :narrator[M16A1 (?)] :color[#fff] <p>M4, you all right issuing commands? You seem to be in pretty bad shape.</p>
 
-:sprites[M16/0/position|NPC-lnxy/1/] :remote[] :narrator[M4A1] :color[#fff] <p>I can do it. These small scratches are nothing. </p>
+:sprites[M16/0/position=0:80|NPC-lnxy/1/] :remote[] :narrator[M4A1] :color[#fff] <p>I can do it. These small scratches are nothing. </p>
 
-:sprites[M16/0/position|NPC-lnxy/1/] :remote[] :narrator[M4A1] :color[#fff] <p>But how did you find me? And why do you look—</p>
+:sprites[M16/0/position=0:80|NPC-lnxy/1/] :remote[] :narrator[M4A1] :color[#fff] <p>But how did you find me? And why do you look—</p>
 
-:sprites[M16/0/position|NPC-lnxy/1/] :remote[] :narrator[M16A1 (?)] :color[#fff] <p>There's no time to explain. Pick up your weapon. We must move, stat. </p>
+:sprites[M16/0/position=0:80|NPC-lnxy/1/] :remote[] :narrator[M16A1 (?)] :color[#fff] <p>There's no time to explain. Pick up your weapon. We must move, stat. </p>
 
-:sprites[M16/0/position|NPC-lnxy/1/] :remote[] :narrator[M16A1 (?)] :color[#fff] <p>Let's switch to backup Plan C, just as we've agreed. </p>
+:sprites[M16/0/position=0:80|NPC-lnxy/1/] :remote[] :narrator[M16A1 (?)] :color[#fff] <p>Let's switch to backup Plan C, just as we've agreed. </p>
 
-:sprites[M16/0/position|NPC-lnxy/1/] :remote[] :narrator[M16A1 (?)] :color[#fff] <p>We'll scatter to draw their fire. That'll buy you some time.</p>
+:sprites[M16/0/position=0:80|NPC-lnxy/1/] :remote[] :narrator[M16A1 (?)] :color[#fff] <p>We'll scatter to draw their fire. That'll buy you some time.</p>
 
 :sprites[NPC-lnxy/1/] :remote[] :narrator[M4A1] :color[#fff] <p>...</p>
 
@@ -669,11 +669,11 @@ extern.preloadResources("[\"/audio/bgm/GF_21summer_avg_Demon.m4a\", \"/audio/se/
 
 :sprites[/0/] :remote[] :narrator[???] :color[#fff] <p><span style="color: #FF33CC">That's right, you're our only hope!</span></p>
 
-:sprites[M16/0/position] :remote[] :narrator[M16A1 (?)] :color[#fff] <p>All right! Everyone scatter and draw away the Sangvis troops!</p>
+:sprites[M16/0/position=0:80] :remote[] :narrator[M16A1 (?)] :color[#fff] <p>All right! Everyone scatter and draw away the Sangvis troops!</p>
 
 :sprites[NPC-lnxy/1/] :remote[] :narrator[M4A1] :color[#fff] <p></p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>M16 and two blurry figures all disappear into the fog. Their hurried footsteps recede into the distance. </p>
+:cg_effect[common_fx:AVG_chuxian_yan:7] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>M16 and two blurry figures all disappear into the fog. Their hurried footsteps recede into the distance. </p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>M4's heart sinks with dread, but she can only grit her teeth and go after them.</p>
 
@@ -681,37 +681,37 @@ extern.preloadResources("[\"/audio/bgm/GF_21summer_avg_Demon.m4a\", \"/audio/se/
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Fog coils beguilingly around her. Concerned about her teammates, M4 forges on despite not knowing where she is going.</p>
 
-:sprites[M16/0/position,shake] :remote[] :narrator[M16A1 (?)] :color[#fff] <p>Watch out!</p>
+:sprites[M16/0/position=0:80,shake] :remote[] :narrator[M16A1 (?)] :color[#fff] <p>Watch out!</p>
 
-:se[] /audio/se/AVG_XXS_kick.m4a
+:new_shake[Shake] :se[] /audio/se/AVG_XXS_kick.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>M16 darts out from amidst the fog and pushes M4 to the ground.</p>
 
-:se[] /audio/se/Gunfight.m4a
+:ctrl_shake[2,4,0.1,5] :se[] /audio/se/Gunfight.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Bang-bang-bang—the sound of a spray of bullets.</p>
 
-:sprites[M16/0/position] :remote[] :narrator[M16A1 (?)] :color[#fff] <p>Stay down. They're coming.</p>
+:sprites[M16/0/position=0:80] :remote[] :narrator[M16A1 (?)] :color[#fff] <p>Stay down. They're coming.</p>
 
-:sprites[M16/0/position|NPC-lnxy/1/] :remote[] :narrator[M4A1] :color[#fff] <p>Who's coming?</p>
+:sprites[M16/0/position=0:80|NPC-lnxy/1/] :remote[] :narrator[M4A1] :color[#fff] <p>Who's coming?</p>
 
-:sprites[M16/0/position|NPC-lnxy/1/] :remote[] :narrator[M16A1 (?)] :color[#fff] <p>Sangvis Ferri. They're coming for you.</p>
+:sprites[M16/0/position=0:80|NPC-lnxy/1/] :remote[] :narrator[M16A1 (?)] :color[#fff] <p>Sangvis Ferri. They're coming for you.</p>
 
-:sprites[M16/0/position|NPC-lnxy/1/] :remote[] :narrator[M4A1] :color[#fff] <p>Sangvis Ferri...?</p>
+:sprites[M16/0/position=0:80|NPC-lnxy/1/] :remote[] :narrator[M4A1] :color[#fff] <p>Sangvis Ferri...?</p>
 
-:sprites[M16/0/position|NPC-lnxy/1/] :remote[] :narrator[M16A1 (?)] :color[#fff] <p>Quick, M4! Command us to counterattack!</p>
+:sprites[M16/0/position=0:80|NPC-lnxy/1/] :remote[] :narrator[M16A1 (?)] :color[#fff] <p>Quick, M4! Command us to counterattack!</p>
 
-:sprites[M16/0/position|NPC-lnxy/1/] :remote[] :narrator[M4A1] :color[#fff] <p>M16, Sangvis Ferri is no longer—</p>
+:sprites[M16/0/position=0:80|NPC-lnxy/1/] :remote[] :narrator[M4A1] :color[#fff] <p>M16, Sangvis Ferri is no longer—</p>
 
-:sprites[M16/0/position|NPC-lnxy/1/] :remote[] :narrator[M16A1 (?)] :color[#fff] <p>Still not catching on, M4?! </p>
+:sprites[M16/0/position=0:80|NPC-lnxy/1/] :remote[] :narrator[M16A1 (?)] :color[#fff] <p>Still not catching on, M4?! </p>
 
-:sprites[M16/0/position|NPC-lnxy/1/] :remote[] :narrator[M16A1 (?)] :color[#fff] <p>Hurry up and organize a counterattack, or we'll all die here!</p>
+:sprites[M16/0/position=0:80|NPC-lnxy/1/] :remote[] :narrator[M16A1 (?)] :color[#fff] <p>Hurry up and organize a counterattack, or we'll all die here!</p>
 
-:sprites[M16/0/position|NPC-lnxy/1/] :remote[] :narrator[M4A1] :color[#fff] <p>...</p>
+:sprites[M16/0/position=0:80|NPC-lnxy/1/] :remote[] :narrator[M4A1] :color[#fff] <p>...</p>
 
-:sprites[M16/0/position|NPC-lnxy/1/] :remote[] :narrator[M16A1 (?)] :color[#fff] <p>M4, you are our only hope... </p>
+:sprites[M16/0/position=0:80|NPC-lnxy/1/] :remote[] :narrator[M16A1 (?)] :color[#fff] <p>M4, you are our only hope... </p>
 
-:sprites[M16/0/position|NPC-lnxy/1/] :remote[] :narrator[M16A1 (?)] :color[#fff] <p>We said we'd get outta here together, didn't we?</p>
+:sprites[M16/0/position=0:80|NPC-lnxy/1/] :remote[] :narrator[M16A1 (?)] :color[#fff] <p>We said we'd get outta here together, didn't we?</p>
 
 :sprites[NPC-lnxy/1/] :remote[] :narrator[M4A1] :color[#fff] <p>... </p>
 
@@ -727,13 +727,29 @@ extern.preloadResources("[\"/audio/bgm/GF_21summer_avg_Demon.m4a\", \"/audio/se/
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>A set of light, resounding footsteps.</p>
 
-:se[] /audio/se/AVG_rifle_finalshot_n.m4a
+:ctrl_shake[2,5,0.1,6] :se[] /audio/se/AVG_rifle_finalshot_n.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.1] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :se[] /audio/se/Stop_AVG_loop.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.1] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:se[] /audio/se/AVG_Rifle.m4a
+
+:cg_delay[0.1] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:se[] /audio/se/AVG_rifle_finalshot_n.m4a
+
+:cg_delay[0.1] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:se[] /audio/se/AVG_rifle_finalshot_n.m4a
+
+:cg_delay[0.1] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:se[] /audio/se/AVG_Rifle.m4a
+
+:cg_delay[0.1] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :se[] /audio/se/AVG_Rifle.m4a
 
@@ -741,7 +757,11 @@ extern.preloadResources("[\"/audio/bgm/GF_21summer_avg_Demon.m4a\", \"/audio/se/
 
 :se[] /audio/se/AVG_rifle_finalshot_n.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.2] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:se[] /audio/se/AVG_Rifle.m4a
+
+:cg_delay[0.1] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :se[] /audio/se/AVG_rifle_finalshot_n.m4a
 
@@ -749,35 +769,15 @@ extern.preloadResources("[\"/audio/bgm/GF_21summer_avg_Demon.m4a\", \"/audio/se/
 
 :se[] /audio/se/AVG_Rifle.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
-
-:se[] /audio/se/AVG_Rifle.m4a
-
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.1] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :se[] /audio/se/AVG_rifle_finalshot_n.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
-
-:se[] /audio/se/AVG_Rifle.m4a
-
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
-
-:se[] /audio/se/AVG_rifle_finalshot_n.m4a
-
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
-
-:se[] /audio/se/AVG_Rifle.m4a
-
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
-
-:se[] /audio/se/AVG_rifle_finalshot_n.m4a
-
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Bang-bang-bang! The two Dolls fire in unison.</p>
+:cg_delay[0.6] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Bang-bang-bang! The two Dolls fire in unison.</p>
 
 :sprites[NPC-lnxy/1/] :remote[] :narrator[M4A1] :color[#fff] <p>Did we get her?</p>
 
-:sprites[M16/0/position] :remote[] :narrator[M16A1 (?)] :color[#fff] <p>We almost did.</p>
+:sprites[M16/0/position=0:80] :remote[] :narrator[M16A1 (?)] :color[#fff] <p>We almost did.</p>
 
 :audio[] /audio/bgm/GF_21summer_intro_DemonVariation.m4a
 
@@ -791,7 +791,7 @@ extern.preloadResources("[\"/audio/bgm/GF_21summer_avg_Demon.m4a\", \"/audio/se/
 
 :sprites[NPC-lnxy/1/] :remote[] :narrator[M4A1] :color[#fff] <p>Elisa...</p>
 
-:sprites[M16/0/position] :remote[] :narrator[M16A1 (?)] :color[#fff] <p>Careful, M4.</p>
+:sprites[M16/0/position=0:80] :remote[] :narrator[M16A1 (?)] :color[#fff] <p>Careful, M4.</p>
 
 :sprites[NPC-lnxy/1/] :remote[] :narrator[M4A1] :color[#fff] <p>Yeah.</p>
 
@@ -801,29 +801,29 @@ extern.preloadResources("[\"/audio/bgm/GF_21summer_avg_Demon.m4a\", \"/audio/se/
 
 :se[] /audio/se/Select.m4a
 
-:sprites[M16/0/position] :remote[] :narrator[M16A1 (?)] :color[#fff] <p>What do you want?!</p>
+:sprites[M16/0/position=0:80] :remote[] :narrator[M16A1 (?)] :color[#fff] <p>What do you want?!</p>
 
 :sprites[NPC-lnxy/1/] :remote[] :narrator[M4A1] :color[#fff] <p>...</p>
 
 :se[] /audio/se/Stop_AVG_loop.m4a
 
-:sprites[BOSS-12/0/position] :remote[] :narrator[Elisa (?)] :color[#fff] <p>I want... </p>
+:sprites[BOSS-12/0/position=0:100] :remote[] :narrator[Elisa (?)] :color[#fff] <p>I want... </p>
 
-:sprites[BOSS-12/0/position] :remote[] :narrator[Elisa (?)] :color[#fff] <p>...To finish what AR-15 had failed to do for me... </p>
+:sprites[BOSS-12/0/position=0:100] :remote[] :narrator[Elisa (?)] :color[#fff] <p>...To finish what AR-15 had failed to do for me... </p>
 
-:sprites[BOSS-12/0/position] :remote[] :narrator[Elisa (?)] :color[#fff] <p>To get the answer that you haven't been able to give me...</p>
+:sprites[BOSS-12/0/position=0:100] :remote[] :narrator[Elisa (?)] :color[#fff] <p>To get the answer that you haven't been able to give me...</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :se[] /audio/se/ClothingUp.m4a
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Elisa reaches through M16's body and enfolds M4 in a tight embrace...</p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2022winter_chesskingteam.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2022winter_chesskingteam.png
 
 :se[] /audio/se/AVG_whitenoise.m4a
 
@@ -839,23 +839,23 @@ extern.preloadResources("[\"/audio/bgm/GF_21summer_avg_Demon.m4a\", \"/audio/se/
 
 :sprites[NPC-lnxy/1/] :remote[] :narrator[M4A1] :color[#fff] <p>What exactly do you want, Elisa?</p>
 
-:sprites[BOSS-12/0/position|NPC-lnxy/1/] :remote[] :narrator[Elisa (?)] :color[#fff] <p>I want to find out... </p>
+:sprites[BOSS-12/0/position=0:100|NPC-lnxy/1/] :remote[] :narrator[Elisa (?)] :color[#fff] <p>I want to find out... </p>
 
-:sprites[BOSS-12/0/position|NPC-lnxy/1/] :remote[] :narrator[Elisa (?)] :color[#fff] <p>Who... you really are.</p>
+:sprites[BOSS-12/0/position=0:100|NPC-lnxy/1/] :remote[] :narrator[Elisa (?)] :color[#fff] <p>Who... you really are.</p>
 
-:sprites[BOSS-12/0/position|NPC-lnxy/1/] :remote[] :narrator[M4A1] :color[#fff] <p>I am a T-Doll under the employment of Griffin and a member of the AR Team. </p>
+:sprites[BOSS-12/0/position=0:100|NPC-lnxy/1/] :remote[] :narrator[M4A1] :color[#fff] <p>I am a T-Doll under the employment of Griffin and a member of the AR Team. </p>
 
-:sprites[BOSS-12/0/position|NPC-lnxy/1/] :remote[] :narrator[M4A1] :color[#fff] <p>Other than that I don't know how else to answer.</p>
+:sprites[BOSS-12/0/position=0:100|NPC-lnxy/1/] :remote[] :narrator[M4A1] :color[#fff] <p>Other than that I don't know how else to answer.</p>
 
-:sprites[BOSS-12/0/position|NPC-lnxy/1/] :remote[] :narrator[Elisa (?)] :color[#fff] <p>But this isn't what I want, so c'mon, tell me the answer.</p>
+:sprites[BOSS-12/0/position=0:100|NPC-lnxy/1/] :remote[] :narrator[Elisa (?)] :color[#fff] <p>But this isn't what I want, so c'mon, tell me the answer.</p>
 
-:sprites[BOSS-12/0/position|NPC-lnxy/1/] :remote[] :narrator[M4A1] :color[#fff] <p>I told you, I do not know...</p>
+:sprites[BOSS-12/0/position=0:100|NPC-lnxy/1/] :remote[] :narrator[M4A1] :color[#fff] <p>I told you, I do not know...</p>
 
-:sprites[BOSS-12/0/position|NPC-lnxy/1/] :remote[] :narrator[Elisa (?)] :color[#fff] <p>How can you not know the reason you were made? </p>
+:sprites[BOSS-12/0/position=0:100|NPC-lnxy/1/] :remote[] :narrator[Elisa (?)] :color[#fff] <p>How can you not know the reason you were made? </p>
 
-:sprites[BOSS-12/0/position|NPC-lnxy/1/] :remote[] :narrator[Elisa (?)] :color[#fff] <p>Tell me. C'mon, tell me!</p>
+:sprites[BOSS-12/0/position=0:100|NPC-lnxy/1/] :remote[] :narrator[Elisa (?)] :color[#fff] <p>Tell me. C'mon, tell me!</p>
 
-:se[] /audio/se/AVG_Punch.m4a
+:new_shake[Shake] :se[] /audio/se/AVG_Punch.m4a
 
 :sprites[NPC-lnxy/1/shake] :remote[] :narrator[M4A1] :color[#fff] <p><span style="font-size: 1.0em">I don't know! I'm M4A1! I'm just a Doll!</span></p>
 
@@ -863,15 +863,15 @@ extern.preloadResources("[\"/audio/bgm/GF_21summer_avg_Demon.m4a\", \"/audio/se/
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>"Who am I?" Is that really a question that one must know the answer to?</p>
 
-:sprites[BOSS-12/0/position] :remote[] :narrator[Elisa (?)] :color[#fff] <p>Come to me. Let me analyze your memories. </p>
+:sprites[BOSS-12/0/position=0:100] :remote[] :narrator[Elisa (?)] :color[#fff] <p>Come to me. Let me analyze your memories. </p>
 
-:sprites[BOSS-12/0/position] :remote[] :narrator[Elisa (?)] :color[#fff] <p>This way, we'll finally know who exactly you are.</p>
+:sprites[BOSS-12/0/position=0:100] :remote[] :narrator[Elisa (?)] :color[#fff] <p>This way, we'll finally know who exactly you are.</p>
 
 :se[] /audio/se/ClothingUp.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Elisa raises her hand. The already cramped space becomes even more oppressive.</p>
 
-:se[] /audio/se/Rope.m4a
+:cg_effect[sfx_drop:Select] :se[] /audio/se/Rope.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Cornered by the overbearing Elisa, M4 can only raise her weapon in desperation—</p>
 
@@ -879,35 +879,35 @@ extern.preloadResources("[\"/audio/bgm/GF_21summer_avg_Demon.m4a\", \"/audio/se/
 
 :se[] /audio/se/RunStep.m4a
 
-:sprites[M16/0/position,shake] :remote[] :narrator[M16A1 (?)] :color[#fff] <p>M4, don't let her touch you!</p>
+:sprites[M16/0/position=0:80,shake] :remote[] :narrator[M16A1 (?)] :color[#fff] <p>M4, don't let her touch you!</p>
 
 :sprites[NPC-lnxy/1/] :remote[] :narrator[M4A1] :color[#fff] <p>M16... </p>
 
 :sprites[NPC-lnxy/1/] :remote[] :narrator[M4A1] :color[#fff] <p>Why... is it you?</p>
 
-:sprites[M16/0/position] :remote[] :narrator[M16A1 (?)] :color[#fff] <p>Why would it not be me? Isn't it always me?</p>
+:sprites[M16/0/position=0:80] :remote[] :narrator[M16A1 (?)] :color[#fff] <p>Why would it not be me? Isn't it always me?</p>
 
 :se[] /audio/se/ClothingUp.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>M16, who has appeared all of a sudden and is now blocking Elisa's way, turns to smile at M4.</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[M16A1 (?)] :color[#fff] <p>It has been me since the very beginning.</p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[2] :avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/工厂背景avg.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/工厂背景avg.png
 
-:classes[fade-in memories !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.5] :classes[fade-in memories !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :audio[] /audio/bgm/BGM_Scar_Shenzhizi.m4a
 
 :se[] /audio/se/ClothingUp.m4a
 
-:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.6] :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :sprites[M4A1/0/] :remote[] :narrator[M4A1] :color[#fff] <p>Who... are you...?</p>
 
@@ -929,37 +929,37 @@ extern.preloadResources("[\"/audio/bgm/GF_21summer_avg_Demon.m4a\", \"/audio/se/
 
 :se[] /audio/se/AVG_door_elecport.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[1] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:sprites[M16/0/position] :remote[] :narrator[M16A1] :color[#fff] <p>So you're M4A1? M16A1, a T-Doll like you. </p>
+:sprites[M16/0/position=0:80] :remote[] :narrator[M16A1] :color[#fff] <p>So you're M4A1? M16A1, a T-Doll like you. </p>
 
-:sprites[M16/0/position] :remote[] :narrator[M16A1] :color[#fff] <p>Pleasure. Guess I'll be taking orders from you.</p>
+:sprites[M16/0/position=0:80] :remote[] :narrator[M16A1] :color[#fff] <p>Pleasure. Guess I'll be taking orders from you.</p>
 
-:sprites[M16/0/position|M4A1/0/] :remote[] :narrator[M4A1] :color[#fff] <p>Your... eye?</p>
+:sprites[M16/0/position=0:80|M4A1/0/] :remote[] :narrator[M4A1] :color[#fff] <p>Your... eye?</p>
 
-:sprites[M16/0/position|M4A1/0/] :remote[] :narrator[M16A1] :color[#fff] <p>Haha, does this scare you? </p>
+:sprites[M16/0/position=0:80|M4A1/0/] :remote[] :narrator[M16A1] :color[#fff] <p>Haha, does this scare you? </p>
 
-:sprites[M16/0/position|M4A1/0/] :remote[] :narrator[M16A1] :color[#fff] <p>No need to be scared. This eyepatch... is just a memento. Cool, isn't it?</p>
+:sprites[M16/0/position=0:80|M4A1/0/] :remote[] :narrator[M16A1] :color[#fff] <p>No need to be scared. This eyepatch... is just a memento. Cool, isn't it?</p>
 
-:sprites[M16/0/position|M4A1/0/] :remote[] :narrator[M4A1] :color[#fff] <p>Hmm...</p>
+:sprites[M16/0/position=0:80|M4A1/0/] :remote[] :narrator[M4A1] :color[#fff] <p>Hmm...</p>
 
-:sprites[M16/0/position] :remote[] :narrator[M16A1] :color[#fff] <p>Right, I'm what you'd call a veteran. Don't hesitate to ask me if you have any questions. </p>
+:sprites[M16/0/position=0:80] :remote[] :narrator[M16A1] :color[#fff] <p>Right, I'm what you'd call a veteran. Don't hesitate to ask me if you have any questions. </p>
 
-:sprites[M16/0/position] :remote[] :narrator[M16A1] :color[#fff] <p>And if you fancy a drink, feel free to ask me out.</p>
+:sprites[M16/0/position=0:80] :remote[] :narrator[M16A1] :color[#fff] <p>And if you fancy a drink, feel free to ask me out.</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[1] :avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
-:classes[fade-in !blank] :sprites[M16/0/position] :remote[] :narrator[M16A1 (?)] :color[#fff] <p>From beginning to end... </p>
+:classes[fade-in !blank] :sprites[M16/0/position=0:80] :remote[] :narrator[M16A1 (?)] :color[#fff] <p>From beginning to end... </p>
 
-:classes[fade-in !blank] :sprites[M16/0/position] :remote[] :narrator[M16A1 (?)] :color[#fff] <p>I have always been, and will always be, by your side. </p>
+:classes[fade-in !blank] :sprites[M16/0/position=0:80] :remote[] :narrator[M16A1 (?)] :color[#fff] <p>I have always been, and will always be, by your side. </p>
 
-:classes[fade-in !blank] :sprites[M16/0/position] :remote[] :narrator[M16A1 (?)] :color[#fff] <p>My only and absolute command is to protect you.</p>
+:classes[fade-in !blank] :sprites[M16/0/position=0:80] :remote[] :narrator[M16A1 (?)] :color[#fff] <p>My only and absolute command is to protect you.</p>
 
-:classes[blank !memories !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.7] :avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank !memories !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/202406_maze.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/202406_maze.png
 
 :se[] /audio/se/RunStep.m4a
 
@@ -967,11 +967,11 @@ extern.preloadResources("[\"/audio/bgm/GF_21summer_avg_Demon.m4a\", \"/audio/se/
 
 :classes[!fade-in] :sprites[NPC-lnxy/1/] :remote[] :narrator[M4A1] :color[#fff] <p>M16...</p>
 
-:sprites[M16/0/position] :remote[] :narrator[M16A1 (?)] :color[#fff] <p>Don't be scared. Observe calmly and find your way out of here.</p>
+:sprites[M16/0/position=0:80] :remote[] :narrator[M16A1 (?)] :color[#fff] <p>Don't be scared. Observe calmly and find your way out of here.</p>
 
 :sprites[NPC-lnxy/1/] :remote[] :narrator[M4A1] :color[#fff] <p>Right.</p>
 
-:se[] /audio/se/AVG_footsteps_woodfloor.m4a
+:cg_effect[common_fx:AVG_chuxian_yan:8;sfx_drop:AVG_footsteps_cave] :se[] /audio/se/AVG_footsteps_woodfloor.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>M4's frantic mind finally stops racing. She follows the sturdy ground and keeps walking forward through the fog. </p>
 
@@ -981,7 +981,7 @@ extern.preloadResources("[\"/audio/bgm/GF_21summer_avg_Demon.m4a\", \"/audio/se/
 
 :sprites[NPC-lnxy/1/] :remote[] :narrator[M4A1] :color[#fff] <p>Wait.</p>
 
-:sprites[M16/0/position] :remote[] :narrator[M16A1 (?)] :color[#fff] <p>What's wrong?</p>
+:sprites[M16/0/position=0:80] :remote[] :narrator[M16A1 (?)] :color[#fff] <p>What's wrong?</p>
 
 :sprites[NPC-lnxy/1/] :remote[] :narrator[M4A1] :color[#fff] <p>We've... returned to the first fork...</p>
 
@@ -989,23 +989,23 @@ extern.preloadResources("[\"/audio/bgm/GF_21summer_avg_Demon.m4a\", \"/audio/se/
 
 :sprites[NPC-lnxy/1/] :remote[] :narrator[M4A1] :color[#fff] <p>Why are we here again...?</p>
 
-:sprites[M16/0/position|NPC-lnxy/1/] :remote[] :narrator[M16A1 (?)] :color[#fff] <p>This is as far as I can go with you.</p>
+:sprites[M16/0/position=0:80|NPC-lnxy/1/] :remote[] :narrator[M16A1 (?)] :color[#fff] <p>This is as far as I can go with you.</p>
 
-:sprites[M16/0/position|NPC-lnxy/1/] :remote[] :narrator[M4A1] :color[#fff] <p>M16?</p>
+:sprites[M16/0/position=0:80|NPC-lnxy/1/] :remote[] :narrator[M4A1] :color[#fff] <p>M16?</p>
 
-:sprites[M16/0/position] :remote[] :narrator[M16A1 (?)] :color[#fff] <p>Be well.</p>
+:sprites[M16/0/position=0:80] :remote[] :narrator[M16A1 (?)] :color[#fff] <p>Be well.</p>
 
-:se[] /audio/se/AVG_whitenoise.m4a
+:cg_effect[visual:white-out:0:1:1] :se[] /audio/se/AVG_whitenoise.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.1] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The fog behind M16 morphs into a savage, screeching monster that clings to her body.</p>
+:cg_effect[common_fx:AVG_chuxian_yan:9;visual:white-out:0:1:1] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The fog behind M16 morphs into a savage, screeching monster that clings to her body.</p>
 
 :sprites[NPC-lnxy/1/] :remote[] :narrator[M4A1] :color[#fff] <p>Are you leaving me on my own again...?</p>
 
-:sprites[M16/0/position] :remote[] :narrator[M16A1 (?)] :color[#fff] <p>M4A1... </p>
+:sprites[M16/0/position=0:80] :remote[] :narrator[M16A1 (?)] :color[#fff] <p>M4A1... </p>
 
-:sprites[M16/0/position] :remote[] :narrator[M16A1 (?)] :color[#fff] <p>No matter what I'll turn into... wait for me.</p>
+:sprites[M16/0/position=0:80] :remote[] :narrator[M16A1 (?)] :color[#fff] <p>No matter what I'll turn into... wait for me.</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>M16 vanishes into the fog. </p>
 
@@ -1013,17 +1013,17 @@ extern.preloadResources("[\"/audio/bgm/GF_21summer_avg_Demon.m4a\", \"/audio/se/
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:sprites[NPC-MartiniHenry/1/position] :remote[] :narrator[Martini-Henry] :color[#fff] <p>Lady Lunasia...</p>
+:sprites[NPC-MartiniHenry/1/position=200:150] :remote[] :narrator[Martini-Henry] :color[#fff] <p>Lady Lunasia...</p>
 
 :sprites[NPC-lnxy/1/] :remote[] :narrator[M4A1] :color[#fff] <p>... </p>
 
 :sprites[NPC-lnxy/1/] :remote[] :narrator[M4A1] :color[#fff] <p>I am not Lunasia...</p>
 
-:sprites[NPC-MartiniHenry/1/position] :remote[] :narrator[Martini-Henry] :color[#fff] <p>Why do you keep replaying someone else's painful memories?</p>
+:sprites[NPC-MartiniHenry/1/position=200:150] :remote[] :narrator[Martini-Henry] :color[#fff] <p>Why do you keep replaying someone else's painful memories?</p>
 
 :sprites[NPC-lnxy/1/] :remote[] :narrator[M4A1] :color[#fff] <p>They're not someone else's! These are my memories!</p>
 
-:sprites[NPC-MartiniHenry/1/position] :remote[] :narrator[Martini-Henry] :color[#fff] <p>What is truly yours is still waiting for you right there.</p>
+:sprites[NPC-MartiniHenry/1/position=200:150] :remote[] :narrator[Martini-Henry] :color[#fff] <p>What is truly yours is still waiting for you right there.</p>
 
 :audio[] /audio/bgm/GF_2022_Summer_AVG_2.m4a
 
@@ -1033,15 +1033,15 @@ extern.preloadResources("[\"/audio/bgm/GF_21summer_avg_Demon.m4a\", \"/audio/se/
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>He is still waiting for his elder sister to return.</p>
 
-:sprites[NPC-MartiniHenry/1/position] :remote[] :narrator[Martini-Henry] :color[#fff] <p>And yet you still won't let go of your delusions.</p>
+:sprites[NPC-MartiniHenry/1/position=200:150] :remote[] :narrator[Martini-Henry] :color[#fff] <p>And yet you still won't let go of your delusions.</p>
 
 :sprites[NPC-lnxy/1/] :remote[] :narrator[M4A1] :color[#fff] <p>They're not delusions! It's my... reality!</p>
 
-:sprites[NPC-MartiniHenry/1/position] :remote[] :narrator[Martini-Henry] :color[#fff] <p>So... will you delve once more into those painful delusions and watch them die again?</p>
+:sprites[NPC-MartiniHenry/1/position=200:150] :remote[] :narrator[Martini-Henry] :color[#fff] <p>So... will you delve once more into those painful delusions and watch them die again?</p>
 
 :sprites[NPC-lnxy/1/] :remote[] :narrator[M4A1] :color[#fff] <p>...</p>
 
-:sprites[NPC-MartiniHenry/1/position] :remote[] :narrator[Martini-Henry] :color[#fff] <p>You have already witnessed their deaths... countless times.</p>
+:sprites[NPC-MartiniHenry/1/position=200:150] :remote[] :narrator[Martini-Henry] :color[#fff] <p>You have already witnessed their deaths... countless times.</p>
 
 :se[] /audio/se/ClothingUp.m4a
 
@@ -1053,45 +1053,45 @@ extern.preloadResources("[\"/audio/bgm/GF_21summer_avg_Demon.m4a\", \"/audio/se/
 
 :sprites[NPC-lnxy/1/] :remote[] :narrator[M4A1] :color[#fff] <p>That's RO...</p>
 
-:sprites[NPC-MartiniHenry/1/position] :remote[] :narrator[Martini-Henry] :color[#fff] <p>Are you going to answer her? Even though you know how things are going to end...?</p>
+:sprites[NPC-MartiniHenry/1/position=200:150] :remote[] :narrator[Martini-Henry] :color[#fff] <p>Are you going to answer her? Even though you know how things are going to end...?</p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.2] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:ctrl_shake[2,50000,0.1,2] :cg_effect[box-gone-last;visual:white-in:0:1:1] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/cg10-6-2.png
+:cg_effect[visual:white-out:0:1:1] :background[] :classes[!night] /images/background/cg10-6-2.png
 
 :se[] /audio/se/AVG_Pause.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.4] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :se[] /audio/se/AVG_weapon_reload.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.6] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :background[] :classes[!night] /images/background/fullwhite.png
 
 :se[] /audio/se/AVG_rifle_finalshot_h.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[1.3] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:se[] /audio/se/AVG_Thunder_Dry.m4a
+:cg_effect[visual:white-in:0:1:1] :se[] /audio/se/AVG_Thunder_Dry.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/cg10-5-2.png
+:cg_effect[visual:white-out:0:1:1] :background[] :classes[!night] /images/background/cg10-5-2.png
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[1] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:ctrl_shake[2,1,0.1,1] :avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/202406_maze.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/202406_maze.png
 
 :classes[fade-in !blank] :sprites[NPC-lnxy/1/] :remote[] :narrator[M4A1] :color[#fff] <p><span style="font-size: 1.0em">No... NO!</span></p>
 
-:classes[!fade-in] :sprites[NPC-MartiniHenry/1/position] :remote[] :narrator[Martini-Henry] :color[#fff] <p>If you keep going down the path of fantasy, you will keep seeing these... </p>
+:classes[!fade-in] :sprites[NPC-MartiniHenry/1/position=200:150] :remote[] :narrator[Martini-Henry] :color[#fff] <p>If you keep going down the path of fantasy, you will keep seeing these... </p>
 
-:classes[!fade-in] :sprites[NPC-MartiniHenry/1/position] :remote[] :narrator[Martini-Henry] :color[#fff] <p>Memories that don't belong to you.</p>
+:classes[!fade-in] :sprites[NPC-MartiniHenry/1/position=200:150] :remote[] :narrator[Martini-Henry] :color[#fff] <p>Memories that don't belong to you.</p>
 
 :sprites[/0/] :remote[] :narrator[???] :color[#fff] <p><span style="color: #FF33CC">Let's go, M4!</span> </p>
 
@@ -1099,31 +1099,31 @@ extern.preloadResources("[\"/audio/bgm/GF_21summer_avg_Demon.m4a\", \"/audio/se/
 
 :sprites[NPC-lnxy/1/] :remote[] :narrator[M4A1] :color[#fff] <p>SOP-II...</p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.5] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :se[] /audio/se/Stop_AVG_loop.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2018summercg2-2.png
+:ctrl_shake[2,50000,0.1,2] :cg_effect[visual:white-out:0:1:1] :background[] :classes[!night] /images/background/2018summercg2-2.png
 
-:se[] /audio/se/AVG_Pause.m4a
+:cg_effect[sfx_drop:Battlefield] :se[] /audio/se/AVG_Pause.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.8] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:ctrl_shake[2,1,0.1,1] :avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/202406_maze.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/202406_maze.png
 
 :classes[fade-in !blank] :sprites[NPC-lnxy/1/shake] :remote[] :narrator[M4A1] :color[#fff] <p><span style="font-size: 1.0em">Stop! Stop this at once!</span></p>
 
-:classes[!fade-in] :sprites[NPC-MartiniHenry/1/position] :remote[] :narrator[Martini-Henry] :color[#fff] <p>Everyone is hoping you would stop. In fact, the only one who refuses to stop is you...</p>
+:classes[!fade-in] :sprites[NPC-MartiniHenry/1/position=200:150] :remote[] :narrator[Martini-Henry] :color[#fff] <p>Everyone is hoping you would stop. In fact, the only one who refuses to stop is you...</p>
 
 :sprites[NPC-lnxy/1/] :remote[] :narrator[M4A1] :color[#fff] <p>...</p>
 
 :se[] /audio/se/AVG_whitenoise.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>In the depths of her mind, a strange noise is growing sharper, like whirring drills boring small holes... </p>
+:cg_effect[visual:white-out:0:1:1] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>In the depths of her mind, a strange noise is growing sharper, like whirring drills boring small holes... </p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Something buried deep in her memory flows out of these holes and becomes lost forever.</p>
 
@@ -1133,7 +1133,7 @@ extern.preloadResources("[\"/audio/bgm/GF_21summer_avg_Demon.m4a\", \"/audio/se/
 
 :sprites[NPC-Bill/0/] :remote[] :narrator[Bill] :color[#fff] <p>It's all because of you that Luci refuses to come back! I'm gonna kill you all!</p>
 
-:sprites[NPC-MartiniHenry/1/position] :remote[] :narrator[Martini-Henry] :color[#fff] <p>Lady Lunasia...</p>
+:sprites[NPC-MartiniHenry/1/position=200:150] :remote[] :narrator[Martini-Henry] :color[#fff] <p>Lady Lunasia...</p>
 
 :sprites[NPC-Bill/0/] :remote[] :narrator[Bill] :color[#fff] <p>If Luci doesn't come back, then what's the point of all this?!</p>
 
@@ -1149,7 +1149,7 @@ extern.preloadResources("[\"/audio/bgm/GF_21summer_avg_Demon.m4a\", \"/audio/se/
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/6cg-m4.png
+:cg_effect[visual:flicker:30:10:20:3:cg=36,113,44] :background[] :classes[!night] /images/background/6cg-m4.png
 
 ……
 
@@ -1161,13 +1161,13 @@ extern.preloadResources("[\"/audio/bgm/GF_21summer_avg_Demon.m4a\", \"/audio/se/
 
 ………………
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[1] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/202406_maze.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/202406_maze.png
 
-:classes[fade-in !blank] :sprites[NPC-MartiniHenry/1/position] :remote[] :narrator[Martini-Henry] :color[#fff] <p>My lady... Please stop tormenting yourself...</p>
+:classes[fade-in !blank] :sprites[NPC-MartiniHenry/1/position=200:150] :remote[] :narrator[Martini-Henry] :color[#fff] <p>My lady... Please stop tormenting yourself...</p>
 
 :classes[!fade-in] :sprites[NPC-lnxy/1/] :remote[] :narrator[M4A1] :color[#fff] <p>No... This isn't right...</p>
 
@@ -1181,11 +1181,11 @@ extern.preloadResources("[\"/audio/bgm/GF_21summer_avg_Demon.m4a\", \"/audio/se/
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Smack—the sound of a slap.</p>
 
-:sprites[NPC-Nemhran/4/position] :remote[] :narrator[???] :color[#fff] <p>You made your sister angry with your silly antics again, didn't you?</p>
+:sprites[NPC-Nemhran/4/position=0:70] :remote[] :narrator[???] :color[#fff] <p>You made your sister angry with your silly antics again, didn't you?</p>
 
 :sprites[NPC-Bill/0/] :remote[] :narrator[Bill] :color[#fff] <p>...I'm sorry, Mother.</p>
 
-:sprites[NPC-MartiniHenry/1/position] :remote[] :narrator[Martini-Henry] :color[#fff] <p>Lady Hanna! You shouldn't be up and about when you're feeling unwell.</p>
+:sprites[NPC-MartiniHenry/1/position=200:150] :remote[] :narrator[Martini-Henry] :color[#fff] <p>Lady Hanna! You shouldn't be up and about when you're feeling unwell.</p>
 
 :se[] /audio/se/ClothingUp.m4a
 
@@ -1193,7 +1193,7 @@ extern.preloadResources("[\"/audio/bgm/GF_21summer_avg_Demon.m4a\", \"/audio/se/
 
 :audio[] /audio/bgm/GF_21summer_avg_Demon.m4a
 
-:sprites[NPC-Nemhran/4/position] :remote[] :narrator[Lady Hanna] :color[#fff] <p>Luci...</p>
+:sprites[NPC-Nemhran/4/position=0:70] :remote[] :narrator[Lady Hanna] :color[#fff] <p>Luci...</p>
 
 :sprites[NPC-Bill/0/] :remote[] :narrator[Bill] :color[#fff] <p>Mother, please take care.</p>
 
@@ -1203,17 +1203,17 @@ extern.preloadResources("[\"/audio/bgm/GF_21summer_avg_Demon.m4a\", \"/audio/se/
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>She stops to catch her breath when she is only a few paces away, as if the handful of steps that she took has already used up all of her strength.</p>
 
-:sprites[NPC-Nemhran/4/position] :remote[] :narrator[Lady Hanna] :color[#fff] <p>My dear daughter, please come home for dinner...</p>
+:sprites[NPC-Nemhran/4/position=0:70] :remote[] :narrator[Lady Hanna] :color[#fff] <p>My dear daughter, please come home for dinner...</p>
 
-:sprites[NPC-Nemhran/4/position|NPC-lnxy/1/] :remote[] :narrator[M4A1] :color[#fff] <p>...</p>
+:sprites[NPC-Nemhran/4/position=0:70|NPC-lnxy/1/] :remote[] :narrator[M4A1] :color[#fff] <p>...</p>
 
-:sprites[NPC-Nemhran/4/position|NPC-lnxy/1/] :remote[] :narrator[M4A1] :color[#fff] <p>...Mommy...?</p>
+:sprites[NPC-Nemhran/4/position=0:70|NPC-lnxy/1/] :remote[] :narrator[M4A1] :color[#fff] <p>...Mommy...?</p>
 
-:sprites[NPC-Nemhran/4/position|NPC-lnxy/1/] :remote[] :narrator[Lady Hanna] :color[#fff] <p>I'm here, sweetheart. I'm always here.</p>
+:sprites[NPC-Nemhran/4/position=0:70|NPC-lnxy/1/] :remote[] :narrator[Lady Hanna] :color[#fff] <p>I'm here, sweetheart. I'm always here.</p>
 
-:sprites[NPC-Nemhran/4/position|NPC-lnxy/1/] :remote[] :narrator[M4A1] :color[#fff] <p>What... what's wrong with me?</p>
+:sprites[NPC-Nemhran/4/position=0:70|NPC-lnxy/1/] :remote[] :narrator[M4A1] :color[#fff] <p>What... what's wrong with me?</p>
 
-:sprites[NPC-Nemhran/4/position|NPC-lnxy/1/] :remote[] :narrator[Lady Hanna] :color[#fff] <p>Will you come to me, Luci?</p>
+:sprites[NPC-Nemhran/4/position=0:70|NPC-lnxy/1/] :remote[] :narrator[Lady Hanna] :color[#fff] <p>Will you come to me, Luci?</p>
 
 :sprites[NPC-lnxy/1/] :remote[] :narrator[M4A1] :color[#fff] <p>...</p>
 
@@ -1229,11 +1229,11 @@ extern.preloadResources("[\"/audio/bgm/GF_21summer_avg_Demon.m4a\", \"/audio/se/
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>M4 heaves a sigh of relief. When she looks back, the foggy path is nowhere to be seen.</p>
 
-:sprites[NPC-MartiniHenry/1/position] :remote[] :narrator[Martini-Henry] :color[#fff] <p>Lady Lunasia, you have finally returned...</p>
+:sprites[NPC-MartiniHenry/1/position=200:150] :remote[] :narrator[Martini-Henry] :color[#fff] <p>Lady Lunasia, you have finally returned...</p>
 
 :sprites[NPC-lnxy/1/] :remote[] :narrator[Lunasia (?)] :color[#fff] <p>...</p>
 
-:sprites[NPC-Nemhran/4/position] :remote[] :narrator[Lady Hanna] :color[#fff] <p>Go on and apologize to your sister.</p>
+:sprites[NPC-Nemhran/4/position=0:70] :remote[] :narrator[Lady Hanna] :color[#fff] <p>Go on and apologize to your sister.</p>
 
 :sprites[NPC-Bill/0/] :remote[] :narrator[Bill] :color[#fff] <p>I'm sorry, Luci. I shouldn't have made you angry.</p>
 
@@ -1243,25 +1243,25 @@ extern.preloadResources("[\"/audio/bgm/GF_21summer_avg_Demon.m4a\", \"/audio/se/
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Small, gentle hands take hers, telling her to drop the matter.</p>
 
-:sprites[NPC-Nemhran/4/position] :remote[] :narrator[Lady Hanna] :color[#fff] <p>Come on, let's go home.</p>
+:sprites[NPC-Nemhran/4/position=0:70] :remote[] :narrator[Lady Hanna] :color[#fff] <p>Come on, let's go home.</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Surrounded by the warmth of her family, "Lunasia" is led towards her home in the distance.</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[1] :avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2019summer_11.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2019summer_11.png
 
 :se[] /audio/se/AVG_wind_grass.m4a
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The wind blows across the lawn and through the unfamiliar open door of the mansion. Standing by the entrance, "Lunasia" feels the breeze on her face.</p>
 
-:classes[!fade-in] :sprites[NPC-Nemhran/4/position] :remote[] :narrator[Lady Hanna] :color[#fff] <p>Bill, stay here and keep Luci company. Don't make her angry again.</p>
+:classes[!fade-in] :sprites[NPC-Nemhran/4/position=0:70] :remote[] :narrator[Lady Hanna] :color[#fff] <p>Bill, stay here and keep Luci company. Don't make her angry again.</p>
 
-:sprites[NPC-Nemhran/4/position|NPC-Bill/0/] :remote[] :narrator[Bill] :color[#fff] <p>Yes, Mother.</p>
+:sprites[NPC-Nemhran/4/position=0:70|NPC-Bill/0/] :remote[] :narrator[Bill] :color[#fff] <p>Yes, Mother.</p>
 
-:sprites[NPC-Nemhran/4/position] :remote[] :narrator[Lady Hanna] :color[#fff] <p>Martini-Henry, come with me to fetch that bottle of red wine in my private collection.</p>
+:sprites[NPC-Nemhran/4/position=0:70] :remote[] :narrator[Lady Hanna] :color[#fff] <p>Martini-Henry, come with me to fetch that bottle of red wine in my private collection.</p>
 
-:sprites[NPC-MartiniHenry/1/position] :remote[] :narrator[Martini-Henry] :color[#fff] <p>Yes, Lady Hanna.</p>
+:sprites[NPC-MartiniHenry/1/position=200:150] :remote[] :narrator[Martini-Henry] :color[#fff] <p>Yes, Lady Hanna.</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Leaving the siblings where they are, Martini-Henry helps Lady Hanna toward the wine cellar.</p>
 
@@ -1307,13 +1307,13 @@ extern.preloadResources("[\"/audio/bgm/GF_21summer_avg_Demon.m4a\", \"/audio/se/
 
 :sprites[NPC-Bill/0/] :remote[] :narrator[Bill] :color[#fff] <p>Don't touch my head. Now go inside. Mother is coming back.</p>
 
-:audio[] /audio/bgm/BGM_Empty.m4a
+:avg_anim[BlackMask1,1,0] :audio[] /audio/bgm/BGM_Empty.m4a
 
 :se[] /audio/se/AVG_20Winter_Gate_Close.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[1] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2020white-2.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2020white-2.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>In the spacious living room, the three are seated at the long table.</p>
 
@@ -1321,21 +1321,21 @@ extern.preloadResources("[\"/audio/bgm/GF_21summer_avg_Demon.m4a\", \"/audio/se/
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Martini-Henry uncorks the bottle of red wine and pours it into glasses. She hands "Lunasia" one of them.</p>
 
-:sprites[NPC-MartiniHenry/1/position] :remote[] :narrator[Martini-Henry] :color[#fff] <p>Please drink this gift from Heaven. </p>
+:sprites[NPC-MartiniHenry/1/position=200:150] :remote[] :narrator[Martini-Henry] :color[#fff] <p>Please drink this gift from Heaven. </p>
 
-:sprites[NPC-MartiniHenry/1/position] :remote[] :narrator[Martini-Henry] :color[#fff] <p>Your choice has changed [The World].</p>
+:sprites[NPC-MartiniHenry/1/position=200:150] :remote[] :narrator[Martini-Henry] :color[#fff] <p>Your choice has changed [The World].</p>
 
 :sprites[NPC-lnxy/1/] :remote[] :narrator[Lunasia (?)] :color[#fff] <p>...What do you mean?</p>
 
-:sprites[NPC-Nemhran/4/position] :remote[] :narrator[Lady Hanna] :color[#fff] <p>Let us pray.</p>
+:sprites[NPC-Nemhran/4/position=0:70] :remote[] :narrator[Lady Hanna] :color[#fff] <p>Let us pray.</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.5] :avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2022winter_family_3.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2022winter_family_3.png
 
 :audio[] /audio/bgm/GF_22W_SFX_chant.m4a
 
-:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.7] :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :se[] /audio/se/ClothingUp.m4a
 
@@ -1371,29 +1371,29 @@ extern.preloadResources("[\"/audio/bgm/GF_21summer_avg_Demon.m4a\", \"/audio/se/
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>As if entranced by the prayer, "Lunasia" lifts the wine glass without thinking. It emanates a tantalizing aroma... </p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The deep crimson liquid is smooth as silk as it glides gently, enticingly down her throat.</p>
+:cg_delay[0.7] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The deep crimson liquid is smooth as silk as it glides gently, enticingly down her throat.</p>
 
 :sprites[/0/] :remote[] :narrator[Lunasia (?)] :color[#fff] <p><span style="color: #A9A9A9">Have I drunk... with other people somewhere else before?</span></p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>When this thought occurs to her, vague images of a bustling banquet hall and close friends flash across her mind... They feel as elusive as a puff of smoke.</p>
 
 :se[] /audio/se/AVG_20Winter_Cheers_People.m4a
 
-:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.6] :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>At the center of the jubilant scene, several girls with wine glasses in hand are hovering around someone in a red uniform...</p>
 
-:se[] /audio/se/AVG_whitenoise.m4a
+:new_shake[Shake] :se[] /audio/se/AVG_whitenoise.m4a
 
-:sprites[/0/] :remote[] :narrator[Lunasia (?)] :color[#fff] <p>Pzzzzt...</p>
+:cg_effect[visual:white-out:0:1:1] :sprites[/0/] :remote[] :narrator[Lunasia (?)] :color[#fff] <p>Pzzzzt...</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2022winter_family_3.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2022winter_family_3.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The high-pitched shriek is wearing on her patience.</p>
 
@@ -1409,15 +1409,15 @@ extern.preloadResources("[\"/audio/bgm/GF_21summer_avg_Demon.m4a\", \"/audio/se/
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The prayer comes to an end. Lady Hanna squeezes "Lunasia's" hand.</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2022winter_chesskingteam.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2022winter_chesskingteam.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.5] :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:classes[!fade-in] :sprites[MartiniHenryTarot/0/position] :remote[] :narrator[Martini-Henry] :color[#fff] <p>Lady Lunasia, now that you have come home, I should return something of yours that has been in my safekeeping.</p>
+:classes[!fade-in] :sprites[MartiniHenryTarot/0/position=0:250] :remote[] :narrator[Martini-Henry] :color[#fff] <p>Lady Lunasia, now that you have come home, I should return something of yours that has been in my safekeeping.</p>
 
 :audio[] /audio/bgm/BGM_DescartesInTheTheatre.m4a
 
@@ -1429,23 +1429,23 @@ extern.preloadResources("[\"/audio/bgm/GF_21summer_avg_Demon.m4a\", \"/audio/se/
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Number XXI of the Major Arcana—The World.</p>
 
-:sprites[MartiniHenryTarot/0/position] :remote[] :narrator[Martini-Henry] :color[#fff] <p>Proof of your unique identity.</p>
+:sprites[MartiniHenryTarot/0/position=0:250] :remote[] :narrator[Martini-Henry] :color[#fff] <p>Proof of your unique identity.</p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.2] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:sprites[M4A1Tarot/3/position,gradientshow] :remote[] :narrator[Lunasia (?)] :color[#fff] <p></p>
+:cg_delay[1] :sprites[M4A1Tarot/3/position=0:250,gradientshow=2] :remote[] :narrator[Lunasia (?)] :color[#fff] <p></p>
 
-:sprites[M4A1Tarot/3/position] :remote[] :narrator[Lunasia (?)] :color[#fff] <p>I am... the World?</p>
+:sprites[M4A1Tarot/3/position=0:250] :remote[] :narrator[Lunasia (?)] :color[#fff] <p>I am... the World?</p>
 
 :sprites[/0/] :remote[] :narrator[Lady Hanna] :color[#fff] <p>My dear Luci, you have the power to change the world, which means you are also given the responsibility to make the world a better place.</p>
 
-:sprites[M4A1Tarot/3/position] :remote[] :narrator[Lunasia (?)] :color[#fff] <p>I possess such power...?</p>
+:sprites[M4A1Tarot/3/position=0:250] :remote[] :narrator[Lunasia (?)] :color[#fff] <p>I possess such power...?</p>
 
 :sprites[/0/] :remote[] :narrator[Lady Hanna] :color[#fff] <p>It may not have come back to you yet, but the entire world is plagued by never-ending calamity. People are slaughtering each other for survival. </p>
 
 :sprites[/0/] :remote[] :narrator[Lady Hanna] :color[#fff] <p>This is the last remaining safe haven.</p>
 
-:sprites[M4A1Tarot/3/position] :remote[] :narrator[Lunasia (?)] :color[#fff] <p>...</p>
+:sprites[M4A1Tarot/3/position=0:250] :remote[] :narrator[Lunasia (?)] :color[#fff] <p>...</p>
 
 :se[] /audio/se/ClothingUp.m4a
 
@@ -1459,23 +1459,23 @@ extern.preloadResources("[\"/audio/bgm/GF_21summer_avg_Demon.m4a\", \"/audio/se/
 
 :sprites[/0/] :remote[] :narrator[Lady Hanna] :color[#fff] <p>We cannot sit idly by while others suffer.</p>
 
-:sprites[M4A1Tarot/3/position] :remote[] :narrator[Lunasia (?)] :color[#fff] <p>Yes, Mommy... </p>
+:sprites[M4A1Tarot/3/position=0:250] :remote[] :narrator[Lunasia (?)] :color[#fff] <p>Yes, Mommy... </p>
 
-:sprites[M4A1Tarot/3/position] :remote[] :narrator[Lunasia (?)] :color[#fff] <p>But I still don't quite understand what is going on...</p>
+:sprites[M4A1Tarot/3/position=0:250] :remote[] :narrator[Lunasia (?)] :color[#fff] <p>But I still don't quite understand what is going on...</p>
 
 :se[] /audio/se/AVG_20Winter_Drink_Tea.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Martini-Henry pours another glass of wine for "Lunasia".</p>
 
-:sprites[MartiniHenryTarot/0/position] :remote[] :narrator[Martini-Henry] :color[#fff] <p>That's alright, Lady Lunasia. You will slowly come to understand.</p>
+:sprites[MartiniHenryTarot/0/position=0:250] :remote[] :narrator[Martini-Henry] :color[#fff] <p>That's alright, Lady Lunasia. You will slowly come to understand.</p>
 
 :sprites[/0/] :remote[] :narrator[Lady Hanna] :color[#fff] <p>Martini-Henry, take Luci out there and show her.</p>
 
-:sprites[MartiniHenryTarot/0/position] :remote[] :narrator[Martini-Henry] :color[#fff] <p>Yes, ma'am. </p>
+:sprites[MartiniHenryTarot/0/position=0:250] :remote[] :narrator[Martini-Henry] :color[#fff] <p>Yes, ma'am. </p>
 
-:sprites[MartiniHenryTarot/0/position] :remote[] :narrator[Martini-Henry] :color[#fff] <p>Lady Lunasia, please keep the card safe and just come with me.</p>
+:sprites[MartiniHenryTarot/0/position=0:250] :remote[] :narrator[Martini-Henry] :color[#fff] <p>Lady Lunasia, please keep the card safe and just come with me.</p>
 
-:sprites[M4A1Tarot/3/position] :remote[] :narrator[Lunasia (?)] :color[#fff] <p>Okay.</p>
+:sprites[M4A1Tarot/3/position=0:250] :remote[] :narrator[Lunasia (?)] :color[#fff] <p>Okay.</p>
 
 :se[] /audio/se/ClothingUp.m4a
 
@@ -1483,16 +1483,16 @@ extern.preloadResources("[\"/audio/bgm/GF_21summer_avg_Demon.m4a\", \"/audio/se/
 
 :sprites[/0/] :remote[] :narrator[Bill] :color[#fff] <p>Luci!</p>
 
-:sprites[M4A1Tarot/3/position] :remote[] :narrator[Lunasia (?)] :color[#fff] <p>What is it, Bill?</p>
+:sprites[M4A1Tarot/3/position=0:250] :remote[] :narrator[Lunasia (?)] :color[#fff] <p>What is it, Bill?</p>
 
 :sprites[/0/] :remote[] :narrator[Bill] :color[#fff] <p>Don't give yourself a hard time. It really doesn't matter what's happening to the people out there...</p>
 
 :sprites[/0/] :remote[] :narrator[Lady Hanna] :color[#fff] <p>Luci, you should be off. Be careful on the road.</p>
 
-:sprites[M4A1Tarot/3/position] :remote[] :narrator[Lunasia (?)] :color[#fff] <p>Okay.</p>
+:sprites[M4A1Tarot/3/position=0:250] :remote[] :narrator[Lunasia (?)] :color[#fff] <p>Okay.</p>
 
 :se[] /audio/se/AVG_20Winter_Gate_Close.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>After bidding her family farewell, "Lunasia" leaves the lush garden behind and sets off on a journey with her faithful maid.</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

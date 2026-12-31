@@ -130,20 +130,7 @@ export function excerptAdvisoryTarget(text: string): string | undefined {
   return matched?.[1];
 }
 
-/** True for a compiled script line carrying the excerpt advisory paragraph. */
+/** True for a compiled script line carrying (or formerly carrying) an excerpt advisory. */
 export function isExcerptAdvisoryLine(line: string): boolean {
   return line.includes('<p>') && excerptAdvisoryTarget(line) !== undefined;
-}
-
-/**
- * Removes the advisory's visible paragraph text while keeping every directive
- * prefix, compiled line, sprite occurrence and cue index in place.
- */
-export function stripExcerptAdvisoryText(markdown: string): string {
-  return markdown.split('\n').map((line) => {
-    if (!isExcerptAdvisoryLine(line)) {
-      return line;
-    }
-    return line.replace(/<p>[\s\S]*<\/p>/, '<p></p>');
-  }).join('\n');
 }

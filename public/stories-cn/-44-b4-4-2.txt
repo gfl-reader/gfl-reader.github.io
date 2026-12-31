@@ -3,13 +3,13 @@ extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": 
 extern.preloadResources("[\"/audio/bgm/GF_21winter_song.m4a\", \"/images/background/2021white_galatea_old.png\", \"/audio/se/Rope.m4a\", \"/audio/se/AVG_Door_Hit.m4a\", \"/audio/se/AVG_20Winter_Knife_Whoosh.m4a\", \"/images/background/2021white_dandelion.png\", \"/audio/se/ClothingUp.m4a\", \"/audio/bgm/GF_EV6_90w_pt3.m4a\", \"/audio/se/AVG_tele_disconnect.m4a\", \"/audio/bgm/GF_EV5_BattleL2.m4a\", \"/audio/se/AVG_weapon_reload.m4a\", \"/audio/se/AVG_tele_connect.m4a\", \"/audio/se/AVG_Punch_Hit.m4a\", \"/audio/se/Battlefield.m4a\", \"/audio/se/RunStep.m4a\", \"/images/background/black.png\", \"/images/background/bg-dorm.png\", \"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/se/Select.m4a\", \"/images/background/17xh-shootingrange.png\", \"/audio/se/AVG_21Winter_Open_Light.m4a\", \"/audio/bgm/BGM_Empty.m4a\", \"/audio/se/Gunfight.m4a\", \"/audio/se/AVG_whitenoise.m4a\"]")
 ```
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask1,10,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2021white_galatea_old.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2021white_galatea_old.png
 
 :audio[] /audio/bgm/GF_EV6_90w_pt3.m4a
 
@@ -47,11 +47,11 @@ extern.preloadResources("[\"/audio/bgm/GF_21winter_song.m4a\", \"/images/backgro
 
 :sprites[AR15Mod/4/] :remote[] :narrator[AR15] :color[#fff] <p>你害怕吗？</p>
 
-:sprites[M4 SOPMOD IIMod/3/shake] :remote[] :narrator[M4 SOPMOD II] :color[#fff] <p>我才没有！反正我们死也会一起死！</p>
+:sprites[M4 SOPMOD IIMod/3/shake=0.1] :remote[] :narrator[M4 SOPMOD II] :color[#fff] <p>我才没有！反正我们死也会一起死！</p>
 
-:sprites[M4 SOPMOD IIMod/3/shake] :remote[] :narrator[M4 SOPMOD II] :color[#fff] <p>这样我也不怕孤单了！</p>
+:sprites[M4 SOPMOD IIMod/3/shake=0.1] :remote[] :narrator[M4 SOPMOD II] :color[#fff] <p>这样我也不怕孤单了！</p>
 
-:sprites[M4 SOPMOD IIMod/3/shake] :remote[] :narrator[M4 SOPMOD II] :color[#fff] <p>只是……</p>
+:sprites[M4 SOPMOD IIMod/3/shake=0.1] :remote[] :narrator[M4 SOPMOD II] :color[#fff] <p>只是……</p>
 
 :sprites[AR15Mod/4/] :remote[] :narrator[AR15] :color[#fff] <p>只是？</p>
 
@@ -89,7 +89,7 @@ extern.preloadResources("[\"/audio/bgm/GF_21winter_song.m4a\", \"/images/backgro
 
 :sprites[AR15Mod/5/] :remote[] :narrator[AR15] :color[#fff] <p>就算死我也要想办法让那家伙笑不出来。</p>
 
-:se[] /audio/se/Battlefield.m4a
+:cg_effect[sfx_drop:Gunfight] :se[] /audio/se/Battlefield.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>在AR小队顽强的抵抗之中，帕拉蒂斯的部队几乎要被消灭殆尽。</p>
 
@@ -209,7 +209,7 @@ extern.preloadResources("[\"/audio/bgm/GF_21winter_song.m4a\", \"/images/backgro
 
 :sprites[UMP45Mod/0/通讯框] :remote[UMP45Mod/0] :narrator[UMP45] :color[#fff] <p><span style="color: #00CCFF">不过这笔奖金我可要原来的十倍。</span></p>
 
-:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>二十倍我都给——！</p>
+:new_shake[Shake] :sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>二十倍我都给——！</p>
 
 :sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p><span style="font-size: 1.1em">——丹德莱！</span></p>
 
@@ -225,7 +225,7 @@ extern.preloadResources("[\"/audio/bgm/GF_21winter_song.m4a\", \"/images/backgro
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>丹德莱的目光一闪，黑压压的帕拉蒂斯群忽然瞬间定住。</p>
 
-:se[] /audio/se/AVG_whitenoise.m4a
+:cg_effect[sfx_drop:Select] :se[] /audio/se/AVG_whitenoise.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>下一刻，原本向着AR小队压过来的部队，同时调转了枪口。</p>
 
@@ -289,7 +289,7 @@ extern.preloadResources("[\"/audio/bgm/GF_21winter_song.m4a\", \"/images/backgro
 
 :sprites[NPC-Morridow/4/] :remote[] :narrator[默莉朵] :color[#fff] <p>就像玛赫莲的死一样！</p>
 
-:se[] /audio/se/AVG_Punch_Hit.m4a
+:new_shake[Shake] :se[] /audio/se/AVG_Punch_Hit.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>默莉朵一脚踩在了玛赫莲的脸上。</p>
 
@@ -299,9 +299,9 @@ extern.preloadResources("[\"/audio/bgm/GF_21winter_song.m4a\", \"/images/backgro
 
 :sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>绝对不会——</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[？？？] :color[#fff] <p>——绝对不会没有意义。</p>
 
@@ -311,7 +311,7 @@ extern.preloadResources("[\"/audio/bgm/GF_21winter_song.m4a\", \"/images/backgro
 
 :audio[] /audio/bgm/GF_21winter_song.m4a
 
-:se[] /audio/se/AVG_21Winter_Open_Light.m4a
+:cg_effect[sfx_drop:AVG_keyboardtype_sci] :se[] /audio/se/AVG_21Winter_Open_Light.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>“丹德莱”抬起了头，熄灭的眼睛里又燃起了不一样的色彩。</p>
 
@@ -361,12 +361,12 @@ extern.preloadResources("[\"/audio/bgm/GF_21winter_song.m4a\", \"/images/backgro
 
 :sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>是你吗……M4？</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[M4A1] :color[#fff] <p>我回来了。</p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>【镜像论 END】</p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>【镜像论 END】</p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[credits:10741] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

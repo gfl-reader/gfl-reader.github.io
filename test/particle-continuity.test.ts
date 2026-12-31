@@ -11,7 +11,7 @@ describe('particle continuity across transitions', () => {
     expect(teller).toContain('if (!cgPan.value) cgPanKey.value += 1;');
     expect(teller).toContain('} else if (!commonFxCodes.value.includes(code)) {');
     expect(teller).toContain('Native InvokeSpark returns without instantiating when goParticleSpark');
-    expect(teller).toContain('if (carriedSpark && storyHasActiveSparkStart(storyKey.value)) {');
+    expect(teller).toContain('if (carriedSpark && (storyHasActiveSparkStart(storyKey.value) || oldEdSongId.value !== null)) {');
     const layer = read('src/components/viewer/CgEffectsLayer.vue');
     expect(layer).toMatch(/\[\s+sparkVisible,\s+activeSpeed,/);
     expect(layer).not.toContain('() => props.sparkDelay,');

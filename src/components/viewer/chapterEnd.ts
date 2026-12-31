@@ -16,7 +16,7 @@ export interface NextSuggestion {
   description?: string;
   /** Night Battle side chapter - optional content, shown blue. */
   nightStage?: boolean;
-  /** Deep Dive Audio Files - optional side chapter, shown blue. */
+  /** Deep Dive Audio Files - blue side chapter. */
   audioFiles?: boolean;
   /** Overrides the generic continue-button label (e.g. Return to Part I). */
   actionLabel?: string;

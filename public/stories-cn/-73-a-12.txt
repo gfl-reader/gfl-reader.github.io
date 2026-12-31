@@ -3,17 +3,17 @@ extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": 
 extern.preloadResources("[\"/audio/se/Rope.m4a\", \"/audio/se/AVG_lifttable.m4a\", \"/audio/bgm/GF_EV4_Map3.m4a\", \"/audio/se/ClothingUp.m4a\", \"/audio/se/AVG_weapon_reload.m4a\", \"/audio/se/AVG_splash_water.m4a\", \"/audio/se/AVG_Punch_Hit.m4a\", \"/audio/se/AVG_Creep.m4a\", \"/audio/se/RunStep.m4a\", \"/audio/se/AVG_XXS_kick.m4a\", \"/images/background/black.png\", \"/audio/bgm/GF_MAP13_1_BGM.m4a\", \"/images/background/机场.png\", \"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/bgm/BGM_23SF_Battle_1.m4a\", \"/audio/se/AVG_The_Division_Burning_Stick.m4a\", \"/audio/se/AVG_wind_grass.m4a\", \"/audio/bgm/BGM_Empty.m4a\", \"/audio/se/AVG_Fire_Bonfire.m4a\", \"/audio/bgm/BGM_TK_loading.m4a\"]")
 ```
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask1,10,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :background[] :classes[night] /images/background/机场.png
 
 :audio[] /audio/bgm/BGM_TK_loading.m4a
 
-:classes[!blank night] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.5] :classes[!blank night] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>应该安全了，我们在这休息一会儿。</p>
 
@@ -25,11 +25,11 @@ extern.preloadResources("[\"/audio/se/Rope.m4a\", \"/audio/se/AVG_lifttable.m4a\
 
 :sprites[NPC-M16_AB/0/] :remote[] :narrator[白烨戈] :color[#fff] <p>……多谢。</p>
 
-:sprites[NPC-P90_AB/0/position] :remote[] :narrator[米蒂尔] :color[#fff] <p>刚刚是你救了我吗？谢谢你！</p>
+:sprites[NPC-P90_AB/0/position=0:-50] :remote[] :narrator[米蒂尔] :color[#fff] <p>刚刚是你救了我吗？谢谢你！</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>晴夜的月色下，米蒂尔的眸子里像是映着星星，白烨戈定定看着她的眼睛，像是透过它在看另一个世界。</p>
 
-:sprites[NPC-P90_AB/0/position] :remote[] :narrator[米蒂尔] :color[#fff] <p>我脸上有东西吗？</p>
+:sprites[NPC-P90_AB/0/position=0:-50] :remote[] :narrator[米蒂尔] :color[#fff] <p>我脸上有东西吗？</p>
 
 :sprites[NPC-M16_AB/0/] :remote[] :narrator[白烨戈] :color[#fff] <p>没有，想到了一些以前的事。</p>
 
@@ -39,7 +39,7 @@ extern.preloadResources("[\"/audio/se/Rope.m4a\", \"/audio/se/AVG_lifttable.m4a\
 
 :sprites[NPC-M16_AB/0/同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>刚刚在船上都介绍过了，不管如何，现在大家认识了。</p>
 
-:sprites[NPC-P90_AB/0/position] :remote[] :narrator[米蒂尔] :color[#fff] <p>为什么不让约翰他们和我们一起走？</p>
+:sprites[NPC-P90_AB/0/position=0:-50] :remote[] :narrator[米蒂尔] :color[#fff] <p>为什么不让约翰他们和我们一起走？</p>
 
 :sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>跟着我们只会更危险，乘船去其他地方对他们来说是件好事。</p>
 
@@ -49,7 +49,7 @@ extern.preloadResources("[\"/audio/se/Rope.m4a\", \"/audio/se/AVG_lifttable.m4a\
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>说着，指挥官把箱子从船上推了下来；白烨戈下意识伸手去扶，却没来及。</p>
 
-:se[] /audio/se/AVG_lifttable.m4a
+:new_shake[Shake] :se[] /audio/se/AVG_lifttable.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>“呯——”，箱子重重地落在了河滩上。</p>
 
@@ -67,7 +67,7 @@ extern.preloadResources("[\"/audio/se/Rope.m4a\", \"/audio/se/AVG_lifttable.m4a\
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>四人围了箱子一圈，一人提着箱子的一角；白烨戈看着大家的站位，突然松手。</p>
 
-:se[] /audio/se/AVG_XXS_kick.m4a
+:new_shake[Shake] :se[] /audio/se/AVG_XXS_kick.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>指挥官手底下一沉，连忙用力把箱子扶正。</p>
 
@@ -83,17 +83,17 @@ extern.preloadResources("[\"/audio/se/Rope.m4a\", \"/audio/se/AVG_lifttable.m4a\
 
 :sprites[NPC-M16_AB/0/] :remote[] :narrator[白烨戈] :color[#fff] <p>这里背风，来这边。</p>
 
-:audio[] /audio/bgm/BGM_Empty.m4a
+:avg_anim[BlackMask1,1,0] :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :classes[fade-in !blank !night] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[night] /images/background/机场.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[night] /images/background/机场.png
 
 :audio[] /audio/bgm/GF_MAP13_1_BGM.m4a
 
@@ -101,9 +101,9 @@ extern.preloadResources("[\"/audio/se/Rope.m4a\", \"/audio/se/AVG_lifttable.m4a\
 
 :classes[fade-in !blank night] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>找了块被石头挡住的空地，四个人放下箱子，生了火，围坐在火堆旁取暖。</p>
 
-:classes[!fade-in] :sprites[NPC-P90_AB/0/position] :remote[] :narrator[米蒂尔] :color[#fff] <p>总算安全了。</p>
+:classes[!fade-in] :sprites[NPC-P90_AB/0/position=0:-50] :remote[] :narrator[米蒂尔] :color[#fff] <p>总算安全了。</p>
 
-:sprites[NPC-P90_AB/0/position] :remote[] :narrator[米蒂尔] :color[#fff] <p>刚刚好险，明明是他们在交战，为什么突然集火我们？</p>
+:sprites[NPC-P90_AB/0/position=0:-50] :remote[] :narrator[米蒂尔] :color[#fff] <p>刚刚好险，明明是他们在交战，为什么突然集火我们？</p>
 
 :sprites[NPC-MDR_AB/0/] :remote[] :narrator[卡萝] :color[#fff] <p>很明显，都是冲着箱子来的。</p>
 
@@ -127,15 +127,15 @@ extern.preloadResources("[\"/audio/se/Rope.m4a\", \"/audio/se/AVG_lifttable.m4a\
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>米蒂尔掰断了手里一直在玩的树枝，急着跳了起来，拉住了白烨戈的胳膊。</p>
 
-:sprites[NPC-M16_AB/0/] :remote[] :narrator[白烨戈] :color[#fff] <p></p>
+:cg_delay[0.5] :sprites[NPC-M16_AB/0/] :remote[] :narrator[白烨戈] :color[#fff] <p></p>
 
 :sprites[NPC-M16_AB/0/] :remote[] :narrator[白烨戈] :color[#fff] <p>如果没有记错，我们今晚才……刚刚认识？</p>
 
-:sprites[NPC-P90_AB/0/position] :remote[] :narrator[米蒂尔] :color[#fff] <p>可你刚刚救了我的命！</p>
+:sprites[NPC-P90_AB/0/position=0:-50] :remote[] :narrator[米蒂尔] :color[#fff] <p>可你刚刚救了我的命！</p>
 
-:sprites[NPC-P90_AB/0/position] :remote[] :narrator[米蒂尔] :color[#fff] <p>接委托、送箱子，都是为了赚钱，可赚钱也只是为了活下去。</p>
+:sprites[NPC-P90_AB/0/position=0:-50] :remote[] :narrator[米蒂尔] :color[#fff] <p>接委托、送箱子，都是为了赚钱，可赚钱也只是为了活下去。</p>
 
-:sprites[NPC-P90_AB/0/position] :remote[] :narrator[米蒂尔] :color[#fff] <p>所以没有什么可回避的，救命恩人比不知是谁的委托人重要得多。</p>
+:sprites[NPC-P90_AB/0/position=0:-50] :remote[] :narrator[米蒂尔] :color[#fff] <p>所以没有什么可回避的，救命恩人比不知是谁的委托人重要得多。</p>
 
 :sprites[NPC-MDR_AB/0/] :remote[] :narrator[卡萝] :color[#fff] <p>现在，我们算是队友了吧？</p>
 
@@ -155,7 +155,7 @@ extern.preloadResources("[\"/audio/se/Rope.m4a\", \"/audio/se/AVG_lifttable.m4a\
 
 :sprites[NPC-M16_AB/0/] :remote[] :narrator[白烨戈] :color[#fff] <p>好。</p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.5] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>首先，今天下午，我们在马尔洛斯从匿名委托人那里接到任务，要求我们今晚19点出发，在24小时内护送这个箱子到北山酒店。</p>
 
@@ -197,11 +197,11 @@ extern.preloadResources("[\"/audio/se/Rope.m4a\", \"/audio/se/AVG_lifttable.m4a\
 
 :sprites[NPC-MDR_AB/0/] :remote[] :narrator[卡萝] :color[#fff] <p>看不到，做了遮挡……</p>
 
-:sprites[NPC-MDR_AB/0/|NPC-P90_AB/0/position] :remote[] :narrator[米蒂尔] :color[#fff] <p>虽然我也不喜欢那个委托人，但她说的也有道理，知道得越多，就越危险。</p>
+:sprites[NPC-MDR_AB/0/|NPC-P90_AB/0/position=0:-50] :remote[] :narrator[米蒂尔] :color[#fff] <p>虽然我也不喜欢那个委托人，但她说的也有道理，知道得越多，就越危险。</p>
 
-:sprites[NPC-MDR_AB/0/|NPC-P90_AB/0/position] :remote[] :narrator[卡萝] :color[#fff] <p>可如今危险已经找上了门，不清不楚只会更被动。</p>
+:sprites[NPC-MDR_AB/0/|NPC-P90_AB/0/position=0:-50] :remote[] :narrator[卡萝] :color[#fff] <p>可如今危险已经找上了门，不清不楚只会更被动。</p>
 
-:sprites[NPC-MDR_AB/0/|NPC-P90_AB/0/position] :remote[] :narrator[米蒂尔] :color[#fff] <p>也没有别的办法嘛……我们确实打不开它。</p>
+:sprites[NPC-MDR_AB/0/|NPC-P90_AB/0/position=0:-50] :remote[] :narrator[米蒂尔] :color[#fff] <p>也没有别的办法嘛……我们确实打不开它。</p>
 
 :se[] /audio/se/AVG_weapon_reload.m4a
 
@@ -219,17 +219,17 @@ extern.preloadResources("[\"/audio/se/Rope.m4a\", \"/audio/se/AVG_lifttable.m4a\
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:sprites[NPC-P90_AB/0/position] :remote[] :narrator[米蒂尔] :color[#fff] <p>要不要和我们一起走？……啊不对，跟着我们实在太危险了。</p>
+:sprites[NPC-P90_AB/0/position=0:-50] :remote[] :narrator[米蒂尔] :color[#fff] <p>要不要和我们一起走？……啊不对，跟着我们实在太危险了。</p>
 
-:sprites[NPC-P90_AB/0/position] :remote[] :narrator[米蒂尔] :color[#fff] <p>等我们跑完了这一单，去找你？</p>
+:sprites[NPC-P90_AB/0/position=0:-50] :remote[] :narrator[米蒂尔] :color[#fff] <p>等我们跑完了这一单，去找你？</p>
 
 :sprites[NPC-MDR_AB/0/] :remote[] :narrator[卡萝] :color[#fff] <p>喂喂，你也不问问人家愿不愿意，毕竟你的话这么多……</p>
 
-:sprites[NPC-P90_AB/0/position,shake] :remote[] :narrator[米蒂尔] :color[#fff] <p>你说什么？</p>
+:sprites[NPC-P90_AB/0/position=0:-50,shake] :remote[] :narrator[米蒂尔] :color[#fff] <p>你说什么？</p>
 
 :audio[] /audio/bgm/BGM_23SF_Battle_1.m4a
 
-:se[] /audio/se/ClothingUp.m4a
+:cg_effect[sfx_drop:RunStep] :se[] /audio/se/ClothingUp.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>米蒂尔爬起身来，越过指挥官去找卡萝；卡萝连忙起身逃跑。</p>
 
@@ -245,19 +245,19 @@ extern.preloadResources("[\"/audio/se/Rope.m4a\", \"/audio/se/AVG_lifttable.m4a\
 
 :sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>小心！</p>
 
-:se[] /audio/se/AVG_XXS_kick.m4a
+:new_shake[Shake] :se[] /audio/se/AVG_XXS_kick.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>指挥官去拉米蒂尔，米蒂尔下意识抓向前方的卡萝想稳住身体；三人瞬间摔成一团。</p>
 
 :sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>……</p>
 
-:sprites[NPC-M16_AB/0/] :remote[] :narrator[白烨戈] :color[#fff] <p></p>
+:cg_delay[0.5] :sprites[NPC-M16_AB/0/] :remote[] :narrator[白烨戈] :color[#fff] <p></p>
 
 :sprites[NPC-M16_AB/0/] :remote[] :narrator[白烨戈] :color[#fff] <p>哈哈……</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>看着眼前滑稽的一幕，唯一没有被牵连的白烨戈忍不住笑了出来。</p>
 
-:sprites[NPC-P90_AB/0/position] :remote[] :narrator[米蒂尔] :color[#fff] <p>……哈哈，哈哈哈哈……</p>
+:sprites[NPC-P90_AB/0/position=0:-50] :remote[] :narrator[米蒂尔] :color[#fff] <p>……哈哈，哈哈哈哈……</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>有人开了头，笑声在四人间传递爆发开来，一时间压过了河岸的虫鸣。</p>
 
@@ -267,15 +267,15 @@ extern.preloadResources("[\"/audio/se/Rope.m4a\", \"/audio/se/AVG_lifttable.m4a\
 
 :sprites[NPC-MDR_AB/0/] :remote[] :narrator[卡萝] :color[#fff] <p>没错，哪里不危险？至少我们几个在一起，可比被什么菜鸟拖累、叛徒背刺，安全多了！</p>
 
-:sprites[NPC-P90_AB/0/position] :remote[] :narrator[米蒂尔] :color[#fff] <p>当然，我们可是同伴啊。</p>
+:sprites[NPC-P90_AB/0/position=0:-50] :remote[] :narrator[米蒂尔] :color[#fff] <p>当然，我们可是同伴啊。</p>
 
-:sprites[NPC-P90_AB/0/同时置暗,position] :remote[] :narrator[指挥官] :color[#fff] <p>……能不能先起来？</p>
+:sprites[NPC-P90_AB/0/同时置暗,position=0:-50] :remote[] :narrator[指挥官] :color[#fff] <p>……能不能先起来？</p>
 
-:sprites[NPC-P90_AB/0/position,shake] :remote[] :narrator[米蒂尔] :color[#fff] <p>对……对不起！</p>
+:sprites[NPC-P90_AB/0/position=0:-50,shake] :remote[] :narrator[米蒂尔] :color[#fff] <p>对……对不起！</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>三人重新爬起坐好，指挥官拍着衣服上的尘土，白烨戈又往火堆里加了几根干树枝，卡萝帮她拨着火星，米蒂尔从包里拿出能量棒分给大家。</p>
+:avg_anim[BlackPoint2,1,0] :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>三人重新爬起坐好，指挥官拍着衣服上的尘土，白烨戈又往火堆里加了几根干树枝，卡萝帮她拨着火星，米蒂尔从包里拿出能量棒分给大家。</p>
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>至少在这一刻，没有危险与生死，只有难得的平静的晴夜。</p>
 
@@ -287,7 +287,7 @@ extern.preloadResources("[\"/audio/se/Rope.m4a\", \"/audio/se/AVG_lifttable.m4a\
 
 :sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>再休息一会儿，我们就出发。</p>
 
-:sprites[NPC-P90_AB/0/position] :remote[] :narrator[米蒂尔] :color[#fff] <p>好。</p>
+:sprites[NPC-P90_AB/0/position=0:-50] :remote[] :narrator[米蒂尔] :color[#fff] <p>好。</p>
 
 :sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>白烨戈，你呢？</p>
 
@@ -301,9 +301,9 @@ extern.preloadResources("[\"/audio/se/Rope.m4a\", \"/audio/se/AVG_lifttable.m4a\
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>白烨戈的面上突兀地带着一个防毒面具。</p>
 
-:se[] /audio/se/AVG_The_Division_Burning_Stick.m4a
+:cg_effect[common_fx:AVG_chuxian_yan:1] :se[] /audio/se/AVG_The_Division_Burning_Stick.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.5] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>咳咳，咳咳咳……</p>
 
@@ -313,15 +313,15 @@ extern.preloadResources("[\"/audio/se/Rope.m4a\", \"/audio/se/AVG_lifttable.m4a\
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>一枚催泪瓦斯被掷了过来，刺激的化学物质逼得三人剧烈咳嗽，双目刺痛难以睁开。</p>
 
-:sprites[NPC-P90_AB/0/position,shake] :remote[] :narrator[米蒂尔] :color[#fff] <p>在哪？咳咳……</p>
+:sprites[NPC-P90_AB/0/position=0:-50,shake] :remote[] :narrator[米蒂尔] :color[#fff] <p>在哪？咳咳……</p>
 
 :se[] /audio/se/ClothingUp.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.2] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>米蒂尔去摸自己的防毒面具，没有摸到。</p>
 
-:se[] /audio/se/AVG_wind_grass.m4a
+:cg_effect[sfx_drop:AVG_Team_Running] :se[] /audio/se/AVG_wind_grass.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>白烨戈身后的树林中，钻出了十几个戴着防毒面具的人，身上的黑色西装和船上多斯的杀手一模一样。</p>
 
@@ -331,40 +331,40 @@ extern.preloadResources("[\"/audio/se/Rope.m4a\", \"/audio/se/AVG_lifttable.m4a\
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>潜伏的杀手们拖走了箱子。白烨戈打了个手势，其中一个人了过来，将指挥官三人一一击晕。</p>
 
+:new_shake[Shake] :se[] /audio/se/AVG_Punch_Hit.m4a
+
+:cg_delay[0.5] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
 :se[] /audio/se/AVG_Punch_Hit.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
-
-:se[] /audio/se/AVG_Punch_Hit.m4a
-
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.5] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :sprites[NPC-M16_AB/0/] :remote[] :narrator[白烨戈] :color[#fff] <p>抱歉。</p>
 
 :sprites[NPC-M16_AB/0/] :remote[] :narrator[白烨戈] :color[#fff] <p>现在，我并不是你们的同伴。</p>
 
-:se[] /audio/se/AVG_Punch_Hit.m4a
+:new_shake[Shake] :se[] /audio/se/AVG_Punch_Hit.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.5] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :se[] /audio/se/AVG_XXS_kick.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.5] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>指挥官倒在地上，在被黑暗侵蚀前努力想要看清眼前的白烨戈。</p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[1.5] :cg_effect[common_fx:AVG_zhayan:2] :new_shake[Shake] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :background[] :classes[!night] /images/background/black.png
 
 :classes[!night] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :se[] /audio/se/ClothingUp.m4a
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>就在她的脚下，代表三个势力的三角形石块旁，静静地落着第四块石头。</p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

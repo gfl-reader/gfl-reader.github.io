@@ -23,8 +23,6 @@ import {
   getCnControllerShakeStory,
   getControllerShakeCues,
   getControllerShakeCuesAtLine,
-  injectControllerShakeTags,
-  injectControllerShakeTagsCn,
   parseControllerShakeDirective,
 } from '../src/story/controllerShake';
 
@@ -142,37 +140,36 @@ describe('controller shake native inventory and EN mapping', () => {
     expect(getControllerShakeCues('no-such-story.txt')).toEqual([]);
   });
 
-  it('injects every mapped EN cue on its real compiled physical line, idempotently', () => {
+  it('bakes every mapped EN cue on its real compiled physical line', () => {
     const stories = [...new Set(CONTROLLER_SHAKE_CUES.map((cue) => cue.story))];
     expect(stories).toHaveLength(254);
     stories.forEach((story) => {
-      const original = readFileSync(resolve(process.cwd(), 'public/stories', story), 'utf8');
-      const originalLines = original.split('\n');
-      const injected = injectControllerShakeTags(original, story);
-      expect(injectControllerShakeTags(injected, story)).toBe(injected);
-      expect(injected.split('\n')).toHaveLength(originalLines.length);
-      const injectedLines = injected.split('\n');
-      const cues = getControllerShakeCues(story);
-      const cueLines = new Set(cues.map((cue) => cue.firstCompiledLine));
-      cues.forEach((cue) => {
-        const index = cue.firstCompiledLine - 1;
-        expect(index).toBeGreaterThanOrEqual(0);
-        expect(index).toBeLessThan(originalLines.length);
-        const match = /^:ctrl_shake\[([^\]]*)\] /.exec(injectedLines[index]);
-        expect(match).not.toBeNull();
-        const parsed = parseControllerShakeDirective(match?.[1]);
-        expect(parsed).toContainEqual({
+      const lines = readFileSync(resolve(process.cwd(), 'public/stories', story), 'utf8').split('\n');
+      const byLine = new Map<number, {
+        typeId: number; duration: number; delay: number; range: number;
+      }[]>();
+      getControllerShakeCues(story).forEach((cue) => {
+        const list = byLine.get(cue.firstCompiledLine) ?? [];
+        list.push({
           typeId: cue.typeId, duration: cue.duration, delay: cue.delay, range: cue.range,
         });
-        expect(injectedLines[index]).toContain(originalLines[index]);
+        byLine.set(cue.firstCompiledLine, list);
       });
-      originalLines.forEach((line, index) => {
-        if (!cueLines.has(index + 1)) expect(injectedLines[index]).toBe(line);
+      const cueLines = new Set(byLine.keys());
+      lines.forEach((line, index) => {
+        const count = (line.match(/:ctrl_shake\[/g) ?? []).length;
+        expect(count, `${story}:${index + 1}`).toBe(cueLines.has(index + 1) ? 1 : 0);
+      });
+      byLine.forEach((params, line) => {
+        expect(line, story).toBeGreaterThanOrEqual(1);
+        expect(line, story).toBeLessThanOrEqual(lines.length);
+        const match = /^:ctrl_shake\[([^\]]*)\] /.exec(lines[line - 1]);
+        expect(match, `${story}:${line}`).not.toBeNull();
+        expect(parseControllerShakeDirective(match?.[1])).toEqual(params);
       });
     });
-    const plain = 'no directives here\n';
-    expect(injectControllerShakeTags(plain, 'no-such-story.txt')).toBe(plain);
-    expect(injectControllerShakeTags(plain, '-1-1-1.txt')).toBe(plain);
+    expect(readFileSync(resolve(process.cwd(), 'public/stories/-1-1-1.txt'), 'utf8'))
+      .not.toContain(':ctrl_shake[');
   });
 });
 
@@ -197,7 +194,7 @@ describe('controller shake directive, CN relocation and timing', () => {
     expect(parseControllerShakeDirective(undefined)).toEqual([]);
   });
 
-  it('pins CN relocated coverage and injects only onto CN target lines', () => {
+  it('pins CN relocated coverage and only CN target lines carry :ctrl_shake', () => {
     expect(CN_CONTROLLER_SHAKE_COUNTS).toMatchObject({
       enCueStories: 254,
       enCueLines: 716,
@@ -218,35 +215,25 @@ describe('controller shake directive, CN relocation and timing', () => {
         expect(entry.unmapped.length).toBeGreaterThan(0);
         return;
       }
-      const original = readFileSync(resolve(process.cwd(), 'public/stories-cn', story), 'utf8');
-      const originalLines = original.split('\n');
-      const injected = injectControllerShakeTagsCn(original, story);
-      expect(injectControllerShakeTagsCn(injected, story)).toBe(injected);
-      expect(injected.split('\n')).toHaveLength(originalLines.length);
-      const injectedLines = injected.split('\n');
+      const lines = readFileSync(resolve(process.cwd(), 'public/stories-cn', story), 'utf8')
+        .split('\n');
+      const targetLines = new Set(cnLines.map(Number));
+      lines.forEach((line, index) => {
+        const count = (line.match(/:ctrl_shake\[/g) ?? []).length;
+        expect(count, `${story}:${index + 1}`).toBe(targetLines.has(index + 1) ? 1 : 0);
+      });
       cnLines.forEach((lineNumber) => {
         const index = Number(lineNumber) - 1;
-        const match = /^:ctrl_shake\[([^\]]*)\] /.exec(injectedLines[index]);
-        expect(match).not.toBeNull();
+        const match = /^:ctrl_shake\[([^\]]*)\] /.exec(lines[index]);
+        expect(match, `${story}:${lineNumber}`).not.toBeNull();
         expect(match?.[1]).toBe(entry.lines[lineNumber]);
         expect(parseControllerShakeDirective(match?.[1]).length).toBeGreaterThan(0);
-        expect(injectedLines[index].slice(match?.[0].length)).toBe(originalLines[index]);
-      });
-      originalLines.forEach((line, index) => {
-        if (!entry.lines[String(index + 1)]) expect(injectedLines[index]).toBe(line);
       });
     });
-    const sample = stories.find(([, entry]) => Object.keys(entry.lines).length > 0);
-    expect(sample).toBeDefined();
-    if (sample) {
-      const [story, entry] = sample;
-      const cn = readFileSync(resolve(process.cwd(), 'public/stories-cn', story), 'utf8').split('\n');
-      const lineNumber = Number(Object.keys(entry.lines)[0]);
-      cn[lineNumber - 1] = `:cg_delay[0.5] ${cn[lineNumber - 1]}`;
-      const injected = injectControllerShakeTagsCn(cn.join('\n'), story);
-      expect(injected.split('\n')[lineNumber - 1])
-        .toBe(`:ctrl_shake[${entry.lines[String(lineNumber)]}] :cg_delay[0.5] ${cn[lineNumber - 1].slice(':cg_delay[0.5] '.length)}`);
-    }
+    // Baked CN lines can carry other injected directives alongside :ctrl_shake.
+    const samplePath = resolve(process.cwd(), 'public/stories-cn/-51-1-2.txt');
+    const sample = readFileSync(samplePath, 'utf8').split('\n')[323];
+    expect(sample.startsWith(':ctrl_shake[2,3,0.1,6] :cg_effect[sfx_drop:Rope] ')).toBe(true);
     expect(getCnControllerShakeStory('no-such-story')).toBeUndefined();
   });
 
@@ -354,12 +341,19 @@ describe('controller shake runtime wiring', () => {
   const scene = readFileSync(resolve(process.cwd(), 'src/components/viewer/StoryScene.vue'), 'utf8');
   const simulator = readFileSync(resolve(process.cwd(), 'src/components/simulator/StorySimulator.vue'), 'utf8');
 
-  it('injects EN and relocated CN directives before compileMarkdown', () => {
-    const annotate = readFileSync(resolve(process.cwd(), 'src/story/annotateStory.ts'), 'utf8');
-    expect(simulator).toContain("import('../../story/annotateStory')");
-    expect(annotate).toContain('injectControllerShakeTags(injectCgDelayTags(annotated, key), key)');
-    expect(annotate).toContain('injectControllerShakeTagsCn(injectCnEffectTags(annotated, key), key)');
-    expect(annotate).toContain('injectStoryCreditsTags(cgDelayAnnotated, key, language)');
+  it('compiles baked EN/CN markdown directly without runtime injection', () => {
+    const offline = readFileSync(resolve(process.cwd(), 'src/story/offline.ts'), 'utf8');
+    expect(simulator).not.toContain('annotateStory');
+    expect(simulator).not.toContain('injectControllerShakeTags');
+    expect(simulator).not.toContain('injectCnEffectTags');
+    expect(simulator).toContain('chunk.value = await compileMarkdown(readableMarkdown);');
+    expect(offline).not.toContain('annotateStory');
+    expect(offline).not.toContain('injectControllerShakeTags');
+    expect(offline).toContain('const manifest = collectNodeAssetManifest(text);');
+    expect(readFileSync(resolve(process.cwd(), 'public/stories/-49-0-0.txt'), 'utf8')
+      .split('\n')[77].startsWith(':ctrl_shake[2,4,0.1,5] ')).toBe(true);
+    expect(readFileSync(resolve(process.cwd(), 'public/stories-cn/-51-1-2.txt'), 'utf8')
+      .split('\n')[323].startsWith(':ctrl_shake[2,3,0.1,6] ')).toBe(true);
   });
 
   it('starts from StoryTeller line tags and cleans on advance/reset', () => {

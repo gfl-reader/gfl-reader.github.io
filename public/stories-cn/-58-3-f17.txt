@@ -3,13 +3,13 @@ extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": 
 extern.preloadResources("[\"/audio/se/Stop_AVG_loop.m4a\", \"/images/background/2023slow_photo.png\", \"/audio/se/AVG_Cloak_Whoosh.m4a\", \"/audio/se/Rope.m4a\", \"/images/background/2022saros_seasurface_b.png\", \"/audio/se/AVG_Jet_Speedup.m4a\", \"/audio/se/AVG_AMB_Wind.m4a\", \"/audio/se/ClothingUp.m4a\", \"/audio/se/AVG_tele_connect.m4a\", \"/audio/se/AVG_Team_Running.m4a\", \"/audio/se/AVG_XXS_kick.m4a\", \"/images/background/black.png\", \"/audio/bgm/BGM_23S_Winter_Night_Slow_3.m4a\", \"/images/background/2022saros_petridish.png\", \"/audio/se/AVG_BaseDoor_Open.m4a\", \"/audio/bgm/GF_21summer_avg_Demon.m4a\", \"/images/background/2019summer_7.png\", \"/audio/bgm/BGM_Empty.m4a\", \"/images/background/19winter_ hole_2.png\"]")
 ```
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask1,10,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2022saros_seasurface_b.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/2022saros_seasurface_b.png
 
 :audio[] /audio/bgm/BGM_23S_Winter_Night_Slow_3.m4a
 
@@ -47,17 +47,17 @@ extern.preloadResources("[\"/audio/se/Stop_AVG_loop.m4a\", \"/images/background/
 
 :sprites[NPC-Ange/34/] :remote[] :narrator[安娜] :color[#fff] <p>……可是你流泪了。</p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last;visual:white-in:0:1:1] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2023slow_photo.png
-
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
-
-:sprites[/0/] :remote[] :narrator[艾莉安娜] :color[#fff] <p>原来那个时候，大家是怀着这种心情死去的……</p>
+:cg_effect[visual:white-out:0:1:1] :background[] :classes[!night] /images/background/2023slow_photo.png
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2022saros_petridish.png
+:cg_delay[1] :sprites[/0/] :remote[] :narrator[艾莉安娜] :color[#fff] <p>原来那个时候，大家是怀着这种心情死去的……</p>
+
+:cg_effect[box-gone-last;visual:white-in:0:1:1] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:cg_effect[visual:white-out:0:1:1] :background[] :classes[!night] /images/background/2022saros_petridish.png
 
 :classes[memories] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
@@ -73,31 +73,31 @@ extern.preloadResources("[\"/audio/se/Stop_AVG_loop.m4a\", \"/images/background/
 
 :sprites[NPC-Laplace/0/] :remote[] :narrator[玛莎·迈特纳] :color[#fff] <p>那就叫“艾莉安娜”吧，太阳的孩子，神回应的礼物。</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :classes[fade-in !blank !memories] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……</p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2019summer_7.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2019summer_7.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……“死海”附近，艾莫号。</p>
 
-:classes[!fade-in] :sprites[AR18/2/position] :remote[] :narrator[AR18] :color[#fff] <p>指挥官，中心发来信号。</p>
+:classes[!fade-in] :sprites[AR18/2/position=0:120] :remote[] :narrator[AR18] :color[#fff] <p>指挥官，中心发来信号。</p>
 
-:classes[!fade-in] :sprites[AR18/2/position] :remote[] :narrator[AR18] :color[#fff] <p>穆罗梅茨行动已经超时。</p>
+:classes[!fade-in] :sprites[AR18/2/position=0:120] :remote[] :narrator[AR18] :color[#fff] <p>穆罗梅茨行动已经超时。</p>
 
-:classes[!fade-in] :sprites[AR18/2/position] :remote[] :narrator[AR18] :color[#fff] <p>雨已经停了，目前辐射浓度很低，空中视野很好。</p>
+:classes[!fade-in] :sprites[AR18/2/position=0:120] :remote[] :narrator[AR18] :color[#fff] <p>雨已经停了，目前辐射浓度很低，空中视野很好。</p>
 
-:classes[!fade-in] :sprites[AR18/2/position] :remote[] :narrator[AR18] :color[#fff] <p>为了确保目标完成，克琳希德行动已经启动。</p>
+:classes[!fade-in] :sprites[AR18/2/position=0:120] :remote[] :narrator[AR18] :color[#fff] <p>为了确保目标完成，克琳希德行动已经启动。</p>
 
-:classes[!fade-in] :sprites[AR18/2/position] :remote[] :narrator[AR18] :color[#fff] <p>穆罗梅茨行动组必须在10分钟内退场。</p>
+:classes[!fade-in] :sprites[AR18/2/position=0:120] :remote[] :narrator[AR18] :color[#fff] <p>穆罗梅茨行动组必须在10分钟内退场。</p>
 
-:sprites[AR18/2/position,同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p><span style="font-size: 1.0em">但安洁还在里面！</span></p>
+:sprites[AR18/2/position=0:120,同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p><span style="font-size: 1.0em">但安洁还在里面！</span></p>
 
-:sprites[AR18/2/position] :remote[] :narrator[AR18] :color[#fff] <p>……现在通知行动所有成员寻找雨伞。</p>
+:sprites[AR18/2/position=0:120] :remote[] :narrator[AR18] :color[#fff] <p>……现在通知行动所有成员寻找雨伞。</p>
 
 :se[] /audio/se/AVG_tele_connect.m4a
 
@@ -109,17 +109,17 @@ extern.preloadResources("[\"/audio/se/Stop_AVG_loop.m4a\", \"/images/background/
 
 :sprites[NPC-Persica/0/通讯框] :remote[NPC-Persica/0] :narrator[帕斯卡] :color[#fff] <p><span style="color: #00CCFF">铁腕心率，已归零。</span></p>
 
-:se[] /audio/se/AVG_XXS_kick.m4a
+:ctrl_shake[2,1,0.1,8] :se[] /audio/se/AVG_XXS_kick.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>嘭——指挥官颓然坐回了椅子，手中的咖啡将桌上的资料全部浸染。</p>
 
-:sprites[AR18/5/position] :remote[] :narrator[AR18] :color[#fff] <p>指挥官，请节哀。</p>
+:sprites[AR18/5/position=0:120] :remote[] :narrator[AR18] :color[#fff] <p>指挥官，请节哀。</p>
 
-:sprites[AR18/5/position,同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>……</p>
+:sprites[AR18/5/position=0:120,同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>……</p>
 
 :se[] /audio/se/AVG_tele_connect.m4a
 
-:sprites[AR18/5/position] :remote[] :narrator[AR18] :color[#fff] <p>狼群刚刚传来信号，已经收获目标。</p>
+:sprites[AR18/5/position=0:120] :remote[] :narrator[AR18] :color[#fff] <p>狼群刚刚传来信号，已经收获目标。</p>
 
 :sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>……好。</p>
 
@@ -129,7 +129,7 @@ extern.preloadResources("[\"/audio/se/Stop_AVG_loop.m4a\", \"/images/background/
 
 :sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>通知穆罗梅茨全体撤退。</p>
 
-:sprites[AR18/2/position] :remote[] :narrator[AR18] :color[#fff] <p>是。</p>
+:sprites[AR18/2/position=0:120] :remote[] :narrator[AR18] :color[#fff] <p>是。</p>
 
 :se[] /audio/se/AVG_tele_connect.m4a
 
@@ -149,9 +149,9 @@ extern.preloadResources("[\"/audio/se/Stop_AVG_loop.m4a\", \"/images/background/
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>指挥官挂断了通讯，将脸埋入了掌中。</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[night] /images/background/19winter_ hole_2.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[night] /images/background/19winter_ hole_2.png
 
 :audio[] /audio/bgm/GF_21summer_avg_Demon.m4a
 
@@ -165,37 +165,37 @@ extern.preloadResources("[\"/audio/se/Stop_AVG_loop.m4a\", \"/images/background/
 
 :classes[!fade-in] :sprites[NPC-Sana/8/] :remote[] :narrator[纱那] :color[#fff] <p>默莉朵都走了，你为什么不走？</p>
 
-:sprites[NPC-Nemhran/0/position] :remote[] :narrator[尼梅兰] :color[#fff] <p>飞行器坐满了。</p>
+:sprites[NPC-Nemhran/0/position=0:30] :remote[] :narrator[尼梅兰] :color[#fff] <p>飞行器坐满了。</p>
 
 :sprites[NPC-Sana/8/] :remote[] :narrator[纱那] :color[#fff] <p>停机坪上还有一台。</p>
 
-:sprites[NPC-Nemhran/0/position] :remote[] :narrator[尼梅兰] :color[#fff] <p>纱那，一起走吗？</p>
+:sprites[NPC-Nemhran/0/position=0:30] :remote[] :narrator[尼梅兰] :color[#fff] <p>纱那，一起走吗？</p>
 
-:sprites[NPC-Nemhran/0/position] :remote[] :narrator[尼梅兰] :color[#fff] <p>算了……我知道这不可能。</p>
+:sprites[NPC-Nemhran/0/position=0:30] :remote[] :narrator[尼梅兰] :color[#fff] <p>算了……我知道这不可能。</p>
 
-:sprites[NPC-Nemhran/0/position] :remote[] :narrator[尼梅兰] :color[#fff] <p>我们还需要再拖延一段时间。</p>
+:sprites[NPC-Nemhran/0/position=0:30] :remote[] :narrator[尼梅兰] :color[#fff] <p>我们还需要再拖延一段时间。</p>
 
 :sprites[NPC-Sana/9/] :remote[] :narrator[纱那] :color[#fff] <p>她从没当我是女儿。</p>
 
 :sprites[NPC-Sana/9/] :remote[] :narrator[纱那] :color[#fff] <p>就像，你从来也不是他的母亲。</p>
 
-:sprites[NPC-Sana/9/|NPC-Nemhran/0/position] :remote[] :narrator[尼梅兰] :color[#fff] <p>……我们别无选择。</p>
+:sprites[NPC-Sana/9/|NPC-Nemhran/0/position=0:30] :remote[] :narrator[尼梅兰] :color[#fff] <p>……我们别无选择。</p>
 
-:sprites[NPC-Sana/8/|NPC-Nemhran/0/position] :remote[] :narrator[纱那] :color[#fff] <p>飞行器是不是能载两个人？</p>
+:sprites[NPC-Sana/8/|NPC-Nemhran/0/position=0:30] :remote[] :narrator[纱那] :color[#fff] <p>飞行器是不是能载两个人？</p>
 
-:sprites[NPC-Sana/8/|NPC-Nemhran/0/position] :remote[] :narrator[尼梅兰] :color[#fff] <p>嗯？</p>
+:sprites[NPC-Sana/8/|NPC-Nemhran/0/position=0:30] :remote[] :narrator[尼梅兰] :color[#fff] <p>嗯？</p>
 
-:sprites[NPC-Sana/8/|NPC-Nemhran/0/position] :remote[] :narrator[纱那] :color[#fff] <p>我们要不要随便去哪里转转？</p>
+:sprites[NPC-Sana/8/|NPC-Nemhran/0/position=0:30] :remote[] :narrator[纱那] :color[#fff] <p>我们要不要随便去哪里转转？</p>
 
-:sprites[NPC-Sana/8/|NPC-Nemhran/0/position] :remote[] :narrator[尼梅兰] :color[#fff] <p>……去哪里都会被找到。</p>
+:sprites[NPC-Sana/8/|NPC-Nemhran/0/position=0:30] :remote[] :narrator[尼梅兰] :color[#fff] <p>……去哪里都会被找到。</p>
 
-:sprites[NPC-Sana/8/|NPC-Nemhran/0/position] :remote[] :narrator[纱那] :color[#fff] <p>一小会，一小会自由也行。</p>
+:sprites[NPC-Sana/8/|NPC-Nemhran/0/position=0:30] :remote[] :narrator[纱那] :color[#fff] <p>一小会，一小会自由也行。</p>
 
-:sprites[NPC-Sana/8/|NPC-Nemhran/0/position] :remote[] :narrator[尼梅兰] :color[#fff] <p>像玛赫莲那样吗？</p>
+:sprites[NPC-Sana/8/|NPC-Nemhran/0/position=0:30] :remote[] :narrator[尼梅兰] :color[#fff] <p>像玛赫莲那样吗？</p>
 
-:sprites[NPC-Sana/8/|NPC-Nemhran/0/position] :remote[] :narrator[纱那] :color[#fff] <p>你来开吧，我从来没离开过福音枢椎。</p>
+:sprites[NPC-Sana/8/|NPC-Nemhran/0/position=0:30] :remote[] :narrator[纱那] :color[#fff] <p>你来开吧，我从来没离开过福音枢椎。</p>
 
-:sprites[NPC-Nemhran/0/position] :remote[] :narrator[尼梅兰] :color[#fff] <p>……好。</p>
+:sprites[NPC-Nemhran/0/position=0:30] :remote[] :narrator[尼梅兰] :color[#fff] <p>……好。</p>
 
 :se[] /audio/se/AVG_BaseDoor_Open.m4a
 
@@ -229,13 +229,13 @@ extern.preloadResources("[\"/audio/se/Stop_AVG_loop.m4a\", \"/images/background/
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>纱那却站了起来。</p>
 
-:sprites[NPC-Nemhran/0/position,shake] :remote[] :narrator[尼梅兰] :color[#fff] <p>纱那！你干什么？</p>
+:sprites[NPC-Nemhran/0/position=0:30,shake=0.1] :remote[] :narrator[尼梅兰] :color[#fff] <p>纱那！你干什么？</p>
 
 :sprites[NPC-Sana/9/] :remote[] :narrator[纱那] :color[#fff] <p>我本来，就是地狱的守门人。</p>
 
 :sprites[NPC-Sana/9/] :remote[] :narrator[纱那] :color[#fff] <p>我其实离不开这个福音枢椎。</p>
 
-:sprites[NPC-Nemhran/0/position] :remote[] :narrator[尼梅兰] :color[#fff] <p>不——</p>
+:sprites[NPC-Nemhran/0/position=0:30] :remote[] :narrator[尼梅兰] :color[#fff] <p>不——</p>
 
 :se[] /audio/se/AVG_Cloak_Whoosh.m4a
 
@@ -243,7 +243,7 @@ extern.preloadResources("[\"/audio/se/Stop_AVG_loop.m4a\", \"/images/background/
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>转身跳了下去。</p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>尼梅兰忍不住往下一捞。</p>
+:ctrl_shake[2,1,0.1,8] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>尼梅兰忍不住往下一捞。</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>拉住了她的手。</p>
 
@@ -269,4 +269,4 @@ extern.preloadResources("[\"/audio/se/Stop_AVG_loop.m4a\", \"/images/background/
 
 :sprites[/0/] :remote[] :narrator[纱那] :color[#fff] <p>我是这里，最后的守门人。</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

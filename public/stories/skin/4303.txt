@@ -3,17 +3,17 @@ extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": 
 extern.preloadResources("[\"/audio/bgm/GF_MAP3_BGM.m4a\", \"/audio/bgm/BGM_Empty.m4a\", \"/images/background/black.png\", \"/images/background/bg7-3.png\", \"/images/background/17xh-shootingrange.png\", \"/audio/bgm/GF_Memorial.m4a\", \"/images/background/主界面背景.png\", \"/audio/se/AVG_pistol_finalshot_n.m4a\", \"/images/background/机场.png\", \"/audio/bgm/GF_Daily02_loop.m4a\", \"/images/background/bg-dorm.png\", \"/audio/bgm/BGM_Truth.m4a\", \"/audio/bgm/GF_Daily_01_loop.m4a\", \"/images/background/bg-grasswedding.png\", \"/audio/bgm/BGM_Battle.m4a\", \"/images/background/bg-wedding.png\"]")
 ```
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask1,10,0] :background[] :classes[!night] /images/background/black.png
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/bg7-3.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/bg7-3.png
 
 :audio[] /audio/bgm/BGM_Battle.m4a
 
 :se[] /audio/se/AVG_pistol_finalshot_n.m4a
 
-:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[1] :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :classes[!fade-in] :sprites[Grizzly/0/] :remote[] :narrator[Grizzly] :color[#fff] <p>Did I miss? I seem to have run into another tenacious one.</p>
 
@@ -55,9 +55,9 @@ extern.preloadResources("[\"/audio/bgm/GF_MAP3_BGM.m4a\", \"/audio/bgm/BGM_Empty
 
 :sprites[/0/] :remote[] :narrator[???] :color[#fff] <p>Then tell us what happened next.</p>
 
-:classes[blank] :sprites[Grizzly/0/] :remote[] :narrator[Grizzly] :color[#fff] <p>Seriously, why are you this interested in something so trivial?</p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[Grizzly/0/] :remote[] :narrator[Grizzly] :color[#fff] <p>Seriously, why are you this interested in something so trivial?</p>
 
-:background[] :classes[!night] /images/background/bg-dorm.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/bg-dorm.png
 
 :classes[fade-in memories !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Grizzly starts recounting the events on the night she and Zas helped the Commander back to the dorm. </p>
 
@@ -87,11 +87,11 @@ extern.preloadResources("[\"/audio/bgm/GF_MAP3_BGM.m4a\", \"/audio/bgm/BGM_Empty
 
 :sprites[Grizzly/0/] :remote[] :narrator[Grizzly] :color[#fff] <p>Then we won't disturb you any longer, Commander.</p>
 
-:audio[] /audio/bgm/BGM_Empty.m4a
+:avg_anim[BlackMask1,1,0] :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/bg7-3.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/bg7-3.png
 
 :classes[fade-in !memories !blank] :sprites[/0/] :remote[] :narrator[???] :color[#fff] <p>That's all?</p>
 
@@ -107,9 +107,9 @@ extern.preloadResources("[\"/audio/bgm/GF_MAP3_BGM.m4a\", \"/audio/bgm/BGM_Empty
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>With that, Grizzly fires a shot into the corner of the room. The bullet seems to have hit some kind of device, and the actual room reveals itself.</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Turns out Grizzly is still inside the original training facility. The enclosed space was just the product of a holographic projection.</p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Turns out Grizzly is still inside the original training facility. The enclosed space was just the product of a holographic projection.</p>
 
-:background[] :classes[!night] /images/background/17xh-shootingrange.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/17xh-shootingrange.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[???] :color[#fff] <p>How did you know it was a projection?!</p>
 
@@ -117,13 +117,13 @@ extern.preloadResources("[\"/audio/bgm/GF_MAP3_BGM.m4a\", \"/audio/bgm/BGM_Empty
 
 :classes[!fade-in] :sprites[Grizzly/0/] :remote[] :narrator[Grizzly] :color[#fff] <p>Also, there's no point in talking through the speakers. Just come out, you two.</p>
 
-:sprites[/0/] :remote[] :narrator[???] :color[#fff] <p>What? Whoa...</p>
+:new_shake[Shake] :sprites[/0/] :remote[] :narrator[???] :color[#fff] <p>What? Whoa...</p>
 
 :sprites[Grizzly/0/] :remote[] :narrator[Grizzly] :color[#fff] <p>"I would never want to be trapped in the same cage with you." </p>
 
 :sprites[Grizzly/0/] :remote[] :narrator[Grizzly] :color[#fff] <p>The more you try to cover something up, the more you reveal it.</p>
 
-:audio[] /audio/bgm/BGM_Empty.m4a
+:new_shake[Shake] :audio[] /audio/bgm/BGM_Empty.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>As if startled by Grizzly's words, two figures tumble out of the gap between two storage shelves – they're Stechkin and Makarov.</p>
 
@@ -151,11 +151,11 @@ extern.preloadResources("[\"/audio/bgm/GF_MAP3_BGM.m4a\", \"/audio/bgm/BGM_Empty
 
 :sprites[APS/0/] :remote[] :narrator[Stechkin] :color[#fff] <p>But where were you when the surveillance system was undergoing maintenance?</p>
 
-:classes[blank] :sprites[Grizzly/0/] :remote[] :narrator[Grizzly] :color[#fff] <p>You make it sound as if I'm one of those criminals who enjoy returning to the crime scene... </p>
+:avg_anim[BlackMask1,1,0] :classes[blank] :sprites[Grizzly/0/] :remote[] :narrator[Grizzly] :color[#fff] <p>You make it sound as if I'm one of those criminals who enjoy returning to the crime scene... </p>
 
-:classes[blank] :sprites[Grizzly/0/] :remote[] :narrator[Grizzly] :color[#fff] <p>Never mind. Nothing particularly remarkable happened afterwards; it doesn't hurt to tell you.</p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[Grizzly/0/] :remote[] :narrator[Grizzly] :color[#fff] <p>Never mind. Nothing particularly remarkable happened afterwards; it doesn't hurt to tell you.</p>
 
-:background[] :classes[!night] /images/background/机场.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/机场.png
 
 :classes[fade-in memories !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Turning back the clock to 23.30 that day, when the surveillance system was being updated. Once Grizzly had tucked the Commander in, she left the room with Zas. </p>
 
@@ -215,9 +215,9 @@ extern.preloadResources("[\"/audio/bgm/GF_MAP3_BGM.m4a\", \"/audio/bgm/BGM_Empty
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Grizzly immediately rushed up to 950 and guided her onto the bench by the path.</p>
 
-:classes[blank] :sprites[Grizzly/0/] :remote[] :narrator[Grizzly] :color[#fff] <p>(Sighs) I can't just leave her here. I'd better contact Thunder and the others.</p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[Grizzly/0/] :remote[] :narrator[Grizzly] :color[#fff] <p>(Sighs) I can't just leave her here. I'd better contact Thunder and the others.</p>
 
-:background[] :classes[!night] /images/background/bg7-3.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/bg7-3.png
 
 :classes[fade-in !memories !blank] :sprites[PM/0/] :remote[] :narrator[Makarov] :color[#fff] <p>Grizzly's alibi seems watertight.</p>
 
@@ -241,11 +241,11 @@ extern.preloadResources("[\"/audio/bgm/GF_MAP3_BGM.m4a\", \"/audio/bgm/BGM_Empty
 
 :sprites[Grizzly/0/] :remote[] :narrator[Grizzly] :color[#fff] <p>I wish this incident would blow over soon... I could really use some more rest.</p>
 
-:audio[] /audio/bgm/BGM_Empty.m4a
+:avg_anim[BlackMask1,1,0] :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/bg-grasswedding.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/bg-grasswedding.png
 
 :audio[] /audio/bgm/GF_Memorial.m4a
 
@@ -269,9 +269,9 @@ extern.preloadResources("[\"/audio/bgm/GF_MAP3_BGM.m4a\", \"/audio/bgm/BGM_Empty
 
 :sprites[APS/0/] :remote[] :narrator[Stechkin] :color[#fff] <p>Make your way to the dressing room quickly, or the most popular ones will be taken by the time you get there.</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/bg-wedding.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/bg-wedding.png
 
 :audio[] /audio/bgm/BGM_Truth.m4a
 
@@ -317,9 +317,9 @@ extern.preloadResources("[\"/audio/bgm/GF_MAP3_BGM.m4a\", \"/audio/bgm/BGM_Empty
 
 :sprites[Grizzly/4/] :remote[] :narrator[Grizzly] :color[#fff] <p>All we can do is support them.</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The farce has finally come to an end, and I have escaped from the nerve-racking confrontation at last.</p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The farce has finally come to an end, and I have escaped from the nerve-racking confrontation at last.</p>
 
-:background[] :classes[night] /images/background/主界面背景.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[night] /images/background/主界面背景.png
 
 :classes[fade-in night !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>As I make my way back to the dormitories alone, I look up at the roof and find a Doll watching the night sky.</p>
 
@@ -367,8 +367,8 @@ extern.preloadResources("[\"/audio/bgm/GF_MAP3_BGM.m4a\", \"/audio/bgm/BGM_Empty
 
 :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>And I would love to witness that fleeting moment with Grizzly by my side.</p>
 
-:classes[blank] :sprites[Grizzly/4/] :remote[] :narrator[Grizzly] :color[#fff] <p>Commander... </p>
+:avg_anim[BlackMask1,1,0] :classes[blank] :sprites[Grizzly/4/] :remote[] :narrator[Grizzly] :color[#fff] <p>Commander... </p>
 
 :classes[blank] :sprites[Grizzly/4/] :remote[] :narrator[Grizzly] :color[#fff] <p>I think I understand! I hope you will be able to meet the one who truly matters to you when that happens. We will then go for a drive as meteor showers streak over us. </p>
 
-:classes[blank] :sprites[Grizzly/4/] :remote[] :narrator[Grizzly] :color[#fff] <p>I will always be by your side, Commander – no matter what.</p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[Grizzly/4/] :remote[] :narrator[Grizzly] :color[#fff] <p>I will always be by your side, Commander – no matter what.</p>

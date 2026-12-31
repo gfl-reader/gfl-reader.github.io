@@ -3,13 +3,13 @@ extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": 
 extern.preloadResources("[\"/audio/se/AVG_21Winter_Phone_Crash.m4a\", \"/audio/se/AVG_20Winter_Drink_Tea.m4a\", \"/audio/se/AVG_20Winter_Door_Open.m4a\", \"/images/background/bg-bar.png\", \"/audio/se/ClothingUp.m4a\", \"/audio/se/AVG_tele_disconnect.m4a\", \"/audio/se/AVG_weapon_reload.m4a\", \"/audio/se/AVG_Knock.m4a\", \"/audio/se/AVG_20Winter_Book.m4a\", \"/audio/se/AVG_21Winter_OperatingDisc_Drop.m4a\", \"/audio/se/AVG_Saw_Door.m4a\", \"/audio/bgm/GF_20HW_Scene_BPM82_loop.m4a\", \"/images/background/black.png\", \"/images/background/bg-sanatorium.png\", \"/images/background/bg-dorm.png\", \"/audio/se/AVG_20Winter_Door_Close.m4a\", \"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/se/AVG_Punch.m4a\", \"/audio/bgm/BGM_Empty.m4a\"]")
 ```
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask1,10,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/bg-bar.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/bg-bar.png
 
 :se[] /audio/se/AVG_20Winter_Drink_Tea.m4a
 
@@ -35,13 +35,13 @@ extern.preloadResources("[\"/audio/se/AVG_21Winter_Phone_Crash.m4a\", \"/audio/s
 
 :sprites[gsh18/4/] :remote[] :narrator[GSH18] :color[#fff] <p>我也想亲眼看看那种华丽的场面，对我画下期的稿子肯定很有——</p>
 
-:se[] /audio/se/AVG_Knock.m4a
+:ctrl_shake[2,1,0.1,5] :se[] /audio/se/AVG_Knock.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>咚咚咚咚！</p>
 
 :sprites[SPS/0/] :remote[] :narrator[谢尔久科夫] :color[#fff] <p>是啊，真是可惜呢，如果你能亲眼——</p>
 
-:se[] /audio/se/AVG_21Winter_OperatingDisc_Drop.m4a
+:new_shake[Shake] :se[] /audio/se/AVG_21Winter_OperatingDisc_Drop.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>咣！</p>
 
@@ -49,7 +49,7 @@ extern.preloadResources("[\"/audio/se/AVG_21Winter_Phone_Crash.m4a\", \"/audio/s
 
 :sprites[m82/0/] :remote[] :narrator[M82] :color[#fff] <p>一直以来，都多亏有阿尔法在。</p>
 
-:se[] /audio/se/AVG_21Winter_Phone_Crash.m4a
+:new_shake[Shake] :se[] /audio/se/AVG_21Winter_Phone_Crash.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>啪！</p>
 
@@ -57,7 +57,7 @@ extern.preloadResources("[\"/audio/se/AVG_21Winter_Phone_Crash.m4a\", \"/audio/s
 
 :sprites[AKAlfa/0/] :remote[] :narrator[AK-阿尔法] :color[#fff] <p>能再说一次吗？</p>
 
-:se[] /audio/se/AVG_Saw_Door.m4a
+:ctrl_shake[2,7,0.1,10] :se[] /audio/se/AVG_Saw_Door.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>嗞嗞嗞——叮咣咚！</p>
 
@@ -149,13 +149,13 @@ extern.preloadResources("[\"/audio/se/AVG_21Winter_Phone_Crash.m4a\", \"/audio/s
 
 :se[] /audio/se/ClothingUp.m4a
 
-:sprites[mp443/0/shake] :remote[] :narrator[MP-443] :color[#fff] <p><span style="font-size: 1.0em">你，你说什么——给我放下！</span></p>
+:sprites[mp443/0/shake=0.1] :remote[] :narrator[MP-443] :color[#fff] <p><span style="font-size: 1.0em">你，你说什么——给我放下！</span></p>
 
 :sprites[gsh18/4/] :remote[] :narrator[GSH18] :color[#fff] <p>好了好了！别吵啦——443！你不是来找我的吗！我们走啦！走啦！</p>
 
 :se[] /audio/se/AVG_weapon_reload.m4a
 
-:sprites[mp443/0/shake] :remote[] :narrator[MP-443] :color[#fff] <p><span style="font-size: 1.0em">别拉我——我要跟她大战三百回合！</span></p>
+:sprites[mp443/0/shake=0.1] :remote[] :narrator[MP-443] :color[#fff] <p><span style="font-size: 1.0em">别拉我——我要跟她大战三百回合！</span></p>
 
 :sprites[AKAlfa/0/] :remote[] :narrator[AK-阿尔法] :color[#fff] <p>嗯？我说错什么了吗？</p>
 
@@ -165,9 +165,9 @@ extern.preloadResources("[\"/audio/se/AVG_21Winter_Phone_Crash.m4a\", \"/audio/s
 
 :sprites[AKAlfa/0/] :remote[] :narrator[AK-阿尔法] :color[#fff] <p>呃……好吧。</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/bg-sanatorium.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/bg-sanatorium.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>格里芬 医务室内……</p>
 
@@ -247,7 +247,7 @@ extern.preloadResources("[\"/audio/se/AVG_21Winter_Phone_Crash.m4a\", \"/audio/s
 
 :sprites[/0/] :remote[] :narrator[？？？] :color[#fff] <p>怎么啦？谁惹你生气了？</p>
 
-:se[] /audio/se/AVG_Punch.m4a
+:new_shake[Shake] :se[] /audio/se/AVG_Punch.m4a
 
 :sprites[mp443/0/] :remote[] :narrator[MP-443] :color[#fff] <p>还能是谁！当然是那个AK阿尔法了！</p>
 
@@ -263,4 +263,4 @@ extern.preloadResources("[\"/audio/se/AVG_21Winter_Phone_Crash.m4a\", \"/audio/s
 
 :sprites[AKAlfa/0/] :remote[] :narrator[AK-阿尔法] :color[#fff] <p>欢迎回来，443！</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

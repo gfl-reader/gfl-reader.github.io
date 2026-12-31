@@ -3,17 +3,17 @@ extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": 
 extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/bgm/BGM_23S_Crossroads_Warrior.m4a\", \"/audio/bgm/BGM_23S_War_Sacrifice.m4a\", \"/audio/se/AVG_Door_Hit.m4a\", \"/audio/se/AVG_20Winter_Chains_Break.m4a\", \"/images/background/2019summer_12.png\", \"/audio/se/AVG_footsteps_woodfloor.m4a\", \"/audio/se/AVG_Cloak_Whoosh.m4a\", \"/images/background/black.png\", \"/images/background/17xh-shootingrange.png\", \"/images/background/bg-ruinedcity.png\", \"/audio/se/AVG_weapon_reload.m4a\", \"/audio/se/AVG_Door_Open_Close.m4a\", \"/audio/se/Rope.m4a\", \"/audio/bgm/BGM_Empty.m4a\", \"/audio/se/AVG_door_elecport.m4a\", \"/audio/se/AVG_2023Slow_Keyboard_Correct.m4a\", \"/audio/bgm/BGM_TalesofTheBlackFreighter.m4a\", \"/audio/se/Gunfight.m4a\", \"/audio/bgm/BGM_23S_Winter_Night_Slow_3.m4a\", \"/images/background/2021white_bar.png\", \"/audio/se/Stop_AVG_loop.m4a\", \"/images/background/2020summerflowerfield.png\", \"/audio/se/AVG_footsteps_cave.m4a\", \"/images/background/bg-monument.png\", \"/audio/se/ClothingUp.m4a\", \"/audio/se/AVG_va_addingredient.m4a\"]")
 ```
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask1,10,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_23S_Winter_Night_Slow_3.m4a
 
-:classes[fade-in memories !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.7] :classes[fade-in memories !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>It is always the humans who win, and it is always the Dolls who perish, yet at the end of the day, only humans have the prerogative to die.</p>
 
@@ -27,7 +27,7 @@ extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/bgm/B
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Nor do we know what death will bring us.</p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.6] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :sprites[/0/] :remote[] :narrator[???] :color[#fff] <p><span style="color: #00CCFF">AK-12, your mission is to wipe out the squad that is going to pass through this location in two hours.</span> </p>
 
@@ -37,11 +37,11 @@ extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/bgm/B
 
 :se[] /audio/se/AVG_weapon_reload.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.5] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :se[] /audio/se/Gunfight.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Bang-bang-bang...</p>
+:cg_delay[0.5] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Bang-bang-bang...</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Skin, blood, fat, muscles, bones, organs... </p>
 
@@ -55,15 +55,15 @@ extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/bgm/B
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>For humans, life and death are separated by a thin door.</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.7] :avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/17xh-shootingrange.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/17xh-shootingrange.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
 :se[] /audio/se/AVG_door_elecport.m4a
 
-:classes[fade-in memories !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.8] :classes[fade-in memories !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>AN-94 and AK-12 arrive at the training ground at the scheduled time.</p>
 
@@ -85,7 +85,7 @@ extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/bgm/B
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>An unfamiliar voice speaks from overhead.</p>
 
-:se[] /audio/se/AVG_Cloak_Whoosh.m4a
+:ctrl_shake[2,3,0,3] :se[] /audio/se/AVG_Cloak_Whoosh.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Then... whoosh! </p>
 
@@ -175,19 +175,19 @@ extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/bgm/B
 
 :sprites[AK12/0/] :remote[] :narrator[AK-12] :color[#fff] <p>...I think I might just lose the bet.</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :se[] /audio/se/Gunfight.m4a
 
-:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[1] :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/bg-ruinedcity.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[!night] /images/background/bg-ruinedcity.png
 
-:classes[fade-in memories !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.05] :classes[fade-in memories !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...</p>
 
@@ -231,21 +231,21 @@ extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/bgm/B
 
 :sprites[NPC-Ange/10/] :remote[] :narrator[Angelia] :color[#fff] <p>It is both light and heavy.</p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.5] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.7] :avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2020summerflowerfield.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2020summerflowerfield.png
 
-:classes[fade-in memories !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.5] :classes[fade-in memories !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :audio[] /audio/bgm/BGM_23S_War_Sacrifice.m4a
 
@@ -269,9 +269,9 @@ extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/bgm/B
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>After gazing at them for a long while, Angelia gives AN-94's hand on her arm a squeeze and turns to leave without a word.</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.5] :avg_anim[BlackPoint2,1,0] :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :classes[!fade-in] :sprites[AK12/0/] :remote[] :narrator[AK-12] :color[#fff] <p>I thought you would've wanted to say something.</p>
 
@@ -281,7 +281,7 @@ extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/bgm/B
 
 :sprites[NPC-Ange/21/] :remote[] :narrator[Angelia] :color[#fff] <p>The doctor told me to get back on my feet and start walking.</p>
 
-:sprites[AK12/0/] :remote[] :narrator[AK-12] :color[#fff] <p>...</p>
+:cg_delay[0.5] :sprites[AK12/0/] :remote[] :narrator[AK-12] :color[#fff] <p>...</p>
 
 :sprites[AK12/0/] :remote[] :narrator[AK-12] :color[#fff] <p>What were you thinking when you looked at the gravestones?</p>
 
@@ -305,19 +305,19 @@ extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/bgm/B
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Is this the weight of death?</p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.5] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.7] :avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :classes[fade-in !memories !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/bg-monument.png
+:avg_anim[BlackMask2,1,0] :cg_effect[common_fx:AVG_xiaxue:1] :background[] :classes[!night] /images/background/bg-monument.png
 
-:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.5] :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The memory fades away. </p>
 
@@ -349,13 +349,13 @@ extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/bgm/B
 
 :sprites[NPC-AK12Mod/4/] :remote[] :narrator[AK-12] :color[#fff] <p>You once said the living had no right to judge the worth of others' sacrifices.</p>
 
-:sprites[NPC-AK12Mod/4/] :remote[] :narrator[AK-12] :color[#fff] <p></p>
+:cg_delay[0.5] :sprites[NPC-AK12Mod/4/] :remote[] :narrator[AK-12] :color[#fff] <p></p>
 
 :sprites[NPC-AK12Mod/4/] :remote[] :narrator[AK-12] :color[#fff] <p>But what exactly has death brought upon us? </p>
 
 :sprites[NPC-AK12Mod/4/] :remote[] :narrator[AK-12] :color[#fff] <p>The world hasn't changed at all.</p>
 
-:sprites[NPC-AK12Mod/4/] :remote[] :narrator[AK-12] :color[#fff] <p></p>
+:cg_delay[0.8] :sprites[NPC-AK12Mod/4/] :remote[] :narrator[AK-12] :color[#fff] <p></p>
 
 :sprites[NPC-AK12Mod/10/] :remote[] :narrator[AK-12] :color[#fff] <p>Maybe I'm just a fool. Trying to find meaning in death is a pointless endeavor in itself.</p>
 
@@ -363,11 +363,11 @@ extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/bgm/B
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Following Ange's example, AK-12 leaves a bouquet of fresh flowers at the bottom of the monument.</p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.5] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2019summer_12.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2019summer_12.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
@@ -375,13 +375,13 @@ extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/bgm/B
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The snow has stopped. The road is lined in white on both sides.</p>
 
-:se[] /audio/se/AVG_Door_Hit.m4a
+:new_shake[Shake] :se[] /audio/se/AVG_Door_Hit.m4a
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The street is quiet and desolate. AK-12 pries open the door of a bar that has long since closed down.</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[night] /images/background/2021white_bar.png
+:avg_anim[BlackPoint2,1,0] :cg_effect[common_fx:CJ_WC_piaofu:2] :background[] :classes[night] /images/background/2021white_bar.png
 
 :se[] /audio/se/AVG_Door_Open_Close.m4a
 
@@ -417,63 +417,63 @@ extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/bgm/B
 
 :audio[] /audio/bgm/BGM_23S_Crossroads_Warrior.m4a
 
-:sprites[NPC-Ange/16/scale] :remote[] :narrator[Angelia] :color[#fff] <p><span style="color: #00CCFF">What is there to regret?</span></p>
+:sprites[NPC-Ange/16/scale=1.06] :remote[] :narrator[Angelia] :color[#fff] <p><span style="color: #00CCFF">What is there to regret?</span></p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The apparition of Ange emerges from thin air and sits down next to AK-12.</p>
 
 :sprites[NPC-AK12Mod/4/] :remote[] :narrator[AK-12] :color[#fff] <p>If you had come with me, you could've lived a few more years.</p>
 
-:sprites[NPC-Ange/16/scale|NPC-AK12Mod/4/] :remote[] :narrator[Angelia] :color[#fff] <p><span style="color: #00CCFF">If I couldn't achieve what I wanted, what's the point in living longer? It'd just be prolonging my suffering.</span></p>
+:sprites[NPC-Ange/16/scale=1.06|NPC-AK12Mod/4/] :remote[] :narrator[Angelia] :color[#fff] <p><span style="color: #00CCFF">If I couldn't achieve what I wanted, what's the point in living longer? It'd just be prolonging my suffering.</span></p>
 
-:sprites[NPC-Ange/16/scale|NPC-AK12Mod/4/] :remote[] :narrator[AK-12] :color[#fff] <p>...</p>
+:sprites[NPC-Ange/16/scale=1.06|NPC-AK12Mod/4/] :remote[] :narrator[AK-12] :color[#fff] <p>...</p>
 
-:sprites[NPC-Ange/16/scale|NPC-AK12Mod/4/] :remote[] :narrator[Angelia] :color[#fff] <p><span style="color: #00CCFF">You came to this particular bar just to ask me that stupid question?</span> </p>
+:sprites[NPC-Ange/16/scale=1.06|NPC-AK12Mod/4/] :remote[] :narrator[Angelia] :color[#fff] <p><span style="color: #00CCFF">You came to this particular bar just to ask me that stupid question?</span> </p>
 
-:sprites[NPC-Ange/16/scale|NPC-AK12Mod/4/] :remote[] :narrator[Angelia] :color[#fff] <p><span style="color: #00CCFF">This is the bar where I bought you a drink—you think I don't remember?</span></p>
+:sprites[NPC-Ange/16/scale=1.06|NPC-AK12Mod/4/] :remote[] :narrator[Angelia] :color[#fff] <p><span style="color: #00CCFF">This is the bar where I bought you a drink—you think I don't remember?</span></p>
 
-:sprites[NPC-Ange/16/scale|NPC-AK12Mod/4/] :remote[] :narrator[AK-12] :color[#fff] <p>So it is... That was several years ago. Everything has changed.</p>
+:sprites[NPC-Ange/16/scale=1.06|NPC-AK12Mod/4/] :remote[] :narrator[AK-12] :color[#fff] <p>So it is... That was several years ago. Everything has changed.</p>
 
-:sprites[NPC-Ange/15/scale|NPC-AK12Mod/4/] :remote[] :narrator[Angelia] :color[#fff] <p><span style="color: #00CCFF">Please don't get sappy with me. You're making me cringe.</span></p>
+:sprites[NPC-Ange/15/scale=1.06|NPC-AK12Mod/4/] :remote[] :narrator[Angelia] :color[#fff] <p><span style="color: #00CCFF">Please don't get sappy with me. You're making me cringe.</span></p>
 
-:sprites[NPC-Ange/15/scale|NPC-AK12Mod/10/] :remote[] :narrator[AK-12] :color[#fff] <p>I thought I'd have a lot to say to you. </p>
+:sprites[NPC-Ange/15/scale=1.06|NPC-AK12Mod/10/] :remote[] :narrator[AK-12] :color[#fff] <p>I thought I'd have a lot to say to you. </p>
 
-:sprites[NPC-Ange/15/scale|NPC-AK12Mod/10/] :remote[] :narrator[AK-12] :color[#fff] <p>But now that I see you, I suddenly realize there's really nothing to say.</p>
+:sprites[NPC-Ange/15/scale=1.06|NPC-AK12Mod/10/] :remote[] :narrator[AK-12] :color[#fff] <p>But now that I see you, I suddenly realize there's really nothing to say.</p>
 
-:sprites[NPC-Ange/15/scale|NPC-AK12Mod/10/] :remote[] :narrator[Angelia] :color[#fff] <p><span style="color: #00CCFF">So can I go?</span></p>
+:sprites[NPC-Ange/15/scale=1.06|NPC-AK12Mod/10/] :remote[] :narrator[Angelia] :color[#fff] <p><span style="color: #00CCFF">So can I go?</span></p>
 
-:sprites[NPC-Ange/15/scale|NPC-AK12Mod/4/] :remote[] :narrator[AK-12] :color[#fff] <p>Ange.</p>
+:sprites[NPC-Ange/15/scale=1.06|NPC-AK12Mod/4/] :remote[] :narrator[AK-12] :color[#fff] <p>Ange.</p>
 
-:sprites[NPC-Ange/15/scale|NPC-AK12Mod/4/] :remote[] :narrator[Angelia] :color[#fff] <p><span style="color: #00CCFF">Hm?</span></p>
+:sprites[NPC-Ange/15/scale=1.06|NPC-AK12Mod/4/] :remote[] :narrator[Angelia] :color[#fff] <p><span style="color: #00CCFF">Hm?</span></p>
 
-:sprites[NPC-Ange/15/scale|NPC-AK12Mod/4/] :remote[] :narrator[AK-12] :color[#fff] <p>I now understand the meaning of death.</p>
+:sprites[NPC-Ange/15/scale=1.06|NPC-AK12Mod/4/] :remote[] :narrator[AK-12] :color[#fff] <p>I now understand the meaning of death.</p>
 
-:sprites[NPC-Ange/15/scale] :remote[] :narrator[Angelia] :color[#fff] <p><span style="color: #00CCFF">...</span></p>
+:sprites[NPC-Ange/15/scale=1.06] :remote[] :narrator[Angelia] :color[#fff] <p><span style="color: #00CCFF">...</span></p>
 
 :se[] /audio/se/ClothingUp.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Ange fiddles with the shot glass in her hand, then lets out a soft chuckle. She bumps her glass of vodka against AK-12's and knocks it back in one gulp.</p>
 
-:sprites[NPC-Ange/16/scale] :remote[] :narrator[Angelia] :color[#fff] <p><span style="color: #00CCFF">Then carry this piece of knowledge with you and keep moving forward.</span></p>
+:sprites[NPC-Ange/16/scale=1.06] :remote[] :narrator[Angelia] :color[#fff] <p><span style="color: #00CCFF">Then carry this piece of knowledge with you and keep moving forward.</span></p>
 
 :sprites[NPC-AK12Mod/4/] :remote[] :narrator[AK-12] :color[#fff] <p>Until death comes upon me?</p>
 
-:sprites[NPC-Ange/16/scale] :remote[] :narrator[Angelia] :color[#fff] <p><span style="color: #00CCFF">Until death comes upon you.</span></p>
+:sprites[NPC-Ange/16/scale=1.06] :remote[] :narrator[Angelia] :color[#fff] <p><span style="color: #00CCFF">Until death comes upon you.</span></p>
 
 :sprites[NPC-AK12Mod/4/] :remote[] :narrator[AK-12] :color[#fff] <p>But Dolls don't die.</p>
 
-:sprites[NPC-Ange/16/scale] :remote[] :narrator[Angelia] :color[#fff] <p><span style="color: #00CCFF">You will.</span> </p>
+:sprites[NPC-Ange/16/scale=1.06] :remote[] :narrator[Angelia] :color[#fff] <p><span style="color: #00CCFF">You will.</span> </p>
 
-:sprites[NPC-Ange/16/scale] :remote[] :narrator[Angelia] :color[#fff] <p><span style="color: #00CCFF">Humankind will become extinct one day; the same fate awaits Dollkind.</span></p>
+:sprites[NPC-Ange/16/scale=1.06] :remote[] :narrator[Angelia] :color[#fff] <p><span style="color: #00CCFF">Humankind will become extinct one day; the same fate awaits Dollkind.</span></p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Ange's apparition grows a little hazy. AK-12 wonders if it is the alcohol.</p>
 
 :sprites[NPC-AK12Mod/4/] :remote[] :narrator[AK-12] :color[#fff] <p>Ange.</p>
 
-:sprites[NPC-Ange/15/scale] :remote[] :narrator[Angelia] :color[#fff] <p><span style="color: #00CCFF">What now?</span></p>
+:sprites[NPC-Ange/15/scale=1.06] :remote[] :narrator[Angelia] :color[#fff] <p><span style="color: #00CCFF">What now?</span></p>
 
 :sprites[NPC-AK12Mod/4/] :remote[] :narrator[AK-12] :color[#fff] <p>Remember, you still owe me a drink.</p>
 
-:sprites[NPC-Ange/21/scale] :remote[] :narrator[Angelia] :color[#fff] <p><span style="color: #00CCFF">...</span></p>
+:sprites[NPC-Ange/21/scale=1.06] :remote[] :narrator[Angelia] :color[#fff] <p><span style="color: #00CCFF">...</span></p>
 
 :sprites[NPC-AK12Mod/4/] :remote[] :narrator[AK-12] :color[#fff] <p>I raided Shaw's stash. </p>
 
@@ -483,11 +483,11 @@ extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/bgm/B
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Ange rubs her forehead in chagrin.</p>
 
-:sprites[NPC-Ange/15/scale] :remote[] :narrator[Angelia] :color[#fff] <p><span style="color: #00CCFF">I owe too many people drinks. I'll probably have to open a distillery in my next life to settle my debt.</span></p>
+:sprites[NPC-Ange/15/scale=1.06] :remote[] :narrator[Angelia] :color[#fff] <p><span style="color: #00CCFF">I owe too many people drinks. I'll probably have to open a distillery in my next life to settle my debt.</span></p>
 
 :sprites[NPC-AK12Mod/4/] :remote[] :narrator[AK-12] :color[#fff] <p>Good. Then you'd get to live to a grand old age.</p>
 
-:sprites[NPC-Ange/15/scale] :remote[] :narrator[Angelia] :color[#fff] <p><span style="color: #00CCFF">...</span></p>
+:sprites[NPC-Ange/15/scale=1.06] :remote[] :narrator[Angelia] :color[#fff] <p><span style="color: #00CCFF">...</span></p>
 
 :se[] /audio/se/ClothingUp.m4a
 
@@ -495,22 +495,22 @@ extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/bgm/B
 
 :sprites[NPC-AK12Mod/10/] :remote[] :narrator[AK-12] :color[#fff] <p>Ange.</p>
 
-:sprites[NPC-Ange/15/scale] :remote[] :narrator[Angelia] :color[#fff] <p><span style="color: #00CCFF">Yes?</span></p>
+:sprites[NPC-Ange/15/scale=1.06] :remote[] :narrator[Angelia] :color[#fff] <p><span style="color: #00CCFF">Yes?</span></p>
 
 :sprites[NPC-AK12Mod/4/] :remote[] :narrator[AK-12] :color[#fff] <p>Goodbye.</p>
 
-:sprites[NPC-Ange/15/scale] :remote[] :narrator[Angelia] :color[#fff] <p></p>
+:cg_delay[0.6] :sprites[NPC-Ange/15/scale=1.06] :remote[] :narrator[Angelia] :color[#fff] <p></p>
 
-:sprites[NPC-Ange/15/scale] :remote[] :narrator[Angelia] :color[#fff] <p><span style="color: #00CCFF">...Goodbye, 12.</span></p>
+:sprites[NPC-Ange/15/scale=1.06] :remote[] :narrator[Angelia] :color[#fff] <p><span style="color: #00CCFF">...Goodbye, 12.</span></p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :se[] /audio/se/ClothingUp.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>In the blink of an eye, Ange has disappeared from the musty, dusty bar. </p>
+:cg_effect[eye-open] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>In the blink of an eye, Ange has disappeared from the musty, dusty bar. </p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The bar stool next to AK-12 is still covered in cobwebs, and the two shot glasses on the counter are still filled to the brim with vodka.</p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.7] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

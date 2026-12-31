@@ -3,13 +3,13 @@ extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": 
 extern.preloadResources("[\"/audio/bgm/GF_EV6_90w_pt3.m4a\", \"/audio/bgm/GF_EV4_Boss1.m4a\", \"/audio/se/AVG_Punch_Hit.m4a\", \"/audio/se/AVG_whitenoise.m4a\", \"/audio/se/AVG_The_Division_Flash_Bomb.m4a\", \"/audio/se/AVG_Door_Hit.m4a\", \"/images/background/2021white_r&a_door.png\", \"/audio/bgm/BGM_Room.m4a\", \"/images/background/black.png\", \"/images/background/2020white-2.png\", \"/audio/se/AVG_Door_Open_Close.m4a\", \"/audio/se/Rope.m4a\", \"/audio/se/AVG_tele_connect.m4a\", \"/audio/bgm/BGM_Empty.m4a\", \"/audio/se/AVG_tele_disconnect.m4a\", \"/images/background/2021white_r&a.png\", \"/audio/se/AVG_rifle_finalshot_h.m4a\", \"/audio/se/AVG_Combat_Hits.m4a\", \"/audio/se/ClothingUp.m4a\", \"/audio/se/Explode.m4a\"]")
 ```
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask1,10,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Room.m4a
 
@@ -77,7 +77,7 @@ extern.preloadResources("[\"/audio/bgm/GF_EV6_90w_pt3.m4a\", \"/audio/bgm/GF_EV4
 
 :sprites[NPC-Light/1/通讯框] :remote[NPC-Light/1] :narrator[Light] :color[#fff] <p><span style="color: #00CCFF">Miss Ange, please retreat immediately! Get out of there!</span></p>
 
-:se[] /audio/se/AVG_whitenoise.m4a
+:cg_effect[sfx_drop:Gunfight] :se[] /audio/se/AVG_whitenoise.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Bang bang! </p>
 
@@ -93,7 +93,7 @@ extern.preloadResources("[\"/audio/bgm/GF_EV6_90w_pt3.m4a\", \"/audio/bgm/GF_EV4
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Creak...</p>
 
-:se[] /audio/se/ClothingUp.m4a
+:cg_effect[sfx_drop:AVG_weapon_reload] :se[] /audio/se/ClothingUp.m4a
 
 :sprites[NPC-Ange/0/] :remote[] :narrator[Ange] :color[#fff] <p>!</p>
 
@@ -101,9 +101,9 @@ extern.preloadResources("[\"/audio/bgm/GF_EV6_90w_pt3.m4a\", \"/audio/bgm/GF_EV4
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>But once she realizes who it is, she lets out a sigh.</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2021white_r&a.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2021white_r&a.png
 
 :se[] /audio/se/ClothingUp.m4a
 
@@ -213,9 +213,9 @@ extern.preloadResources("[\"/audio/bgm/GF_EV6_90w_pt3.m4a\", \"/audio/bgm/GF_EV4
 
 :sprites[NPC-Ange/0/|RPK16/5/] :remote[] :narrator[RPK-16] :color[#fff] <p>...They can place me into a body made of actual flesh. Maybe not right now, but definitely somewhere down the line.</p>
 
-:sprites[NPC-Ange/3/shake] :remote[] :narrator[Ange] :color[#fff] <p>Paradeus... It's you! </p>
+:sprites[NPC-Ange/3/shake=0.1] :remote[] :narrator[Ange] :color[#fff] <p>Paradeus... It's you! </p>
 
-:sprites[NPC-Ange/3/shake] :remote[] :narrator[Ange] :color[#fff] <p>The spy planted next to me...has always been you?!</p>
+:sprites[NPC-Ange/3/shake=0.1] :remote[] :narrator[Ange] :color[#fff] <p>The spy planted next to me...has always been you?!</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Ange's pupils contract in shock.</p>
 
@@ -237,7 +237,7 @@ extern.preloadResources("[\"/audio/bgm/GF_EV6_90w_pt3.m4a\", \"/audio/bgm/GF_EV4
 
 :sprites[NPC-Ange/0/] :remote[] :narrator[Ange] :color[#fff] <p>Fuck you!</p>
 
-:se[] /audio/se/Explode.m4a
+:new_shake[Shake] :se[] /audio/se/Explode.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Boom!</p>
 
@@ -273,7 +273,7 @@ extern.preloadResources("[\"/audio/bgm/GF_EV6_90w_pt3.m4a\", \"/audio/bgm/GF_EV4
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Before the smoke from the explosion clears, an alloy fist comes punching out of nowhere. RPK-16 blocks it by reflex, counteracting the force with a judo move, then shoving her pistol against the assailant's abdomen.</p>
 
-:se[] /audio/se/AVG_Punch_Hit.m4a
+:new_shake[Shake] :se[] /audio/se/AVG_Punch_Hit.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Bang! </p>
 
@@ -295,7 +295,7 @@ extern.preloadResources("[\"/audio/bgm/GF_EV6_90w_pt3.m4a\", \"/audio/bgm/GF_EV4
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>AK-15 looks down at the jiggling sound coming from her waist—and notices the grenades that have been attached to her without her noticing...</p>
 
-:se[] /audio/se/Explode.m4a
+:new_shake[Shake] :se[] /audio/se/Explode.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Boom!!</p>
 
@@ -335,4 +335,4 @@ extern.preloadResources("[\"/audio/bgm/GF_EV6_90w_pt3.m4a\", \"/audio/bgm/GF_EV4
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

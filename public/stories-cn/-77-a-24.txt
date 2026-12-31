@@ -3,13 +3,13 @@ extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": 
 extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/images/background/2022winter_tunnel.png\", \"/images/background/202407_car_b.png\", \"/audio/se/AVG_tinnitus_0.m4a\", \"/audio/se/AVG_Moto_Run.m4a\", \"/audio/se/Stop_AVG_loop.m4a\", \"/audio/bgm/GF_MAP11_BGM.m4a\", \"/audio/se/AVG_door_storehouse.m4a\", \"/images/background/202407_passageway_b.png\", \"/audio/se/Rope.m4a\", \"/images/background/2024ab_m16c.png\", \"/audio/bgm/GF_21winter_battle_3.m4a\", \"/images/background/2021white_safehouse.png\", \"/images/background/202407_computerlab.png\", \"/audio/se/AVG_Gunfire.m4a\", \"/audio/se/ClothingUp.m4a\", \"/audio/se/AVG_Robots_Bomb.m4a\", \"/images/background/202408_room.png\", \"/audio/se/AVG_tele_connect.m4a\", \"/audio/se/AVG_NightVision_Start.m4a\", \"/audio/se/AVG_rifle_finalshot_n.m4a\", \"/audio/se/AVG_footsteps_woodfloor.m4a\", \"/audio/se/RunStep.m4a\", \"/audio/se/AVG_Team_Running.m4a\", \"/images/background/black.png\", \"/audio/se/AVG_Motorcycle.m4a\", \"/audio/bgm/BGM_ev2412_tranquility.m4a\", \"/audio/se/Alarm.m4a\", \"/audio/se/AVG_BaseDoor_Open.m4a\", \"/images/background/202407_stasibuilding.png\", \"/audio/bgm/GF_EV5_BattleL3.m4a\", \"/audio/bgm/BGM_Empty.m4a\", \"/images/background/fullwhite.png\", \"/images/background/2022winter_redarea.png\"]")
 ```
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask1,10,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2021white_safehouse.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2021white_safehouse.png
 
 :audio[] /audio/bgm/GF_21winter_battle_3.m4a
 
@@ -97,23 +97,23 @@ extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/images/background/2022wi
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>而指挥官，则带着忤逆小队，踏上了通往终局的道路。</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2024ab_m16c.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2024ab_m16c.png
 
 :se[] /audio/se/AVG_Moto_Run.m4a
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>搭载着指挥官与忤逆小队的隐秘车辆，如同一道黑色的影子，穿行在寂静的公路上。</p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[night] /images/background/202407_car_b.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[night] /images/background/202407_car_b.png
 
 :se[] /audio/se/AVG_tele_connect.m4a
 
@@ -139,7 +139,7 @@ extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/images/background/2022wi
 
 :se[] /audio/se/ClothingUp.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>指挥官敲了敲车座的扶手，沉思了片刻。</p>
+:cg_delay[0.5] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>指挥官敲了敲车座的扶手，沉思了片刻。</p>
 
 :sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>多半有埋伏。</p>
 
@@ -151,7 +151,7 @@ extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/images/background/2022wi
 
 :sprites[M16A1BOSS/2/] :remote[] :narrator[M16] :color[#fff] <p>丹德莱，有地形图之类的吗？我来估计一下他们的部署。</p>
 
-:sprites[NPC_Dandelion/0/position] :remote[] :narrator[丹德莱] :color[#fff] <p>不太完整，目前能搜集到的图纸大概是这些。</p>
+:sprites[NPC_Dandelion/0/position=0:300] :remote[] :narrator[丹德莱] :color[#fff] <p>不太完整，目前能搜集到的图纸大概是这些。</p>
 
 :sprites[NPC-AK12Mod/4/] :remote[] :narrator[AK-12] :color[#fff] <p>别紧张，94，有我们在呢。</p>
 
@@ -163,17 +163,17 @@ extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/images/background/2022wi
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>而指挥官，已经押上了他全部的筹码，只为赌威廉会留在那张牌桌上。</p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>通往基地的路途漫长而死寂。</p>
+:cg_delay[0.5] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>通往基地的路途漫长而死寂。</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :classes[fade-in !blank !night] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[night] /images/background/202407_stasibuilding.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[night] /images/background/202407_stasibuilding.png
 
 :audio[] /audio/bgm/GF_MAP11_BGM.m4a
 
@@ -183,15 +183,15 @@ extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/images/background/2022wi
 
 :classes[fade-in !blank night] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>没有警报，没有陷阱，甚至连一丝帕拉蒂斯活动过的痕迹都难以寻觅，仿佛这里只是一座被遗忘的空壳。</p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :classes[fade-in !blank !night] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[night] /images/background/202407_computerlab.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[night] /images/background/202407_computerlab.png
 
 :se[] /audio/se/AVG_Team_Running.m4a
 
@@ -271,13 +271,13 @@ extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/images/background/2022wi
 
 :sprites[NPC-William/17/通讯框] :remote[NPC-William/17] :narrator[威廉] :color[#fff] <p><span style="color: #00CCFF">我要让你看着你身边所有的伙伴先你一步死去！我会把她们当做我的实验耗材，我会……</span></p>
 
-:audio[] /audio/bgm/BGM_Empty.m4a
+:new_shake[Shake] :audio[] /audio/bgm/BGM_Empty.m4a
 
-:se[] /audio/se/AVG_rifle_finalshot_n.m4a
+:cg_effect[sfx_drop:AVG_bigglassbreak] :se[] /audio/se/AVG_rifle_finalshot_n.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>砰。</p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>指挥官的枪响打碎了屏幕，也打断了威廉歇斯底里的咆哮。</p>
+:cg_delay[0.5] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>指挥官的枪响打碎了屏幕，也打断了威廉歇斯底里的咆哮。</p>
 
 :sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>……真聒噪。</p>
 
@@ -311,19 +311,19 @@ extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/images/background/2022wi
 
 :sprites[AK15MOD/0/] :remote[] :narrator[AK-15] :color[#fff] <p>好。</p>
 
-:se[] /audio/se/Explode.m4a
+:ctrl_shake[2,4,0,5] :se[] /audio/se/Explode.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>AK-15如炮弹一般冲向正在关闭的大门，如同工程槌般将大门踹出深坑，阻止了大门的闭合。而AN-94和AK-12则贴身守护在指挥官的身旁。</p>
 
 :sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>优先保证不要腹背受敌！我们向深处突围！威廉一定在某处！</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[night] /images/background/202407_passageway_b.png
+:avg_anim[BlackPoint2,1,0] :background[] :classes[night] /images/background/202407_passageway_b.png
 
 :se[] /audio/se/AVG_Gunfire.m4a
 
-:classes[fade-in !blank night] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_delay[0.5] :classes[fade-in !blank night] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :classes[!fade-in] :sprites[NPC-AK12Mod/9/] :remote[] :narrator[AK-12] :color[#fff] <p>啧……基地里怎么还安装了红外自动机枪啊！这里简直像要塞一样……！</p>
 
@@ -335,17 +335,17 @@ extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/images/background/2022wi
 
 :classes[!night] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>轰！</p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>一声突兀的爆炸声在指挥官头上响起。</p>
+:cg_delay[0.5] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>一声突兀的爆炸声在指挥官头上响起。</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :se[] /audio/se/AVG_tinnitus_0.m4a
 
@@ -353,7 +353,7 @@ extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/images/background/2022wi
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>枪声、爆炸声、金属的悲鸣，渐渐平息。</p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :background[] :classes[!night] /images/background/202408_room.png
 
@@ -361,11 +361,11 @@ extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/images/background/2022wi
 
 :se[] /audio/se/ClothingUp.m4a
 
-:classes[!blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>指挥官拖着残破的身躯，从尸骸堆中站起，之前通往深处的通道已经完全塌陷。</p>
+:cg_effect[eye-open] :classes[!blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>指挥官拖着残破的身躯，从尸骸堆中站起，之前通往深处的通道已经完全塌陷。</p>
 
 :classes[!blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>指挥官的最后记忆，是为了替自己挡下爆炸冲击而将自己扑倒的AN-94。</p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>威廉彻底疯了，为了彻底杀死指挥官他甚至用上了不分敌我的爆炸性杀伤武器，而那些涅托完全不在意自身的损伤，只是一味的对AK-15发动堪比自杀一样的攻击。</p>
+:cg_delay[0.5] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>威廉彻底疯了，为了彻底杀死指挥官他甚至用上了不分敌我的爆炸性杀伤武器，而那些涅托完全不在意自身的损伤，只是一味的对AK-15发动堪比自杀一样的攻击。</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……对了，忤逆，忤逆她们怎么样了？</p>
 
@@ -377,9 +377,9 @@ extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/images/background/2022wi
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>指挥官拖着几乎失去知觉的左腿，艰难地走出实验室。</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[night] /images/background/2022winter_tunnel.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[night] /images/background/2022winter_tunnel.png
 
 :se[] /audio/se/Stop_AVG_loop.m4a
 
@@ -399,9 +399,9 @@ extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/images/background/2022wi
 
 :sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>丹德莱？……格琳？</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[night] /images/background/2022winter_redarea.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[night] /images/background/2022winter_redarea.png
 
 :classes[fade-in !blank night] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>指挥官走在寂静的基地里，寻找着任何幸存的迹象，心中却早已不抱希望。</p>
 
@@ -423,9 +423,9 @@ extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/images/background/2022wi
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>指挥官不敢再想下去，将托卡列夫的素体轻轻放平，向着前方快步跑去，早已到达极限的身体，此时每一步都像踩在刀尖上。</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:se[] /audio/se/RunStep.m4a
+:avg_anim[BlackPoint2,1,0] :se[] /audio/se/RunStep.m4a
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>格琳……格琳！</p>
 
@@ -441,29 +441,29 @@ extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/images/background/2022wi
 
 :sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>格琳……</p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last;visual:white-in:0:1:1] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :background[] :classes[!night] /images/background/fullwhite.png
 
-:classes[!night] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>一抹亮光从基地的深处亮起，染红天际，那光芒无比壮丽，却再也照不进指挥官空无一物的世界。</p>
+:cg_delay[0.5] :cg_effect[visual:white-out:0:1:1] :classes[!night] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>一抹亮光从基地的深处亮起，染红天际，那光芒无比壮丽，却再也照不进指挥官空无一物的世界。</p>
 
 :se[] /audio/se/AVG_Robots_Bomb.m4a
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>轰——！</p>
+:cg_delay[0.7] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>轰——！</p>
 
-:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>【END】</p>
+:cg_delay[0.5] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>【END】</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :classes[fade-in !blank] :sprites[NytoIsomer/3/] :remote[] :narrator[丹德莱] :color[#fff] <p>流干最后一滴血，也许能够得到一个惨烈的胜果。</p>
 
@@ -481,4 +481,4 @@ extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/images/background/2022wi
 
 :sprites[NytoIsomer/3/] :remote[] :narrator[丹德莱] :color[#fff] <p>真让人唏嘘。</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

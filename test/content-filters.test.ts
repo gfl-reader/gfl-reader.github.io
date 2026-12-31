@@ -1,37 +1,39 @@
 import fs from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import stripCrossBaseSpoilerText, {
-  nextCompiledFadeSuppression,
-} from '../src/story/contentFilters';
+import { nextCompiledFadeSuppression } from '../src/story/contentFilters';
 
-describe('Cross Base spoiler filter', () => {
-  it('removes both EN spoiler paragraphs while preserving directive prefixes and lines', () => {
+const COUNTDOWN_PATTERNS = [/<p>\.{3}[123]<\/p>/, /<p>……[123]<\/p>/];
+
+describe('baked Cross Base spoiler blanking', () => {
+  it('blanks the EN spoiler paragraphs once and removes the countdown lines', () => {
     const source = fs.readFileSync('public/stories/-7-1-1.txt', 'utf8');
-    const filtered = stripCrossBaseSpoilerText(source, '-7-1-1.txt');
-    expect(filtered.split('\n')).toHaveLength(source.split('\n').length);
-    expect(filtered).not.toContain('Spoiler alert');
-    expect(filtered).not.toContain('Commanders who have not completed Episode 7');
-    expect(filtered).not.toContain('considered to have acknowledged');
-    expect(filtered.split('\n')[9]).toContain(':sprites[/0/]');
-    expect(filtered.split('\n')[9].trim().endsWith('<p></p>')).toBe(true);
-    expect(filtered.split('\n')[11].trim().endsWith('<p></p>')).toBe(true);
-    expect(filtered).toContain('<p>...3</p>');
-    expect(filtered).toContain('M4A1');
-    expect(stripCrossBaseSpoilerText(filtered, '-7-1-1.txt')).toBe(filtered);
+    const lines = source.split('\n');
+    expect(source).not.toContain('Spoiler alert');
+    expect(source).not.toContain('Commanders who have not completed Episode 7');
+    expect(source).not.toContain('considered to have acknowledged');
+    // Two duplicate spoiler paragraphs collapse to one blanked paragraph.
+    expect(lines.slice(0, 16).filter((line) => line.trim().endsWith('<p></p>'))).toHaveLength(1);
+    expect(lines[9]).toContain(':sprites[/0/]');
+    expect(lines[9].trim().endsWith('<p></p>')).toBe(true);
+    COUNTDOWN_PATTERNS.forEach((pattern) => expect(source).not.toMatch(pattern));
+    expect(source).toContain('Retrieving combat records.');
+    expect(source).toContain('M4A1');
+    // Stories without Cross Base spoilers keep their ordinary prose.
+    const other = fs.readFileSync('public/stories/-7-1-3round1.txt', 'utf8');
+    expect(other).toContain('M99 reporting in!');
   });
 
-  it('removes both CN spoiler paragraphs and leaves other stories untouched', () => {
+  it('blanks the CN spoiler paragraphs once and removes the countdown lines', () => {
     const source = fs.readFileSync('public/stories-cn/-7-1-1.txt', 'utf8');
-    const filtered = stripCrossBaseSpoilerText(source, 'public/stories-cn/-7-1-1.txt');
-    expect(filtered.split('\n')).toHaveLength(source.split('\n').length);
-    expect(filtered).not.toContain('剧透警告');
-    expect(filtered).not.toContain('未完成第七战役的指挥者');
-    expect(filtered.split('\n')[9]).toContain(':sprites[/0/]');
-    expect(filtered.split('\n')[9].trim().endsWith('<p></p>')).toBe(true);
-    expect(filtered.split('\n')[11].trim().endsWith('<p></p>')).toBe(true);
-    expect(filtered).toContain('……3');
-    const other = fs.readFileSync('public/stories/-7-1-3round1.txt', 'utf8');
-    expect(stripCrossBaseSpoilerText(other, '-7-1-3round1.txt')).toBe(other);
+    const lines = source.split('\n');
+    expect(source).not.toContain('剧透警告');
+    expect(source).not.toContain('未完成第七战役的指挥者');
+    expect(lines.slice(0, 16).filter((line) => line.trim().endsWith('<p></p>'))).toHaveLength(1);
+    expect(lines[9]).toContain(':sprites[/0/]');
+    expect(lines[9].trim().endsWith('<p></p>')).toBe(true);
+    COUNTDOWN_PATTERNS.forEach((pattern) => expect(source).not.toMatch(pattern));
+    expect(source).toContain('正在读取战役记录。');
+    expect(source).toContain('M4A1');
   });
 });
 

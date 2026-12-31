@@ -3,21 +3,21 @@ extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": 
 extern.preloadResources("[\"/audio/se/AVG_Punch_Hit.m4a\", \"/images/background/2022_stall.png\", \"/audio/se/GF_Halloween_Femal_Cry_loop.m4a\", \"/audio/se/AVG_whitenoise.m4a\", \"/images/background/yongchi2021.png\", \"/audio/se/AVG_21Winter_Ink_Drop.m4a\", \"/audio/se/AVG_Cloak_Whoosh.m4a\", \"/images/background/2022winter_sickbed.png\", \"/images/background/black.png\", \"/images/background/bg-grass.png\", \"/audio/se/AVG_Camera_Focus.m4a\", \"/audio/se/Rope.m4a\", \"/audio/se/AVG_20Winter_Book.m4a\", \"/audio/se/AVG_AMB_waves_and_seagulls_oneshot.m4a\", \"/audio/bgm/BGM_22Swim_langrensha.m4a\", \"/audio/se/AVG_21Winter_FT_Heel.m4a\", \"/audio/se/AVG_tele_connect.m4a\", \"/audio/bgm/BGM_Empty.m4a\", \"/audio/bgm/m_wv_scenario.m4a\", \"/audio/se/AVG_Tinnitus.m4a\", \"/audio/bgm/GF_Swim_Marnie.m4a\", \"/audio/se/AVG_Crowd_Run.m4a\", \"/audio/se/AVG_20Winter_Drink_Tea.m4a\", \"/audio/bgm/m_avg_tension.m4a\", \"/audio/se/Stop_AVG_loop.m4a\", \"/audio/se/AVG_20Winter_Cheers_People.m4a\", \"/audio/bgm/m_avg_labyrinth.m4a\", \"/audio/se/ClothingUp.m4a\", \"/audio/se/AVG_Button_Click.m4a\", \"/audio/se/AVG_Scene_Transfer.m4a\"]")
 ```
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask1,10,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
-:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>On the beach, shrouded in the night, the voting session finally draws to a close.</p>
+:cg_effect[narrator-mode] :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>On the beach, shrouded in the night, the voting session finally draws to a close.</p>
 
-:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Backed by a majority of the [Seals of the Wolfpack], KAC-PDW ascends to the MVP throne.</p>
+:cg_effect[narrator-mode] :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Backed by a majority of the [Seals of the Wolfpack], KAC-PDW ascends to the MVP throne.</p>
 
-:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2022_stall.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2022_stall.png
 
 :audio[] /audio/bgm/m_wv_scenario.m4a
 
@@ -25,7 +25,7 @@ extern.preloadResources("[\"/audio/se/AVG_Punch_Hit.m4a\", \"/images/background/
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Before the final results are revealed, near one of the stalls.</p>
 
-:classes[!fade-in] :sprites[FN57/6/position] :remote[] :narrator[FN-57] :color[#fff] <p>And then? What did you see?</p>
+:classes[!fade-in] :sprites[FN57/6/position=0:60] :remote[] :narrator[FN-57] :color[#fff] <p>And then? What did you see?</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>FN-57 strains her eyes, her body unconsciously leaning forward.</p>
 
@@ -99,11 +99,11 @@ extern.preloadResources("[\"/audio/se/AVG_Punch_Hit.m4a\", \"/images/background/
 
 :sprites[G36/8/] :remote[] :narrator[G36] :color[#fff] <p>……</p>
 
-:audio[] /audio/bgm/BGM_Empty.m4a
+:avg_anim[BlackMask1,1,0] :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[night] /images/background/bg-grass.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[night] /images/background/bg-grass.png
 
 :audio[] /audio/bgm/BGM_22Swim_langrensha.m4a
 
@@ -151,11 +151,11 @@ extern.preloadResources("[\"/audio/se/AVG_Punch_Hit.m4a\", \"/images/background/
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>A demonic voice suddenly sounds from behind!</p>
 
-:se[] /audio/se/ClothingUp.m4a
+:new_shake[Shake] :se[] /audio/se/ClothingUp.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The instant a fierce gust strikes, the Commander whips around—</p>
 
-:se[] /audio/se/AVG_Punch_Hit.m4a
+:new_shake[Shake] :se[] /audio/se/AVG_Punch_Hit.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Smack!</p>
 
@@ -189,7 +189,7 @@ extern.preloadResources("[\"/audio/se/AVG_Punch_Hit.m4a\", \"/images/background/
 
 :sprites[FN57/8/position] :remote[] :narrator[FN-57] :color[#fff] <p>Hold on, what do you mean "idiots and trash down there"? Don't forget you have teammates too!</p>
 
-:sprites[KAC/4/scale,position] :remote[] :narrator[KAC-PDW] :color[#fff] <p>Heh.</p>
+:sprites[KAC/4/scale=0.9,position=0:60] :remote[] :narrator[KAC-PDW] :color[#fff] <p>Heh.</p>
 
 :audio[] /audio/bgm/m_avg_tension.m4a
 
@@ -303,11 +303,11 @@ extern.preloadResources("[\"/audio/se/AVG_Punch_Hit.m4a\", \"/images/background/
 
 :sprites[/0/] :remote[] :narrator[All the T-Dolls] :color[#fff] <p>……</p>
 
-:audio[] /audio/bgm/BGM_Empty.m4a
+:avg_anim[BlackMask1,1,0] :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[night] /images/background/yongchi2021.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[night] /images/background/yongchi2021.png
 
 :classes[fade-in night !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……</p>
 
@@ -381,7 +381,7 @@ extern.preloadResources("[\"/audio/se/AVG_Punch_Hit.m4a\", \"/images/background/
 
 :sprites[DP12/4/] :remote[] :narrator[DP-12] :color[#fff] <p>The story takes place long, long ago...</p>
 
-:sprites[DP12/4/|KAC/3/scale,position] :remote[] :narrator[KAC-PDW] :color[#fff] <p>Stop.</p>
+:sprites[DP12/4/|KAC/3/scale=0.9,position=0:60] :remote[] :narrator[KAC-PDW] :color[#fff] <p>Stop.</p>
 
 :sprites[DP12/4/|KAC/3/scale,position] :remote[] :narrator[DP-12] :color[#fff] <p>……？</p>
 
@@ -437,7 +437,7 @@ extern.preloadResources("[\"/audio/se/AVG_Punch_Hit.m4a\", \"/images/background/
 
 :sprites[KAC/3/scale,position] :remote[] :narrator[KAC-PDW] :color[#fff] <p>I'm not stupid. I don't believe in—</p>
 
-:audio[] /audio/bgm/BGM_Empty.m4a
+:ctrl_shake[2,1,0.1,8] :avg_anim[BlackPoint2,1,0] :audio[] /audio/bgm/BGM_Empty.m4a
 
 :se[] /audio/se/AVG_Cloak_Whoosh.m4a
 
@@ -455,7 +455,7 @@ extern.preloadResources("[\"/audio/se/AVG_Punch_Hit.m4a\", \"/images/background/
 
 :sprites[DP12/4/] :remote[] :narrator[DP-12] :color[#fff] <p>Hm? No, I didn't...</p>
 
-:sprites[FN57/6/position] :remote[] :narrator[FN-57] :color[#fff] <p>I didn't see anything.</p>
+:sprites[FN57/6/position=0:60] :remote[] :narrator[FN-57] :color[#fff] <p>I didn't see anything.</p>
 
 :sprites[G28/4/position] :remote[] :narrator[G28] :color[#fff] <p>Probably someone walking past outside?</p>
 
@@ -477,9 +477,9 @@ extern.preloadResources("[\"/audio/se/AVG_Punch_Hit.m4a\", \"/images/background/
 
 :classes[!night] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Click. G36 switches off the virtual projection inside the tent.</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2022winter_sickbed.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2022winter_sickbed.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……</p>
 
@@ -601,7 +601,7 @@ extern.preloadResources("[\"/audio/se/AVG_Punch_Hit.m4a\", \"/images/background/
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p><span style="color: #FF0000"><span style="font-size: 1.5em">I've co-o-ome!</span></span></p>
 
-:sprites[/0/] :remote[] :narrator[KAC-PDW] :color[#fff] <p><span style="font-size: 1.0em">AAAAAAAAAAAAAAAAAAAAAAAAAAAAHH—</span></p>
+:new_shake[Shake] :sprites[/0/] :remote[] :narrator[KAC-PDW] :color[#fff] <p><span style="font-size: 1.0em">AAAAAAAAAAAAAAAAAAAAAAAAAAAAHH—</span></p>
 
 :background[] :classes[!night] /images/background/black.png
 
@@ -611,11 +611,11 @@ extern.preloadResources("[\"/audio/se/AVG_Punch_Hit.m4a\", \"/images/background/
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :background[] :classes[night] /images/background/bg-grass.png
 
-:classes[night !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[eye-open] :classes[night !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :audio[] /audio/bgm/BGM_22Swim_langrensha.m4a
 
@@ -643,7 +643,7 @@ extern.preloadResources("[\"/audio/se/AVG_Punch_Hit.m4a\", \"/images/background/
 
 :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>...I was just about to present you your award when your head accidentally bumped into the medal, and you actually passed right out!</p>
 
-:sprites[KAC/3/scale,position] :remote[] :narrator[KAC-PDW] :color[#fff] <p>Hah? I...</p>
+:sprites[KAC/3/scale=0.9,position=0:60] :remote[] :narrator[KAC-PDW] :color[#fff] <p>Hah? I...</p>
 
 :sprites[FN57/8/position] :remote[] :narrator[FN-57] :color[#fff] <p>Yeah, yeah! You were out cold for a whole minute!</p>
 
@@ -685,11 +685,11 @@ extern.preloadResources("[\"/audio/se/AVG_Punch_Hit.m4a\", \"/images/background/
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The T-Dolls exchange glances and, without meaning to, all hide their smug smiles...</p>
 
-:audio[] /audio/bgm/BGM_Empty.m4a
+:avg_anim[BlackMask1,1,0] :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2022_stall.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2022_stall.png
 
 :audio[] /audio/bgm/GF_Swim_Marnie.m4a
 
@@ -721,4 +721,4 @@ extern.preloadResources("[\"/audio/se/AVG_Punch_Hit.m4a\", \"/images/background/
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Lycan Sanctuary [END]</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

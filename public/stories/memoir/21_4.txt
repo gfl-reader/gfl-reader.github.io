@@ -3,11 +3,11 @@ extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": 
 extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/se/Battlefield.m4a\", \"/audio/se/AVG_whitenoise.m4a\", \"/audio/se/AVG_Door_Hit.m4a\", \"/audio/bgm/GF_EV4_Boss2.m4a\", \"/images/background/black.png\", \"/images/background/bg-ruinedcity.png\", \"/images/background/2020summerorphanage.png\", \"/audio/se/Select.m4a\", \"/audio/se/Rope.m4a\", \"/audio/se/AVG_lifttable.m4a\", \"/audio/bgm/GF_EV6_G&K_pt3.m4a\", \"/audio/bgm/m_avg_hope.m4a\", \"/audio/bgm/BGM_Empty.m4a\", \"/audio/se/AVG_tele_disconnect.m4a\", \"/audio/se/Gunfight.m4a\", \"/images/background/fullwhite.png\", \"/audio/se/ClothingUp.m4a\", \"/audio/se/RunStep.m4a\", \"/audio/se/AVG_Pause.m4a\", \"/audio/se/AVG_Gatling_gun.m4a\", \"/audio/se/AVG_Grey_Hand_Mech.m4a\", \"/audio/se/Explode.m4a\"]")
 ```
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask1,10,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :background[] :classes[night] /images/background/2020summerorphanage.png
 
@@ -25,7 +25,7 @@ extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/se/Ba
 
 :sprites[PPSh41/0/] :remote[] :narrator[PPSh-41] :color[#fff] <p>Look out!!!</p>
 
-:se[] /audio/se/Explode.m4a
+:new_shake[Shake] :se[] /audio/se/Explode.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Covered by the defending militiamen, Papasha shelters Pavlov from an explosion and they both quickly get behind cover.</p>
 
@@ -47,7 +47,7 @@ extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/se/Ba
 
 :sprites[PPSh41/0/] :remote[] :narrator[PPSh-41] :color[#fff] <p>I suppressed its heavy weapon control system, but... that's all I can do.</p>
 
-:se[] /audio/se/AVG_Gatling_gun.m4a
+:ctrl_shake[2,1,0.1,5] :se[] /audio/se/AVG_Gatling_gun.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>However, even though its grenade launcher has been hacked, this heavy weapons platform's automatic machine guns are still spewing tongues of deadly flame.</p>
 
@@ -69,7 +69,7 @@ extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/se/Ba
 
 :sprites[PPSh41/0/] :remote[] :narrator[PPSh-41] :color[#fff] <p>We can use these explosives to blow up the weak point on this HWP's armor, but somebody's going to have to detonate the explosives...</p>
 
-:se[] /audio/se/AVG_lifttable.m4a
+:new_shake[Shake] :se[] /audio/se/AVG_lifttable.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Boom—!</p>
 
@@ -101,7 +101,7 @@ extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/se/Ba
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Everyone lays down cover fire, and using this opportunity, the militiaman carrying the charge rushes out of cover.</p>
 
-:se[] /audio/se/AVG_Gatling_gun.m4a
+:new_shake[Shake] :se[] /audio/se/AVG_Gatling_gun.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>However, before the man can even get close to his target, the machine guns' tracers have already perforated his body. The man doesn't even have time to make a sound before he is face down in a puddle of blood.</p>
 
@@ -115,7 +115,7 @@ extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/se/Ba
 
 :sprites[NPC-Arla/0/] :remote[] :narrator[Pavlov] :color[#fff] <p>Dammit! Dammit!!!</p>
 
-:se[] /audio/se/RunStep.m4a
+:new_shake[Shake] :se[] /audio/se/RunStep.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>After seeing his comrades fall one after the other, Pavlov can no longer hold back his anger and he, too, rushes out of cover, holding an explosive charge.</p>
 
@@ -149,13 +149,13 @@ extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/se/Ba
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>She is flung through the air by a massive shockwave before hitting the ground.</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
 :background[] :classes[night] /images/background/2020summerorphanage.png
 
 :se[] /audio/se/AVG_whitenoise.m4a
 
-:classes[night !blank] :sprites[PPSh41/1/shake] :remote[] :narrator[PPSh-41] :color[#fff] <p>(Groans heavily)</p>
+:cg_effect[eye-open] :classes[night !blank] :sprites[PPSh41/1/shake=0.1] :remote[] :narrator[PPSh-41] :color[#fff] <p>(Groans heavily)</p>
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Her body is heavily damaged. She can even hear the electrical currents frizzling in her neural cloud. </p>
 
@@ -183,9 +183,9 @@ extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/se/Ba
 
 :sprites[PPSh41/1/] :remote[] :narrator[PPSh-41] :color[#fff] <p>...</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :classes[!night fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>On the brink of overload, Papasha's neural cloud kicks into gear once more.</p>
 
@@ -231,9 +231,9 @@ extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/se/Ba
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/black.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...</p>
 
@@ -275,9 +275,9 @@ extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/se/Ba
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Two months later...</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/bg-ruinedcity.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/bg-ruinedcity.png
 
 :audio[] /audio/bgm/m_avg_hope.m4a
 
@@ -331,4 +331,4 @@ extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/se/Ba
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The two medals on her cape sparkle in the sunlight that shines through the dark clouds.</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackPoint1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

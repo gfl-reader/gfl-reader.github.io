@@ -3,13 +3,13 @@ extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": 
 extern.preloadResources("[\"/audio/bgm/BGM_Brain.m4a\", \"/images/background/2021white_institute_g&a.png\", \"/audio/se/Explode.m4a\", \"/audio/se/AVG_21Winter_Phone_Crash.m4a\", \"/audio/se/AVG_door_storehouse.m4a\", \"/audio/se/Rope.m4a\", \"/audio/se/AVG_20Winter_Knife_Whoosh.m4a\", \"/images/background/white.png\", \"/images/background/2021white_institute.png\", \"/audio/se/ClothingUp.m4a\", \"/audio/se/AVG_weapon_reload.m4a\", \"/audio/se/AVG_21Winter_OperatingDisc_Drop.m4a\", \"/images/background/black.png\", \"/audio/se/AVG_rifle_finalshot_h.m4a\", \"/audio/se/AVG_door_elecport.m4a\", \"/audio/bgm/GF_EV6_SF_pt1.m4a\", \"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/se/AVG_21Winter_Wash_Hands.m4a\", \"/audio/bgm/BGM_Empty.m4a\", \"/audio/se/AVG_21Winter_Fire_Alarm.m4a\", \"/audio/bgm/BGM_Room.m4a\"]")
 ```
 
-:background[] :classes[!night] /images/background/black.png
+:avg_anim[BlackMask1,10,0] :background[] :classes[!night] /images/background/black.png
 
 :audio[] /audio/bgm/BGM_Empty.m4a
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2021white_institute.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2021white_institute.png
 
 :audio[] /audio/bgm/BGM_Room.m4a
 
@@ -19,7 +19,7 @@ extern.preloadResources("[\"/audio/bgm/BGM_Brain.m4a\", \"/images/background/202
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>格雷生物科技研究所。</p>
 
-:se[] /audio/se/AVG_21Winter_Wash_Hands.m4a
+:cg_effect[sfx_drop:ClothingUp] :se[] /audio/se/AVG_21Winter_Wash_Hands.m4a
 
 :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>格雷女士摘下了塑胶的手套，站在洗手台前冲洗自己的双手。</p>
 
@@ -147,7 +147,7 @@ extern.preloadResources("[\"/audio/bgm/BGM_Brain.m4a\", \"/images/background/202
 
 :sprites[NPC-MrsGray/1/] :remote[] :narrator[格雷] :color[#fff] <p>但学会委婉也算是医生的温柔。</p>
 
-:se[] /audio/se/Rope.m4a
+:cg_effect[sfx_drop:AVG_Walk] :se[] /audio/se/Rope.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>拉扯了一下手腕处被橡胶勒住的部位，格雷转过了身，对着逐渐靠近的安洁示意了一下房间正中央的手术台。</p>
 
@@ -243,9 +243,9 @@ extern.preloadResources("[\"/audio/bgm/BGM_Brain.m4a\", \"/images/background/202
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>格雷戴上了一片单眼显微镜，又从另一侧的架子上取下了几件安洁从未见过的仪器。</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2021white_institute_g&a.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2021white_institute_g&a.png
 
 :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[格雷] :color[#fff] <p>你在盘算什么呢？安洁莉娅？</p>
 
@@ -379,9 +379,9 @@ extern.preloadResources("[\"/audio/bgm/BGM_Brain.m4a\", \"/images/background/202
 
 :sprites[/0/] :remote[] :narrator[安洁] :color[#fff] <p>你的猛药，是毋庸置疑的猛毒。</p>
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:avg_anim[BlackMask1,1,0] :cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
 
-:background[] :classes[!night] /images/background/2021white_institute.png
+:avg_anim[BlackMask2,1,0] :background[] :classes[!night] /images/background/2021white_institute.png
 
 :se[] /audio/se/AVG_weapon_reload.m4a
 
@@ -437,7 +437,7 @@ extern.preloadResources("[\"/audio/bgm/BGM_Brain.m4a\", \"/images/background/202
 
 :sprites[NPC-MrsGray/4/] :remote[] :narrator[格雷] :color[#fff] <p>我还没见过有人在植物学上的造诣能够超过她的。</p>
 
-:sprites[NPC-Ange/4/shake] :remote[] :narrator[安洁] :color[#fff] <p>咕……！</p>
+:sprites[NPC-Ange/4/shake=0.1] :remote[] :narrator[安洁] :color[#fff] <p>咕……！</p>
 
 :se[] /audio/se/AVG_21Winter_OperatingDisc_Drop.m4a
 
@@ -511,7 +511,7 @@ extern.preloadResources("[\"/audio/bgm/BGM_Brain.m4a\", \"/images/background/202
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>格雷的脸色唰地一变——</p>
 
-:se[] /audio/se/Explode.m4a
+:new_shake[Shake] :se[] /audio/se/Explode.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>嘭！</p>
 
@@ -557,7 +557,7 @@ extern.preloadResources("[\"/audio/bgm/BGM_Brain.m4a\", \"/images/background/202
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>她用一种极危险的目光看了看安洁，最终转过了头。</p>
 
-:se[] /audio/se/AVG_21Winter_Fire_Alarm.m4a
+:cg_effect[sfx_drop:AVG_Broken_Glass] :se[] /audio/se/AVG_21Winter_Fire_Alarm.m4a
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>身后伸出的尾巴强而有力地击碎了盖住警铃的玻璃，在AK15进一步行动之前，她身后的墙壁突然翻转，将她整个人收了进去。</p>
 
@@ -591,6 +591,6 @@ extern.preloadResources("[\"/audio/bgm/BGM_Brain.m4a\", \"/images/background/202
 
 :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……</p>
 
-:background[] :classes[!night] /images/background/white.png
+:avg_anim[BlackPoint1,1,0] :background[] :classes[!night] /images/background/white.png
 
-:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+:cg_effect[box-gone-last] :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
