@@ -73,6 +73,7 @@ import {
   planPortraitDelayUpdate, portraitDelayKey, type PortraitDelayPending,
 } from '../../story/portraitDelay';
 import { nativeClipWallDuration, type NativeClipName } from '../../story/prologueEffects';
+import { stripChoicePromptBlackMasks } from '../../story/globalAvgMotionCues';
 import { storyHasActiveSparkStart } from '../../story/cgEffects';
 import { sanitizeNarratorName, stripHtml, visibleStoryText } from '../../story/storyTextLines';
 import { EYE_OPEN_DURATION_MS } from '../../story/eyeOpenEffect';
@@ -1052,6 +1053,8 @@ let currentLineMaskReveal = false;
 let lineQueuedMaskClip = false;
 /** Reveal clip already queued/playing since the latest cover clip, if any. */
 let queuedMaskReveal: 'BlackPoint2' | 'BlackMask2' | null = null;
+/** Cover transition type currently awaiting its counterpart reveal. */
+let activeMaskCover: 'BlackPoint1' | 'BlackMask1' | null = null;
 /** True when this compiled line carries a native eye-open reveal. */
 let currentLineEyeOpen = false;
 
@@ -1064,10 +1067,14 @@ function queueFxClip(name: string, speed: number, delaySeconds = 0) {
   if (/^(?:BlackMask1|BlackMask2|BlackPoint1|BlackPoint2)$/.test(name)) {
     lineQueuedMaskClip = true;
   }
-  if (name === 'BlackPoint1' || name === 'BlackMask1' || name === 'RunFast') {
+  if (name === 'BlackPoint1' || name === 'BlackMask1') {
+    activeMaskCover = name;
     queuedMaskReveal = null;
   } else if (name === 'BlackPoint2' || name === 'BlackMask2') {
     queuedMaskReveal = name;
+    activeMaskCover = null;
+  } else if (name === 'RunFast') {
+    queuedMaskReveal = null;
   }
   fxClips.value = [...fxClips.value, {
     name, speed: Number(speed) || 1, revision: fxRevision, delaySeconds,
@@ -1752,6 +1759,7 @@ function resetCgEffects() {
   suppressCompiledClassFade.value = false;
   nativeMaskCueOnTurn = false;
   queuedMaskReveal = null;
+  activeMaskCover = null;
   cgScratch.value = false;
   cgFrame.value = false;
   cgPan.value = false;
@@ -1783,6 +1791,7 @@ function clearActiveMaskOverlay() {
   scene.value?.cancelMaskFx?.();
   visualFxCommand.value = null;
   queuedMaskReveal = null;
+  activeMaskCover = null;
   pendingFxGateMs = 0;
   pendingBoxGoneVisualGateDeadline = 0;
 }
@@ -1837,10 +1846,20 @@ function hasScriptedRevealAhead(counterpart: 'BlackPoint2' | 'BlackMask2' | 'whi
  *  white-out) instead of popping straight to the next scene. Scripted [blank]
  *  classes are left untouched so the line settles exactly like the script. */
 function resolveStuckCoverFallback() {
-  const maskAction = scene.value?.unresolvedMaskCounterpart?.();
-  if (maskAction === 'running') {
+  const sceneCounterpart = scene.value?.unresolvedMaskCounterpart?.();
+  if (sceneCounterpart === 'running') {
     return;
   }
+  // Clear a cover with the same native transition that entered: dotted
+  // BlackPoint1 -> BlackPoint2, solid BlackMask1 -> BlackMask2, even if the
+  // scene's live mask visuals have already been cleared.
+  let coverCounterpart: 'BlackPoint2' | 'BlackMask2' | null = null;
+  if (activeMaskCover === 'BlackPoint1') {
+    coverCounterpart = 'BlackPoint2';
+  } else if (activeMaskCover === 'BlackMask1') {
+    coverCounterpart = 'BlackMask2';
+  }
+  const maskAction = coverCounterpart ?? sceneCounterpart;
   if (maskAction) {
     if (queuedMaskReveal === maskAction) {
       // The scripted (or already-requested) counterpart is queued this frame.
@@ -2376,7 +2395,13 @@ async function nextLine(option?: number) {
         return;
       }
     }
-    const avgAnimTag = (tags as Tags & { avg_anim?: string }).avg_anim;
+    const avgAnimTag = stripChoicePromptBlackMasks(
+      (tags as Tags & { avg_anim?: string }).avg_anim ?? '',
+      toText(line.text ?? ''),
+      // eslint-disable-next-line @typescript-eslint/no-use-before-define
+      isLastVisibleTurnBeforeChoice(),
+      loadedStoryKey.value || storyKey.value,
+    );
     if (avgAnimTag) {
       applyAvgAnimTag(avgAnimTag);
     }
@@ -2740,6 +2765,34 @@ function peekNextNarrator(): string | null {
   }
 }
 
+/** True when no further visible prose turn exists before the next choice. */
+function isLastVisibleTurnBeforeChoice(): boolean {
+  let saved: string | undefined;
+  try {
+    saved = story.saveState();
+    for (let guard = 0; guard < 100; guard += 1) {
+      const next = story.next();
+      if (!next) {
+        return false;
+      }
+      if ((next as SelectLine).select) {
+        return true;
+      }
+      const line = next as TextLine;
+      if (visibleStoryText(line.text ?? '') !== '') {
+        return false;
+      }
+    }
+    return false;
+  } catch {
+    return false;
+  } finally {
+    if (saved !== undefined) {
+      story.loadState(saved);
+    }
+  }
+}
+
 /**
    * Peek ahead through non-displayed lines (staging/directives/background) to
    * check whether the next prose turn is preceded by a scene change: a
@@ -2984,6 +3037,10 @@ function requestFastAdvance() {
   finishBackgroundMove();
   finishBackgroundSlowIn();
   flushBoxGoneClipsAtAdvance();
+  // Skimming completes any pending/active mask wipe at its native terminal
+  // pose (e.g. dotted BlackPoint2 fully offscreen) before loading the next
+  // turn, so a half-swept cover cannot linger on screen.
+  scene.value?.flushMaskFx?.(fxClips.value);
   pendingFxGateMs = 0;
   pendingBoxGoneVisualGateDeadline = 0;
   if (fxGateResolve) {

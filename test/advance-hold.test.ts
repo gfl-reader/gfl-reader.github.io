@@ -267,7 +267,9 @@ describe('hold-to-advance reader wiring', () => {
       teller.indexOf('function requestFastAdvance()'),
       teller.indexOf('async function getGlobalStory'),
     );
-    expect(fastSource).toContain('flushBoxGoneClipsAtAdvance();\n  pendingFxGateMs = 0;');
+    expect(fastSource).toContain('flushBoxGoneClipsAtAdvance();');
+    expect(fastSource).toContain('scene.value?.flushMaskFx?.(fxClips.value);');
+    expect(fastSource).toContain('pendingFxGateMs = 0;');
     expect(fastSource).not.toContain('skipPresentationAnimation');
     expect(fastSource).not.toContain('skipVisualEffect');
     expect(fastSource).toContain('advanceAfterDialogHide();');
@@ -327,6 +329,7 @@ describe('hold-to-advance reader wiring', () => {
     expect(scene).not.toContain('is-skimming');
     expect(scene).not.toContain('skim-motion');
     expect(scene).toContain(':enabled="typewriterEnabled"');
+    expect(scene).toContain(':instant="skimReading"');
     expect(scene).toContain('return textboxEnabled.value && !props.history && !skimReading.value;');
     expect(scene).toContain(':scratch="!!cgScratch"');
     expect(scene).toContain(':spark="!!cgSpark"');

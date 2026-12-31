@@ -53,6 +53,13 @@ describe('full-stage overlay stuck guards', () => {
     expect(teller).toContain('function resolveStuckCoverFallback() {');
     expect(teller).toContain('scene.value?.unresolvedMaskCounterpart?.()');
     expect(teller).toContain('queueFxClip(maskAction, 1, 0);');
+    // The fallback clears with the same transition type that entered.
+    expect(teller).toContain("let activeMaskCover: 'BlackPoint1' | 'BlackMask1' | null = null;");
+    expect(teller).toContain("activeMaskCover === 'BlackPoint1'");
+    expect(teller).toContain("coverCounterpart = 'BlackPoint2';");
+    expect(teller).toContain("coverCounterpart = 'BlackMask2';");
+    expect(scene).toContain('function flushMaskFx(clips = props.fxClips): void {');
+    expect(scene).toContain('flushMaskFx,');
     expect(teller).toContain("kind: 'white-out',");
     expect(teller).toContain("if (hasScriptedRevealAhead('white-out')) {");
     // Scripted [blank] classes are left exactly as authored; no blanket lift.

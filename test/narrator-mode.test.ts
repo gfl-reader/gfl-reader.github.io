@@ -55,7 +55,7 @@ describe('native <narrator> textboxless centered mode', () => {
     // Narrator mode ignores the textbox width setting and has no width pill.
     expect(scene).toContain('width: !narratorMode && !history && textWidth');
     expect(scene).toContain('maxWidth: !narratorMode && !history && textWidth ?');
-    expect(scene).toContain('<div v-if="resizable && !history && !narratorMode" class="resize-handle-side"');
+    expect(scene).toContain('<div v-if="resizable && !history && !narratorMode" ref="resizeHandleSide"');
   });
 
   it('dims only the background in narration mode and removes the dim with hide-text', () => {

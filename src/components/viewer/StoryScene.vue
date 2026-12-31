@@ -159,6 +159,8 @@ const typewriterEnabled = computed(() => {
 /** Held skim keeps the box open/visible while transitions are skipped. */
 const skimReading = ref(false);
 const textBox = ref<HTMLDivElement>();
+const textMeasure = ref<HTMLDivElement>();
+const resizeHandleSide = ref<HTMLDivElement>();
 const narratorName = ref<HTMLDivElement>();
 const dialogCorner = ref<HTMLDivElement>();
 const dialogBg = ref<HTMLDivElement>();
@@ -671,6 +673,47 @@ function cancelMaskFx(): void {
   resetChannelVisuals('mask');
 }
 
+/**
+ * Finish all queued/active BlackMask/BlackPoint clips at their native terminal
+ * pose. Skimming uses this so a half-swept dotted cover cannot linger over the
+ * next turn; passing the current clip list also covers clips queued in the same
+ * tick before Vue has propagated the prop to this child.
+ */
+function flushMaskFx(clips = props.fxClips): void {
+  const maskClips = (clips ?? []).filter(({ name }) => MASK_FX_CLIP_NAMES.has(name));
+  if (maskClips.length > 0) {
+    lastPlayedFxRevision = Math.max(
+      lastPlayedFxRevision,
+      maskClips[maskClips.length - 1].revision,
+    );
+  }
+  clearFxRunner(maskFxRunner);
+  maskFxRunner.active = null;
+  maskFxRunner.queue = [];
+  const last = maskClips[maskClips.length - 1];
+  if (!last || !clipControl(last.name).enabled) {
+    resetChannelVisuals('mask');
+    return;
+  }
+  fxBlackPointSettled.value = false;
+  fxMaskSettled.value = false;
+  if (last.name === 'BlackPoint1') {
+    // Settled full-stage dotted cover awaits its scripted BlackPoint2 reveal.
+    fxBlackPoint.value = blackPointPanels(-1920);
+    fxMaskOpacity.value = 0;
+    fxBlackPointSettled.value = true;
+  } else if (last.name === 'BlackPoint2') {
+    fxBlackPoint.value = null;
+    fxMaskOpacity.value = 0;
+  } else {
+    // BlackMask1/BlackMask2 share the native black mask Image.
+    fxBlackPoint.value = null;
+    const opaque = last.name === 'BlackMask1';
+    fxMaskOpacity.value = opaque ? 1 : 0;
+    fxMaskSettled.value = opaque;
+  }
+}
+
 /** Counterpart reveal needed for an unresolved cover, or 'running' when a
  *  cover/reveal transition is still active; null when no cover remains. */
 function unresolvedMaskCounterpart(): 'BlackPoint2' | 'BlackMask2' | 'running' | null {
@@ -1144,6 +1187,7 @@ function stopDialogTimer() {
 
 function cancelRunningDialog() {
   stopDialogTimer();
+  clearDialogWordTimer();
   const state = runningDialog;
   runningDialog = undefined;
   if (state) {
@@ -1221,9 +1265,20 @@ function dialogCollapseAnimations(
   keyframes: DialogAnimationKeyframes,
   duration: number,
 ): Animation[] {
+  const boxOpacity: Keyframe[] = keyframes.box.map(({ offset, opacity }) => ({
+    offset, opacity,
+  }));
   return [
     ...(dialogFrameWrap.value
       ? [dialogFrameWrap.value.animate(keyframes.box, {
+        duration, easing: 'linear', fill: 'forwards',
+      })]
+      : []),
+    // The side width-extension pill sits outside the animated frame wrapper;
+    // tie its alpha to the frame so a collapsed/hidden textbox never leaves a
+    // floating grab pill behind.
+    ...(resizeHandleSide.value
+      ? [resizeHandleSide.value.animate(boxOpacity, {
         duration, easing: 'linear', fill: 'forwards',
       })]
       : []),
@@ -1660,6 +1715,7 @@ defineExpose({
   setSkimReading,
   cancelControllerShake,
   cancelMaskFx,
+  flushMaskFx,
   hasUnresolvedBlackMask,
   unresolvedMaskCounterpart,
 });
@@ -1807,12 +1863,106 @@ function endBoxResize(event: PointerEvent) {
   }
 }
 
+const MIN_TEXT_FIT = 0.1;
+const ABSOLUTE_MIN_TEXT_FIT = 0.05;
+let fitFrame: number | undefined;
+let textFitObserver: ResizeObserver | undefined;
+
+function textOverflows(element: HTMLElement): boolean {
+  return element.scrollHeight > element.clientHeight + 0.5
+    || element.scrollWidth > element.clientWidth + 0.5;
+}
+
+/**
+ * Shrink the rendered dialogue text just enough for the complete line to fit
+ * the current textbox without scrolling. Measurement uses a hidden twin of
+ * `.text` so the full line is measured even while the typewriter is still
+ * revealing it; only a local `--dialog-text-fit` CSS variable changes, never
+ * the user's text size setting, box height, or persisted state.
+ */
+function applyTextFit() {
+  const dialog = dialogRoot.value;
+  const measure = textMeasure.value;
+  if (!dialog || !measure || props.history) {
+    dialog?.style.setProperty('--dialog-text-fit', '1');
+    return;
+  }
+  if (dialog.offsetParent === null) {
+    // Hidden by v-show: refit once the textbox becomes visible again.
+    return;
+  }
+  if (resizing.value || boxResizing) {
+    // Never rewrite font size mid-drag; reschedule once the drag ends.
+    return;
+  }
+  const setFit = (fit: number) => {
+    dialog.style.setProperty('--dialog-text-fit', String(fit));
+  };
+  setFit(1);
+  if (!textOverflows(measure)) {
+    return;
+  }
+  let lower = MIN_TEXT_FIT;
+  let upper = 1;
+  setFit(lower);
+  while (textOverflows(measure) && lower > ABSOLUTE_MIN_TEXT_FIT) {
+    lower = Math.max(ABSOLUTE_MIN_TEXT_FIT, lower - 0.05);
+    setFit(lower);
+  }
+  if (textOverflows(measure)) {
+    return;
+  }
+  for (let step = 0; step < 12; step += 1) {
+    const middle = (lower + upper) / 2;
+    setFit(middle);
+    if (textOverflows(measure)) {
+      upper = middle;
+    } else {
+      lower = middle;
+    }
+  }
+  // Round down so a borderline wrap never crosses onto an extra line.
+  let fit = Math.floor(lower * 1000) / 1000;
+  setFit(fit);
+  while (fit > MIN_TEXT_FIT && textOverflows(measure)) {
+    fit = Math.max(MIN_TEXT_FIT, Math.round((fit - 0.002) * 1000) / 1000);
+    setFit(fit);
+  }
+}
+
+function scheduleTextFit() {
+  if (typeof requestAnimationFrame === 'undefined') {
+    applyTextFit();
+    return;
+  }
+  if (fitFrame !== undefined) {
+    cancelAnimationFrame(fitFrame);
+  }
+  fitFrame = requestAnimationFrame(() => {
+    fitFrame = undefined;
+    applyTextFit();
+  });
+}
+
 watch(() => [
   props.narratorHtml, props.lineRevision, props.typographyRevision,
   props.textWidth, props.history,
 ], () => {
   fitNarratorName();
 }, { flush: 'post' });
+
+watch(() => [
+  props.textHtml, props.textHeight, props.textWidth,
+  props.typographyRevision, props.history, props.narratorMode,
+  props.hideText, props.hideDialogue, resizing.value,
+], () => {
+  nextTick(scheduleTextFit);
+}, { flush: 'post' });
+watch(textAnimating, (animating) => {
+  if (!animating) {
+    scheduleTextFit();
+  }
+});
 
 function handleKeyPress(event: KeyboardEvent) {
   if (event.key === 'Escape' && props.history) {
@@ -1927,10 +2077,21 @@ onMounted(() => {
     stageObserver = new ResizeObserver(measureStage);
     stageObserver.observe(backgroundSpace.value);
   }
-  nextTick(fitNarratorName);
+  nextTick(() => {
+    fitNarratorName();
+    scheduleTextFit();
+  });
   if (typeof document !== 'undefined' && document.fonts?.ready) {
-    document.fonts.ready.then(() => fitNarratorName()).catch(() => undefined);
+    document.fonts.ready.then(() => {
+      fitNarratorName();
+      scheduleTextFit();
+    }).catch(() => undefined);
   }
+  if (typeof ResizeObserver !== 'undefined' && textBox.value) {
+    textFitObserver = new ResizeObserver(() => scheduleTextFit());
+    textFitObserver.observe(textBox.value);
+  }
+  window.addEventListener('resize', scheduleTextFit);
   if ((props.lineRevision ?? 0) > 0 && !props.history) {
     playDialogReveal();
   }
@@ -1943,6 +2104,7 @@ onMounted(() => {
     nextTick(() => {
       fitNarratorName();
       measureDialogFrame();
+      scheduleTextFit();
     });
   });
   measureDialogFrame();
@@ -1956,6 +2118,13 @@ onUnmounted(() => {
   backgroundObserver?.disconnect();
   stageObserver?.disconnect();
   stageObserver = undefined;
+  textFitObserver?.disconnect();
+  textFitObserver = undefined;
+  if (fitFrame !== undefined) {
+    cancelAnimationFrame(fitFrame);
+    fitFrame = undefined;
+  }
+  window.removeEventListener('resize', scheduleTextFit);
   dialogFrameObserver?.disconnect();
   window.removeEventListener('resize', measureDialogFrame);
   if (backdropPulseFrame !== undefined) {
@@ -2197,7 +2366,8 @@ onUnmounted(() => {
               :stroke-width="dialogFrame.unit * 0.211" stroke-linejoin="miter" />
           </svg>
         </div>
-        <div v-if="resizable && !history && !narratorMode" class="resize-handle-side"
+        <div v-if="resizable && !history && !narratorMode" ref="resizeHandleSide"
+          class="resize-handle-side"
           @pointerdown="startWidthResize" @pointermove="moveWidthResize"
           @pointerup="endWidthResize" @pointercancel="endWidthResize"
           @dblclick.stop="emit('reset:textWidth')">
@@ -2831,9 +3001,11 @@ html.force-landscape .story-background .background-image {
   font-weight: 500;
   font-size: calc(
     3.646 * var(--dialog-vmin) * var(--reader-text-scale, 1)
+    * var(--dialog-text-fit, 1)
   );
   line-height: calc(
     4.371 * var(--dialog-vmin) * var(--reader-text-scale, 1)
+    * var(--dialog-text-fit, 1)
   );
   /* Keep glyphs clear of the right resize pill/logo and the frame edge. */
   margin:
@@ -2844,11 +3016,8 @@ html.force-landscape .story-background .background-image {
   padding-bottom: calc(1.05 * var(--dialog-vmin));
   color: #f5f6f5;
   word-wrap: break-word;
-  overflow-y: auto;
-  overflow-x: hidden;
-  scrollbar-width: none;
-  -ms-overflow-style: none;
-  /* Fixed native-proportional text viewport height; long lines scroll. */
+  /* Long lines auto-size via --dialog-text-fit instead of scrolling. */
+  overflow: hidden;
   height: calc(
     19.3 * var(--dialog-vmin) * var(--reader-text-scale, 1)
     + 8.107 * var(--dialog-vmin) * var(--reader-text-scale, 1)
@@ -2860,6 +3029,22 @@ html.force-landscape .story-background .background-image {
   display: none;
   width: 0;
   height: 0;
+}
+/* Hidden full-line twin used to measure the per-instance text fit while the
+ * typewriter is still revealing characters. Shares `.text` metrics but not
+ * its scrolling/positioning, and never receives pointer events. */
+.dialog .text-measure {
+  position: absolute;
+  left: calc(4.5 * var(--dialog-vmin));
+  right: calc(3.4 * var(--dialog-vmin));
+  top: calc(4.45 * var(--dialog-ui-vmin));
+  /* Absolute offsets already carry the .text margins; zero them out so the
+   * hidden twin's content box matches .text exactly for overflow measurement. */
+  margin: 0;
+  z-index: -1;
+  visibility: hidden;
+  pointer-events: none;
+  overflow: hidden;
 }
 .dialog .text.is-typing {
   overflow-y: hidden;
@@ -2922,11 +3107,19 @@ html.force-landscape .story-background .background-image {
 .dialog.narrator-mode .corner {
   display: none;
 }
+.dialog.narrator-mode .text-measure {
+  left: 0;
+  right: 0;
+  top: 0;
+  max-height: calc(var(--viewport-height, 100vh) * 0.72);
+}
 .dialog.narrator-mode .text {
   /* Centered narration has no fixed box to shrink into: keep the same native
    * dialogue font metrics at full text scale instead of applying story-fit. */
-  font-size: calc(3.646 * var(--dialog-vmin) * var(--reader-text-scale, 1));
-  line-height: calc(4.371 * var(--dialog-vmin) * var(--reader-text-scale, 1));
+  font-size: calc(3.646 * var(--dialog-vmin) * var(--reader-text-scale, 1)
+    * var(--dialog-text-fit, 1));
+  line-height: calc(4.371 * var(--dialog-vmin) * var(--reader-text-scale, 1)
+    * var(--dialog-text-fit, 1));
   height: auto !important;
   max-height: calc(var(--viewport-height, 100vh) * 0.72);
   margin: 0;
