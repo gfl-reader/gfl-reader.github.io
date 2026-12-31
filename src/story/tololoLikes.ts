@@ -3,7 +3,9 @@ export const TURNSTILE_SITE_KEY = '0x4AAAAAAHKCkLPMkjD0g_FC';
 
 const TURNSTILE_SCRIPT = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
 const TURNSTILE_ACTION = 'tololo-like';
-const API_BASE = (import.meta.env.VITE_LIKE_API_BASE ?? '').replace(/\/$/, '');
+const DEFAULT_API_BASE = 'https://gfstory.dima-dimich-07.workers.dev';
+export const LIKE_API_BASE = (import.meta.env.VITE_LIKE_API_BASE || DEFAULT_API_BASE)
+  .replace(/\/$/, '');
 
 export interface LikeStatus {
   count: number;
@@ -138,7 +140,7 @@ export async function solveTurnstile(anchor: HTMLElement): Promise<string> {
 }
 
 export async function fetchLikeStatus(signal?: AbortSignal): Promise<LikeStatus> {
-  const response = await fetch(`${API_BASE}/api/likes?target=${LIKE_TARGET}`, { signal });
+  const response = await fetch(`${LIKE_API_BASE}/api/likes?target=${LIKE_TARGET}`, { signal });
   if (!response.ok) {
     throw new Error('Like counter is unavailable.');
   }
@@ -150,7 +152,7 @@ export async function fetchLikeStatus(signal?: AbortSignal): Promise<LikeStatus>
 }
 
 export async function submitLike(token: string): Promise<LikeSubmission> {
-  const response = await fetch(`${API_BASE}/api/like`, {
+  const response = await fetch(`${LIKE_API_BASE}/api/like`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ target: LIKE_TARGET, token }),

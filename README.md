@@ -184,10 +184,10 @@ npx wrangler deploy
 npx wrangler secret put TURNSTILE_SECRET
 ```
 
-Set the **Actions repository secret** `VITE_LIKE_API_BASE` to the Worker's
-origin printed by `wrangler deploy` (for example
-`https://gfstory.<account>.workers.dev`) and re-run the build workflow so the
-counter can reach `/api/likes` and `/api/like`.
+The client defaults to `https://gfstory.dima-dimich-07.workers.dev`.
+To point it at a different Worker, set the **Actions repository secret**
+`VITE_LIKE_API_BASE` to that origin (no trailing slash) and re-run the build
+workflow.
 
 ## Attribution
 

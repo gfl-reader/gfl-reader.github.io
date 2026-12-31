@@ -2,7 +2,7 @@ import {
   afterEach, describe, expect, it, vi,
 } from 'vitest';
 
-import { fetchLikeStatus, submitLike } from '../src/story/tololoLikes';
+import { fetchLikeStatus, LIKE_API_BASE, submitLike } from '../src/story/tololoLikes';
 
 afterEach(() => {
   vi.unstubAllGlobals();
@@ -17,7 +17,9 @@ describe('Tololo like counter client', () => {
     vi.stubGlobal('fetch', fetchMock);
 
     await expect(fetchLikeStatus()).resolves.toEqual({ count: 42, liked: true });
-    expect(fetchMock).toHaveBeenCalledWith('/api/likes?target=tololo', { signal: undefined });
+    expect(fetchMock).toHaveBeenCalledWith(`${LIKE_API_BASE}/api/likes?target=tololo`, {
+      signal: undefined,
+    });
   });
 
   it('posts a Turnstile token and returns the updated count', async () => {
@@ -31,7 +33,7 @@ describe('Tololo like counter client', () => {
       liked: true,
       added: true,
     });
-    expect(fetchMock).toHaveBeenCalledWith('/api/like', {
+    expect(fetchMock).toHaveBeenCalledWith(`${LIKE_API_BASE}/api/like`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ target: 'tololo', token: 'challenge-token' }),
