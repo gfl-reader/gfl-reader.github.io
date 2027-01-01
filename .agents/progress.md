@@ -640,3 +640,9 @@ ead.
 - `pnpm lint:check` passed (exit 0, no output). Full vitest run `pnpm exec vitest run test --exclude .scratch/**` passed 173 files / 1237 tests after fixing six stale source/data assertions: `reduced-motion-fx` (drawer now has `closable`), `bgm-node-carry` and `box-gone-node-timing` and `white-mask-timing` and `opening-mask-regression` (current StoryTeller source layout/indentation/deferred-blank reset field), and `quantum-media-flow` (mirrored scripts now carry the baked `:cg_effect[video:...]` prefix on their ED staging lines).
 - ESLint clean on the six edited test files. Stray untracked `NUL` file in the repo root was left out of the commit and untouched.
 - Committed the full workspace checkpoint and pushed `main` to `origin` over HTTPS via Windows MCP. No source/story data changed in this sweep; only test assertions and this progress entry.
+
+## 2027-01-01 — 5th Anniversary Alina label + CI-env offline test fix
+
+- `src/assets/chapters.json` and `public/stories/chapters.json` (byte-identical): renamed `anniversary5/s_1019.txt` display label `Cerberus` -> `Alina - Mosasaur Rider`; regenerated `src/data/story-chart-cache.json` with `pnpm build-chart-cache` so the stage chart label/width/bounds match. Covers, collection portraits and scripts untouched.
+- `test/offline.test.ts` shared-cache test now compares cache/fetch keys through `localUrl(...)` so `/images` and `/audio` pass both with `VITE_REMOTE_MEDIA=1` (CI resolves them to the community origin) and locally.
+- Verified: `test/offline.test.ts` 8/8 locally and with `VITE_REMOTE_MEDIA=1`; `test/chart-cache.test.ts` + `test/reading-order.test.ts` 36/36; ESLint clean on the edited test. Committed and pushed to origin/main over HTTPS.

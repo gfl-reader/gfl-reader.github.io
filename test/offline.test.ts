@@ -158,13 +158,17 @@ describe('offline chapter URL collection', () => {
 
     const shared = '/common-fx/AVG_snow.png';
     const onlyA = '/images/background/cg.5-6.png';
-    expect(fetchCounts.get(shared)).toBe(1);
-    expect(store.has(shared)).toBe(true);
-    expect(store.has(onlyA)).toBe(true);
+    const cachedPaths = () => [...store.keys()].map(localUrl);
+    const fetchCount = (path: string) => [...fetchCounts.entries()]
+      .filter(([url]) => localUrl(url) === path)
+      .reduce((sum, [, count]) => sum + count, 0);
+    expect(fetchCount(shared)).toBe(1);
+    expect(cachedPaths()).toContain(shared);
+    expect(cachedPaths()).toContain(onlyA);
 
     await removeOfflineChapters('slot-a', [], ['-1-1-1.txt']);
-    expect(store.has(shared)).toBe(true);
-    expect(store.has(onlyA)).toBe(false);
+    expect(cachedPaths()).toContain(shared);
+    expect(cachedPaths()).not.toContain(onlyA);
   });
 
   test('baked video directives skip mirrors that are absent or rendered natively', async () => {
