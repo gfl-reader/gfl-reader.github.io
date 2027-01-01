@@ -358,7 +358,19 @@ interface UnitDownloadOptions {
   costsLocal?: number[];
   costsSlot?: number[];
   recordSlotKey?: string;
+  progressId?: number;
+  signal?: AbortSignal;
 }
+
+interface ActiveDownload {
+  id: number;
+  controller: AbortController;
+  units: Set<string>;
+  progressKey?: string;
+}
+
+let downloadOperationSeq = 0;
+const activeDownloads = new Set<ActiveDownload>();
 
 async function downloadUnitUrls(
   unitKey: string,
@@ -368,18 +380,19 @@ async function downloadUnitUrls(
   const cache = await caches.open(CACHE_NAME);
   let next = 0;
   let failed = false;
+  const signal = options?.signal;
   const workers = Array.from({ length: Math.min(4, urls.length) }, async () => {
-    while (!failed && next < urls.length) {
+    while (!failed && !signal?.aborted && next < urls.length) {
       const index = next;
       next += 1;
       try {
         // eslint-disable-next-line no-await-in-loop
-        await cacheAssetUrl(cache, urls[index]);
+        await cacheAssetUrl(cache, urls[index], signal);
       } catch (error) {
         failed = true;
         throw error;
       }
-      if (!failed) {
+      if (!failed && !signal?.aborted) {
         const state = offlineChapters[unitKey];
         if (state && state.status === 'saving') {
           state.done = Math.min(state.total, state.done + 1);
@@ -393,7 +406,7 @@ async function downloadUnitUrls(
         }
         if (options?.recordSlotKey) {
           const progress = offlineSlotByteProgress[options.recordSlotKey];
-          if (progress) {
+          if (progress && progress.id === options.progressId) {
             progress.done += options.costsSlot?.[index] ?? 0;
           }
         }
@@ -401,6 +414,9 @@ async function downloadUnitUrls(
     }
   });
   const results = await Promise.allSettled(workers);
+  if (signal?.aborted) {
+    throw new Error('Download cancelled');
+  }
   if (failed || results.some((result) => result.status === 'rejected')) {
     throw new Error('Offline asset download failed');
   }
@@ -488,33 +504,77 @@ async function downloadUnits(
       key: unit, urls, bytes, exclusiveBytes, costsLocal, costsSlot,
     });
   });
+  if (prepared.length === 0) {
+    await fontPromise;
+    await refreshOfflineCacheUrls();
+    return;
+  }
+  const controller = new AbortController();
+  downloadOperationSeq += 1;
+  const operation: ActiveDownload = {
+    id: downloadOperationSeq,
+    controller,
+    units: new Set(prepared.map((item) => item.key)),
+  };
+  activeDownloads.add(operation);
   if (recordSlotKey) {
     const totalBytes = prepared.reduce((sum, item) => sum + item.exclusiveBytes, 0);
-    offlineSlotByteProgress[recordSlotKey] = { done: 0, total: totalBytes };
+    operation.progressKey = recordSlotKey;
+    offlineSlotByteProgress[recordSlotKey] = {
+      done: 0,
+      total: totalBytes,
+      units: [...operation.units],
+      id: operation.id,
+    };
   }
   let actionBytes = 0;
   let succeeded = 0;
-  for (let index = 0; index < prepared.length; index += 1) {
-    const item = prepared[index];
-    try {
-      // eslint-disable-next-line no-await-in-loop
-      await downloadUnitUrls(item.key, item.urls, {
-        bytes: item.bytes,
-        costsLocal: item.costsLocal,
-        costsSlot: item.costsSlot,
-        recordSlotKey,
-      });
-      actionBytes += item.exclusiveBytes;
-      succeeded += 1;
-    } catch {
-      offlineChapters[item.key] = {
-        status: 'error', done: 0, total: item.urls.length,
-      };
+  try {
+    for (let index = 0; index < prepared.length; index += 1) {
+      if (controller.signal.aborted) {
+        break;
+      }
+      const item = prepared[index];
+      try {
+        // eslint-disable-next-line no-await-in-loop
+        await downloadUnitUrls(item.key, item.urls, {
+          bytes: item.bytes,
+          costsLocal: item.costsLocal,
+          costsSlot: item.costsSlot,
+          recordSlotKey,
+          progressId: operation.id,
+          signal: controller.signal,
+        });
+        if (controller.signal.aborted) {
+          break;
+        }
+        actionBytes += item.exclusiveBytes;
+        succeeded += 1;
+      } catch {
+        if (controller.signal.aborted) {
+          break;
+        }
+        offlineChapters[item.key] = {
+          status: 'error', done: 0, total: item.urls.length,
+        };
+      }
     }
-  }
-  if (recordSlotKey) {
-    delete offlineSlotByteProgress[recordSlotKey];
-    if (succeeded > 0) {
+  } finally {
+    activeDownloads.delete(operation);
+    if (operation.progressKey) {
+      const progress = offlineSlotByteProgress[operation.progressKey];
+      if (progress?.id === operation.id) {
+        delete offlineSlotByteProgress[operation.progressKey];
+      }
+    }
+    // Cancelled/unstarted units are not downloads; completed units keep their
+    // saved state and already-downloaded entries are never touched.
+    prepared.forEach((item) => {
+      if (offlineChapters[item.key]?.status === 'saving') {
+        delete offlineChapters[item.key];
+      }
+    });
+    if (recordSlotKey && succeeded > 0 && !controller.signal.aborted) {
       offlineSlotDownloadBytes[recordSlotKey] = actionBytes;
       persistOfflineState();
     }
@@ -533,6 +593,14 @@ export async function preloadChapters(
   if (offlineChapters[slotKey]?.status === 'saving') {
     return;
   }
+  const controller = new AbortController();
+  downloadOperationSeq += 1;
+  const operation: ActiveDownload = {
+    id: downloadOperationSeq,
+    controller,
+    units: new Set([slotKey]),
+  };
+  activeDownloads.add(operation);
   offlineChapters[slotKey] = { status: 'saving', done: 0, total: 0 };
   try {
     if (typeof caches === 'undefined') {
@@ -540,20 +608,79 @@ export async function preloadChapters(
     }
     const fontPromise = startFontCache();
     const urls = await collectChapterUrls(chapters, keys, extraUrls);
+    if (controller.signal.aborted) {
+      delete offlineChapters[slotKey];
+      return;
+    }
     offlineChapters[slotKey] = {
       status: 'saving', done: 0, total: urls.length, urls: [...urls],
     };
-    await downloadUnitUrls(slotKey, urls);
+    await downloadUnitUrls(slotKey, urls, { signal: controller.signal });
     await fontPromise;
     await refreshOfflineCacheUrls();
   } catch {
-    offlineChapters[slotKey] = { status: 'error', done: 0, total: 0 };
+    if (!controller.signal.aborted) {
+      offlineChapters[slotKey] = { status: 'error', done: 0, total: 0 };
+    } else if (offlineChapters[slotKey]?.status === 'saving') {
+      delete offlineChapters[slotKey];
+    }
+  } finally {
+    activeDownloads.delete(operation);
   }
 }
 
 /** Download one library chapter, keyed independently from reading-order cards. */
 export function preloadChapter(slotKey: string, chapter: Chapter, keys: string[]) {
   return preloadChapters(slotKey, [chapter], keys);
+}
+
+/**
+ * Cancel the active download step covering this slot. Units that already
+ * finished downloading stay saved; interrupted/unstarted units return to the
+ * normal download state so they can be retried.
+ */
+export async function cancelSlotDownload(slot: OfflineSlot) {
+  const { atomicUnitsForKey } = await import('./offlineSlots');
+  const slotUnits = new Set(atomicUnitsForKey(slot.key));
+  const matched: ActiveDownload[] = [];
+  activeDownloads.forEach((operation) => {
+    let overlaps = false;
+    operation.units.forEach((unit) => {
+      if (slotUnits.has(unit)) {
+        overlaps = true;
+      }
+    });
+    if (overlaps) {
+      matched.push(operation);
+    }
+  });
+  matched.forEach((operation) => {
+    operation.controller.abort();
+    if (operation.progressKey) {
+      const progress = offlineSlotByteProgress[operation.progressKey];
+      if (progress?.id === operation.id) {
+        delete offlineSlotByteProgress[operation.progressKey];
+      }
+    }
+    operation.units.forEach((unit) => {
+      if (offlineChapters[unit]?.status === 'saving') {
+        delete offlineChapters[unit];
+      }
+    });
+  });
+  if (matched.length > 0) {
+    return;
+  }
+  // Stale saving state from an interrupted/reloaded tab: clear it so the next
+  // click can start a fresh download.
+  slotUnits.forEach((unit) => {
+    if (offlineChapters[unit]?.status === 'saving') {
+      delete offlineChapters[unit];
+    }
+  });
+  if (slot.key in offlineSlotByteProgress) {
+    delete offlineSlotByteProgress[slot.key];
+  }
 }
 
 export async function preloadSlot(slot: OfflineSlot) {
@@ -564,7 +691,16 @@ export async function preloadSlot(slot: OfflineSlot) {
   const manifestReady = manifest && units.length > 0
     && units.every((unit) => Boolean(manifest.units[language]?.[unit]));
   if (!manifestReady) {
-    await preloadChapters(slot.key, slot.chapters, slot.keys, slot.extraUrls);
+    if (units.length === 1 && units[0] === slot.key) {
+      await preloadChapters(slot.key, slot.chapters, slot.keys, slot.extraUrls);
+      return;
+    }
+    // Composite slots (tab/arc) derive status from atomic units. Surface an
+    // error there so a transient offline manifest failure stays retryable
+    // instead of writing state under an unrelated composite key.
+    units.forEach((unit) => {
+      offlineChapters[unit] = { status: 'error', done: 0, total: 0 };
+    });
     return;
   }
   if (typeof caches === 'undefined') {

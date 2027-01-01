@@ -3688,7 +3688,9 @@ html.force-landscape .story-background .background-image {
     height: 100vw;
     width: 100dvh;
     height: 100dvw;
-    transform: rotate(90deg) translateY(-100%);
+    /* translateZ(0) keeps Safari from leaving a single-pixel seam line
+     * across the rotated textbox/gradient layers. */
+    transform: rotate(90deg) translateY(-100%) translateZ(0);
     transform-origin: top left;
     overflow: hidden;
   }

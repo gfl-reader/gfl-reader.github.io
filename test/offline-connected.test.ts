@@ -1,4 +1,5 @@
 import { readFileSync } from 'node:fs';
+import { computed } from 'vue';
 import { describe, expect, test } from 'vitest';
 
 import { navigation } from '../src/story/navigation';
@@ -86,5 +87,69 @@ describe('connected offline download states', () => {
     };
     expect(slotOfflineProgress(key)).toBe('10.0 MB/40.5 MB');
     delete offlineSlotByteProgress[key];
+  });
+
+  test('computed parent progress follows active arc click without resetting', () => {
+    const chapter = navigation.chapters.main.find(
+      (item) => item.name === 'EP. 15.9 Quantum Fluctuation',
+    )!;
+    const chapterKey = chapterSlotKey('main', chapter);
+    const entry = navigation.readingOrder.find(
+      (candidate) => candidate.chapters[0] === chapter,
+    )!;
+    const sagaKey = `reading-arc:${entry.saga}`;
+    const progress = computed(() => slotOfflineProgress('tab:reading'));
+    expect(progress.value).toBeUndefined();
+    offlineChapters[chapterKey] = {
+      status: 'saving',
+      done: 0,
+      total: 2,
+      bytesTotal: 100 * 1024 * 1024,
+      bytesDone: 0,
+    };
+    offlineSlotByteProgress[sagaKey] = {
+      done: 0,
+      total: 100 * 1024 * 1024,
+      units: [chapterKey],
+      id: 7,
+    };
+    expect(progress.value).toBe('0 B/100 MB');
+    const active = offlineSlotByteProgress[sagaKey];
+    active.done = 10 * 1024 * 1024;
+    expect(progress.value).toBe('10.0 MB/100 MB');
+    delete offlineChapters[chapterKey];
+    offlineChapters[chapterKey] = {
+      status: 'saved',
+      done: 2,
+      total: 2,
+      bytes: 30 * 1024 * 1024,
+    };
+    active.done = 30 * 1024 * 1024;
+    expect(progress.value).toBe('30.0 MB/100 MB');
+    delete offlineSlotByteProgress[sagaKey];
+    delete offlineChapters[chapterKey];
+  });
+
+  test('overlapping parent buttons reuse active click byte totals without double counting', () => {
+    const chapter = navigation.chapters.main.find(
+      (item) => item.name === 'EP. 15.9 Quantum Fluctuation',
+    )!;
+    const chapterKey = chapterSlotKey('main', chapter);
+    const entry = navigation.readingOrder.find(
+      (candidate) => candidate.chapters[0] === chapter,
+    )!;
+    const sagaKey = `reading-arc:${entry.saga}`;
+    offlineChapters[chapterKey] = {
+      status: 'saving', done: 0, total: 1,
+    };
+    offlineSlotByteProgress[sagaKey] = {
+      done: 10 * 1024 * 1024,
+      total: Math.round(40.5 * 1024 * 1024),
+      units: [chapterKey],
+      id: 1,
+    };
+    expect(slotOfflineProgress('tab:reading')).toBe('10.0 MB/40.5 MB');
+    delete offlineSlotByteProgress[sagaKey];
+    delete offlineChapters[chapterKey];
   });
 });

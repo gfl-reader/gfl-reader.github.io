@@ -79,10 +79,17 @@ export const offlineChapters = reactive<Record<string, OfflineState>>(readSaved(
 export const offlineSlotDownloadBytes = reactive<Record<string, number>>(
   readSlotDownloadBytes(),
 );
+export interface SlotByteProgress {
+  done: number;
+  total: number;
+  /** Atomic units active in this download click (for overlapping parent slots). */
+  units?: string[];
+  /** Owning download operation id, so cancelled operations cannot clobber a retry. */
+  id?: number;
+}
+
 /** Transient byte progress while a slot's download click is running. */
-export const offlineSlotByteProgress = reactive<
-Record<string, { done: number; total: number }>
->({});
+export const offlineSlotByteProgress = reactive<Record<string, SlotByteProgress>>({});
 
 export function persistOfflineState() {
   try {

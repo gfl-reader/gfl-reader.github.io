@@ -233,12 +233,15 @@ export function warmOfflineDownloads(): Promise<void> {
     warmed = (async () => {
       const manifest = await loadOfflineManifest();
       if (!manifest) {
+        warmed = undefined;
         return;
       }
       // CacheStorage keys already cover saved downloads; manifest migration /
       // pin rehydration stays deferred to the delete/download actions.
       await refreshOfflineCacheUrls();
-    })().catch(() => undefined);
+    })().catch(() => {
+      warmed = undefined;
+    });
   }
   return warmed;
 }

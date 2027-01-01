@@ -454,12 +454,17 @@ function deleteArcDownloaded(sagaName: string) {
   return deleteDownloadedSlot(arcSlot(sagaName));
 }
 async function toggleOfflineSlot(slot: OfflineSlot) {
-  const { preloadSlot, removeSlot } = await import('../../story/offline');
-  if (slotOfflineStatus(slot.key) === 'saved') {
-    removeSlot(slot);
+  const { cancelSlotDownload, preloadSlot, removeSlot } = await import('../../story/offline');
+  const status = slotOfflineStatus(slot.key);
+  if (status === 'saved') {
+    await removeSlot(slot);
     return;
   }
-  preloadSlot(slot);
+  if (status === 'saving') {
+    await cancelSlotDownload(slot);
+    return;
+  }
+  await preloadSlot(slot);
 }
 function chapterOfflineKey(chapter: Chapter) {
   return chapterSlotKey(activeTab.value, chapter);

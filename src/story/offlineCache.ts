@@ -29,7 +29,20 @@ async function cancelBody(response: Response): Promise<void> {
   }
 }
 
-async function fetchIntoCache(cache: Cache, url: string): Promise<void> {
+function abortedError() {
+  const error = new Error('Aborted');
+  error.name = 'AbortError';
+  return error;
+}
+
+async function fetchIntoCache(
+  cache: Cache,
+  url: string,
+  signal?: AbortSignal,
+): Promise<void> {
+  if (signal?.aborted) {
+    throw abortedError();
+  }
   const existing = await cache.match(url);
   if (existing) {
     // Static hosts answer unknown paths with an HTML SPA fallback; never keep
@@ -39,7 +52,17 @@ async function fetchIntoCache(cache: Cache, url: string): Promise<void> {
     }
     await cache.delete(url).catch(() => false);
   }
-  const response = await fetch(url, url.startsWith('/') ? undefined : { mode: 'cors' });
+  if (signal?.aborted) {
+    throw abortedError();
+  }
+  const options: RequestInit = url.startsWith('/')
+    ? { signal }
+    : { mode: 'cors', signal };
+  const response = await fetch(url, options);
+  if (signal?.aborted) {
+    await cancelBody(response);
+    throw abortedError();
+  }
   if (!response.ok && response.type !== 'opaque') {
     // A few catalog references (e.g. removed local films) can 404; skip them
     // instead of failing an entire chapter download.
@@ -57,9 +80,21 @@ async function fetchIntoCache(cache: Cache, url: string): Promise<void> {
 }
 
 /** Cache one URL once, sharing an in-flight fetch across concurrent downloads. */
-export function cacheAssetUrl(cache: Cache, url: string): Promise<void> {
+export function cacheAssetUrl(
+  cache: Cache,
+  url: string,
+  signal?: AbortSignal,
+): Promise<void> {
   if (url === '') {
     return Promise.resolve();
+  }
+  if (signal) {
+    // Abortable downloads own their fetch so cancelling cannot poison a
+    // shared in-flight request needed elsewhere.
+    if (signal.aborted) {
+      return Promise.reject(abortedError());
+    }
+    return fetchIntoCache(cache, url, signal);
   }
   const existing = inFlight.get(url);
   if (existing) {

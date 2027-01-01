@@ -524,6 +524,17 @@ async function cacheFirstManaged(request, event, kind) {
     event.waitUntil(touchRuntime(url).catch(() => undefined));
     return cached;
   }
+  if (kind === 'app') {
+    // Lazy JS/CSS chunks are precached in SHELL during install; keep them
+    // available offline even before the first online request puts them in
+    // RUNTIME. Without this, going offline before opening a lazy feature can
+    // poison module loading until a reload.
+    const shell = await caches.open(SHELL);
+    const precached = await shell.match(url);
+    if (precached) {
+      return precached;
+    }
+  }
   const snapshot = await refreshManaged(url, kind);
   return snapshotResponse(snapshot);
 }

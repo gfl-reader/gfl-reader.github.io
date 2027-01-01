@@ -32,6 +32,7 @@ export function loadOfflineManifest(): Promise<OfflineManifest | undefined> {
         const data = ((module.default ?? module) as unknown) as OfflineManifest;
         if (!data || !Array.isArray(data.assets) || !Array.isArray(data.sizes)
           || !data.units) {
+          loading = undefined;
           return undefined;
         }
         manifest = data;
@@ -45,7 +46,11 @@ export function loadOfflineManifest(): Promise<OfflineManifest | undefined> {
         offlineManifestVersion.value += 1;
         return manifest;
       })
-      .catch(() => undefined);
+      .catch(() => {
+        // Offline/transient chunk failures must be retryable once back online.
+        loading = undefined;
+        return undefined;
+      });
   }
   return loading;
 }
