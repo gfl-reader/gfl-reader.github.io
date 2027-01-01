@@ -16,5 +16,22 @@ if ('serviceWorker' in navigator && import.meta.env.PROD) {
     import('./story/offlineFonts')
       .then(({ ensureOfflineFonts }) => ensureOfflineFonts())
       .catch(() => undefined);
+
+    // Cache homepage artwork after first paint; keep a failed/offline pass
+    // retryable when the browser comes back online.
+    const scheduleHomeArtwork = () => {
+      const run = () => {
+        import('./story/homeArtwork')
+          .then(({ ensureHomeArtwork }) => ensureHomeArtwork())
+          .catch(() => undefined);
+      };
+      if (typeof window.requestIdleCallback === 'function') {
+        window.requestIdleCallback(run, { timeout: 4000 });
+      } else {
+        window.setTimeout(run, 1500);
+      }
+    };
+    scheduleHomeArtwork();
+    window.addEventListener('online', scheduleHomeArtwork);
   });
 }

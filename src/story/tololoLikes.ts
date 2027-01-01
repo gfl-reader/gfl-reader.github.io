@@ -1,3 +1,7 @@
+import {
+  forceLandscapeActive, logicalViewportSize, rotatedScreenToLogicalPoint,
+} from './viewport';
+
 export const LIKE_TARGET = 'tololo';
 export const TURNSTILE_SITE_KEY = '0x4AAAAAAHKCkLPMkjD0g_FC';
 
@@ -67,12 +71,33 @@ export async function solveTurnstile(anchor: HTMLElement): Promise<string> {
   const turnstile = await loadTurnstile();
   const container = document.createElement('div');
   container.className = 'tololo-turnstile-host';
-  document.body.appendChild(container);
+  (document.getElementById('app') ?? document.body).appendChild(container);
 
   const position = () => {
     const rect = anchor.getBoundingClientRect();
-    const left = Math.max(8, Math.min(rect.left, window.innerWidth - 316));
-    const top = Math.max(8, Math.min(rect.top, window.innerHeight - 72));
+    const viewport = logicalViewportSize();
+    let anchorLeft = rect.left;
+    let anchorTop = rect.top;
+    if (forceLandscapeActive()) {
+      const appRect = document.getElementById('app')?.getBoundingClientRect();
+      if (appRect) {
+        const logical = rotatedScreenToLogicalPoint(rect.right, rect.top, appRect, viewport.height);
+        anchorLeft = logical.x;
+        anchorTop = logical.y;
+      }
+    }
+    const rootStyle = getComputedStyle(document.documentElement);
+    const safe = (name: string) => parseFloat(rootStyle.getPropertyValue(name)) || 0;
+    const safeLeft = safe('--stage-safe-left');
+    const safeRight = safe('--stage-safe-right');
+    const safeTop = safe('--stage-safe-top');
+    const safeBottom = safe('--stage-safe-bottom');
+    const minLeft = 8 + safeLeft;
+    const minTop = 8 + safeTop;
+    const maxLeft = Math.max(minLeft, viewport.width - 316 - safeRight);
+    const maxTop = Math.max(minTop, viewport.height - 72 - safeBottom);
+    const left = Math.max(minLeft, Math.min(anchorLeft, maxLeft));
+    const top = Math.max(minTop, Math.min(anchorTop, maxTop));
     container.style.left = `${left}px`;
     container.style.top = `${top}px`;
   };

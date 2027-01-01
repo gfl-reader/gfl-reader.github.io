@@ -134,7 +134,12 @@ export async function pinOfflineUrls(urls: string[]) {
   }
   try {
     const pins = await caches.open(PIN_CACHE);
-    await Promise.all(urls.map((url) => pins.put(url, new Response('offline'))));
+    const existing = new Set((await pins.keys()).map((request) => canonicalCacheUrl(request.url)));
+    const missing = [...new Set(urls)]
+      .filter((url) => !existing.has(canonicalCacheUrl(url)));
+    if (missing.length > 0) {
+      await Promise.all(missing.map((url) => pins.put(url, new Response('offline'))));
+    }
   } catch {
     // Offline data remains usable even if pin bookkeeping is unavailable.
   }

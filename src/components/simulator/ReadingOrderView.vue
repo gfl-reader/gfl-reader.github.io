@@ -35,6 +35,7 @@ import {
   type EventMediaLink,
 } from '../../story/eventMedia';
 import { offlineMode } from '../../story/onlineStatus';
+import { forceLandscapeActive, logicalViewportSize } from '../../story/viewport';
 import { showOfflineYoutubeNotice } from '../../story/offlineNotice';
 import { chapterCreditsLinks } from '../../story/storyCredits';
 import type { StorySection } from './chapterLabels';
@@ -42,7 +43,13 @@ import {
   HOME_SKIN_CARDS, HOME_TABS, homeLibraryChapters, type HomeSkinCard,
 } from '../../story/homeCatalog';
 import { exportBackupData, importBackupData } from '../../story/backup';
-import { slotOfflineProgress, slotOfflineStatus } from '../../story/offlineStatus';
+import {
+  slotHasSavedUnits, slotOfflineProgress, slotOfflineStatus,
+} from '../../story/offlineStatus';
+import {
+  collectionChapterSavedOffline, readingEntrySavedOffline, slotSavedOffline,
+  storyKeySavedOffline,
+} from '../../story/offlineAvailability';
 import {
   slotRemainingSizeLabel, slotSavedSizeLabel,
 } from '../../story/offlineSizes';
@@ -216,14 +223,17 @@ const nextUnfinishedChapter = computed(() => {
   // The chapter offered as Resume is already represented by that button;
   // Next chapter targets the next unfinished mandatory chapter in reading order.
   const skip = resumeTarget.value ? resumeReadingEntry.value : undefined;
-  const entry = nextUnfinishedReadingEntry(navigation.readingOrder, isStoryRead, skip);
+  const entries = offlineMode.value
+    ? navigation.readingOrder.filter((item) => readingEntrySavedOffline(item))
+    : navigation.readingOrder;
+  const entry = nextUnfinishedReadingEntry(entries, isStoryRead, skip);
   if (!entry) {
     return undefined;
   }
   const unread = navigation.firstKeyOfReadingEntry(entry, isStoryRead)
     ?? entry.keys[0];
   const chapter = entry.chapters[0];
-  const startMedia = chapter
+  const startMedia = !offlineMode.value && chapter
     ? eventStartLinks(chapter.name).find((link) => !isMediaPlayed(link.key))
     : undefined;
   const untouched = !entry.keys.some((key) => isStoryRead(key));
@@ -238,6 +248,13 @@ const nextUnfinishedChapter = computed(() => {
 const resumePreview = computed(() => {
   const text = resumeRecord.value?.snapshot?.text;
   return text ? stripHtml(text) : '';
+});
+const resumeOfflineUnavailable = computed(() => {
+  if (!offlineMode.value) {
+    return false;
+  }
+  const key = resumeTarget.value?.key ?? resumeKey.value;
+  return key && navigation.getEntry(key) ? !storyKeySavedOffline(key) : false;
 });
 
 function pad(n: number) {
@@ -278,7 +295,7 @@ function openKeys(keys: string[], chapter?: Chapter) {
     return;
   }
   const wasAllRead = allRead(keys);
-  const startMedia = chapter
+  const startMedia = !offlineMode.value && chapter
     ? eventStartLinks(chapter.name).find((link) => !isMediaPlayed(link.key))
     : undefined;
   const untouched = !keys.some((key) => isStoryRead(key));
@@ -289,7 +306,8 @@ function openKeys(keys: string[], chapter?: Chapter) {
   // unfinished node with a saved cursor is restored by the reader, or the
   // first unread node starts when only completed nodes exist. A fresh/reset
   // event starts with its first unplayed PV; once watched, the PV is skipped
-  // and the chapter opens straight at its first stage node.
+  // and the chapter opens straight at its first stage node. Offline mode skips
+  // the online PV outright and starts at the stage node.
   const flowKeys = chapter
     ? navigation.flowOrderForChapter(chapter).map((entry) => entry.key)
     : keys;
@@ -355,13 +373,48 @@ function openFinaleMedia(media: EventMediaLink) {
   emit('open-media', media.key);
 }
 
+function offlineUnavailable(
+  status: ReturnType<typeof slotOfflineStatus>,
+  slotKey?: string,
+): boolean {
+  return offlineMode.value && status !== 'saved'
+    && !(slotKey && slotSavedOffline(slotKey));
+}
+
+function collectionChapterHasSavedEntry(chapter: Chapter): boolean {
+  return collectionChapterSavedOffline(activeTab.value, chapter);
+}
+
+function collectionChapterOfflineBlocked(chapter: Chapter): boolean {
+  return offlineMode.value && !collectionChapterHasSavedEntry(chapter);
+}
+
+function chapterCardOfflineDisabled(chapter: Chapter): boolean {
+  if (isCollectionTab.value) {
+    return collectionChapterOfflineBlocked(chapter);
+  }
+  const key = chapterSlotKey(activeTab.value, chapter);
+  return offlineUnavailable(slotOfflineStatus(key), key);
+}
+
 function openEntry(entry: ResolvedReadingEntry) {
+  const key = entrySlotKey(entry);
+  if (offlineUnavailable(slotOfflineStatus(key), key)) {
+    return;
+  }
   openKeys(entry.keys, entry.chapters[0]);
 }
 
 function openChapter(chapter: Chapter) {
   if (isCollectionTab.value) {
+    if (collectionChapterOfflineBlocked(chapter)) {
+      return;
+    }
     expandedChapter.value = chapter;
+    return;
+  }
+  const key = chapterSlotKey(activeTab.value, chapter);
+  if (offlineUnavailable(slotOfflineStatus(key), key)) {
     return;
   }
   const entries = navigation.entriesForChapter(chapter);
@@ -381,9 +434,23 @@ function slotProgress(slotKey: string) {
 }
 function slotSize(slotKey: string) {
   if (slotOfflineStatus(slotKey) === 'saved') {
-    return slotSavedSizeLabel(slotKey);
+    return slotSavedSizeLabel(slotKey, settings.language);
   }
   return slotRemainingSizeLabel(slotKey, settings.language);
+}
+function slotShowsDeleteDownloaded(slotKey: string) {
+  const status = slotOfflineStatus(slotKey);
+  return status !== 'saved' && status !== 'saving' && slotHasSavedUnits(slotKey);
+}
+async function deleteDownloadedSlot(slot: OfflineSlot) {
+  const { removeSlot } = await import('../../story/offline');
+  await removeSlot(slot);
+}
+function deleteActiveTabDownloaded() {
+  return deleteDownloadedSlot(tabSlot(activeTab.value));
+}
+function deleteArcDownloaded(sagaName: string) {
+  return deleteDownloadedSlot(arcSlot(sagaName));
 }
 async function toggleOfflineSlot(slot: OfflineSlot) {
   const { preloadSlot, removeSlot } = await import('../../story/offline');
@@ -432,6 +499,9 @@ function arcOfflineProgress(sagaName: string) {
 function arcOfflineSize(sagaName: string) {
   return slotSize(arcSlotKey(sagaName));
 }
+function arcShowsDeleteDownloaded(sagaName: string) {
+  return slotShowsDeleteDownloaded(arcSlotKey(sagaName));
+}
 function toggleArcOffline(sagaName: string) {
   return toggleOfflineSlot(arcSlot(sagaName));
 }
@@ -439,6 +509,9 @@ const activeTabOfflineKey = computed(() => tabSlotKey(activeTab.value));
 const activeTabOfflineStatus = computed(() => slotStatus(activeTabOfflineKey.value));
 const activeTabOfflineProgress = computed(() => slotProgress(activeTabOfflineKey.value));
 const activeTabOfflineSize = computed(() => slotSize(activeTabOfflineKey.value));
+const activeTabShowsDeleteDownloaded = computed(() => (
+  slotShowsDeleteDownloaded(activeTabOfflineKey.value)
+));
 function toggleActiveTabOffline() {
   return toggleOfflineSlot(tabSlot(activeTab.value));
 }
@@ -456,6 +529,13 @@ function skinOfflineSize(skin: HomeSkinCard) {
 }
 function toggleSkinOffline(skin: HomeSkinCard) {
   return toggleOfflineSlot(skinSlot(skin));
+}
+function openSkin(skin: HomeSkinCard) {
+  const key = skinOfflineKey(skin);
+  if (offlineUnavailable(skinOfflineStatus(skin), key)) {
+    return;
+  }
+  emit('select', skin.key);
 }
 function collectionEntryOfflineKey(entry: StoryEntry) {
   const chapter = expandedChapter.value;
@@ -477,6 +557,28 @@ function toggleCollectionEntryOffline(entry: StoryEntry) {
   }
   toggleOfflineSlot(collectionEntrySlot(activeTab.value, chapter, entry));
 }
+function openCollectionEntry(entry: StoryEntry) {
+  const key = collectionEntryOfflineKey(entry);
+  if (offlineUnavailable(collectionEntryOfflineStatus(entry), key)) {
+    return;
+  }
+  emit('select', entry.key);
+}
+
+function entryCardOfflineDisabled(entry: ResolvedReadingEntry): boolean {
+  const key = entryOfflineKey(entry);
+  return offlineUnavailable(entryOfflineStatus(entry), key);
+}
+
+function skinCardOfflineDisabled(skin: HomeSkinCard): boolean {
+  const key = skinOfflineKey(skin);
+  return offlineUnavailable(skinOfflineStatus(skin), key);
+}
+
+function collectionEntryCardOfflineDisabled(entry: StoryEntry): boolean {
+  const key = collectionEntryOfflineKey(entry);
+  return offlineUnavailable(collectionEntryOfflineStatus(entry), key);
+}
 
 function coverOfChapters(chapters: Chapter[]) {
   return coverForChapters(chapters);
@@ -494,20 +596,36 @@ function scrollTo(target: string) {
   document.getElementById(target)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
+function logicalTopOffset(container: HTMLElement, element: Element): number {
+  const containerRect = container.getBoundingClientRect();
+  const elementRect = element.getBoundingClientRect();
+  return forceLandscapeActive()
+    ? containerRect.right - elementRect.right
+    : elementRect.top - containerRect.top;
+}
+
+function logicalTopbarHeight(): number {
+  const rect = document.querySelector('.reading-topbar')?.getBoundingClientRect();
+  if (!rect) {
+    return 0;
+  }
+  return forceLandscapeActive() ? rect.width : rect.height;
+}
+
 function updateActiveSection() {
   if (!homeScrollContainer || activeTab.value !== 'reading') {
     return;
   }
-  const headings = Array.from(homeScrollContainer
+  const container = homeScrollContainer;
+  const headings = Array.from(container
     .querySelectorAll('[id^="reading-continue"], [id^="reading-saga-"]'));
   if (headings.length === 0) {
     return;
   }
-  const topbar = document.querySelector('.reading-topbar')?.getBoundingClientRect().height ?? 0;
-  const threshold = homeScrollContainer.getBoundingClientRect().top + topbar + 140;
+  const threshold = logicalTopbarHeight() + 140;
   let current = headings[0].id;
   headings.forEach((heading) => {
-    if (heading.getBoundingClientRect().top <= threshold) {
+    if (logicalTopOffset(container, heading) <= threshold) {
       current = heading.id;
     }
   });
@@ -520,8 +638,8 @@ function scrollToNextUnread(index: number) {
   if (!entry || !(container instanceof HTMLElement)) {
     return;
   }
-  const topbar = document.querySelector('.reading-topbar')?.getBoundingClientRect().height ?? 0;
-  const offset = entry.getBoundingClientRect().top - container.getBoundingClientRect().top;
+  const topbar = logicalTopbarHeight();
+  const offset = logicalTopOffset(container, entry);
   container.scrollTo({
     top: Math.max(0, container.scrollTop + offset - topbar - 150),
     behavior: 'smooth',
@@ -530,23 +648,6 @@ function scrollToNextUnread(index: number) {
 
 const resumeNextButton = ref<HTMLButtonElement>();
 const nextButtonInView = ref(false);
-let stopInitialPosition: (() => void) | undefined;
-
-function positionHomeAtLastRead() {
-  const container = homeScrollContainer;
-  if (!container || !resumeKey.value) {
-    return;
-  }
-  const last = container.querySelector('[data-last-read="true"]');
-  if (!last) {
-    return;
-  }
-  const topbar = container.querySelector('.reading-topbar');
-  const topbarHeight = topbar && getComputedStyle(topbar).position === 'sticky'
-    ? topbar.getBoundingClientRect().height : 0;
-  const offset = last.getBoundingClientRect().top - container.getBoundingClientRect().top;
-  container.scrollTop = Math.max(0, container.scrollTop + offset - topbarHeight - 140);
-}
 
 const showFloatingNext = computed(() => !!nextUnfinishedChapter.value && !(
   canResume.value && nextButtonInView.value
@@ -558,58 +659,29 @@ const floatingNext = computed(() => (
 function updateTopNextVisibility() {
   updateActiveSection();
   const button = resumeNextButton.value;
-  if (!button) {
+  const container = homeScrollContainer;
+  if (!button || !container) {
     nextButtonInView.value = false;
     return;
   }
+  const top = logicalTopOffset(container, button);
   const rect = button.getBoundingClientRect();
-  nextButtonInView.value = rect.bottom > 8 && rect.top < window.innerHeight - 8;
+  const height = forceLandscapeActive() ? rect.width : rect.height;
+  const viewportHeight = forceLandscapeActive()
+    ? logicalViewportSize().height
+    : window.innerHeight;
+  nextButtonInView.value = top + height > 8 && top < viewportHeight - 8;
 }
 
 function bindHomeScroll() {
   homeScrollContainer = document.querySelector('.reading-home');
   homeScrollContainer?.addEventListener('scroll', updateTopNextVisibility, { passive: true });
   window.addEventListener('resize', updateTopNextVisibility);
-  nextTick(() => {
-    updateTopNextVisibility();
-    positionHomeAtLastRead();
-    const container = homeScrollContainer;
-    const content = container?.querySelector('.reading-body, .library-body');
-    if (!container || !content || !resumeKey.value) {
-      return;
-    }
-    let active = true;
-    const reposition = () => {
-      if (active) {
-        positionHomeAtLastRead();
-        updateTopNextVisibility();
-      }
-    };
-    let observer: ResizeObserver | undefined;
-    const stop = () => {
-      active = false;
-      observer?.disconnect();
-      container.removeEventListener('wheel', stop);
-      container.removeEventListener('touchstart', stop);
-      container.removeEventListener('pointerdown', stop);
-      stopInitialPosition = undefined;
-    };
-    observer = typeof ResizeObserver === 'undefined'
-      ? undefined
-      : new ResizeObserver(reposition);
-    observer?.observe(content);
-    container.addEventListener('wheel', stop, { passive: true });
-    container.addEventListener('touchstart', stop, { passive: true });
-    container.addEventListener('pointerdown', stop, { passive: true });
-    stopInitialPosition = stop;
-    requestAnimationFrame(reposition);
-    window.setTimeout(reposition, 150);
-  });
+  nextTick(updateTopNextVisibility);
 }
 
 onMounted(bindHomeScroll);
 onUnmounted(() => {
-  stopInitialPosition?.();
   homeScrollContainer?.removeEventListener('scroll', updateTopNextVisibility);
   window.removeEventListener('resize', updateTopNextVisibility);
 });
@@ -618,7 +690,7 @@ watch([canResume, resumeTarget, nextUnfinishedChapter, activeTab], () => {
 }, { flush: 'post' });
 
 function resume() {
-  if (resumeTarget.value) {
+  if (resumeTarget.value && !resumeOfflineUnavailable.value) {
     emit('resume', resumeTarget.value.key);
   }
 }
@@ -704,6 +776,10 @@ function resume() {
 
       <main class="reading-main">
         <div class="tab-download-bar">
+          <button v-if="activeTabShowsDeleteDownloaded" type="button"
+            class="menu-button delete-downloaded-button" @click="deleteActiveTabDownloaded">
+            Delete downloaded
+          </button>
           <offline-button
             :status="activeTabOfflineStatus"
             :progress="activeTabOfflineProgress"
@@ -743,7 +819,8 @@ function resume() {
           </div>
           <div class="resume-actions">
             <button v-if="resumeTarget"
-              class="primary menu-button menu-button-chamfer-left" @click="resume">
+              class="primary menu-button menu-button-chamfer-left"
+              :disabled="resumeOfflineUnavailable" @click="resume">
               <play-circle-filled class="resume-icon" />
               Resume
             </button>
@@ -766,13 +843,20 @@ function resume() {
               <h2>{{ saga.name }}</h2>
             </div>
             <span class="saga-count">{{ saga.entries.length }} entries</span>
-            <offline-button
-              :status="arcOfflineStatus(saga.name)"
-              :progress="arcOfflineProgress(saga.name)"
-              :size="arcOfflineSize(saga.name)"
-              label="Download full arc"
-              action-name="Download full arc"
-              @click="toggleArcOffline(saga.name)" />
+            <div class="arc-download-actions">
+              <button v-if="arcShowsDeleteDownloaded(saga.name)" type="button"
+                class="menu-button delete-downloaded-button"
+                @click="deleteArcDownloaded(saga.name)">
+                Delete downloaded
+              </button>
+              <offline-button
+                :status="arcOfflineStatus(saga.name)"
+                :progress="arcOfflineProgress(saga.name)"
+                :size="arcOfflineSize(saga.name)"
+                label="Download full arc"
+                action-name="Download full arc"
+                @click="toggleArcOffline(saga.name)" />
+            </div>
           </header>
           <aside v-if="saga.name === 'Sangvis Ferri Arc'" class="manga-notice menu-frame">
             <img class="manga-cover" src="/covers/manga-sangvis-ferri.jpg"
@@ -814,6 +898,7 @@ function resume() {
               :disabled="entry.chapters.length === 0"
               :show-offline="entry.chapters.length > 0"
               :offline-status="entryOfflineStatus(entry)"
+              :offline-disabled="entryCardOfflineDisabled(entry)"
               :offline-progress="entryOfflineProgress(entry)"
               :offline-size="entryOfflineSize(entry)"
               @open="openEntry(entry)"
@@ -857,13 +942,20 @@ function resume() {
               <h2>{{ bonusSaga.name }}</h2>
             </div>
             <span class="saga-count">{{ bonusSaga.entries.length }} entries</span>
-            <offline-button
-              :status="arcOfflineStatus(bonusSaga.name)"
-              :progress="arcOfflineProgress(bonusSaga.name)"
-              :size="arcOfflineSize(bonusSaga.name)"
-              label="Download full arc"
-              action-name="Download full arc"
-              @click="toggleArcOffline(bonusSaga.name)" />
+            <div class="arc-download-actions">
+              <button v-if="arcShowsDeleteDownloaded(bonusSaga.name)" type="button"
+                class="menu-button delete-downloaded-button"
+                @click="deleteArcDownloaded(bonusSaga.name)">
+                Delete downloaded
+              </button>
+              <offline-button
+                :status="arcOfflineStatus(bonusSaga.name)"
+                :progress="arcOfflineProgress(bonusSaga.name)"
+                :size="arcOfflineSize(bonusSaga.name)"
+                label="Download full arc"
+                action-name="Download full arc"
+                @click="toggleArcOffline(bonusSaga.name)" />
+            </div>
           </header>
           <div class="timeline">
             <story-card v-for="entry in bonusSaga.entries" :key="entry.index"
@@ -885,6 +977,7 @@ function resume() {
               :disabled="entry.chapters.length === 0"
               :show-offline="entry.chapters.length > 0"
               :offline-status="entryOfflineStatus(entry)"
+              :offline-disabled="entryCardOfflineDisabled(entry)"
               :offline-progress="entryOfflineProgress(entry)"
               :offline-size="entryOfflineSize(entry)"
               @open="openEntry(entry)"
@@ -953,13 +1046,19 @@ function resume() {
           <h2>{{ activeTabLabel }}</h2>
           <p v-if="activeTab === 'skin'">{{ skinCards.length }} skins</p>
         </div>
-        <offline-button
-          :status="activeTabOfflineStatus"
-          :progress="activeTabOfflineProgress"
-          :size="activeTabOfflineSize"
-          label="Download all"
-          :action-name="`Download all ${activeTabLabel}`"
-          @click="toggleActiveTabOffline" />
+        <div class="library-download-actions">
+          <button v-if="activeTabShowsDeleteDownloaded" type="button"
+            class="menu-button delete-downloaded-button" @click="deleteActiveTabDownloaded">
+            Delete downloaded
+          </button>
+          <offline-button
+            :status="activeTabOfflineStatus"
+            :progress="activeTabOfflineProgress"
+            :size="activeTabOfflineSize"
+            label="Download all"
+            :action-name="`Download all ${activeTabLabel}`"
+            @click="toggleActiveTabOffline" />
+        </div>
       </header>
       <div v-if="activeTab === 'skin'" class="timeline side-timeline library-timeline">
         <story-card v-for="skin in skinCards" :key="skin.key"
@@ -976,9 +1075,10 @@ function resume() {
           :read="isStoryRead(skin.key)"
           show-offline
           :offline-status="skinOfflineStatus(skin)"
+          :offline-disabled="skinCardOfflineDisabled(skin)"
           :offline-progress="skinOfflineProgress(skin)"
           :offline-size="skinOfflineSize(skin)"
-          @open="emit('select', skin.key)"
+          @open="openSkin(skin)"
           @toggle-offline="toggleSkinOffline(skin)"
           @toggle-read="toggleRead([skin.key])">
         </story-card>
@@ -1003,9 +1103,10 @@ function resume() {
           :read="isStoryRead(entry.key)"
           show-offline
           :offline-status="collectionEntryOfflineStatus(entry)"
+          :offline-disabled="collectionEntryCardOfflineDisabled(entry)"
           :offline-progress="collectionEntryOfflineProgress(entry)"
           :offline-size="collectionEntryOfflineSize(entry)"
-          @open="emit('select', entry.key)"
+          @open="openCollectionEntry(entry)"
           @toggle-offline="toggleCollectionEntryOffline(entry)"
           @toggle-read="toggleRead([entry.key])">
         </story-card>
@@ -1028,6 +1129,7 @@ function resume() {
           :read="allRead(navigation.chapterKeys(chapter))"
           show-offline
           :offline-status="offlineStatus(chapter)"
+          :offline-disabled="chapterCardOfflineDisabled(chapter)"
           :offline-progress="offlineProgress(chapter)"
           :offline-size="offlineSize(chapter)"
           @open="openChapter(chapter)"
@@ -1044,7 +1146,7 @@ function resume() {
 <style scoped>
 .reading-home {
   height:100vh;
-  height:100dvh;
+  height:var(--viewport-height, 100dvh);
   overflow-y:auto;
   background:#0b0b0d;
   color:#e8e8ea;
@@ -1411,6 +1513,11 @@ function resume() {
   white-space:nowrap;
   font-size:.86em;
 }
+.reading-resume .menu-button:disabled {
+  opacity:.5;
+  filter:grayscale(1);
+  cursor:not-allowed;
+}
 .reading-resume h3 {
   margin:.1em 0 .2em;
   font-weight:500;
@@ -1513,14 +1620,30 @@ function resume() {
   border-top:1px solid #ffffff22;
   scroll-margin-top:130px;
 }
-.saga-heading .offline-control {
+.arc-download-actions,
+.library-download-actions {
+  display:flex;
+  align-items:center;
+  gap:.5em;
   margin-left:auto;
-  align-self:center;
+  flex-wrap:wrap;
 }
 .tab-download-bar {
   display:flex;
+  align-items:center;
   justify-content:flex-end;
+  gap:.5em;
   margin:0 0 .8em;
+}
+.delete-downloaded-button {
+  --button-border:#ff9b9b;
+  color:#ff9b9b;
+  font-size:.76em;
+}
+.delete-downloaded-button:hover,
+.delete-downloaded-button:focus-visible {
+  --button-border:#ffb3b3;
+  color:#ffb3b3;
 }
 .manga-notice {
   --frame-chamfer: 24px;
@@ -1760,9 +1883,7 @@ function resume() {
 .library-heading-text {
   min-width:0;
 }
-.library-heading .offline-control {
-  margin-left:auto;
-}
+
 .library-kicker {
   color:#6fb3e0;
   font-size:.7em;
@@ -1824,13 +1945,14 @@ body::-webkit-scrollbar {
 @media (max-width: 700px), (max-height: 540px) {
   .reading-home {
     max-width:100%;
-    height:100dvh;
+    height:100vh;
+    height:var(--viewport-height, 100dvh);
     font-size: clamp(11px, min(3.2vw, 3.6vh), 15px);
     overflow-x: hidden;
   }
   .reading-topbar {
     position:relative;
-    padding:.6em max(.75em,env(safe-area-inset-right)) 0 max(.75em,env(safe-area-inset-left));
+    padding:.6em max(.75em,var(--stage-safe-right, 0px)) 0 max(.75em,var(--stage-safe-left, 0px));
   }
   .topbar-row {
     display:grid;
@@ -1922,8 +2044,8 @@ body::-webkit-scrollbar {
     font-size:.68em;
   }
   .reading-body {
-    padding:.9em max(.8em,env(safe-area-inset-right)) calc(4em + env(safe-area-inset-bottom))
-      max(1.6em,env(safe-area-inset-left));
+    padding:.9em max(.8em,var(--stage-safe-right, 0px)) calc(4em + var(--stage-safe-bottom, 0px))
+      max(1.6em,var(--stage-safe-left, 0px));
     overflow-x: clip;
     scrollbar-width: none;
   }
@@ -1977,8 +2099,8 @@ body::-webkit-scrollbar {
     width:64px;
   }
   .next-unread-fab {
-    right:max(.7rem,env(safe-area-inset-right));
-    bottom:max(.7rem,env(safe-area-inset-bottom));
+    right:max(.7rem,var(--stage-safe-right, 0px));
+    bottom:max(.7rem,var(--stage-safe-bottom, 0px));
   }
   .reading-next-game {
     flex-wrap:wrap;

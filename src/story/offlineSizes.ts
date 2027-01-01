@@ -2,7 +2,6 @@ import SIZES from '../data/offline-sizes.json';
 import {
   isUrlPresentLocally, offlineCacheUrlsRevision, refreshOfflineCacheUrls,
 } from './offlineCache';
-import { hydrateOfflineUrls } from './offlineHydrate';
 import { getOfflineManifest, loadOfflineManifest, offlineManifestVersion } from './offlineManifest';
 import { atomicUnitsForKey } from './offlineSlots';
 import { offlineChapters, offlineSlotDownloadBytes } from './offlineState';
@@ -104,7 +103,10 @@ export function slotRemainingSizeLabel(
 }
 
 /** Bytes downloaded by this slot on top of what was already local. */
-export function slotSavedSizeLabel(slotKey: string): string | undefined {
+export function slotSavedSizeLabel(
+  slotKey: string,
+  language: 'en' | 'zh',
+): string | undefined {
   const recorded = offlineSlotDownloadBytes[slotKey];
   if (typeof recorded === 'number') {
     return formatDownloadSize(recorded);
@@ -122,7 +124,8 @@ export function slotSavedSizeLabel(slotKey: string): string | undefined {
   if (units.length > 0 && found === units.length) {
     return formatDownloadSize(total);
   }
-  return undefined;
+  // Preserve a size for legacy downloads recorded before byte tracking.
+  return slotSizeLabel(slotKey, language);
 }
 
 let warmed: Promise<void> | undefined;
@@ -135,7 +138,8 @@ export function warmOfflineDownloads(): Promise<void> {
       if (!manifest) {
         return;
       }
-      await hydrateOfflineUrls();
+      // CacheStorage keys already cover saved downloads; manifest migration /
+      // pin rehydration stays deferred to the delete/download actions.
       await refreshOfflineCacheUrls();
     })().catch(() => undefined);
   }

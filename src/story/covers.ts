@@ -343,6 +343,9 @@ export function loadCollectionMedia(): Promise<void> {
         (module.default ?? module) as unknown as { stories: Record<string, CollectionStoryMedia> }
       ).stories;
       collectionMediaVersion.value += 1;
+    }).catch((error) => {
+      collectionMediaPromise = undefined;
+      throw error;
     });
   }
   return collectionMediaPromise;

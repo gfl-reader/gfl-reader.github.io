@@ -67,7 +67,7 @@ describe('connected offline download states', () => {
   test('saved size reports bytes downloaded for that click, not the full slot total', () => {
     const key = 'reading-arc:Sangvis Ferri Arc';
     offlineSlotDownloadBytes[key] = Math.round(40.5 * 1024 * 1024);
-    expect(slotSavedSizeLabel(key)).toBe('40.5 MB');
+    expect(slotSavedSizeLabel(key, 'en')).toBe('40.5 MB');
     delete offlineSlotDownloadBytes[key];
   });
 

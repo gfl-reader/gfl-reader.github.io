@@ -21,6 +21,7 @@ import {
   STORY_PATH_PREFIX, type Chapter,
 } from '../../types/assets';
 import { navigation } from '../../story/navigation';
+import { offlineMode } from '../../story/onlineStatus';
 import { prioritizeBranchOptions, type RouteInfo } from '../../story/branches';
 import {
   chapterPopupResumeAllowed, isResumableReadingRecord, sequentialCheckpointPlan,
@@ -1008,12 +1009,17 @@ function readingEntryStartKey(reading: ResolvedReadingEntry): string | undefined
     : undefined;
   // An unplayed chapter-start PV runs before the chapter even when some of its
   // story nodes were already opened (e.g. a partially read chapter); only
-  // played PVs are skipped.
+  // played PVs are skipped. Offline mode skips chapter-start PVs and starts
+  // on the first unread/first story key instead.
+  const fallbackKey = navigation.firstKeyOfReadingEntry(reading, isStoryRead)
+    ?? reading.keys[0];
+  if (offlineMode.value) {
+    return fallbackKey;
+  }
   if (start) {
     return start.key;
   }
-  return navigation.firstKeyOfReadingEntry(reading, isStoryRead)
-    ?? reading.keys[0];
+  return fallbackKey;
 }
 const currentMedia = computed(() => (
   value.value !== '' ? eventMediaByKey(value.value) : undefined
@@ -1033,7 +1039,9 @@ const currentMediaNavigation = computed<{ previous?: MediaJump; next?: MediaJump
     ? eventStartLinks(media.chapter)
     : eventEndLinks(media.chapter);
   const index = group.findIndex((link) => link.key === media.key);
-  const previousLink = index > 0 ? group[index - 1] : undefined;
+  const previousLink = !(media.start && offlineMode.value) && index > 0
+    ? group[index - 1]
+    : undefined;
   const previous = previousLink ? {
     key: previousLink.key,
     title: previousLink.title,
@@ -1041,10 +1049,14 @@ const currentMediaNavigation = computed<{ previous?: MediaJump; next?: MediaJump
   } : undefined;
   const nextLink = index >= 0 ? group[index + 1] : undefined;
   // Chapter-start PVs may be replayed manually, but automatic progression
-  // never replays an already watched PV in a multi-PV event.
-  const nextUnplayedStart = media.start
-    ? group.slice(index + 1).find((link) => !isMediaPlayed(link.key))
-    : nextLink;
+  // never replays an already watched PV in a multi-PV event. Offline mode
+  // never chains into another PV; it continues straight into the chapter.
+  let nextUnplayedStart = nextLink;
+  if (media.start) {
+    nextUnplayedStart = offlineMode.value
+      ? undefined
+      : group.slice(index + 1).find((link) => !isMediaPlayed(link.key));
+  }
   if (nextUnplayedStart) {
     return {
       previous,
@@ -1127,7 +1139,7 @@ const currentMediaNavigation = computed<{ previous?: MediaJump; next?: MediaJump
         }
       }
     }
-    const finale = finaleMediaLinks()[0];
+    const finale = offlineMode.value ? undefined : finaleMediaLinks()[0];
     if (finale) {
       return {
         previous,
@@ -1143,7 +1155,9 @@ const currentMediaNavigation = computed<{ previous?: MediaJump; next?: MediaJump
   const chapterIndex = navigation.chapterOrder.indexOf(chapter);
   for (let i = chapterIndex + 1; i < navigation.chapterOrder.length; i += 1) {
     const nextChapter = navigation.chapterOrder[i];
-    const start = eventStartLinks(nextChapter.name)[0];
+    const start = offlineMode.value
+      ? undefined
+      : eventStartLinks(nextChapter.name)[0];
     const firstEntry = navigation.flowOrderForChapter(nextChapter)[0]
       ?? navigation.entriesForChapter(nextChapter)[0];
     const key = start?.key ?? firstEntry?.key;
@@ -3216,14 +3230,23 @@ async function importBackup(event: Event) {
 .story-map-modal.n-card {
   background: #0b0b0d;
   border: 1px solid #ffffff14;
-  max-width: calc(var(--viewport-width, 100vw) - 16px);
+  max-width: calc(var(--viewport-width, 100vw)
+    - var(--stage-safe-left, 0px) - var(--stage-safe-right, 0px) - 16px);
+}
+/* The Turnstile challenge host is appended inside #app (rotated in fake
+ * landscape); cap it to the logical viewport rather than physical 100vw. */
+html .tololo-turnstile-host {
+  max-width: calc(var(--viewport-width, 100vw)
+    - var(--stage-safe-left, 0px) - var(--stage-safe-right, 0px) - 16px);
 }
 /* Safari's forced-landscape rotates #app; keep the stage-selection modal and
  * any body-level Naive UI portal in the same logical landscape axes. */
 @media (orientation: portrait) {
   html.force-landscape .story-map-modal.n-card {
-    max-width: calc(var(--viewport-width, 100dvh) - 16px);
-    max-height: calc(var(--viewport-height, 100dvw) - 16px);
+    max-width: calc(var(--viewport-width, 100dvh)
+      - var(--stage-safe-left, 0px) - var(--stage-safe-right, 0px) - 16px);
+    max-height: calc(var(--viewport-height, 100dvw)
+      - var(--stage-safe-top, 0px) - var(--stage-safe-bottom, 0px) - 16px);
   }
   html.force-landscape body > .n-modal-container,
   html.force-landscape body > .v-modal {

@@ -74,7 +74,12 @@ describe('reader interaction regressions', () => {
       'const skip = resumeTarget.value ? resumeReadingEntry.value : undefined;',
     );
     expect(orderView).toContain(
-      'nextUnfinishedReadingEntry(navigation.readingOrder, isStoryRead, skip)',
+      'nextUnfinishedReadingEntry(entries, isStoryRead, skip)',
+    );
+    expect(orderView).toContain(
+      'const entries = offlineMode.value\n'
+      + '    ? navigation.readingOrder.filter((item) => readingEntrySavedOffline(item))\n'
+      + '    : navigation.readingOrder;',
     );
     expect(orderView).not.toContain('const nextUnreadAfterLast');
     // The banner offers Resume for an unfinished last-read chapter, restores
@@ -85,7 +90,7 @@ describe('reader interaction regressions', () => {
       + '  return unfinishedReadingTarget(flowKeys, progress.stories);',
     );
     expect(orderView).toContain("{{ resumeTarget ? 'Continue reading' : 'Last read' }}");
-    expect(orderView).toContain('class="primary menu-button menu-button-chamfer-left" @click="resume">');
+    expect(orderView).toContain(':disabled="resumeOfflineUnavailable" @click="resume">');
     expect(orderView).toContain('<button v-if="nextUnfinishedChapter" ref="resumeNextButton"');
     expect(orderView).toContain("emit('resume', resumeTarget.value.key)");
     // Home Resume auto-restores the saved line without the extra prompt, while

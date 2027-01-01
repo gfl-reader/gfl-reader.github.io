@@ -34,6 +34,7 @@ import {
 import { flashBackgroundPath, getGlobalVisualEffectCues } from './globalVisualEffects';
 import { normalizeStoryKeyWithExtension } from './storyKeys';
 import { ensureOfflineFonts } from './offlineFonts';
+import { isProtectedHomeArtworkUrl } from './homeArtworkKeep';
 import type { OfflineSlot } from './offlineSlots';
 
 export { offlineChapters, type OfflineState, type OfflineStatus };
@@ -627,7 +628,7 @@ async function removeUnits(
           const removableSet = new Set<string>();
           savedTargets.forEach((target) => {
             target.urls?.forEach((url) => {
-              if (!keep.has(url)) {
+              if (!keep.has(url) && !isProtectedHomeArtworkUrl(url)) {
                 removableSet.add(url);
               }
             });

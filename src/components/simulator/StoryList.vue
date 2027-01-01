@@ -16,6 +16,10 @@ import {
   isMediaPlayed, isStoryRead, progress, setStoriesRead, statsFor,
 } from '../../story/progress';
 import { eventStartLinks } from '../../story/eventMedia';
+import { offlineMode } from '../../story/onlineStatus';
+import {
+  chapterSavedOffline, readingEntrySavedOffline, storyKeySavedOffline,
+} from '../../story/offlineAvailability';
 import { READING_ORDER_SAGAS } from '../../story/readingOrder';
 import { unfinishedReadingTarget } from '../../story/readingCheckpoint';
 import {
@@ -47,9 +51,49 @@ onMounted(() => nextTick(() => {
   preventAutofocus.value = false;
 }));
 
-const rawData = computed<StoryMenuOption[]>(() => (
-  homeMenu(props.section ?? 'all') as StoryMenuOption[]
-));
+function offlineMenuDisabled(option: StoryMenuOption): boolean {
+  const key = String(option.key);
+  if (key.startsWith('reading|')) {
+    const entry = navigation.readingOrder[Number(key.split('|')[1])];
+    return entry ? !readingEntrySavedOffline(entry) : false;
+  }
+  if (key.startsWith('reading-saga|')) {
+    const saga = READING_ORDER_SAGAS[Number(key.split('|')[1])];
+    const entries = navigation.readingOrder.filter((entry) => entry.saga === saga);
+    return !entries.some((entry) => readingEntrySavedOffline(entry));
+  }
+  if (key.startsWith('home-chapter|')) {
+    const [, section, index] = key.split('|');
+    const chapter = homeLibraryChapters(section as StorySection)[Number(index)];
+    return chapter ? !chapterSavedOffline(section as StorySection, chapter) : false;
+  }
+  if (key.startsWith('home-section|') || key === 'reading-order-group') {
+    return false;
+  }
+  return !storyKeySavedOffline(key);
+}
+
+function applyOfflineAvailability(options: StoryMenuOption[]): StoryMenuOption[] {
+  return options.map((option) => {
+    const children = option.children
+      ? applyOfflineAvailability(option.children as StoryMenuOption[])
+      : undefined;
+    let disabled = Boolean(option.disabled) || offlineMenuDisabled(option);
+    if (children && children.length > 0 && children.every((child) => child.disabled)) {
+      disabled = true;
+    }
+    return {
+      ...option,
+      ...(children ? { children } : {}),
+      disabled,
+    };
+  });
+}
+
+const rawData = computed<StoryMenuOption[]>(() => {
+  const options = homeMenu(props.section ?? 'all') as StoryMenuOption[];
+  return offlineMode.value ? applyOfflineAvailability(options) : options;
+});
 function filterOptions(
   options: StoryMenuOption[],
 ): StoryMenuOption[] {
@@ -171,7 +215,21 @@ function renderLabel(option: StoryMenuOption) {
 
 const showSearch = ref(false);
 
+function offlineSelectionBlocked(v: string): boolean {
+  if (!offlineMode.value) {
+    return false;
+  }
+  if (v.startsWith('reading|') || v.startsWith('reading-saga|')
+    || v.startsWith('home-chapter|')) {
+    return offlineMenuDisabled({ key: v } as StoryMenuOption);
+  }
+  return navigation.getEntry(v) ? !storyKeySavedOffline(v) : false;
+}
+
 function selectItem(v: string) {
+  if (offlineSelectionBlocked(v)) {
+    return;
+  }
   // Keep selector opens on the same target path as home chapter/entry cards:
   // unfinished reading opens on its last node and lets the reader choose
   // Resume or Start over, instead of silently restoring the saved line.
@@ -179,7 +237,7 @@ function selectItem(v: string) {
     if (keys.length === 0) return;
     const stats = statsFor(keys);
     const wasAllRead = stats.total > 0 && stats.read === stats.total;
-    const startMedia = chapter
+    const startMedia = chapter && !offlineMode.value
       ? eventStartLinks(chapter.name).find((link) => !isMediaPlayed(link.key))
       : undefined;
     const untouched = !keys.some((key) => isStoryRead(key));
@@ -453,8 +511,10 @@ async function search() {
   </n-menu>
   <n-modal v-model:show="showSearch" preset="card" size="huge" title="Full-text Search"
     to="#app"
-    style="max-width: min(90vw, var(--viewport-width, 100vw));
-      max-height: min(90vh, var(--viewport-height, 100vh)); overflow-y: auto;">
+    style="max-width: calc(var(--viewport-width, 100vw) * 0.9
+        - var(--stage-safe-left, 0px) - var(--stage-safe-right, 0px));
+      max-height: calc(var(--viewport-height, 100vh) * 0.9
+        - var(--stage-safe-top, 0px) - var(--stage-safe-bottom, 0px)); overflow-y: auto;">
     <n-spin v-if="searchLoading" />
     <p v-else-if="searchError" class="search-error">{{ searchError }}</p>
     <p v-else-if="!searchedQuery" class="search-hint">

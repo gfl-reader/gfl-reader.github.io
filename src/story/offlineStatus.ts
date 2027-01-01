@@ -27,6 +27,12 @@ export function slotIsFullySaved(slotKey: string): boolean {
   return slotOfflineStatus(slotKey) === 'saved';
 }
 
+/** Whether at least one atomic unit of the slot is explicitly saved. */
+export function slotHasSavedUnits(slotKey: string): boolean {
+  return atomicUnitsForKey(slotKey)
+    .some((unit) => offlineChapters[unit]?.status === 'saved');
+}
+
 /** Aggregate progress across a slot's atomic units ("x MB/y MB" while byte-sized). */
 export function slotOfflineProgress(slotKey: string): string | undefined {
   const byteProgress = offlineSlotByteProgress[slotKey];

@@ -196,6 +196,10 @@ describe('mobile stage selection', () => {
     assert.ok(has(home, '.nav-item:before { content:""; position:absolute; left:calc(-.35em - 1px);'));
     assert.ok(home.includes('class="nav-divider"'));
     assert.ok(has(home, '.topbar-tabs { margin-top:.45em; flex-wrap:wrap;'));
+    assert.ok(has(home, '.reading-topbar { position:relative; padding:.6em max(.75em, var(--stage-safe-right, 0px)) 0 max(.75em, var(--stage-safe-left, 0px));'));
+    assert.ok(has(home, '.reading-body { padding:.9em max(.8em, var(--stage-safe-right, 0px)) calc(4em + var(--stage-safe-bottom, 0px)) max(1.6em, var(--stage-safe-left, 0px));'));
+    assert.ok(has(home, '.next-unread-fab { right:max(.7rem, var(--stage-safe-right, 0px)); bottom:max(.7rem, var(--stage-safe-bottom, 0px));'));
+    assert.ok(!home.includes('env(safe-area-inset'));
     assert.ok(has(home, '.topbar-tabs::-webkit-scrollbar { display:none; }'));
     assert.ok(has(card, '.story-card::before { left: -1.25em; }'));
     assert.ok(has(home, 'grid-template-areas: "brand lang" "stores data";'));
@@ -329,7 +333,7 @@ describe('mobile stage selection', () => {
     assert.ok(chart.includes(
       'height: clamp(220px, calc(var(--viewport-height, 100dvh) * 0.6), 520px);',
     ));
-    assert.ok(simulator.includes('max-width: calc(var(--viewport-width, 100vw) - 16px);'));
+    assert.ok(simulator.includes('max-width: calc(var(--viewport-width, 100vw)\n    - var(--stage-safe-left, 0px) - var(--stage-safe-right, 0px) - 16px);'));
     assert.ok(simulator.includes('width: calc(var(--viewport-width, 100vw) - 16px);'));
   });
 });
@@ -371,5 +375,159 @@ describe('viewport geometry does not depend on pointer capability', () => {
     });
     assert.ok(teller.includes('usesLandscapeLockControl(width, height)'));
     assert.ok(teller.includes("window.screen?.orientation?.addEventListener?.('change', updateViewport);"));
+  });
+});
+
+describe('reading home offline gating and navigation', () => {
+  const compact = (text: string) => text.replace(/\s+/g, '');
+  const has = (source: string, snippet: string) => compact(source).includes(compact(snippet));
+  const home = read('src/components/simulator/ReadingOrderView.vue');
+  const card = read('src/components/simulator/StoryCard.vue');
+
+  test('offline home cards gray out unless their download is saved', () => {
+    assert.ok(home.includes("import { offlineMode } from '../../story/onlineStatus';"));
+    assert.ok(has(home, `function offlineUnavailable(
+  status: ReturnType<typeof slotOfflineStatus>,
+  slotKey?: string,
+): boolean {
+  return offlineMode.value && status !== 'saved'
+    && !(slotKey && slotSavedOffline(slotKey));
+}`));
+    assert.equal(
+      home.match(/:offline-disabled="entryCardOfflineDisabled\(entry\)"/g)?.length,
+      2,
+    );
+    assert.ok(has(home, ':offline-disabled="skinCardOfflineDisabled(skin)"'));
+    assert.ok(has(home, ':offline-disabled="collectionEntryCardOfflineDisabled(entry)"'));
+    assert.ok(has(home, `function entryCardOfflineDisabled(entry: ResolvedReadingEntry): boolean {
+  const key = entryOfflineKey(entry);
+  return offlineUnavailable(entryOfflineStatus(entry), key);
+}`));
+    assert.ok(has(home, ':offline-disabled="chapterCardOfflineDisabled(chapter)"'));
+    assert.ok(has(home, `function collectionChapterOfflineBlocked(chapter: Chapter): boolean {
+  return offlineMode.value && !collectionChapterHasSavedEntry(chapter);
+}`));
+    assert.ok(has(home, `function collectionChapterHasSavedEntry(chapter: Chapter): boolean {
+  return collectionChapterSavedOffline(activeTab.value, chapter);
+}`));
+    assert.ok(has(home, 'const resumeOfflineUnavailable = computed(() => {'));
+    assert.ok(home.includes(':disabled="resumeOfflineUnavailable" @click="resume"'));
+    assert.ok(has(home, `if (isCollectionTab.value) {
+    if (collectionChapterOfflineBlocked(chapter)) {
+      return;
+    }
+    expandedChapter.value = chapter;
+    return;
+  }`));
+    const openEntry = home.slice(home.indexOf('function openEntry('), home.indexOf('function openChapter('));
+    assert.ok(has(openEntry, 'const key = entrySlotKey(entry);'));
+    assert.ok(has(openEntry, `if (offlineUnavailable(slotOfflineStatus(key), key)) {
+    return;
+  }`));
+    const openSkin = home.slice(home.indexOf('function openSkin('), home.indexOf('function collectionEntryOfflineKey('));
+    assert.ok(has(openSkin, 'const key = skinOfflineKey(skin);'));
+    assert.ok(has(openSkin, `if (offlineUnavailable(skinOfflineStatus(skin), key)) {
+    return;
+  }`));
+    const openCollection = home.slice(home.indexOf('function openCollectionEntry('), home.indexOf('function coverOfChapters('));
+    assert.ok(has(openCollection, 'const key = collectionEntryOfflineKey(entry);'));
+    assert.ok(has(openCollection, `if (offlineUnavailable(collectionEntryOfflineStatus(entry), key)) {
+    return;
+  }`));
+
+    assert.ok(card.includes('offlineDisabled?: boolean,'));
+    assert.ok(has(card, `const unavailable = computed(() => (
+  props.disabled === true || props.offlineDisabled === true
+));`));
+    assert.ok(card.includes('{ read, unavailable }'));
+    assert.ok(card.includes('<button class="card-hit" :disabled="unavailable"'));
+    const media = card.slice(
+      card.indexOf('v-for="item in media"'),
+      card.indexOf('v-for="item in credits"'),
+    );
+    assert.ok(has(media, ':disabled="unavailable"'));
+    const credits = card.slice(
+      card.indexOf('v-for="item in credits"'),
+      card.indexOf('<!-- Footer stays'),
+    );
+    assert.ok(has(credits, ':disabled="unavailable"'));
+    assert.ok(has(card, `function openMedia(item: EventMediaLink) {
+  if (unavailable.value) {
+    return;
+  }`));
+    assert.ok(has(card, `function openCredits(key: string) {
+  if (unavailable.value) {
+    return;
+  }`));
+    assert.ok(has(card, `.story-card.unavailable .card-inner,
+.story-card.unavailable .card-inner:hover {
+  filter: grayscale(1) brightness(0.78);
+}`));
+    assert.ok(has(card, `.card-media-link:disabled {
+  filter: grayscale(1);
+  opacity: 0.45;
+  cursor: not-allowed;
+}`));
+  });
+
+  test('offline mode skips chapter-start PVs', () => {
+    const openKeys = home.slice(home.indexOf('function openKeys('), home.indexOf('function entryKicker('));
+    const nextChapter = home.slice(
+      home.indexOf('const nextUnfinishedChapter = computed('),
+      home.indexOf('const resumePreview = computed('),
+    );
+    [openKeys, nextChapter].forEach((source) => {
+      assert.ok(has(source, `const startMedia = !offlineMode.value && chapter
+    ? eventStartLinks(chapter.name).find((link) => !isMediaPlayed(link.key))
+    : undefined;`));
+    });
+  });
+
+  test('homepage no longer auto-scrolls to the last-read card', () => {
+    assert.ok(!home.includes('positionHomeAtLastRead'));
+    assert.ok(!home.includes('stopInitialPosition'));
+    assert.ok(!home.includes('ResizeObserver'));
+    assert.ok(!home.includes("addEventListener('wheel'"));
+    assert.ok(!home.includes("addEventListener('touchstart'"));
+    assert.ok(!home.includes("addEventListener('pointerdown'"));
+    assert.ok(home.includes("addEventListener('scroll', updateTopNextVisibility, { passive: true })"));
+    assert.ok(home.includes('nextTick(updateTopNextVisibility);'));
+    assert.ok(home.includes('function updateActiveSection()'));
+  });
+
+  test('fake landscape TOC uses logical rotated offsets and topbar height', () => {
+    assert.ok(home.includes("import { forceLandscapeActive, logicalViewportSize } from '../../story/viewport';"));
+    assert.ok(has(home, `function logicalTopOffset(container: HTMLElement, element: Element): number {
+  const containerRect = container.getBoundingClientRect();
+  const elementRect = element.getBoundingClientRect();
+  return forceLandscapeActive()
+    ? containerRect.right - elementRect.right
+    : elementRect.top - containerRect.top;
+}`));
+    assert.ok(has(home, `function logicalTopbarHeight(): number {
+  const rect = document.querySelector('.reading-topbar')?.getBoundingClientRect();
+  if (!rect) {
+    return 0;
+  }
+  return forceLandscapeActive() ? rect.width : rect.height;
+}`));
+    const active = home.slice(
+      home.indexOf('function updateActiveSection()'),
+      home.indexOf('function scrollToNextUnread('),
+    );
+    assert.ok(has(active, 'const threshold = logicalTopbarHeight() + 140;'));
+    assert.ok(has(active, 'let current = headings[0].id;'));
+    assert.ok(has(active, 'if (logicalTopOffset(container, heading) <= threshold) {'));
+    assert.ok(!active.includes('getBoundingClientRect().top'));
+    const next = home.slice(
+      home.indexOf('function scrollToNextUnread('),
+      home.indexOf('const resumeNextButton'),
+    );
+    assert.ok(has(next, 'const topbar = logicalTopbarHeight();'));
+    assert.ok(has(next, 'const offset = logicalTopOffset(container, entry);'));
+    assert.ok(has(next, 'top: Math.max(0, container.scrollTop + offset - topbar - 150),'));
+    assert.ok(!next.includes('getBoundingClientRect().top'));
+    assert.ok(has(home, 'const viewportHeight = forceLandscapeActive()\n    ? logicalViewportSize().height\n    : window.innerHeight;'));
+    assert.ok(has(home, '.reading-home { height:100vh; height:var(--viewport-height, 100dvh);'));
   });
 });

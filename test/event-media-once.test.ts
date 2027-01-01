@@ -107,7 +107,7 @@ describe('chapter-start PV played state', () => {
   });
 
   it('never auto-chains into another already played start PV', () => {
-    expect(simulator).toContain('const nextUnplayedStart = media.start');
+    expect(simulator).toContain('let nextUnplayedStart = nextLink;');
     expect(simulator).toContain('group.slice(index + 1).find((link) => !isMediaPlayed(link.key))');
   });
 });

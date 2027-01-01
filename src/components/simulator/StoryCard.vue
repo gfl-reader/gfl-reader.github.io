@@ -38,6 +38,8 @@ const props = defineProps<{
   total: number,
   read: boolean,
   disabled?: boolean,
+  /** True while offline mode hides this card because its content is not saved. */
+  offlineDisabled?: boolean,
   showOffline?: boolean,
   offlineStatus?: 'saving' | 'saved' | 'error',
   offlineProgress?: string,
@@ -58,16 +60,30 @@ const emit = defineEmits<{
   (event: 'open-credits', key: string): void,
 }>();
 
+const unavailable = computed(() => (
+  props.disabled === true || props.offlineDisabled === true
+));
+
 function isOfflineYoutube(item: EventMediaLink): boolean {
   return offlineMode.value && youtubeVideoId(item.url) !== undefined;
 }
 
 function openMedia(item: EventMediaLink) {
+  if (unavailable.value) {
+    return;
+  }
   if (isOfflineYoutube(item)) {
     showOfflineYoutubeNotice({ title: item.title, label: item.label, url: item.url });
     return;
   }
   emit('open-media', item);
+}
+
+function openCredits(key: string) {
+  if (unavailable.value) {
+    return;
+  }
+  emit('open-credits', key);
 }
 
 function mediaLabel(item: EventMediaLink): string {
@@ -239,7 +255,8 @@ const chapterBanner = computed<{
 </script>
 
 <template>
-  <article ref="cardEl" class="story-card" :class="[`variant-${variant}`, { read }]">
+  <article ref="cardEl" class="story-card"
+    :class="[`variant-${variant}`, { read, unavailable }]">
     <div class="card-inner">
       <div class="card-cover" :class="{ 'night-stage': isNightStage }">
         <img v-if="nearViewport && cover" ref="coverEl" class="card-image"
@@ -276,6 +293,7 @@ const chapterBanner = computed<{
               :title="`${item.title} - open in reader`"
               :aria-label="`${item.title} - open in reader`"
               :aria-disabled="isOfflineYoutube(item) ? 'true' : undefined"
+              :disabled="unavailable"
               @click.stop="openMedia(item)">
               <span class="card-media-icon" aria-hidden="true">
                 <play-circle-filled v-if="item.kind === 'pv'" />
@@ -286,7 +304,8 @@ const chapterBanner = computed<{
             <button v-for="item in credits" :key="item.key" type="button" class="card-media-link"
               :title="`${item.label} - open in reader`"
               :aria-label="`${item.label} - open in reader`"
-              @click.stop="emit('open-credits', item.key)">
+              :disabled="unavailable"
+              @click.stop="openCredits(item.key)">
               <span class="card-media-icon" aria-hidden="true">
                 <article-filled />
               </span>
@@ -312,7 +331,7 @@ const chapterBanner = computed<{
           <circle-outlined v-else />
         </button>
       </div>
-      <button class="card-hit" :disabled="disabled"
+      <button class="card-hit" :disabled="unavailable"
         :aria-label="`Read ${title}`" @click="emit('open')">
       </button>
     </div>
@@ -804,6 +823,43 @@ const chapterBanner = computed<{
 }
 .card-hit:disabled {
   cursor: default;
+}
+.story-card.unavailable .card-hit {
+  cursor: not-allowed;
+}
+.story-card.unavailable .card-inner,
+.story-card.unavailable .card-inner:hover {
+  filter: grayscale(1) brightness(0.78);
+}
+.card-media-link:disabled {
+  filter: grayscale(1);
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.story-card .card-media-link:disabled:hover .card-media-icon,
+.story-card .card-media-link:disabled:focus-visible .card-media-icon {
+  border-color: #ff7a0d;
+  background: #0b0b0dc4;
+  color: #ff7a0d;
+  box-shadow: none;
+}
+.story-card .card-media-link:disabled:hover .card-media-label,
+.story-card .card-media-link:disabled:focus-visible .card-media-label {
+  color: #ff7a0d;
+}
+.story-card.variant-side .card-media-link:disabled:hover .card-media-icon,
+.story-card.variant-side .card-media-link:disabled:focus-visible .card-media-icon,
+.story-card.variant-branch .card-media-link:disabled:hover .card-media-icon,
+.story-card.variant-branch .card-media-link:disabled:focus-visible .card-media-icon {
+  border-color: #6fb3e0;
+  background: #0b0b0dc4;
+  color: #6fb3e0;
+}
+.story-card.variant-side .card-media-link:disabled:hover .card-media-label,
+.story-card.variant-side .card-media-link:disabled:focus-visible .card-media-label,
+.story-card.variant-branch .card-media-link:disabled:hover .card-media-label,
+.story-card.variant-branch .card-media-link:disabled:focus-visible .card-media-label {
+  color: #6fb3e0;
 }
 
 @media (max-width: 700px), (max-height: 540px) {
