@@ -498,6 +498,6 @@ describe('deterministic fixed-grid Storyline Connections layout', () => {
     const chartSource = fs.readFileSync('src/components/simulator/StoryChart.vue', 'utf8');
     assert.ok(chartSource.includes('chapterHasDeadEnds(branchGraph)'));
     assert.ok(chartSource.includes('canonicalRouteForDeadEnds(branchGraph)'));
-    assert.ok(chartSource.includes('deadEndChapter && props.focusKey'));
+    assert.ok(chartSource.includes('const activeRoute = deadEndChapter'));
   });
 });

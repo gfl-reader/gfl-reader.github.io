@@ -4,12 +4,15 @@ import { assert, describe, test } from 'vitest';
 import { CHAPTER_VIRTUAL_NODES } from '../src/components/simulator/edges';
 import {
   activeStageEdgeIds, buildStageChartGraph, canonicalRouteForDeadEnds,
+  progressedStageEdgeIds,
 } from '../src/components/simulator/stageChartGraph';
-import { rememberCanonVisit, rememberedCanonRoute } from '../src/story/canonRoute';
+import {
+  canonTrailForVisit, rememberCanonVisit, rememberedCanonRoute,
+} from '../src/story/canonRoute';
 import { navigation } from '../src/story/navigation';
 import {
   exportProgress, getCanonTrail, importProgress, loadProgress, progress,
-  setStoriesRead,
+  setCanonTrail, setStoriesRead,
 } from '../src/story/progress';
 
 const EP = 'main::EP. 10.75 Continuum Turbulence';
@@ -118,14 +121,12 @@ describe('remembered canon route for dead-end chapters', () => {
         'revisiting a route node truncates every later choice',
       );
       rememberCanonVisit(EP, branchGraph, YELLOW);
-      assert.deepEqual(
-        getCanonTrail(EP),
-        [...defaultRoute.slice(0, signalIndex + 1), YELLOW],
-      );
+      const yellowTrail = [...defaultRoute.slice(0, signalIndex + 1), YELLOW];
+      assert.deepEqual(getCanonTrail(EP), yellowTrail);
       assert.deepEqual(
         rememberedCanonRoute(EP, branchGraph),
-        defaultRoute,
-        'the canonical continuation from Yellow Zone restores the default line',
+        yellowTrail,
+        'the remembered line stays on the chosen trail instead of extending ahead',
       );
       const stale = [RED, VENGEANCE, FINAL_ORDER, '-26-7-1.txt'];
       const active = routeEdgeIds(rememberedCanonRoute(EP, branchGraph) ?? []);
@@ -133,9 +134,12 @@ describe('remembered canon route for dead-end chapters', () => {
         assert.equal(active.has(`${SIGNAL}_${key}`), false, `stale edge to ${key} stayed active`);
       });
 
-      // Continuing forward along the default route must not resurrect old decisions.
+      // Continuing forward along the chosen path must not resurrect old decisions.
       rememberCanonVisit(EP, branchGraph, MARK);
-      assert.deepEqual(rememberedCanonRoute(EP, branchGraph), defaultRoute);
+      assert.deepEqual(
+        rememberedCanonRoute(EP, branchGraph),
+        [...yellowTrail, MARK],
+      );
       assert.equal(getCanonTrail(EP)?.includes(RED), false);
       assert.equal(getCanonTrail(EP)?.includes(VENGEANCE), false);
       assert.equal(getCanonTrail(EP)?.includes(FINAL_ORDER), false);
@@ -197,6 +201,157 @@ describe('remembered canon route for dead-end chapters', () => {
     }
   });
 
+  test('progress line lights read/reading edges and leaves forward nodes gray', () => {
+    const edges = [
+      { source: 'a', target: 'b' },
+      { source: 'b', target: 'c' },
+      { source: 'b', target: 'd' },
+      { source: 'c', target: 'e' },
+    ];
+    const active = progressedStageEdgeIds(edges, {
+      progressed: new Set(['a', 'b', 'c', 'd']),
+    });
+    assert.ok(active.has('a_b'));
+    assert.ok(active.has('b_c'), 'read branch one stays highlighted');
+    assert.ok(active.has('b_d'), 'read branch two also stays highlighted');
+    assert.equal(active.has('c_e'), false, 'edge into unread e stays gray');
+    const partial = progressedStageEdgeIds(edges, {
+      progressed: new Set(['a', 'b']),
+      connectors: new Set(),
+      hubs: new Set(),
+    });
+    assert.ok(partial.has('a_b'));
+    assert.equal(partial.has('b_c'), false, 'unread next node stays gray');
+  });
+
+  test('media connectors and selector hubs only light along read paths', () => {
+    const edges = [
+      { source: 'a', target: 'credits' },
+      { source: 'credits', target: 'b' },
+      { source: 'hub', target: 'lane1' },
+      { source: 'hub', target: 'lane2' },
+    ];
+    const connectors = new Set(['credits']);
+    const hubs = new Set(['hub']);
+    const bothRead = progressedStageEdgeIds(edges, {
+      progressed: new Set(['a', 'b', 'lane1']),
+      connectors,
+      hubs,
+    });
+    assert.ok(bothRead.has('a_credits'));
+    assert.ok(bothRead.has('credits_b'));
+    assert.ok(bothRead.has('hub_lane1'), 'hub lights into started lane');
+    assert.equal(bothRead.has('hub_lane2'), false, 'unstarted lane edge stays gray');
+    const forwardUnread = progressedStageEdgeIds(edges, {
+      progressed: new Set(['a']),
+      connectors,
+      hubs,
+    });
+    assert.equal(forwardUnread.has('a_credits'), false, 'media node leading to unread stays gray');
+    assert.equal(forwardUnread.has('credits_b'), false);
+  });
+
+  test('skimming from Ground Zero/Waste to the end prefers the canonical spine', async () => {
+    await loadProgress();
+    try {
+      resetCanonProgress();
+      rememberCanonVisit(EP, branchGraph, '-24-1-1.txt');
+      rememberCanonVisit(EP, branchGraph, '-24-2-1.txt');
+      rememberCanonVisit(EP, branchGraph, EXILE);
+      assert.deepEqual(getCanonTrail(EP), defaultRoute);
+      resetCanonProgress();
+      rememberCanonVisit(EP, branchGraph, '-24-2-1.txt');
+      rememberCanonVisit(EP, branchGraph, EXILE);
+      assert.deepEqual(getCanonTrail(EP), defaultRoute);
+    } finally {
+      resetCanonProgress();
+    }
+  });
+
+  test('skimming ahead preserves the current path prefix', async () => {
+    await loadProgress();
+    try {
+      resetCanonProgress();
+      ['-25-4-1.txt', '-25-5-1.txt', '-25-7-1.txt'].forEach((key) => {
+        rememberCanonVisit(EP, branchGraph, key);
+      });
+      assert.deepEqual(
+        canonTrailForVisit(EP, branchGraph, '-25-9-1.txt')?.slice(-5),
+        ['-25-4-1.txt', '-25-5-1.txt', '-25-7-1.txt', '-25-6-1.txt', '-25-9-1.txt'],
+      );
+      rememberCanonVisit(EP, branchGraph, '-25-9-1.txt');
+      const trail = getCanonTrail(EP) ?? [];
+      assert.deepEqual(
+        trail.slice(-5),
+        ['-25-4-1.txt', '-25-5-1.txt', '-25-7-1.txt', '-25-6-1.txt', '-25-9-1.txt'],
+        'jump from Defense Outpost 4 keeps it and connects through Just Kidding',
+      );
+    } finally {
+      resetCanonProgress();
+    }
+  });
+
+  test('repairs a legacy unread shortcut between visited trail anchors', async () => {
+    await loadProgress();
+    try {
+      resetCanonProgress();
+      const visited = [
+        '-25-4-1.txt', '-25-5-1.txt', '-25-7-1.txt', '-25-8-1.txt',
+        '-25-10-1.txt', '-25-11-1.txt', '-25-15-2first.txt',
+      ];
+      setStoriesRead(visited, true);
+      // Old splice route: Defense Outpost 3 -> Just Kidding -> General
+      // Offensive -> Black Doll, skipping the actually read intermediate nodes.
+      setCanonTrail(EP, [
+        '-25-4-1.txt', '-25-5-1.txt', '-25-6-1.txt', '-25-9-1.txt',
+        '-25-11-1.txt', '-25-15-2first.txt',
+      ]);
+      const repaired = rememberedCanonRoute(EP, branchGraph);
+      assert.deepEqual(repaired, visited);
+    } finally {
+      resetCanonProgress();
+    }
+  });
+
+  test('partial forward clears keep the trail while chapter-root clears drop it', async () => {
+    await loadProgress();
+    try {
+      resetCanonProgress();
+      [SIGNAL, RED, YELLOW].forEach((key) => rememberCanonVisit(EP, branchGraph, key));
+      const trail = getCanonTrail(EP);
+      assert.ok(trail?.includes(RED));
+      // Choosing Yellow Zone records the target before the checkpoint clears
+      // that target's forward progress: the trail must survive.
+      rememberCanonVisit(EP, branchGraph, YELLOW);
+      setStoriesRead([YELLOW], false);
+      assert.deepEqual(getCanonTrail(EP), trail);
+      assert.equal(getCanonTrail(EP)?.includes(RED), true, 'taken Red Zone branch stays remembered');
+      // Clearing the chapter root is a wholesale reset.
+      setStoriesRead([trail![0]], false);
+      assert.equal(getCanonTrail(EP), undefined);
+    } finally {
+      resetCanonProgress();
+    }
+  });
+
+  test('remembered dead-end trail only lights taken progressed edges', async () => {
+    await loadProgress();
+    try {
+      resetCanonProgress();
+      recordExampleSequence();
+      const active = progressedStageEdgeIds(chartGraph.edges, {
+        progressed: new Set([SIGNAL, RED, YELLOW]),
+        allowed: routeEdgeIds(rememberedCanonRoute(EP, branchGraph) ?? []),
+      });
+      assert.ok(active.has(`${SIGNAL}_${RED}`));
+      assert.ok(active.has(`${RED}_${YELLOW}`));
+      assert.equal(active.has(`${YELLOW}_${VENGEANCE}`), false, 'unread forward edge stays gray');
+      assert.equal(active.has(`${SIGNAL}_${YELLOW}`), false, 'untaken shortcut stays gray');
+    } finally {
+      resetCanonProgress();
+    }
+  });
+
   test('StoryChart and StorySimulator are wired to remembered canon routes', () => {
     const chartSource = fs.readFileSync('src/components/simulator/StoryChart.vue', 'utf8');
     assert.ok(chartSource.includes("from '../../story/canonRoute'"), 'chart imports canonRoute');
@@ -204,9 +359,12 @@ describe('remembered canon route for dead-end chapters', () => {
       /const activeRoute =[\s\S]*?rememberedCanonRoute\(/.test(chartSource),
       'active route comes from rememberedCanonRoute',
     );
+    assert.ok(chartSource.includes('progressedStageEdgeIds('), 'chart lights read progress edges');
+    assert.ok(chartSource.includes('currentChartNodeId('), 'chart resolves the current node');
+    assert.ok(chartSource.includes('data.current = node.id === currentNodeId'), 'current node is marked');
     assert.ok(
-      /const activeEdgeIds = activeRoute[\s\S]*?activeStageEdgeIds\(/.test(chartSource),
-      'active edges are computed from the remembered route',
+      /const allowedRouteEdges = activeRoute[\s\S]*?activeStageEdgeIds\(/.test(chartSource),
+      'dead-end chapters restrict the progress line to the remembered route',
     );
     assert.ok(chartSource.includes('canonicalRouteForDeadEnds('), 'layout still uses default canon');
     assert.ok(

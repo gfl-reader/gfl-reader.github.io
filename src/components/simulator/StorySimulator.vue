@@ -96,7 +96,10 @@ import {
 import {
   clearSavedPosition, isMediaPlayed, isStoryRead, loadProgress, progress, setStoriesRead,
 } from '../../story/progress';
-import { rememberCanonVisit } from '../../story/canonRoute';
+import {
+  canonTrailForVisit, rememberCanonVisit, rememberedCanonRoute,
+} from '../../story/canonRoute';
+import { chapterHasDeadEnds } from './stageChartGraph';
 import { exportBackupData, importBackupData } from '../../story/backup';
 import {
   loadSettings, normalizeSettings, resolveAnimationControls, resolveMotion, settings,
@@ -628,6 +631,15 @@ function checkpointTimelineKeys(target: StoryEntry): string[] {
       ]);
     }
     return navigation.flowOrderForChapter(chapter).map((entry) => entry.key);
+  }
+  const branchGraph = navigation.branchGraphForChapter(chapter);
+  if (chapterHasDeadEnds(branchGraph)) {
+    const ep = navigation.epForChapter(chapter);
+    const trail = canonTrailForVisit(ep, branchGraph, target.key)
+      ?? rememberedCanonRoute(ep, branchGraph);
+    if (trail && trail.length > 0) {
+      return expandTimelineNodeKeys(trail);
+    }
   }
   const route = navigation.routeForEntry(target.key);
   if (route && route.steps.length > 0) {

@@ -252,6 +252,70 @@ function hasDirectEdge(
   return edges.some((edge) => edge.source === source && edge.target === target);
 }
 
+export interface ProgressedStageEdgeOptions {
+  /** Story/hub nodes already read or currently reading. */
+  progressed: ReadonlySet<string>;
+  /** Media/gameplay pass-through nodes (no own read status). */
+  connectors?: ReadonlySet<string>;
+  /** POV selector nodes: light when they lead into progressed lane nodes. */
+  hubs?: ReadonlySet<string>;
+  /** Optional remembered path restriction (Continuum Turbulence). */
+  allowed?: ReadonlySet<string>;
+}
+
+/**
+ * Highlight the read path through the stage map: edges between nodes that are
+ * read or currently reading, plus media/selector connectors lying between two
+ * progressed nodes. Edges leading into unread nodes stay muted.
+ */
+function reachableThrough(
+  edges: readonly StageChartEdgeInput[],
+  via: ReadonlySet<string>,
+  seeds: ReadonlySet<string>,
+  reverse: boolean,
+): Set<string> {
+  const reachable = new Set<string>();
+  let previousSize = -1;
+  while (previousSize !== reachable.size) {
+    previousSize = reachable.size;
+    edges.forEach(({ source, target }) => {
+      const from = reverse ? target : source;
+      const to = reverse ? source : target;
+      if (via.has(to) && !reachable.has(to)
+        && (seeds.has(from) || reachable.has(from))) {
+        reachable.add(to);
+      }
+    });
+  }
+  return reachable;
+}
+
+export function progressedStageEdgeIds(
+  edges: readonly StageChartEdgeInput[],
+  options: ProgressedStageEdgeOptions,
+): Set<string> {
+  const connectors = options.connectors ?? new Set<string>();
+  const hubs = options.hubs ?? new Set<string>();
+  const via = new Set<string>([...connectors, ...hubs]);
+  const fromLit = reachableThrough(edges, via, options.progressed, false);
+  const toLit = reachableThrough(edges, via, options.progressed, true);
+  const lit = new Set<string>(options.progressed);
+  connectors.forEach((id) => {
+    if (fromLit.has(id) && toLit.has(id)) lit.add(id);
+  });
+  hubs.forEach((id) => {
+    if (toLit.has(id)) lit.add(id);
+  });
+  const active = new Set<string>();
+  edges.forEach(({ source, target }) => {
+    if (!lit.has(source) || !lit.has(target)) return;
+    const id = `${source}_${target}`;
+    if (options.allowed && !options.allowed.has(id)) return;
+    active.add(id);
+  });
+  return active;
+}
+
 export function activeStageEdgeIds(
   edges: readonly StageChartEdgeInput[],
   media: Record<string, StageMediaNodeInfo>,

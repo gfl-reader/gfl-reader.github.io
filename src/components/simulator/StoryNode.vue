@@ -19,6 +19,7 @@ const props = defineProps<{
     label: string,
     group?: number;
     status?: 'unread' | 'reading' | 'read';
+    current?: boolean;
     media?: 'pv' | 'song' | 'credits' | 'gameplay';
   },
 }>();
@@ -35,7 +36,8 @@ const svg = computed(() => {
 </script>
 <template>
   <div class="story-node"
-    :class="[`status-${data.status ?? 'unread'}`, data.media ? `media-${data.media}` : '']">
+    :class="[`status-${data.status ?? 'unread'}`, data.media ? `media-${data.media}` : '',
+      data.current ? 'current' : '']">
     <handle type="target" :position="Position.Left" />
     <n-icon size="20">
       <play-circle-filled v-if="data.media === 'pv'" />
@@ -74,6 +76,11 @@ const svg = computed(() => {
 }
 .story-node.status-reading {
   border-color: #fdb30099;
+}
+.story-node.current {
+  border-color: #fdb300;
+  background: #211a0a;
+  color: #fff;
 }
 .story-node.media-pv {
   border-color: #64b5f6aa;

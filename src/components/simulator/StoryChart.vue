@@ -20,15 +20,16 @@ import {
 } from './chartLayout';
 import { bakedRouteMap, lookupBakedStageChart } from './chartBake';
 import { gridEdgeKey, routeGridEdges } from './gridRouting';
-import { getStoryProgress } from '../../story/progress';
+import { getStoryProgress, isMediaPlayed } from '../../story/progress';
 import { rememberedCanonRoute } from '../../story/canonRoute';
 import { navigation } from '../../story/navigation';
 import { chapters as chapterPresets } from '../../story/chapterData';
 import {
   activeStageEdgeIds, buildStageChartGraph, canonicalRouteForDeadEnds,
-  chapterHasDeadEnds, type StageChartGraph, type StageGraphMediaKind,
-  type StageMediaNodeInfo,
+  chapterHasDeadEnds, progressedStageEdgeIds, type StageChartGraph,
+  type StageGraphMediaKind, type StageMediaNodeInfo,
 } from './stageChartGraph';
+import type { Chapter } from '../../types/assets';
 import { isDualRandomnessChapterName } from '../../story/dualRandomness';
 import {
   ISOMER_PARTS, isIsomerChapterName,
@@ -115,6 +116,8 @@ interface NodeData {
   type: 'circ' | 'square' | 'star';
   group?: number;
   status?: 'unread' | 'reading' | 'read';
+  /** Reader's current stage node (gold highlight). */
+  current?: boolean;
   /** PV, credits roll, or event ED shown on the stage selector. */
   media?: StageGraphMediaKind;
   laneId?: 'commander' | 'angelia';
@@ -126,6 +129,42 @@ function readStatus(key: string): 'unread' | 'reading' | 'read' {
     return 'unread';
   }
   return saved.status === 'read' ? 'read' : 'reading';
+}
+
+/** The currently reading node: explicit reader focus, else latest started node. */
+function currentChartNodeId(
+  chapter: Chapter,
+  nodeIds: readonly string[],
+): string | undefined {
+  const focus = props.focusKey;
+  if (focus) {
+    const focusStart = navigation.storyStartKey(focus);
+    const match = nodeIds.find((id) => (
+      id === focus
+      || id === focusStart
+      || navigation.storyPartEntries(id).some((entry) => entry.key === focus)
+    ));
+    if (match) return match;
+  }
+  let latestReading: { key: string; updatedAt: number } | undefined;
+  let latestStarted: { key: string; updatedAt: number } | undefined;
+  navigation.entriesForChapter(chapter).forEach((entry) => {
+    const record = getStoryProgress(entry.key);
+    if (!record) return;
+    const updatedAt = record.updatedAt ?? 0;
+    if (record.status !== 'read'
+      && (!latestReading || updatedAt > latestReading.updatedAt)) {
+      latestReading = { key: entry.key, updatedAt };
+    }
+    if (!latestStarted || updatedAt > latestStarted.updatedAt) {
+      latestStarted = { key: entry.key, updatedAt };
+    }
+  });
+  const candidate = latestReading ?? latestStarted;
+  if (!candidate) return undefined;
+  const start = navigation.storyStartKey(candidate.key);
+  return nodeIds.find((id) => id === start)
+    ?? nodeIds.find((id) => id === candidate!.key);
 }
 
 const chartRoot = ref<HTMLDivElement | null>(null);
@@ -295,16 +334,9 @@ function layout(chapter: string) {
   const deadEndChapter = chapterHasDeadEnds(branchGraph);
   // In dead-end chapters the bright line follows the reader's remembered
   // branch order, not the default canonical route reconstructed from focusKey.
-  const activeRoute = deadEndChapter && props.focusKey
+  const activeRoute = deadEndChapter
     ? rememberedCanonRoute(navigation.epForChapter(chapterEntry), branchGraph)
     : undefined;
-  const activeEdgeIds = activeRoute
-    ? activeStageEdgeIds(
-      chartGraph.edges,
-      chartGraph.media,
-      activeRoute.map((nodeKey) => ({ nodeKey })),
-    )
-    : new Set<string>();
   const canonicalRoute = canonicalRouteForDeadEnds(branchGraph);
   // Baked layouts/routes match this exact graph. An adjusted graph or the
   // editable chart misses the signature and is laid out/routed live.
@@ -323,6 +355,13 @@ function layout(chapter: string) {
   const routedPaths = baked
     ? bakedRouteMap(chartGraph.edges, baked.paths)
     : routeGridEdges(result.nodes, chartGraph.edges);
+  const currentNodeId = currentChartNodeId(
+    chapterEntry,
+    chartGraph.nodes.map((node) => node.id),
+  );
+  const progressedNodeIds = new Set<string>();
+  const connectorNodeIds = new Set<string>();
+  const hubNodeIds = new Set<string>();
   const groupedNodes = result.nodes.map((node): Node<NodeData> => {
     const dualMeta = dualChart?.meta.get(node.id);
     const successors = new Set(chartGraph.edges
@@ -348,6 +387,25 @@ function layout(chapter: string) {
     } else {
       data.status = dualMeta?.status ?? readStatus(node.id);
     }
+    data.current = node.id === currentNodeId && !data.media;
+    const isMediaNode = Boolean(data.media) || dualMeta?.kind === 'media';
+    const isHubNode = !isMediaNode && (dualMeta?.kind === 'hub'
+      || !navigation.getEntry(node.id));
+    if (isMediaNode) {
+      connectorNodeIds.add(node.id);
+      const creditsRead = media?.kind === 'credits'
+        && Boolean(media.cueStoryKey)
+        && readStatus(media.cueStoryKey) === 'read';
+      if (isMediaPlayed(node.id) || creditsRead) {
+        progressedNodeIds.add(node.id);
+      }
+    } else if (isHubNode) {
+      hubNodeIds.add(node.id);
+    } else if (data.status === 'read' || data.status === 'reading'
+      || node.id === currentNodeId) {
+      // The progress line connects through the currently reading node too.
+      progressedNodeIds.add(node.id);
+    }
     return {
       id: node.id,
       type: 'story',
@@ -357,6 +415,22 @@ function layout(chapter: string) {
       position: { x: node.x, y: node.y },
       data,
     };
+  });
+  const progressedEdges = progressedStageEdgeIds(chartGraph.edges, {
+    progressed: progressedNodeIds,
+    connectors: connectorNodeIds,
+    hubs: hubNodeIds,
+  });
+  const allowedRouteEdges = activeRoute
+    ? activeStageEdgeIds(
+      chartGraph.edges,
+      chartGraph.media,
+      activeRoute.map((nodeKey) => ({ nodeKey })),
+    )
+    : undefined;
+  const activeEdgeIds = new Set<string>();
+  progressedEdges.forEach((id) => {
+    if (!allowedRouteEdges || allowedRouteEdges.has(id)) activeEdgeIds.add(id);
   });
   const mappedEdges = chartGraph.edges.map((edge) => {
     const source = gridById.get(edge.source);

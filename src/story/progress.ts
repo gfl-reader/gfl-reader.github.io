@@ -448,7 +448,12 @@ export function setCanonTrail(ep: string, trail: readonly string[]) {
   scheduleWrite();
 }
 
-/** Forget remembered branch choices when a chapter's progress is cleared wholesale. */
+/**
+ * Forget remembered branch choices when a chapter's progress is cleared
+ * wholesale. Forward-slice checkpoint clears keep the trail: rememberCanonVisit
+ * truncates it when revisiting an earlier node, and branch choices rely on the
+ * existing trail staying intact.
+ */
 export function clearCanonTrailsForKeys(
   keys: readonly string[],
   persist = true,
@@ -460,7 +465,7 @@ export function clearCanonTrailsForKeys(
   const cleared = new Set(keys);
   let changed = false;
   Object.entries(trails).forEach(([ep, trail]) => {
-    if (trail.some((key) => cleared.has(key))) {
+    if (trail.length > 0 && cleared.has(trail[0])) {
       delete trails[ep];
       changed = true;
     }
