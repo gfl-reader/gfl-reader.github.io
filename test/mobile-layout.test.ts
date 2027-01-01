@@ -483,16 +483,62 @@ describe('reading home offline gating and navigation', () => {
     });
   });
 
-  test('homepage no longer auto-scrolls to the last-read card', () => {
-    assert.ok(!home.includes('positionHomeAtLastRead'));
-    assert.ok(!home.includes('stopInitialPosition'));
-    assert.ok(!home.includes('ResizeObserver'));
-    assert.ok(!home.includes("addEventListener('wheel'"));
-    assert.ok(!home.includes("addEventListener('touchstart'"));
-    assert.ok(!home.includes("addEventListener('pointerdown'"));
+  test('homepage auto-scrolls to the last-read card only on initial open', () => {
+    assert.ok(simulator.includes(`const initialHomeOpen = ref(
+  parseReaderRoute(window.location.search, window.location.hash).name === 'home',
+);`));
+    assert.ok(simulator.includes(':auto-position-last-read="initialHomeOpen"'));
+    assert.ok(simulator.includes('@initial-positioned="initialHomeOpen = false"'));
+    const position = home.slice(
+      home.indexOf('function positionHomeAtLastRead()'),
+      home.indexOf('const resumeNextButton'),
+    );
+    assert.ok(position.includes('const last = container.querySelector<HTMLElement>('));
+    assert.ok(position.includes('data-last-read="true"'));
+    assert.ok(has(position, 'const offset = logicalTopOffset(container, last);'));
+    assert.ok(has(position, 'container.scrollTop = Math.max(0, container.scrollTop + offset - topbarHeight - 140);'));
+    const bind = home.slice(home.indexOf('function bindHomeScroll()'), home.indexOf('onMounted(bindHomeScroll)'));
+    assert.ok(has(bind, `const shouldPosition = props.autoPositionLastRead === true;
+  if (shouldPosition) {
+    emit('initial-positioned');
+  }`));
+    assert.ok(has(bind, `if (!shouldPosition || !container || !content || !resumeKey.value) {
+      return;
+    }`));
+    assert.ok(bind.includes('new ResizeObserver(reposition)'));
+    assert.ok(bind.includes("addEventListener('wheel', stop"));
+    assert.ok(bind.includes("addEventListener('touchstart', stop"));
+    assert.ok(bind.includes("addEventListener('pointerdown', stop"));
     assert.ok(home.includes("addEventListener('scroll', updateTopNextVisibility, { passive: true })"));
-    assert.ok(home.includes('nextTick(updateTopNextVisibility);'));
+    assert.ok(home.includes('nextTick(() => {'));
     assert.ok(home.includes('function updateActiveSection()'));
+    assert.ok(home.includes(':data-last-read='));
+  });
+
+  test('home PV/ED/credits restores the home tab and scroll position', () => {
+    const openMedia = simulator.slice(
+      simulator.indexOf('function openMediaFromMenu('),
+      simulator.indexOf('function resumeStoryFromHome('),
+    );
+    assert.ok(has(openMedia, `const home = document.querySelector<HTMLElement>('.reading-home');
+  homeMediaReturn = home
+    ? { tab: homeTab.value, scrollTop: home.scrollTop }
+    : undefined;`));
+    const goHome = simulator.slice(
+      simulator.indexOf('function goHome()'),
+      simulator.indexOf('function onStoryTellerHome('),
+    );
+    assert.ok(has(goHome, `const homeReturn = standaloneMedia.value ? homeMediaReturn : undefined;
+  homeMediaReturn = undefined;`));
+    assert.ok(has(goHome, "homeTab.value = homeReturn?.tab ?? 'reading';"));
+    assert.ok(has(goHome, `if (homeReturn) {
+    nextTick(() => {
+      const container = document.querySelector<HTMLElement>('.reading-home');
+      if (container) {
+        container.scrollTop = homeReturn.scrollTop;
+      }
+    });
+  }`));
   });
 
   test('fake landscape TOC uses logical rotated offsets and topbar height', () => {

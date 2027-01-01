@@ -20,7 +20,7 @@ import type { ChapterEndCardProps } from '../viewer/chapterEnd';
 import {
   STORY_PATH_PREFIX, type Chapter,
 } from '../../types/assets';
-import { navigation } from '../../story/navigation';
+import { navigation, type StoryEntry } from '../../story/navigation';
 import { offlineMode } from '../../story/onlineStatus';
 import { prioritizeBranchOptions, type RouteInfo } from '../../story/branches';
 import {
@@ -366,6 +366,12 @@ async function switchStory() {
 
 const showMenu = ref(false);
 const homeTab = ref<StorySection>('reading');
+/** One-shot last-read auto-scroll: only when the app opens directly on the homepage. */
+const initialHomeOpen = ref(
+  parseReaderRoute(window.location.search, window.location.hash).name === 'home',
+);
+/** Home tab/scroll captured when a standalone home PV/ED/credits opens. */
+let homeMediaReturn: { tab: StorySection; scrollTop: number } | undefined;
 
 const menu = ref<MenuInst>();
 const showStageMap = ref(false);
@@ -555,12 +561,87 @@ function isIndependentCollectionChapter(chapter: Chapter): boolean {
   ));
 }
 
+function expandTimelineNodeKeys(nodeKeys: readonly string[]): string[] {
+  const seen = new Set<string>();
+  const keys: string[] = [];
+  nodeKeys.forEach((nodeKey) => {
+    const parts = navigation.storyPartEntries(nodeKey).map((entry) => entry.key);
+    (parts.length > 0 ? parts : [nodeKey]).forEach((key) => {
+      if (!seen.has(key)) {
+        seen.add(key);
+        keys.push(key);
+      }
+    });
+  });
+  return keys;
+}
+
+/**
+ * Story keys in the same order as the displayed chapter timeline for the
+ * POV lane / branch containing the target. Reverting or skimming within one
+ * POV lane must never touch other POV lanes or branches.
+ */
+function checkpointTimelineKeys(target: StoryEntry): string[] {
+  const { chapter } = target;
+  const current = value.value !== '' ? navigation.getEntry(value.value) : undefined;
+  const currentSame = current && current.chapter === chapter ? current : undefined;
+  if (isIsomerChapterName(chapter.name)) {
+    const targetLocation = isomerLocation(target.key);
+    const currentLocation = currentSame ? isomerLocation(currentSame.key) : undefined;
+    // Part IV's single lane is shared by every POV route: keep the lane the
+    // reader came from when ordering across Parts I-III.
+    const laneId = targetLocation && targetLocation.part.lanes.length > 1
+      ? targetLocation.lane.id
+      : (currentLocation?.lane.id ?? targetLocation?.lane.id
+        ?? ISOMER_PARTS[0].lanes[0].id);
+    const nodes: string[] = [];
+    if (navigation.getEntry(ISOMER_PROLOGUE_KEY)) nodes.push(ISOMER_PROLOGUE_KEY);
+    ISOMER_PARTS.forEach((part) => {
+      const lane = part.lanes.length === 1
+        ? part.lanes[0]
+        : part.lanes.find((item) => item.id === laneId);
+      if (lane) nodes.push(...lane.nodes);
+    });
+    return expandTimelineNodeKeys(nodes);
+  }
+  if (isDualRandomnessChapterName(chapter.name)) {
+    const targetLocation = dualRandomnessLocation(target.key);
+    const currentLocation = currentSame ? dualRandomnessLocation(currentSame.key) : undefined;
+    const pov = targetLocation?.lane.id ?? currentLocation?.lane.id ?? 'angelia';
+    const nodes = DUAL_RANDOMNESS_PARTS.flatMap((part) => {
+      const lane = part.lanes.find((item) => item.id === pov) ?? part.lanes[0];
+      return lane ? [...lane.nodes] : [];
+    });
+    if (navigation.getEntry(DUAL_RANDOMNESS_POSTCREDITS_KEY)) {
+      nodes.push(DUAL_RANDOMNESS_POSTCREDITS_KEY);
+    }
+    return expandTimelineNodeKeys(nodes);
+  }
+  if (isLoveBakeryChapterName(chapter.name)) {
+    const targetLocation = loveBakeryLocation(target.key);
+    const currentLocation = currentSame ? loveBakeryLocation(currentSame.key) : undefined;
+    const lane = targetLocation?.lane ?? currentLocation?.lane;
+    if (lane) {
+      return expandTimelineNodeKeys([
+        ...LOVE_BAKERY_LEAD_INS.map((item) => item.key),
+        ...lane.nodes,
+      ]);
+    }
+    return navigation.flowOrderForChapter(chapter).map((entry) => entry.key);
+  }
+  const route = navigation.routeForEntry(target.key);
+  if (route && route.steps.length > 0) {
+    return expandTimelineNodeKeys(route.steps.flatMap((step) => step.partKeys));
+  }
+  return navigation.flowOrderForChapter(chapter).map((entry) => entry.key);
+}
+
 function applySequentialReadingCheckpoint(targetKey: string) {
   const target = navigation.getEntry(targetKey);
   if (!target || isIndependentCollectionChapter(target.chapter)) {
     return;
   }
-  const ordered = navigation.flowOrderForChapter(target.chapter).map((entry) => entry.key);
+  const ordered = checkpointTimelineKeys(target);
   const plan = sequentialCheckpointPlan(ordered, target.key);
   if (!plan) return;
   if (plan.readBefore.length > 0) {
@@ -679,6 +760,10 @@ function openStoryFromMenu(key: string) {
 
 /** Dedicated home PV/ED/Credits button: standalone playback, no chapter or progress changes. */
 function openMediaFromMenu(key: string) {
+  const home = document.querySelector<HTMLElement>('.reading-home');
+  homeMediaReturn = home
+    ? { tab: homeTab.value, scrollTop: home.scrollTop }
+    : undefined;
   if (parseCreditsTimelineKey(key)) {
     playCreditsFromStageMap(key, true);
     return;
@@ -2576,6 +2661,8 @@ let preserveProgressOnHome = false;
 
 function goHome() {
   pendingPopupChapterResume = undefined;
+  const homeReturn = standaloneMedia.value ? homeMediaReturn : undefined;
+  homeMediaReturn = undefined;
   const entry = currentEntry.value;
   const preserveProgress = preserveProgressOnHome;
   preserveProgressOnHome = false;
@@ -2595,12 +2682,20 @@ function goHome() {
   showMenu.value = false;
   showGameplayMap.value = false;
   showHome.value = true;
-  homeTab.value = 'reading';
+  homeTab.value = homeReturn?.tab ?? 'reading';
   standaloneMedia.value = false;
   mediaAutoContinue.value = true;
   mediaEndMenuContext.value = undefined;
   clearCompiledStory();
   syncUrl(null);
+  if (homeReturn) {
+    nextTick(() => {
+      const container = document.querySelector<HTMLElement>('.reading-home');
+      if (container) {
+        container.scrollTop = homeReturn.scrollTop;
+      }
+    });
+  }
 }
 
 function onStoryTellerHome(options?: { preserveProgress?: boolean }) {
@@ -2781,6 +2876,8 @@ async function importBackup(event: Event) {
       </n-drawer>
       <reading-order-view v-if="showHome"
         v-model:active-tab="homeTab"
+        :auto-position-last-read="initialHomeOpen"
+        @initial-positioned="initialHomeOpen = false"
         @select="openStoryFromMenu" @open-media="openMediaFromMenu"
         @resume="resumeStoryFromHome"
         @open-menu="showMenu = true" @open-map="openMapForEp">
@@ -3313,8 +3410,94 @@ html .tololo-turnstile-host {
     padding: 8px;
   }
 }
-.dual-part-menu {
+/* POV selector menus can open directly from the home screen before the async
+ * StoryTeller/ChapterEndCard chunk (which owns .viewer-overlay styles) has
+ * loaded. Keep the menu self-contained so it is visible immediately. */
+.viewer-overlay.dual-part-menu {
   position: fixed;
+  inset: 0;
   z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #0007;
+  padding: 1em;
+}
+.dual-part-menu .overlay-card {
+  width: min(32em, 100%);
+  max-height: none;
+  overflow: visible;
+  transform: scale(var(--end-card-scale, 1));
+  transform-origin: center center;
+  background: #111d;
+  border: 1px solid #fdb300c0;
+  box-shadow: 0 0 12px #000a;
+  padding: 1em 1.2em;
+  color: white;
+  font-family: var(--font-body);
+}
+.dual-part-menu .overlay-card h3 {
+  margin: 0 0 0.3em 0;
+  font-weight: normal;
+  font-size: 1.2em;
+}
+.dual-part-menu .end-action {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35em;
+  margin-top: 0.7em;
+  padding-top: 0.6em;
+  border-top: 1px solid #ffffff1a;
+}
+.dual-part-menu .end-action-label {
+  margin: 0;
+  color: #ffffffaa;
+  font-size: 0.7em;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.dual-part-menu .end-action-desc {
+  margin: 0;
+  color: #ffffff99;
+  font-size: 0.78em;
+  line-height: 1.4;
+}
+.dual-part-menu .branch-options {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4em;
+}
+.dual-part-menu .end-card button {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.12em;
+  width: 100%;
+  padding: 0.55em 0.75em;
+  border: 1px solid #fdb300c0;
+  background: #0006;
+  color: #fff;
+  font: inherit;
+  font-size: 0.88em;
+  text-align: left;
+  cursor: pointer;
+}
+.dual-part-menu .end-card button:hover {
+  background: #000c;
+}
+.dual-part-menu .end-card button .btn-title {
+  font-weight: 600;
+}
+.dual-part-menu .end-card button.btn-branch {
+  border-color: #fff6;
+  color: #ddd;
+}
+.dual-part-menu .end-card button.btn-branch.is-main {
+  border-color: #fdb300c0;
+  color: #fff;
+}
+.dual-part-menu .end-card button.btn-branch.is-alternate {
+  border-color: #fff6;
+  color: #ddd;
 }
 </style>

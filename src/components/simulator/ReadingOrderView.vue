@@ -63,6 +63,7 @@ import { stripHtml } from '../../story/storyTextLines';
 
 const props = defineProps<{
   activeTab: StorySection,
+  autoPositionLastRead?: boolean,
 }>();
 const {
   canPrompt, ios, standalone, dismissed, installed, install, dismiss,
@@ -74,6 +75,8 @@ const emit = defineEmits<{
   /** Dedicated PV/ED button: play the media without continuing into the chapter. */
   (event: 'open-media', key: string): void,
   (event: 'resume', key: string): void,
+  /** The initial homepage mount consumed its one-shot last-read auto-scroll. */
+  (event: 'initial-positioned'): void,
   (event: 'open-menu'): void,
   (event: 'open-map', ep: string): void,
   (event: 'update:activeTab', tab: StorySection): void,
@@ -652,6 +655,26 @@ function scrollToNextUnread(index: number) {
   });
 }
 
+let stopInitialPosition: (() => void) | undefined;
+
+/** Bring the last-read card near the top of the home viewport (below sticky chrome). */
+function positionHomeAtLastRead() {
+  const container = homeScrollContainer;
+  if (!container || !resumeKey.value) {
+    return;
+  }
+  const last = container.querySelector<HTMLElement>('[data-last-read="true"]');
+  if (!last) {
+    return;
+  }
+  const topbar = container.querySelector<HTMLElement>('.reading-topbar');
+  const topbarHeight = topbar && getComputedStyle(topbar).position === 'sticky'
+    ? logicalTopbarHeight()
+    : 0;
+  const offset = logicalTopOffset(container, last);
+  container.scrollTop = Math.max(0, container.scrollTop + offset - topbarHeight - 140);
+}
+
 const resumeNextButton = ref<HTMLButtonElement>();
 const nextButtonInView = ref(false);
 
@@ -683,11 +706,54 @@ function bindHomeScroll() {
   homeScrollContainer = document.querySelector('.reading-home');
   homeScrollContainer?.addEventListener('scroll', updateTopNextVisibility, { passive: true });
   window.addEventListener('resize', updateTopNextVisibility);
-  nextTick(updateTopNextVisibility);
+  const shouldPosition = props.autoPositionLastRead === true;
+  if (shouldPosition) {
+    emit('initial-positioned');
+  }
+  nextTick(() => {
+    updateTopNextVisibility();
+    if (shouldPosition) {
+      positionHomeAtLastRead();
+    }
+    const container = homeScrollContainer;
+    const content = container?.querySelector<HTMLElement>('.reading-body, .library-body');
+    if (!shouldPosition || !container || !content || !resumeKey.value) {
+      return;
+    }
+    // Keep the card anchored if the install banner or lazy cover images settle
+    // just after mount; stop as soon as the reader starts scrolling themselves.
+    let active = true;
+    const reposition = () => {
+      if (active) {
+        positionHomeAtLastRead();
+        updateTopNextVisibility();
+      }
+    };
+    let observer: ResizeObserver | undefined;
+    const stop = () => {
+      active = false;
+      observer?.disconnect();
+      container.removeEventListener('wheel', stop);
+      container.removeEventListener('touchstart', stop);
+      container.removeEventListener('pointerdown', stop);
+      stopInitialPosition = undefined;
+    };
+    observer = typeof ResizeObserver === 'undefined'
+      ? undefined
+      : new ResizeObserver(reposition);
+    observer?.observe(content);
+    container.addEventListener('wheel', stop, { passive: true });
+    container.addEventListener('touchstart', stop, { passive: true });
+    container.addEventListener('pointerdown', stop, { passive: true });
+    stopInitialPosition = stop;
+    requestAnimationFrame(reposition);
+    window.setTimeout(reposition, 150);
+  });
 }
 
 onMounted(bindHomeScroll);
 onUnmounted(() => {
+  stopInitialPosition?.();
   homeScrollContainer?.removeEventListener('scroll', updateTopNextVisibility);
   window.removeEventListener('resize', updateTopNextVisibility);
 });

@@ -175,7 +175,22 @@ describe('excerpts remain in the original LINEAR catalog flow', () => {
     assert.ok(start >= 0, 'checkpoint helper exists');
     assert.ok(block.includes('isIndependentCollectionChapter(target.chapter)'));
     assert.equal(block.includes('canOpenStorylineConnections'), false, 'POV chapters use the timeline cursor');
+    assert.ok(block.includes('const ordered = checkpointTimelineKeys(target);'));
     assert.ok(block.includes('sequentialCheckpointPlan(ordered, target.key)'));
     assert.ok(block.includes('setStoriesRead(plan.clearFromTarget, false)'));
+
+    const helper = simulator.slice(
+      simulator.indexOf('function checkpointTimelineKeys'),
+      simulator.indexOf('function applySequentialReadingCheckpoint'),
+    );
+    assert.ok(helper.includes('isomerLocation(target.key)'));
+    assert.ok(helper.includes('currentLocation?.lane.id'));
+    assert.ok(helper.includes('part.lanes.length === 1'));
+    assert.ok(helper.includes('navigation.routeForEntry(target.key)'));
+
+    const menuCss = simulator.slice(simulator.indexOf('.viewer-overlay.dual-part-menu'));
+    assert.ok(menuCss.includes('position: fixed;'));
+    assert.ok(menuCss.includes('inset: 0;'));
+    assert.ok(menuCss.includes('.dual-part-menu .overlay-card {'));
   });
 });

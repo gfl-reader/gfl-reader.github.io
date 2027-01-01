@@ -685,3 +685,24 @@ ead.
 - Bug: `applySequentialReadingCheckpoint` skipped every `navigation.canOpenStorylineConnections` chapter (Dual Randomness, Isomer, Love Bakery, branched chapters). Explicitly choosing an earlier timeline node left later nodes read, so POV completion logic assumed the whole POV was finished and threw the POV selector.
 - Fix (`src/components/simulator/StorySimulator.vue`): timeline checkpoint now applies to all timeline chapters except independent collection tabs (`isIndependentCollectionChapter`). Choosing a node marks all prior flow nodes read and clears that node plus every forward flow node (`sequentialCheckpointPlan`), permanently.
 - Added runtime source regression in `test/excerpt-branches.test.ts`. Verified: ESLint clean on StorySimulator.vue + test; targeted vitest excerpt-branches, reading-checkpoint, dual-randomness, collection-portraits, storyline-maps = 64/64 pass. No commit/push.
+
+## 2027-01-01 - Timeline-scoped reading checkpoint + home POV menu styles
+
+- Follow-up bugs: (1) reverting/skimming in an Isomer POV lane cleared the raw catalog flow order, where EX nodes are out of lane order (e.g. Illusory Peace I EX after IV), and reset/kept wrong nodes; (2) reverting on one POV could affect other POV lanes/branches; (3) on a fresh homepage load the Isomer/Dual Randomness POV selector didn't appear until another chapter loaded StoryTeller's CSS chunk.
+- `src/components/simulator/StorySimulator.vue`: added `expandTimelineNodeKeys` + `checkpointTimelineKeys` to build checkpoint order from the displayed timeline scope: Isomer/DR current POV lane across parts (shared Part IV uses the reader's lane), Love Bakery lead-ins + active lane, graph chapters via `routeForEntry` route steps, otherwise flow order. `applySequentialReadingCheckpoint` now uses this order so reverts/skims only mark/clear the active lane or branch.
+- POV selector menus are self-contained in StorySimulator CSS now (`.viewer-overlay.dual-part-menu` fixed inset/background/flex + `.overlay-card`/branch button styles), so they render on home before the async StoryTeller/ChapterEndCard CSS chunk loads.
+- Extended `test/excerpt-branches.test.ts` runtime regression. Verified: ESLint clean on StorySimulator.vue + test; targeted vitest excerpt-branches, reading-checkpoint, dual-randomness, collection-portraits, storyline-maps = 64/64 pass. Cleanup: removed `.scratch/tmp-inspect.ts`. No commit/push.
+
+
+## 2027-01-01 - Homepage last-read auto-scroll restored for initial open only
+
+- Restored `positionHomeAtLastRead()` in `src/components/simulator/ReadingOrderView.vue` (logical offsets/topbar height, ResizeObserver + rAF/timeout settle, stop on wheel/touch/pointer) and guarded it behind a one-shot `autoPositionLastRead` prop that emits `initial-positioned`.
+- `src/components/simulator/StorySimulator.vue` sets `initialHomeOpen` from the initial route (`parseReaderRoute(...).name === 'home'`) and passes `:auto-position-last-read="initialHomeOpen"` / clears it on `@initial-positioned`; returning home from the reader, browser back, or closing home PV/ED media remounts the home without the flag, so it stays at the top. Direct story links also never arm the scroll.
+- Updated `test/mobile-layout.test.ts` source regression to cover the restored logic and initial-open-only guard. Verified: ESLint clean on changed files, `pnpm type-check` exit 0, targeted `mobile-layout.test.ts` 24/24 pass. Full `pnpm lint:check` passed (eslint step); full vitest sweep hit the 300s Windows MCP timeout after running many files (not retried per tool-timing warning).
+- No commit/push; preserved pre-existing uncommitted work in `StorySimulator.vue`, `.agents/progress.md`, and `test/excerpt-branches.test.ts`.
+
+
+## 2027-01-01 - Return home media to the clicked home tab/scroll
+
+- `StorySimulator.openMediaFromMenu` now captures `homeMediaReturn = { tab: homeTab.value, scrollTop: .reading-home.scrollTop }` before launching a standalone home PV/ED/credits. `goHome` restores that tab (falling back to `reading` for normal reader returns) and, after the remounted home renders, sets `.reading-home.scrollTop` back to the captured position. Normal reader returns and initial-open last-read positioning remain unchanged.
+- Updated `test/mobile-layout.test.ts` regression assertions; verified ESLint clean on changed files, `pnpm type-check` exit 0, `mobile-layout.test.ts` 25/25 pass. Sweep check: `pnpm lint:check` exit 0; full vitest with `VITE_REMOTE_MEDIA=1` passed 176 files / 1255 tests; committed and pushed to origin/main over HTTPS.
