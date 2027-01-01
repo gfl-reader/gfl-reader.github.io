@@ -21,6 +21,9 @@ import {
 import {
   parseStoryVideoDirective, storyVideoSrc,
 } from './storyVideoRuntime';
+import { isLocalStoryVideo } from './pvCues';
+import { getBossCutinSoundEvents, findBossCutinDefinition } from './bossCutins';
+import { flashBackgroundPath, parseVisualDirective } from './globalVisualEffects';
 import {
   isAudioControlPath, isAudioResource, normalizeAudioPath,
 } from './audio';
@@ -121,7 +124,10 @@ function collectPrefabAudio(
   getEnabledPrefabAudioTriggers().forEach((trigger) => {
     if (trigger.effect === effect && trigger.playOnStart
       && trigger.assetStatus === 'played') {
-      audio.add(`/audio/se/${trigger.code}.m4a`);
+      const path = nodeAssetPath(normalizeAudioPath(`/audio/se/${trigger.code}.m4a`));
+      if (path !== '' && isUsableAssetPath(path)) {
+        audio.add(path);
+      }
     }
   });
 }
@@ -168,6 +174,7 @@ function collectDirectiveAssets(
   images: Set<string>,
   audio: Set<string>,
   videos: Set<string>,
+  spriteUrls: ReadonlyMap<string, string>,
 ) {
   let usesScratch = false;
   let usesCgFrame = false;
@@ -213,9 +220,48 @@ function collectDirectiveAssets(
       } else if (kind.startsWith('video:')) {
         const video = parseStoryVideoDirective(kind);
         if (video) {
-          videos.add(nodeAssetPath(storyVideoSrc(video.video)));
+          // Native-old-ed timelines and the two YouTube-hosted event endings
+          // have no local /pv/<video>.mp4 mirror.
+          if (isLocalStoryVideo(video.video)) {
+            videos.add(nodeAssetPath(storyVideoSrc(video.video)));
+          }
           collectPrefabAudio(video.video, audio);
         }
+      } else if (kind.startsWith('boss-cutin:')) {
+        const code = kind.slice('boss-cutin:'.length);
+        if (findBossCutinDefinition(code)) {
+          videos.add(nodeAssetPath(`/pv/${code}.mp4`));
+          getBossCutinSoundEvents(code).forEach((event) => {
+            if (/^[A-Za-z0-9_]+\.m4a$/.test(event.asset)) {
+              addAudio(`/audio/se/${event.asset}`);
+            }
+          });
+        }
+      } else if (kind.startsWith('visual:')) {
+        const command = parseVisualDirective(kind);
+        if (command?.kind === 'flicker') {
+          command.cgFrames?.forEach((id) => {
+            const path = flashBackgroundPath(id);
+            if (path) {
+              images.add(nodeAssetPath(path));
+            }
+          });
+          command.picGroups?.forEach((group) => {
+            group.forEach((token) => {
+              const tokenMatch = /^(.+)\(([^)]*)\)$/.exec(token);
+              const url = tokenMatch
+                ? spriteUrls.get(`${tokenMatch[1]}/${tokenMatch[2]}`)
+                : undefined;
+              if (url) {
+                images.add(nodeAssetPath(url));
+              }
+            });
+          });
+        }
+      } else if (kind === 'hit-sea-cat') {
+        images.add(nodeAssetPath('/cg-fx/haitcat2.png'));
+      } else if (kind === 'spark-start') {
+        images.add(nodeAssetPath('/cg-fx/spark-particle.png'));
       } else if (kind.startsWith('credits:')) {
         const missionId = kind.slice('credits:'.length);
         if (/^\d+$/.test(missionId)) {
@@ -347,7 +393,7 @@ export function collectNodeAssetManifest(markdown: string): NodeAssetManifest {
     });
   });
 
-  collectDirectiveAssets(markdown, images, audio, videos);
+  collectDirectiveAssets(markdown, images, audio, videos, spriteUrls);
 
   return {
     images: [...images].sort(),

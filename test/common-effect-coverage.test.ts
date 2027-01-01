@@ -139,7 +139,7 @@ describe('common-effect catalog runtime coverage', () => {
 
   it('keeps native-inert chapter 43 <下雪>/<火焰销毁> tags out of the baked scripts', () => {
     const lineCounts: Record<string, number> = {
-      '-43-0-1.txt': 660,
+      '-43-0-1.txt': 658,
       '-43-1-1.txt': 256,
     };
     Object.entries(lineCounts).forEach(([story, lines]) => {

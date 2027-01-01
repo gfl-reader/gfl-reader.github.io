@@ -76,17 +76,28 @@ function lyricTimeForNode(node: OldEdNode): number {
   return oldEdLyricNodeTimelineTime(props.endingId, node.path, lyricSourceTime.value);
 }
 /**
- * Native prefab Timeline clock: logo, opening credits, portraits, closing
- * cards and the Many thanks card all run from the Credits2 cue, never from the
- * earlier song start. Only lyric graphics are timed on the audible song clock.
+ * Credits2 prefab Timeline clock: logo, opening credits, closing cards and
+ * the Many thanks card run from the Credits2 cue, never from the earlier song
+ * start. Fixed Point additionally syncs its background/portrait roll and
+ * lyric graphics to the audible song clock in `frames`.
  */
-  return false;
+const isSongClockNode = (node: OldEdNode) => {
+  // Fixed Point's background switch and portrait roll play on the audible song
+  // clock so they line up with the retimed lyrics; the logo, opening cards,
+  // CGs and closing cards keep playing the authored credits sequence on the
+  // prefab clock instead. Include the Character branch itself so the parent
+  // act gate is song-timed along with its portrait children.
+  if (props.endingId !== '2022winter') return false;
+  return node.path === 'Background1'
+    || node.path === 'Background2'
+    || node.path === 'Character'
+    || node.path.startsWith('Character/');
 };
 const timelineTime = computed(() => {
   if (!isFull.value || typeof props.songStartedAt !== 'number') return creditsTime.value;
-  if (props.endingId === '2022summer') return songTime.value - 1;
   return creditsTime.value;
-}); const lyricRevealOpacity = computed(() => {
+});
+const lyricRevealOpacity = computed(() => {
   if (!isFull.value) return 1;
   if (props.endingId === '2021summer') {
     return poincareLyricRevealOpacity(creditsTime.value);
@@ -152,8 +163,8 @@ const frames = computed<Record<string, OldEdNodeFrame>>(() => {
     let t: number;
     if (isLyrics) {
       t = lyricTimeForNode(node);
-    const t = isLyrics ? lyricTimeForNode(node) : timelineTime.value;
     } else if (props.endingId === '2022winter' && isSongClockNode(node)) {
+      t = songTime.value + 0.55;
     } else {
       t = timelineTime.value;
     }

@@ -111,4 +111,11 @@ describe('StoryTeller focus-audio wiring', () => {
     expect(teller).toContain("document.addEventListener('webkitvisibilitychange', handleVisibilityChange);");
     expect(teller).toContain("window.addEventListener('freeze', handlePageHide);");
   });
+
+  it('does not mute credits/credits2 music on focus loss, including an early-started song', () => {
+    expect(teller).toContain('const isCreditsMusicPlaying = computed(() => {');
+    expect(teller).toContain('function pauseAudioForFocusLoss() {');
+    expect(teller).toContain('if (isCreditsMusicPlaying.value) {');
+    expect(teller).toContain('focusAudioPause.pause(activeReaderMedia());');
+  });
 });

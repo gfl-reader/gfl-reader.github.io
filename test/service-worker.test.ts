@@ -508,6 +508,17 @@ describe('injected-cue roots, font mirrors and accounted app code', () => {
     );
   });
 
+  test('HTML SPA fallbacks are never stored as offline media', async () => {
+    harness.setHandler(() => new Response('<html>not an asset</html>', {
+      headers: { 'Content-Type': 'text/html; charset=utf-8' },
+    }));
+    const url = 'https://gfstory-o3o.pages.dev/images/background/missing.png';
+    const result = await harness.dispatch(url);
+    await result.settle();
+    expect((await runtime()).store.has(url)).toBe(false);
+    expect((await harness.api.snapshot()).entries[url]).toBeUndefined();
+  });
+
   test('source has no unaccounted RUNTIME.put outside storeManagedSnapshot', () => {
     expect(SOURCE.match(/\.put\(/g)).toHaveLength(2);
     expect(SOURCE).toContain('await cache.put(META_KEY,');

@@ -19,8 +19,6 @@ const props = defineProps<{
 const emit = defineEmits<{
   /** The roll reached its natural end and is now holding there. */
   (event: 'hold'): void;
-  /** The scroll reached its natural end: auto-advance instead of waiting for input. */
-  (event: 'end'): void;
 }>();
 
 const controls = computed(() => resolveAnimationControls(settings));
@@ -33,7 +31,7 @@ const baseDurationSeconds = computed(() => props.durationSeconds
  * scrollable list; there is no separate credits-roll toggle or speed setting.
  */
 const creditsStatic = computed(() => !controls.value.enabled);
-const durationMs = computed(() => (creditsStatic.value ? 0 : baseDurationSeconds.value * 1000));
+const durationMs = computed(() => baseDurationSeconds.value * 1000);
 
 const stageEl = ref<HTMLElement | null>(null);
 const rollEl = ref<HTMLElement | null>(null);
@@ -51,6 +49,22 @@ function markHeld() {
   emit('hold');
 }
 
+function waitForEnd(endAt: number) {
+  if (endAt <= window.performance.now()) {
+    markHeld();
+    return;
+  }
+  const tick = (now: number) => {
+    if (now >= endAt) {
+      rafHandle = undefined;
+      markHeld();
+      return;
+    }
+    rafHandle = window.requestAnimationFrame(tick);
+  };
+  rafHandle = window.requestAnimationFrame(tick);
+}
+
 function animateRoll(now: number) {
   const roll = rollEl.value;
   if (!roll) {
@@ -65,16 +79,22 @@ function animateRoll(now: number) {
   }
   rafHandle = undefined;
   markHeld();
-  emit('end');
 }
 
 onMounted(() => {
   nextTick(() => {
-    if (creditsStatic.value || durationMs.value <= 0) {
-      // Reduced-motion / effects-off view shows the full list without rolling;
-      // it is already at the end state; auto-advance instead of waiting for input.
-      markHeld();
-      emit('end');
+    const now = window.performance.now();
+    // When the song was already playing before the cue, anchor the roll to its
+    // absolute end time so mount/startup delay cannot push the credits past
+    // the music.
+    scrollEndsAt = typeof props.songEndsAt === 'number'
+      && Number.isFinite(props.songEndsAt)
+      ? props.songEndsAt
+      : now + durationMs.value;
+    if (creditsStatic.value) {
+      // Reduced-motion / effects-off view shows the full list statically and
+      // auto-advances when the credit song finishes.
+      waitForEnd(scrollEndsAt);
       return;
     }
     const stage = stageEl.value;
@@ -83,34 +103,27 @@ onMounted(() => {
       return;
     }
     // Start just below the viewport and scroll until the entire roll has
-    // passed above the top; no line is ever paused or centred. When the song
-    // was already playing before the cue, anchor the roll to its absolute end
-    // time so mount/startup delay cannot push the credits past the music.
+    // passed above the top; no line is ever paused or centred.
     scrollDistance = (stage.clientHeight || window.innerHeight) + roll.offsetHeight;
-    startedAt = window.performance.now();
-    scrollEndsAt = typeof props.songEndsAt === 'number'
-      && Number.isFinite(props.songEndsAt)
-      ? props.songEndsAt
-      : startedAt + durationMs.value;
+    startedAt = now;
     if (scrollEndsAt <= startedAt) {
       roll.style.transform = `translateY(${(-scrollDistance).toFixed(2)}px)`;
       markHeld();
-      emit('end');
       return;
     }
     rafHandle = window.requestAnimationFrame(animateRoll);
   });
 });
 
-// Toggling the master switch on mid-roll must stop the rAF loop and put the
-// static view in its held state immediately, so Space/click can dismiss it.
+// Toggling the master switch on mid-roll stops the scroll and leaves the
+// static view up until the song's natural end, when it auto-advances.
 watch(creditsStatic, (staticRoll) => {
-  if (!staticRoll) return;
+  if (!staticRoll || held.value) return;
   if (rafHandle !== undefined) {
     window.cancelAnimationFrame(rafHandle);
     rafHandle = undefined;
   }
-  markHeld();
+  waitForEnd(scrollEndsAt);
 });
 
 onUnmounted(() => {

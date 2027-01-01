@@ -287,6 +287,18 @@ describe('resolved controls propagate to the reader', () => {
     expect(teller).toContain("effectiveEffectDurationMs(EYE_OPEN_DURATION_MS, motionControls.value, 'masks');");
     expect(teller).toContain('animationSpeed: NATIVE_ANIMATION_SPEED,\n      enabled: masks.enabled,');
     expect(scene).toContain('if (!masksEnabled.value) {\n    eyeRevealPending.value = false;\n    return;\n  }');
+    // Eye-open still plays during skim and finishes on the next fast advance.
+    expect(scene).toContain('function skipEyeOpen(): boolean {');
+    const eyeWatcherSource = scene.slice(
+      scene.indexOf('watch(() => props.eyeOpenRevision'),
+      scene.indexOf('/** Native beveled outline'),
+    );
+    expect(eyeWatcherSource).not.toContain('skimReading');
+    const advanceFastSource = scene.slice(
+      scene.indexOf('function advanceFast(): boolean {'),
+      scene.indexOf('defineExpose({'),
+    );
+    expect(advanceFastSource).toContain('skipEyeOpen();');
     expect(scene).toContain('enabled: masksEnabled.value,\n      animationSpeed: NATIVE_ANIMATION_SPEED,');
     expect(scene).toContain('watch(masksEnabled, () => {');
     expect(scene).toContain('cancelEyeOpen();\n  stopActiveFxClipFor(\'BlackMask1\');');
@@ -331,11 +343,12 @@ describe('resolved controls propagate to the reader', () => {
     expect(credits).not.toContain('creditsControl');
     expect(credits).toContain('const controls = computed(() => resolveAnimationControls(settings));');
     expect(credits).toContain('const creditsStatic = computed(() => !controls.value.enabled);');
-    expect(credits).toContain('const durationMs = computed(() => (creditsStatic.value ? 0 : baseDurationSeconds.value * 1000));');
+    expect(credits).toContain('const durationMs = computed(() => baseDurationSeconds.value * 1000);');
     expect(credits).toContain(':class="{ static: creditsStatic, held }"');
-    expect(credits).toContain('if (creditsStatic.value || durationMs.value <= 0) {');
+    expect(credits).toContain('if (creditsStatic.value) {');
+    expect(credits).toContain('waitForEnd(scrollEndsAt);');
     expect(credits).toContain('watch(creditsStatic, (staticRoll) => {');
-    expect(credits).toContain('markHeld();\n});');
+    expect(credits).toContain('waitForEnd(scrollEndsAt);\n});');
     expect(credits).toContain('const span = scrollEndsAt - startedAt;');
     expect(credits).toContain('const progress = span > 0 ? Math.min(1, Math.max(0, (now - startedAt) / span)) : 1;');
     expect(credits).toContain("typeof props.songEndsAt === 'number'");

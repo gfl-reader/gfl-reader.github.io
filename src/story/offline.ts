@@ -1,18 +1,48 @@
 import type { Chapter } from '../types/assets';
 import {
-  offlineChapters, STORAGE_KEY, type OfflineState, type OfflineStatus,
-  type StoredOfflineState,
+  offlineChapters, offlineSlotByteProgress, offlineSlotDownloadBytes, persistOfflineState,
+  type OfflineState, type OfflineStatus,
 } from './offlineState';
+import {
+  CACHE_NAME, PIN_CACHE, SLOT_CACHE, cacheAssetUrl, deleteSlotUrls, isUrlPresentLocally,
+  loadSlotUrls, pinOfflineUrls, refreshOfflineCacheUrls, saveSlotUrls, unpinOfflineUrls,
+} from './offlineCache';
+import { assetSizeForUrl, loadOfflineManifest, unitAssetUrls } from './offlineManifest';
 import {
   REMOTE_CHINESE_STORY_ORIGIN, REMOTE_MEDIA_ORIGIN, USE_REMOTE_MEDIA,
   isUsableAssetPath, resolveMediaUrl,
 } from './remote';
 import { settings } from './settings';
+import { collectNodeAssetManifest } from './nodeAssets';
+import { getStoryVideoCues, isLocalStoryVideo } from './pvCues';
+import {
+  findBossCutinDefinition, getBossCutinLineCues, getBossCutinsForStory,
+  getBossCutinSoundEvents,
+} from './bossCutins';
+import { getCreditsSequence, getStoryCreditsCues } from './storyCredits';
+import {
+  getNativeOldEd, NATIVE_OLD_ED, NATIVE_OLD_ED_IDS,
+  type NativeOldEdId,
+} from './nativeOldEd';
+import { POINCARE_LOGO_LAYERS } from './poincareLogoAnimation';
+import { SLOW_SHOCK_CREDITS, isSlowShockStory } from './slowShockCredits';
+import { NATIVE_INPUT_BOX_ASSETS, NATIVE_INPUT_BOX_CUES } from './nativeInputBox';
+import { SHOOT_PANEL_LIVE2D_FILES, SHOOT_PANEL_LIVE2D_RUNTIME } from './shootPanelAssets';
+import {
+  POINCARE_STAGE_BGM_PATHS, hasPoincareGameplayMap, poincareGameplay,
+} from './poincareGameplay';
+import { flashBackgroundPath, getGlobalVisualEffectCues } from './globalVisualEffects';
+import { normalizeStoryKeyWithExtension } from './storyKeys';
+import { ensureOfflineFonts } from './offlineFonts';
+import type { OfflineSlot } from './offlineSlots';
 
 export { offlineChapters, type OfflineState, type OfflineStatus };
 
-const CACHE_NAME = 'gfstory-v4-runtime';
-const PIN_CACHE = 'gfstory-v4-pins';
+export const CACHE_NAMES = {
+  runtime: CACHE_NAME,
+  pins: PIN_CACHE,
+  slots: SLOT_CACHE,
+} as const;
 
 /**
  * Static asset roots referenced by compiled chunks and the nodeAssets manifest.
@@ -29,9 +59,12 @@ const ROOT_ALTERNATION = STATIC_ASSET_ROOTS.map((root) => root.slice(1, -1)).joi
 /**
  * Match absolute local static paths only. Requiring a leading delimiter avoids
  * capturing `/images/...` out of a remote `https://host/images/...` URL.
+ * Paths may contain spaces and parentheses (e.g. `NPC-MrsGray(3).png`,
+ * `m4 sopmod iimod/pic_M4 SOPMOD IIMod.png`), and escaped JSON strings stop at
+ * the backslash/quote delimiter instead of truncating the filename.
  */
 const MEDIA_PATTERN = new RegExp(
-  String.raw`(?:^|[\s"'<(,[\[=])(/(?:${ROOT_ALTERNATION})/[^\s"'<>\\)\]},;]+)`,
+  String.raw`(?:^|[\s"'<(,[\[=])(/(?:${ROOT_ALTERNATION})/[^"'<>|\\\r\n]+)`,
   'g',
 );
 
@@ -49,7 +82,9 @@ export function isStaticAssetPath(path: string): boolean {
 export function extractStaticAssetUrls(text: string): string[] {
   const urls = new Set<string>();
   Array.from(text.matchAll(MEDIA_PATTERN)).forEach((match) => {
-    const path = match[1]?.replace(/\\$/, '');
+    const path = match[1]
+      ?.trim()
+      .replace(/[),;]+$/, '');
     if (path && isStaticAssetPath(path)) {
       urls.add(resolveMediaUrl(path));
     }
@@ -58,60 +93,12 @@ export function extractStaticAssetUrls(text: string): string[] {
 }
 
 function notifyCacheWorker(message: { type: string; urls: string[] }) {
-  if (!('serviceWorker' in navigator)) {
+  if (typeof navigator === 'undefined' || !('serviceWorker' in navigator)) {
     return;
   }
   navigator.serviceWorker.ready
     .then((registration) => registration.active?.postMessage(message))
     .catch(() => undefined);
-}
-
-/** Mark explicitly downloaded URLs as pinned so runtime LRU eviction skips them. */
-async function pinOfflineUrls(urls: string[]) {
-  if (!('caches' in window) || urls.length === 0) {
-    return;
-  }
-  try {
-    const pins = await caches.open(PIN_CACHE);
-    await Promise.all(urls.map((url) => pins.put(url, new Response('offline'))));
-  } catch {
-    // Offline data remains usable even if pin bookkeeping is unavailable.
-  }
-}
-
-async function unpinOfflineUrls(urls: string[]) {
-  if (!('caches' in window) || urls.length === 0) {
-    return;
-  }
-  try {
-    const pins = await caches.open(PIN_CACHE);
-    await Promise.all(urls.map((url) => pins.delete(url)));
-  } catch {
-    // Best-effort cleanup; the cache entry itself is already removed.
-  }
-}
-
-// Re-establish pins for downloads saved before pinning existed (or if a pin
-// write was interrupted). This is cheap: one tiny cache entry per URL.
-const existingOfflineUrls = [...new Set(Object.values(offlineChapters)
-  .filter((entry) => entry.status === 'saved')
-  .flatMap((entry) => entry.urls ?? []))];
-if (existingOfflineUrls.length > 0) {
-  pinOfflineUrls(existingOfflineUrls).catch(() => undefined);
-}
-
-function persist() {
-  try {
-    const saved: Record<string, StoredOfflineState> = {};
-    Object.entries(offlineChapters).forEach(([key, state]) => {
-      if (state.status === 'saved') {
-        saved[key] = { total: state.total, ...(state.urls ? { urls: state.urls } : {}) };
-      }
-    });
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(saved));
-  } catch {
-    // Offline state is a convenience; cache contents remain usable.
-  }
 }
 
 function storyUrl(key: string, language: 'en' | 'zh') {
@@ -124,23 +111,27 @@ function storyUrl(key: string, language: 'en' | 'zh') {
   return `/stories/${key}`;
 }
 
-async function fetchStoryText(key: string): Promise<string> {
+async function fetchStoryText(key: string): Promise<{ text: string; url: string }> {
   const { language } = settings;
   const primary = storyUrl(key, language);
   const tries = [primary];
-  if (language === 'zh' && !USE_REMOTE_MEDIA) {
-    tries.push(`/stories/${key}`);
-  } else if (language === 'en') {
+  if (language === 'zh') {
+    tries.push(`/stories-cn/${key}`, `/stories/${key}`);
+  } else {
     tries.push(`${REMOTE_MEDIA_ORIGIN}/stories/${key}`);
   }
   for (let i = 0; i < tries.length; i += 1) {
     try {
       // eslint-disable-next-line no-await-in-loop
       const response = await fetch(tries[i]);
-      if (response.ok) {
+      const contentType = (response.headers.get('content-type') ?? '').toLowerCase();
+      if (response.ok && !contentType.includes('text/html')) {
         // eslint-disable-next-line no-await-in-loop
-        return await response.text();
+        const text = await response.text();
+        return { text, url: tries[i] };
       }
+      // eslint-disable-next-line no-await-in-loop
+      await response.body?.cancel?.().catch(() => undefined);
     } catch {
       // Try the next mirror.
     }
@@ -148,94 +139,412 @@ async function fetchStoryText(key: string): Promise<string> {
   throw new Error(`Unable to read story ${key}`);
 }
 
-/** Collect every URL needed to read a chapter offline (text, images, audio, effects). */
-async function collectChapterUrls(chapters: Chapter[], keys: string[]) {
+async function fetchStoryTexts(keys: string[]) {
+  const results: { text: string; url: string }[] = new Array(keys.length);
+  let next = 0;
+  const workers = Array.from({ length: Math.min(6, Math.max(1, keys.length)) }, async () => {
+    while (next < keys.length) {
+      const index = next;
+      next += 1;
+      // eslint-disable-next-line no-await-in-loop
+      results[index] = await fetchStoryText(keys[index]);
+    }
+  });
+  await Promise.all(workers);
+  return results;
+}
+
+function collectStringAssetPaths(value: unknown, add: (url: string) => void) {
+  if (!value || typeof value !== 'object') {
+    return;
+  }
+  if (Array.isArray(value)) {
+    value.forEach((item) => collectStringAssetPaths(item, add));
+    return;
+  }
+  Object.values(value).forEach((entry) => {
+    if (typeof entry === 'string' && entry.startsWith('/')) {
+      add(entry);
+    } else {
+      collectStringAssetPaths(entry, add);
+    }
+  });
+}
+
+/** Collect every asset used by a chapter/story selection plus extra card art. */
+export async function collectChapterUrls(
+  chapters: Chapter[],
+  keys: string[],
+  extraUrls: string[] = [],
+): Promise<string[]> {
   const urls = new Set<string>();
-  const storyUrls = keys.map((key) => storyUrl(key, settings.language));
-  storyUrls.forEach((url) => urls.add(url));
+  const addUrl = (raw: string) => {
+    const value = raw.trim();
+    if (value === '') {
+      return;
+    }
+    if (/^https?:\/\//i.test(value)) {
+      urls.add(value);
+      return;
+    }
+    if (isStaticAssetPath(value)) {
+      urls.add(resolveMediaUrl(value));
+    }
+  };
+  const addStatic = (raw: string) => {
+    if (isStaticAssetPath(raw)) {
+      urls.add(resolveMediaUrl(raw));
+    }
+  };
+  extraUrls.forEach(addUrl);
+
   const { coverForChapter, cropForChapter, modDollForChapter } = await import('./covers');
   chapters.forEach((chapter) => {
     const cover = coverForChapter(chapter);
     if (cover) {
-      urls.add(resolveMediaUrl(cover));
+      addUrl(cover);
     }
     const doll = modDollForChapter(chapter);
     if (doll) {
       const spriteUrl = cropForChapter(chapter)?.dollUrl ?? doll.sprites[0]?.url;
       if (!cropForChapter(chapter)?.dollHidden && spriteUrl) {
-        urls.add(resolveMediaUrl(spriteUrl));
+        addUrl(spriteUrl);
       }
     }
   });
-  const [{ collectNodeAssetManifest }, texts] = await Promise.all([
-    import('./nodeAssets'),
-    Promise.all(keys.map(fetchStoryText)),
-  ]);
-  for (let i = 0; i < texts.length; i += 1) {
+
+  const storyTexts = await fetchStoryTexts(keys);
+  storyTexts.forEach(({ url }) => {
+    urls.add(url);
+  });
+
+  const oldEdCollected = new Set<NativeOldEdId>();
+  const addNativeOldEd = (endingId: NativeOldEdId) => {
+    if (oldEdCollected.has(endingId)) {
+      return;
+    }
+    oldEdCollected.add(endingId);
+    collectStringAssetPaths(getNativeOldEd(endingId), addStatic);
+    Object.values(NATIVE_OLD_ED.fonts).forEach((font) => {
+      addStatic(`/fonts/old-ed/${font.file}`);
+    });
+    if (endingId === '2021summer') {
+      Object.values(POINCARE_LOGO_LAYERS).forEach((layer) => {
+        addStatic(layer.src);
+      });
+    }
+  };
+  const addSlowShockCredits = () => {
+    collectStringAssetPaths(SLOW_SHOCK_CREDITS, addStatic);
+    [
+      '/credits/old-ed/sprites/crop_11_9072735847254559280.png',
+      '/credits/old-ed/sprites/crop_11_7315840765538143355.png',
+      '/fonts/old-ed/OldEd-Borda.otf',
+      '/fonts/old-ed/OldEd-FZYaSong.ttf',
+      '/fonts/old-ed/OldEd-NotoDemi.otf',
+      '/fonts/old-ed/OldEd-Mohave.otf',
+      '/fonts/slow-shock/SlowShock-NotoRegular.otf',
+      '/pv/2023SpringEd_2.mp4',
+    ].forEach(addStatic);
+  };
+
+  let usesSlowShock = false;
+  let usesShootPanel = false;
+  let usesHeatDistortion = false;
+  const inputBoxStories = new Set(NATIVE_INPUT_BOX_CUES.map((cue) => cue.story));
+  let usesInputBox = false;
+
+  for (let index = 0; index < keys.length; index += 1) {
+    const key = keys[index];
+    const text = storyTexts[index]?.text ?? '';
     // Every effect, shake, BGM delay, video, credits and ED marker cue is
     // already baked into the mirrored script's directives.
-    const text = texts[i];
     const manifest = collectNodeAssetManifest(text);
     [...manifest.images, ...manifest.audio, ...manifest.videos].forEach((path) => {
-      if (isStaticAssetPath(path)) {
-        urls.add(resolveMediaUrl(path));
-      }
+      addStatic(path);
     });
     extractStaticAssetUrls(text).forEach((url) => urls.add(url));
+
+    const normalized = normalizeStoryKeyWithExtension(key);
+    if (inputBoxStories.has(normalized)) {
+      usesInputBox = true;
+    }
+    if (isSlowShockStory(key)) {
+      usesSlowShock = true;
+    }
+    if (text.includes('shoot-panel:')) {
+      usesShootPanel = true;
+    }
+    if (text.includes('common_fx:AVG_niuqubw')) {
+      usesHeatDistortion = true;
+    }
+
+    getStoryVideoCues(key).forEach((cue) => {
+      if (cue.runtime === 'native-old-ed') {
+        const ending = NATIVE_OLD_ED_IDS.find((id) => getNativeOldEd(id).rawCode === cue.video);
+        if (ending) {
+          addNativeOldEd(ending);
+        }
+        return;
+      }
+      if (isLocalStoryVideo(cue.video)) {
+        addStatic(`/pv/${cue.video}.mp4`);
+      }
+    });
+    getStoryCreditsCues(key).forEach((cue) => {
+      if (cue.nativeEndingId
+        && (NATIVE_OLD_ED_IDS as readonly string[]).includes(cue.nativeEndingId)) {
+        addNativeOldEd(cue.nativeEndingId as NativeOldEdId);
+        return;
+      }
+      const sequence = getCreditsSequence(cue.missionId);
+      if (sequence?.bgm) {
+        addStatic(sequence.bgm);
+      }
+    });
+    getBossCutinsForStory(key).forEach((cue) => {
+      if (findBossCutinDefinition(cue.video)) {
+        addStatic(`/pv/${cue.video}.mp4`);
+        getBossCutinSoundEvents(cue.video).forEach((event) => {
+          if (/^[A-Za-z0-9_]+\.m4a$/.test(event.asset)) {
+            addStatic(`/audio/se/${event.asset}`);
+          }
+        });
+      }
+    });
+    getBossCutinLineCues(key).forEach((cue) => {
+      if (findBossCutinDefinition(cue.video)) {
+        addStatic(`/pv/${cue.video}.mp4`);
+      }
+    });
+    getGlobalVisualEffectCues(key).forEach((cue) => {
+      cue.cgFrames?.forEach((id) => {
+        const path = flashBackgroundPath(id);
+        if (path) {
+          addStatic(path);
+        }
+      });
+    });
   }
+
+  if (usesSlowShock) {
+    addSlowShockCredits();
+  }
+  if (usesShootPanel) {
+    SHOOT_PANEL_LIVE2D_FILES.forEach(addStatic);
+    addStatic(SHOOT_PANEL_LIVE2D_RUNTIME);
+  }
+  if (usesHeatDistortion) {
+    addStatic('/common-fx/jzs_shui_bw02.png');
+  }
+  if (usesInputBox) {
+    NATIVE_INPUT_BOX_ASSETS.forEach(addStatic);
+  }
+  if (chapters.some((chapter) => hasPoincareGameplayMap(chapter.name))) {
+    poincareGameplay.missions.forEach((mission) => {
+      mission.layers.forEach((layer) => {
+        addStatic(layer.image);
+      });
+    });
+    POINCARE_STAGE_BGM_PATHS.forEach(addStatic);
+  }
+
   return [...urls];
 }
 
-async function cacheUrl(cache: Cache, url: string) {
-  const response = await fetch(url, url.startsWith('/') ? undefined : { mode: 'cors' });
-  if (!response.ok && response.type !== 'opaque') {
-    throw new Error(`HTTP ${response.status} for ${url}`);
-  }
-  // Static hosts answer unknown paths with an HTML SPA fallback; never store
-  // those stubs as offline media.
-  const contentType = response.headers.get('content-type') ?? '';
-  if (contentType.toLowerCase().includes('text/html')) {
-    return;
-  }
-  await cache.put(url, response.clone());
+interface UnitDownloadOptions {
+  bytes?: number;
+  costsLocal?: number[];
+  costsSlot?: number[];
+  recordSlotKey?: string;
 }
 
-/** Download and cache all assets of a chapter, reporting progress reactively. */
-export async function preloadChapters(slotKey: string, chapters: Chapter[], keys: string[]) {
+async function downloadUnitUrls(
+  unitKey: string,
+  urls: string[],
+  options?: UnitDownloadOptions,
+) {
+  const cache = await caches.open(CACHE_NAME);
+  let next = 0;
+  let failed = false;
+  const workers = Array.from({ length: Math.min(4, urls.length) }, async () => {
+    while (!failed && next < urls.length) {
+      const index = next;
+      next += 1;
+      try {
+        // eslint-disable-next-line no-await-in-loop
+        await cacheAssetUrl(cache, urls[index]);
+      } catch (error) {
+        failed = true;
+        throw error;
+      }
+      if (!failed) {
+        const state = offlineChapters[unitKey];
+        if (state && state.status === 'saving') {
+          state.done = Math.min(state.total, state.done + 1);
+          if (typeof state.bytesTotal === 'number') {
+            const localCost = options?.costsLocal?.[index] ?? 0;
+            state.bytesDone = Math.min(
+              state.bytesTotal,
+              (state.bytesDone ?? 0) + localCost,
+            );
+          }
+        }
+        if (options?.recordSlotKey) {
+          const progress = offlineSlotByteProgress[options.recordSlotKey];
+          if (progress) {
+            progress.done += options.costsSlot?.[index] ?? 0;
+          }
+        }
+      }
+    }
+  });
+  const results = await Promise.allSettled(workers);
+  if (failed || results.some((result) => result.status === 'rejected')) {
+    throw new Error('Offline asset download failed');
+  }
+  offlineChapters[unitKey] = {
+    status: 'saved',
+    done: urls.length,
+    total: urls.length,
+    ...(typeof options?.bytes === 'number' ? { bytes: options.bytes } : {}),
+    urls: [...urls],
+  };
+  await saveSlotUrls(unitKey, urls);
+  persistOfflineState();
+  await pinOfflineUrls(urls);
+}
+
+function startFontCache(): Promise<void> {
+  return (typeof navigator !== 'undefined' && 'serviceWorker' in navigator)
+    ? ensureOfflineFonts().catch(() => undefined)
+    : Promise.resolve();
+}
+
+async function downloadUnits(
+  unitKeys: string[],
+  fontPromise: Promise<void>,
+  fallbackUrls?: Map<string, string[]>,
+  recordSlotKey?: string,
+) {
+  const missing = unitKeys.filter((unit) => {
+    const state = offlineChapters[unit];
+    return state?.status !== 'saved' && state?.status !== 'saving';
+  });
+  if (missing.length === 0) {
+    await fontPromise;
+    await refreshOfflineCacheUrls();
+    return;
+  }
+  const { language } = settings;
+  // Refresh local-presence data before measuring what this click really needs.
+  await refreshOfflineCacheUrls();
+  const claimed = new Set<string>();
+  const prepared: {
+    key: string;
+    urls: string[];
+    bytes: number;
+    exclusiveBytes: number;
+    costsLocal: number[];
+    costsSlot: number[];
+  }[] = [];
+  missing.forEach((unit) => {
+    const urls = unitAssetUrls(unit, language) ?? fallbackUrls?.get(unit);
+    if (!urls) {
+      offlineChapters[unit] = { status: 'error', done: 0, total: 0 };
+      return;
+    }
+    let bytes = 0;
+    let exclusiveBytes = 0;
+    const costsLocal: number[] = [];
+    const costsSlot: number[] = [];
+    urls.forEach((url) => {
+      if (isUrlPresentLocally(url)) {
+        costsLocal.push(0);
+        costsSlot.push(0);
+        return;
+      }
+      const size = assetSizeForUrl(url) ?? 0;
+      costsLocal.push(size);
+      bytes += size;
+      if (!claimed.has(url)) {
+        claimed.add(url);
+        costsSlot.push(size);
+        exclusiveBytes += size;
+      } else {
+        costsSlot.push(0);
+      }
+    });
+    offlineChapters[unit] = {
+      status: 'saving',
+      done: 0,
+      total: urls.length,
+      bytesTotal: bytes,
+      bytesDone: 0,
+      urls: [...urls],
+    };
+    prepared.push({
+      key: unit, urls, bytes, exclusiveBytes, costsLocal, costsSlot,
+    });
+  });
+  if (recordSlotKey) {
+    const totalBytes = prepared.reduce((sum, item) => sum + item.exclusiveBytes, 0);
+    offlineSlotByteProgress[recordSlotKey] = { done: 0, total: totalBytes };
+  }
+  let actionBytes = 0;
+  let succeeded = 0;
+  for (let index = 0; index < prepared.length; index += 1) {
+    const item = prepared[index];
+    try {
+      // eslint-disable-next-line no-await-in-loop
+      await downloadUnitUrls(item.key, item.urls, {
+        bytes: item.bytes,
+        costsLocal: item.costsLocal,
+        costsSlot: item.costsSlot,
+        recordSlotKey,
+      });
+      actionBytes += item.exclusiveBytes;
+      succeeded += 1;
+    } catch {
+      offlineChapters[item.key] = {
+        status: 'error', done: 0, total: item.urls.length,
+      };
+    }
+  }
+  if (recordSlotKey) {
+    delete offlineSlotByteProgress[recordSlotKey];
+    if (succeeded > 0) {
+      offlineSlotDownloadBytes[recordSlotKey] = actionBytes;
+      persistOfflineState();
+    }
+  }
+  await fontPromise;
+  await refreshOfflineCacheUrls();
+}
+
+/** Download one direct-URL unit (legacy/test path when no manifest entry exists). */
+export async function preloadChapters(
+  slotKey: string,
+  chapters: Chapter[],
+  keys: string[],
+  extraUrls: string[] = [],
+) {
   if (offlineChapters[slotKey]?.status === 'saving') {
     return;
   }
   offlineChapters[slotKey] = { status: 'saving', done: 0, total: 0 };
   try {
-    if (!('caches' in window)) {
+    if (typeof caches === 'undefined') {
       throw new Error('Cache API unavailable');
     }
-    const urls = await collectChapterUrls(chapters, keys);
-    const cache = await caches.open(CACHE_NAME);
-    offlineChapters[slotKey] = { status: 'saving', done: 0, total: urls.length };
-    let next = 0;
-    const workers = Array.from({ length: Math.min(4, urls.length) }, async () => {
-      while (next < urls.length) {
-        const index = next;
-        next += 1;
-        // eslint-disable-next-line no-await-in-loop
-        await cacheUrl(cache, urls[index]);
-        const state = offlineChapters[slotKey];
-        if (state) {
-          state.done = Math.min(state.total, state.done + 1);
-        }
-      }
-    });
-    await Promise.all(workers);
+    const fontPromise = startFontCache();
+    const urls = await collectChapterUrls(chapters, keys, extraUrls);
     offlineChapters[slotKey] = {
-      status: 'saved',
-      done: urls.length,
-      total: urls.length,
-      urls: [...urls],
+      status: 'saving', done: 0, total: urls.length, urls: [...urls],
     };
-    persist();
-    await pinOfflineUrls(urls);
-    notifyCacheWorker({ type: 'gfstory:pin', urls: [...urls] });
+    await downloadUnitUrls(slotKey, urls);
+    await fontPromise;
+    await refreshOfflineCacheUrls();
   } catch {
     offlineChapters[slotKey] = { status: 'error', done: 0, total: 0 };
   }
@@ -244,6 +553,99 @@ export async function preloadChapters(slotKey: string, chapters: Chapter[], keys
 /** Download one library chapter, keyed independently from reading-order cards. */
 export function preloadChapter(slotKey: string, chapter: Chapter, keys: string[]) {
   return preloadChapters(slotKey, [chapter], keys);
+}
+
+export async function preloadSlot(slot: OfflineSlot) {
+  const { atomicUnitsForKey } = await import('./offlineSlots');
+  const units = atomicUnitsForKey(slot.key);
+  const manifest = await loadOfflineManifest();
+  const { language } = settings;
+  const manifestReady = manifest && units.length > 0
+    && units.every((unit) => Boolean(manifest.units[language]?.[unit]));
+  if (!manifestReady) {
+    await preloadChapters(slot.key, slot.chapters, slot.keys, slot.extraUrls);
+    return;
+  }
+  if (typeof caches === 'undefined') {
+    units.forEach((unit) => {
+      offlineChapters[unit] = { status: 'error', done: 0, total: 0 };
+    });
+    return;
+  }
+  const fontPromise = startFontCache();
+  await downloadUnits(units, fontPromise, undefined, slot.key);
+}
+
+async function removeUnits(
+  unitKeys: string[],
+  fallbackUrls?: Map<string, string[]>,
+) {
+  if (unitKeys.length === 0) {
+    return;
+  }
+  const { hydrateOfflineUrls } = await import('./offlineHydrate');
+  await hydrateOfflineUrls();
+  const targets: { key: string; state: OfflineState; urls?: string[] }[] = [];
+  unitKeys.forEach((key) => {
+    const state = offlineChapters[key];
+    if (!state || state.status === 'saving') {
+      return;
+    }
+    targets.push({ key, state, urls: state.urls ?? fallbackUrls?.get(key) });
+  });
+  if (targets.length === 0) {
+    return;
+  }
+  for (let index = 0; index < targets.length; index += 1) {
+    const target = targets[index];
+    if (!target.urls) {
+      // eslint-disable-next-line no-await-in-loop
+      target.urls = await loadSlotUrls(target.key);
+    }
+  }
+  targets.forEach((target) => {
+    delete offlineChapters[target.key];
+  });
+  persistOfflineState();
+  for (let index = 0; index < targets.length; index += 1) {
+    // eslint-disable-next-line no-await-in-loop
+    await deleteSlotUrls(targets[index].key);
+  }
+  try {
+    if (typeof caches !== 'undefined') {
+      const savedTargets = targets.filter((target) => target.state.status === 'saved');
+      if (savedTargets.length > 0) {
+        const otherDownloads = Object.entries(offlineChapters)
+          .filter(([, state]) => state.status === 'saved' || state.status === 'saving');
+        // Unknown other downloads keep the cache intact rather than risk
+        // deleting an asset they still need.
+        if (!otherDownloads.some(([, state]) => !state.urls)) {
+          const keep = new Set<string>();
+          otherDownloads.forEach(([, state]) => {
+            state.urls?.forEach((url) => keep.add(url));
+          });
+          const removableSet = new Set<string>();
+          savedTargets.forEach((target) => {
+            target.urls?.forEach((url) => {
+              if (!keep.has(url)) {
+                removableSet.add(url);
+              }
+            });
+          });
+          const removable = [...removableSet];
+          if (removable.length > 0) {
+            const cache = await caches.open(CACHE_NAME);
+            await Promise.all(removable.map((url) => cache.delete(url)));
+            await unpinOfflineUrls(removable);
+            notifyCacheWorker({ type: 'gfstory:forget', urls: removable });
+          }
+        }
+      }
+    }
+  } catch {
+    // The download is already removed from the library even if cache cleanup fails.
+  }
+  await refreshOfflineCacheUrls();
 }
 
 /**
@@ -255,43 +657,37 @@ export async function removeOfflineChapters(
   slotKey: string,
   chapters: Chapter[] = [],
   keys: string[] = [],
+  extraUrls: string[] = [],
 ) {
   const state = offlineChapters[slotKey];
   if (!state || state.status === 'saving') {
     return;
   }
-  delete offlineChapters[slotKey];
-  persist();
-  if (state.status !== 'saved' || !('caches' in window)) {
-    return;
+  if (slotKey in offlineSlotDownloadBytes) {
+    delete offlineSlotDownloadBytes[slotKey];
+    persistOfflineState();
   }
-  try {
-    let { urls } = state;
-    if (!urls && chapters.length > 0 && keys.length > 0) {
-      try {
-        urls = await collectChapterUrls(chapters, keys);
-      } catch {
-        // Offline legacy entry: at least drop its story texts from the cache.
-        urls = keys.map((key) => storyUrl(key, settings.language));
-      }
+  let urls = state.urls ?? await loadSlotUrls(slotKey);
+  if (!urls && chapters.length > 0 && keys.length > 0) {
+    try {
+      urls = await collectChapterUrls(chapters, keys, extraUrls);
+    } catch {
+      // Offline legacy entry: at least drop its story texts from the cache.
+      urls = keys.map((key) => storyUrl(key, settings.language));
     }
-    if (!urls || urls.length === 0) {
-      return;
-    }
-    const otherDownloads = Object.values(offlineChapters).filter((entry) => entry.status === 'saved');
-    // Pre-manifest downloads have unknown URLs; keep the cache intact rather
-    // than risk deleting a shared asset another saved download still needs.
-    if (otherDownloads.some((entry) => !entry.urls)) {
-      return;
-    }
-    const keep = new Set<string>();
-    otherDownloads.forEach((entry) => entry.urls?.forEach((url) => keep.add(url)));
-    const removable = [...new Set(urls)].filter((url) => !keep.has(url));
-    const cache = await caches.open(CACHE_NAME);
-    await Promise.all(removable.map((url) => cache.delete(url)));
-    await unpinOfflineUrls(removable);
-    notifyCacheWorker({ type: 'gfstory:forget', urls: removable });
-  } catch {
-    // The download is already removed from the library even if cache cleanup fails.
   }
+  const fallback = new Map<string, string[]>();
+  if (urls) {
+    fallback.set(slotKey, urls);
+  }
+  await removeUnits([slotKey], fallback);
+}
+
+export async function removeSlot(slot: OfflineSlot) {
+  const { atomicUnitsForKey } = await import('./offlineSlots');
+  if (slot.key in offlineSlotDownloadBytes) {
+    delete offlineSlotDownloadBytes[slot.key];
+    persistOfflineState();
+  }
+  return removeUnits(atomicUnitsForKey(slot.key));
 }

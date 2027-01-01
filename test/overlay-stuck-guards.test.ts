@@ -70,6 +70,20 @@ describe('full-stage overlay stuck guards', () => {
     expect(teller).toMatch(/entry\.startsWith\(`clip:\$\{counterpart\}`\)/);
   });
 
+  it('skips the missing-reveal pair when the stage background is empty', () => {
+    expect(teller).toContain('function hasEmptyBackground(): boolean {');
+    expect(teller).toContain("return classes.value.includes('blank') || !isUsableAssetPath(background.value);");
+    const fallbackStart = teller.indexOf('function resolveStuckCoverFallback() {');
+    const fallbackEnd = teller.indexOf('/** Native AVGBackgroundController.ControlledShake');
+    const fallback = teller.slice(fallbackStart, fallbackEnd);
+    expect(fallback).toContain('if (hasEmptyBackground()) {');
+    expect(fallback).toContain('clearActiveMaskOverlay();');
+    // The empty-background guard runs before queueing the counterpart reveal.
+    expect(fallback.indexOf('hasEmptyBackground()')).toBeLessThan(
+      fallback.indexOf('queueFxClip(maskAction, 1, 0);'),
+    );
+  });
+
   it('anchors the chapter-1 BlackPoint1/BlackPoint2 dotted transition pair', () => {
     const cues = getGlobalAvgCues('1-1-1.txt');
     expect(cues.find((cue) => cue.clip === 'BlackPoint1')?.firstCompiledLine).toBe(32);

@@ -93,6 +93,30 @@ function deferHmrDuringVideo(): Plugin {
   };
 }
 
+/**
+ * Production builds emit sw-assets.json so public/sw.js can precache every
+ * hashed app chunk (including lazy reader/editor chunks) during install.
+ */
+function serviceWorkerPrecacheList(enabled: boolean): Plugin {
+  return {
+    name: 'gfl-sw-precache-list',
+    apply: 'build',
+    generateBundle(_options, bundle) {
+      if (!enabled) {
+        return;
+      }
+      const assets = Object.keys(bundle)
+        .filter((name) => /^assets\/.+\.(js|css)$/.test(name))
+        .sort();
+      this.emitFile({
+        type: 'asset',
+        fileName: 'sw-assets.json',
+        source: `${JSON.stringify(assets)}\n`,
+      });
+    },
+  };
+}
+
 // https://vitejs.dev/config/
 export default defineConfig(({ mode }) => {
   const BUILD_VIEWER = process.env.BUILD_TARGET === 'viewer' || mode === 'viewer';
@@ -110,6 +134,7 @@ export default defineConfig(({ mode }) => {
       deferHmrDuringVideo(),
       ckeditor5({ theme: require.resolve('@ckeditor/ckeditor5-theme-lark') }),
       vue(),
+      serviceWorkerPrecacheList(!BUILD_VIEWER),
       BUILD_VIEWER && viteSingleFile({}),
     ],
     build: {

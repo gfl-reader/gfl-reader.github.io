@@ -38,7 +38,7 @@ describe('Quantum Fluctuation ED and ending offers', () => {
       // All post-ED1 material (TRUE ENDING title, Tokarev speech, Activity
       // ED2, and the phone epilogue) lives in Post-credits, not Perfect World.
       expect(worldLines[293]).toMatch(/<p>.*(?:good morning|早上好).*<\/p>/);
-      expect(worldLines[295]).toBe(':audio[] /audio/bgm/BGM_Empty.m4a');
+      expect(worldLines[295]).toBe(':cg_effect[video:202509Activity_ED1:cutscene:1] :audio[] /audio/bgm/BGM_Empty.m4a');
       expect(perfectWorld.split('\n').slice(297).join('\n').trim()).toBe('');
       expect(perfectWorld).not.toContain('TRUE ENDING');
       expect(perfectWorld).not.toContain('All we need to do is keep living');
@@ -67,7 +67,7 @@ describe('Quantum Fluctuation ED and ending offers', () => {
       // The narrator's final line completes before the native ED2 staging line.
       expect(postLines[53]).toMatch(/<p>.*(?:place that filled|让我们所有人).*<\/p>/);
       expect(injectedPost[53]).not.toContain('video:');
-      expect(postLines[55]).toBe(':audio[] /audio/bgm/BGM_Empty.m4a');
+      expect(postLines[55]).toBe(':cg_effect[video:202509Activity_ED2:cutscene:1] :audio[] /audio/bgm/BGM_Empty.m4a');
       expect(injectedPost[55]).toContain(':cg_effect[video:202509Activity_ED2:cutscene:1]');
       expect(injectedPost[55].endsWith(postLines[55])).toBe(true);
       expect(injectedPost.flatMap((line) => (

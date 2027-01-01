@@ -56,6 +56,8 @@ import {
   BIN_SLOW_IN_DURATION_MS, binSlowInOpacityAt, type BackgroundSlowInOverlay,
 } from '../../story/binSlowIn';
 import { parseCompiledSpriteToken, parseSpriteEffects } from '../../story/spriteTransforms';
+import { NATIVE_PORTRAIT_MOVE_MS } from '../../story/portraitMotion';
+import { COMM_BOX_SLIDE_MS } from '../../story/communicationBox';
 import { nextCompiledFadeSuppression } from '../../story/contentFilters';
 import {
   timelineCurrentIndex, timelineNodeWidthForViewport, timelineProgressWidth,
@@ -70,8 +72,9 @@ import {
   UI_REFERENCE_VMIN, usesLandscapeLockControl,
 } from '../../story/viewport';
 import {
-  planPortraitDelayUpdate, portraitDelayKey, type PortraitDelayPending,
+  planPortraitDelayUpdate, type PortraitDelayPending,
 } from '../../story/portraitDelay';
+import { portraitTransitionKeys } from '../../story/spritePresentation';
 import { nativeClipWallDuration, type NativeClipName } from '../../story/prologueEffects';
 import { storyHasActiveSparkStart } from '../../story/cgEffects';
 import { sanitizeNarratorName, stripHtml, visibleStoryText } from '../../story/storyTextLines';
@@ -91,7 +94,7 @@ import {
 import {
   findNativeOldEdByCode, getNativeOldEd, isNativeOldEdStorySong, type NativeOldEdId,
 } from '../../story/nativeOldEd';
-import { getCreditsSequence } from '../../story/storyCredits';
+import { allCreditsSequences, getCreditsSequence } from '../../story/storyCredits';
 import { parsePoincareGameplayKey } from '../../story/poincareGameplay';
 import { isDualRandomnessHubKey } from '../../story/dualRandomness';
 import { isIsomerHubKey } from '../../story/isomer';
@@ -398,6 +401,8 @@ const suppressCompiledClassFade = ref(false);
 const style = ref<string>('cover');
 const narrator = ref('');
 const narratorColor = ref('');
+/** Raw-bound speaker portrait id from `:speaker_sprite[...]`, empty when absent. */
+const speakerSprite = ref('');
 const narratorHtml = computed(() => `<span style="color: ${narratorColor.value}">${narrator.value}</span>`);
 const sprites = ref<SpriteImage[]>([]);
 /**
@@ -515,9 +520,8 @@ function clearPortraitDelayTimers() {
 
 function commitPortraitDelay(entry: PortraitDelayPending<SpriteImage>) {
   const next = presentedSprites.value.slice();
-  const index = next.findIndex((sprite, i) => (
-    portraitDelayKey(sprite, i) === entry.key
-  ));
+  const keys = portraitTransitionKeys(presentedSprites.value);
+  const index = keys.findIndex((key) => key === entry.key);
   if (index === -1) {
     return;
   }
@@ -587,18 +591,27 @@ function showHistory() {
 let pendingBoxGoneClips: { name: string; speed: number; delaySeconds: number }[] = [];
 /** Defer scripted blank classes from box-gone blackout pages until the effect fires. */
 let deferredBoxGoneBlank = false;
+/** Blank/stage hold waiting for the box-gone cover clip to reach full coverage. */
+let pendingBoxGoneBlankFlush = false;
+
+/** Apply compiled `:classes[...]` updates to a class list without side effects. */
+function applyClassUpdates(current: readonly string[], classString: string): string[] {
+  const updates = classString.split(' ').map((s) => s.trim()).filter((s) => s !== '');
+  const next = current.concat(updates.filter((s) => !s.startsWith('!')));
+  updates.filter((s) => s.startsWith('!')).forEach((s) => {
+    const name = s.substring(1);
+    let i = next.indexOf(name);
+    while (i !== -1) {
+      next.splice(i, 1);
+      i = next.indexOf(name);
+    }
+  });
+  return next;
+}
 
 function updateClasses(classString: string) {
   const classUpdates = classString.split(' ').map((s) => s.trim()).filter((s) => s !== '');
-  const newClasses = classes.value.concat(classUpdates.filter((s) => !s.startsWith('!')));
-  classUpdates.filter((s) => s.startsWith('!')).forEach((s) => {
-    const name = s.substring(1);
-    let i = newClasses.indexOf(name);
-    while (i !== -1) {
-      newClasses.splice(i, 1);
-      i = newClasses.indexOf(name);
-    }
-  });
+  const newClasses = applyClassUpdates(classes.value, classString);
   // Compiled [blank] on pages of a raw node with a pending box-gone blackout
   // belongs to the transition started after the node's final paragraph. Keep
   // the old background visible on those pages and apply blank when it fires.
@@ -861,6 +874,7 @@ function playAudio(
 
 function updateLine(line: string, tags: Tags) {
   narrator.value = sanitizeNarratorName(toText(tags.narrator ?? ''));
+  speakerSprite.value = toText(tags.speaker_sprite ?? '');
   const color = (tags.color ?? '').replace('\\', '');
   narratorColor.value = color;
   if (tags.sprites !== undefined) {
@@ -1041,6 +1055,13 @@ const fxDisplayGateActive = ref(false);
 /** Native ~1 s beat after an inline movie before the next textbox may spawn. */
 let postVideoRevealDeadline = 0;
 let nativeMaskCueOnTurn = false;
+/**
+ * True from the first native mask/visual/eye cue of a transition through the
+ * next visible line commit. Unlike the per-call cue flags this survives an
+ * advance flush (box-gone BlackMask1/BlackPoint1/WhiteMask1) so the incoming
+ * line also suppresses outgoing portrait leave fades.
+ */
+let transitionCueActive = false;
 /** Set by the `narrator-mode` directive on the compiled narration line. */
 let currentLineNarratorMode = false;
 /** Unscaled <CGDelay> (type 31) hold for the outgoing displayed line. */
@@ -1065,6 +1086,7 @@ function queueFxClip(name: string, speed: number, delaySeconds = 0) {
   fxRevision += 1;
   if (/^(?:BlackMask1|BlackMask2|BlackPoint1|BlackPoint2)$/.test(name)) {
     lineQueuedMaskClip = true;
+    transitionCueActive = true;
   }
   if (name === 'BlackPoint1' || name === 'BlackMask1') {
     activeMaskCover = name;
@@ -1149,6 +1171,7 @@ function applyAvgAnimTag(raw: string) {
     }
     if (/^(BlackMask1|BlackMask2|BlackPoint1|BlackPoint2)$/.test(clip)) {
       nativeMaskCueOnTurn = true;
+      transitionCueActive = true;
     }
     if (clip === 'BlackMask2' || clip === 'BlackPoint2') {
       // Line-start reveal; stop a background swap from cancelling it below.
@@ -1174,14 +1197,16 @@ function flushBoxGoneClips() {
     name === 'BlackPoint1' || name === 'BlackMask1' || name === 'RunFast'
   ))) {
     deferredBoxGoneBlank = false;
-    if (!classes.value.includes('blank')) {
-      classes.value = [...classes.value, 'blank'];
-    }
+    // Do not blank the old background/portraits yet: the cover clip must sweep
+    // over the intact stage first. The hold is applied once the cover reaches
+    // full coverage (or immediately when no gate is active).
+    pendingBoxGoneBlankFlush = true;
   }
   clips.forEach(({ name, speed, delaySeconds }) => queueFxClip(name, speed, delaySeconds));
   const visuals = pendingBoxGoneVisuals;
   pendingBoxGoneVisuals = [];
   visuals.forEach((queued) => {
+    transitionCueActive = true;
     visualFxSeq += 1;
     const command = { ...queued, seq: visualFxSeq };
     // WhiteMask1..4 write the same native Image as BlackMask1/2; replacing
@@ -1205,6 +1230,34 @@ function flushBoxGoneClips() {
       );
     }
   });
+  if (pendingBoxGoneBlankFlush && pendingFxGateMs <= 0
+    && pendingBoxGoneVisualGateDeadline <= 0) {
+    // eslint-disable-next-line @typescript-eslint/no-use-before-define
+    applyPendingBoxGoneBlank();
+  }
+}
+
+/**
+ * Apply the deferred blank frame only after the box-gone cover has fully
+ * covered the stage (or immediately for motion-disabled transitions). The
+ * cover is flushed to its terminal pose first so the old background/portraits
+ * are swapped out underneath an opaque/dotted frame instead of exposing a
+ * blank or cleared stage while the transition is still sweeping in.
+ */
+function applyPendingBoxGoneBlank(): boolean {
+  if (!pendingBoxGoneBlankFlush) {
+    return false;
+  }
+  pendingBoxGoneBlankFlush = false;
+  if (scene.value?.hasActiveMaskFx?.()) {
+    scene.value.flushMaskFx?.(fxClips.value);
+  }
+  if (!classes.value.includes('blank')) {
+    classes.value = [...classes.value, 'blank'];
+  }
+  suppressCompiledClassFade.value = true;
+  fxDisplayGateActive.value = true;
+  return true;
 }
 
 /**
@@ -1239,11 +1292,39 @@ const activeVideo = computed(() => videoRuntime.active?.video ?? null);
 const activeEndingMarker = computed(() => videoRuntime.endingMarker !== null);
 const activeSlowShock = computed(() => videoRuntime.slowShock !== null);
 const activeNativeOldEd = computed(() => videoRuntime.nativeOldEd !== null);
-/** True while any credits/credits2 presentation (in-chapter roll, Slow Shock,
- * native Credits2) is showing, so its music is not muted on focus loss. */
+/** True while a credits/credits2 presentation is showing on screen. */
 const creditsActive = computed(() => (
   videoRuntime.credits !== null || activeSlowShock.value || activeNativeOldEd.value
 ));
+/** Paths of in-chapter credits songs, so a credit ED that started during the
+ * preceding scene (before the credits screen opens) is still recognized. */
+const creditsBgmPaths = new Set(
+  allCreditsSequences()
+    .map((sequence) => sequence.bgm)
+    .filter((bgm): bgm is string => bgm !== undefined)
+    .map((bgm) => bgm.toLowerCase()),
+);
+/** True while credits/credits2 music is playing, including when the song
+ * started during the preceding scene before the credits screen appears, so
+ * the mute-when-out-of-focus toggle never silences the ending song. */
+const isCreditsMusicPlaying = computed(() => {
+  if (!backgroundMusic || backgroundMusic.paused || backgroundMusic.ended) {
+    return false;
+  }
+  if (creditsActive.value) {
+    return true;
+  }
+  if (oldEdSongId.value !== null) {
+    const song = getNativeOldEd(oldEdSongId.value).song.toLowerCase();
+    if (lastBGM.toLowerCase().endsWith(song)) {
+      return true;
+    }
+  }
+  if (slowShockSongStartedAt.value !== null && isSlowShockSongPath(lastBGM)) {
+    return true;
+  }
+  return lastBGM !== '' && creditsBgmPaths.has(lastBGM.toLowerCase());
+});
 const showSlowShockEarlyLyrics = computed(() => (
   slowShockSongStartedAt.value !== null
   && !activeSlowShock.value
@@ -1311,6 +1392,7 @@ function makeSnapshot(): StorySnapshot {
     classes: [...classes.value],
     narrator: narrator.value,
     narratorColor: narratorColor.value,
+    ...(speakerSprite.value !== '' ? { speakerSprite: speakerSprite.value } : {}),
     sprites: sprites.value.map((s) => ({
       key: s.id,
       effects: s.effects,
@@ -1734,6 +1816,42 @@ function waitFxGate(durationMs: number): Promise<void> {
   });
 }
 
+/**
+ * Let the browser paint the blacked-out cover state for a couple of frames
+ * before the next line swaps in its background/reveal. Advance input releases
+ * the hold immediately through the shared fx-gate resolver.
+ */
+function waitTransitionPaintFrames(count = 3): Promise<void> {
+  clearFxGate();
+  return new Promise((resolve) => {
+    let done = false;
+    let frames = 0;
+    const finish = () => {
+      if (done) {
+        return;
+      }
+      done = true;
+      if (fxGateResolve === finish) {
+        fxGateResolve = undefined;
+      }
+      resolve();
+    };
+    fxGateResolve = finish;
+    const step = () => {
+      if (done) {
+        return;
+      }
+      frames += 1;
+      if (frames >= count) {
+        finish();
+        return;
+      }
+      window.requestAnimationFrame(step);
+    };
+    window.requestAnimationFrame(step);
+  });
+}
+
 function resetCgEffects() {
   cgDelayGate.cancel();
   currentCgDelayGateMs = 0;
@@ -1748,6 +1866,7 @@ function resetCgEffects() {
   pendingDroppedBgmPaths = [];
   pendingBoxGoneClips = [];
   pendingBoxGoneVisuals = [];
+  pendingBoxGoneBlankFlush = false;
   pendingBoxGoneVisualGateDeadline = 0;
   currentLineEndsBoxGoneNode = false;
   deferredBoxGoneBlank = false;
@@ -1764,6 +1883,10 @@ function resetCgEffects() {
   fxDisplayGateActive.value = false;
   suppressCompiledClassFade.value = false;
   nativeMaskCueOnTurn = false;
+  transitionCueActive = false;
+  currentLineMaskReveal = false;
+  lineQueuedMaskClip = false;
+  currentLineEyeOpen = false;
   queuedMaskReveal = null;
   activeMaskCover = null;
   cgScratch.value = false;
@@ -1847,6 +1970,12 @@ function hasScriptedRevealAhead(counterpart: 'BlackPoint2' | 'BlackMask2' | 'whi
   }
 }
 
+/** True when the stage currently shows no background image: `blank` hides
+ *  the artwork, and an unset/unusable URL renders nothing either. */
+function hasEmptyBackground(): boolean {
+  return classes.value.includes('blank') || !isUsableAssetPath(background.value);
+}
+
 /** Fallback for a cover whose scripted reveal is missing: play its native
  *  counterpart (BlackPoint1→BlackPoint2, BlackMask1→BlackMask2, white-in→
  *  white-out) instead of popping straight to the next scene. Scripted [blank]
@@ -1872,6 +2001,12 @@ function resolveStuckCoverFallback() {
       return;
     }
     if (hasScriptedRevealAhead(maskAction)) {
+      return;
+    }
+    if (hasEmptyBackground()) {
+      // An empty stage has nothing to reveal; drop the stale cover directly
+      // instead of playing an invisible counterpart transition pair.
+      clearActiveMaskOverlay();
       return;
     }
     pendingFxGateMs = 0;
@@ -1970,6 +2105,7 @@ function applyCgEffectTag(raw: string) {
       hitSeaCatKey.value += 1;
     } else if (kind === 'eye-open') {
       nativeMaskCueOnTurn = true;
+      transitionCueActive = true;
       currentLineEyeOpen = true;
       eyeOpenRevision.value += 1;
       const eyeMs = effectiveEffectDurationMs(EYE_OPEN_DURATION_MS, motionControls.value, 'masks');
@@ -1985,11 +2121,13 @@ function applyCgEffectTag(raw: string) {
       const [, name, speed] = kind.split(':');
       if (/^(BlackMask1|BlackMask2|BlackPoint1|BlackPoint2)$/.test(name)) {
         nativeMaskCueOnTurn = true;
+        transitionCueActive = true;
         currentLineMaskReveal = true;
       }
       queueFxClip(name, Number(speed) || 1);
     } else if (kind.startsWith('visual:')) {
       nativeMaskCueOnTurn = true;
+      transitionCueActive = true;
       visualFxSeq += 1;
       const command = parseVisualDirective(entry, visualFxSeq);
       if (command) {
@@ -2316,6 +2454,13 @@ async function nextLine(option?: number) {
   let lineCgDelayGateMs = 0;
   currentCgDelayGateMs = 0;
   nativeMaskCueOnTurn = false;
+  hideDialogueBox.value = false;
+  nativeDialogueTip.value = '';
+  backgroundSlowInRequested = false;
+  currentLineNarratorMode = false;
+  currentLineMaskReveal = false;
+  lineQueuedMaskClip = false;
+  currentLineEyeOpen = false;
   // Do not wipe a still-running full-stage white mask on advance: the overlay
   // is driven by visualFxCommand and the matching white-out clears it. Clearing
   // here wipes an opaque white-in mask before its white-out runs.
@@ -2332,6 +2477,13 @@ async function nextLine(option?: number) {
       if (disposed || gateGeneration !== loadGeneration) {
         return;
       }
+    }
+  }
+  if (pendingFxGateMs <= 0 && applyPendingBoxGoneBlank()) {
+    const blankGeneration = loadGeneration;
+    await waitTransitionPaintFrames();
+    if (disposed || blankGeneration !== loadGeneration) {
+      return;
     }
   }
   let l = story.next(option);
@@ -2351,6 +2503,9 @@ async function nextLine(option?: number) {
       pendingBoxGoneVisuals = [];
       pendingBoxGoneVisualGateDeadline = 0;
       visualFxCommand.value = null;
+      applyPendingBoxGoneBlank();
+      fxDisplayGateActive.value = false;
+      transitionCueActive = false;
       return;
     }
     options.value = [];
@@ -2365,14 +2520,7 @@ async function nextLine(option?: number) {
     // BGM directives for this compiled line are collected in applyCgEffectTag
     // and started after the primary :audio[] update below.
     pendingDroppedBgmPaths = [];
-    hideDialogueBox.value = false;
-    nativeDialogueTip.value = '';
     currentLineEndsBoxGoneNode = false;
-    backgroundSlowInRequested = false;
-    currentLineNarratorMode = false;
-    currentLineMaskReveal = false;
-    lineQueuedMaskClip = false;
-    currentLineEyeOpen = false;
     if (cgEffectTag) {
       applyCgEffectTag(cgEffectTag);
     }
@@ -2406,6 +2554,14 @@ async function nextLine(option?: number) {
       // eslint-disable-next-line no-await-in-loop
       await waitFxGate(gateMs);
       if (disposed || gateGeneration !== loadGeneration) {
+        return;
+      }
+    }
+    if (applyPendingBoxGoneBlank()) {
+      const blankGeneration = loadGeneration;
+      // eslint-disable-next-line no-await-in-loop
+      await waitTransitionPaintFrames();
+      if (disposed || blankGeneration !== loadGeneration) {
         return;
       }
     }
@@ -2561,13 +2717,15 @@ async function nextLine(option?: number) {
       // Fail-safe: a black/white cover whose reveal is missing must never
       // leave the stage opaque under the next dialogue turn; finish it with
       // its native counterpart reveal instead of popping abruptly.
-      if (!nativeMaskCueOnTurn && !currentLineMaskReveal && !lineQueuedMaskClip) {
+      if (!nativeMaskCueOnTurn && !currentLineMaskReveal && !lineQueuedMaskClip
+        && !transitionCueActive) {
         resolveStuckCoverFallback();
       }
       suppressCompiledClassFade.value = nextCompiledFadeSuppression(
         suppressCompiledClassFade.value,
         classes.value.includes('fade-in'),
-        nativeMaskCueOnTurn || lineQueuedMaskClip,
+        nativeMaskCueOnTurn || lineQueuedMaskClip || transitionCueActive
+          || currentLineMaskReveal,
       );
       if (pendingFxDisplayGateMs > 0) {
         const gateMs = pendingFxDisplayGateMs;
@@ -2616,8 +2774,21 @@ async function nextLine(option?: number) {
       narratorMode.value = currentLineNarratorMode;
       nativeInputBox.value = getNativeInputBoxCue(loadedStoryKey.value, line.text);
       stopPendingCarriedBgm();
+      if (fxDisplayGateActive.value) {
+        // Release a box-gone blankout hold when the incoming line is ready.
+        scene.value?.suppressTransitionPortraitLeave?.();
+        fxDisplayGateActive.value = false;
+      }
+      if (nativeMaskCueOnTurn || lineQueuedMaskClip || currentLineMaskReveal
+        || currentLineEyeOpen || transitionCueActive) {
+        // The whole transition turn (including a box-gone clip flushed on the
+        // previous advance) owns its scene reveal: outgoing ordinary portraits
+        // must drop immediately instead of fading over the incoming scene.
+        scene.value?.suppressTransitionPortraitLeave?.();
+      }
       updateLine(line.text, tags);
       hasDisplayedDialogue = true;
+      transitionCueActive = false;
       if (inlineCutinRevealPending) {
         inlineCutinRevealPending = false;
         bossCutinBlocking = true;
@@ -2688,6 +2859,13 @@ async function nextLine(option?: number) {
       return;
     }
   }
+  if (applyPendingBoxGoneBlank()) {
+    const blankGeneration = loadGeneration;
+    await waitTransitionPaintFrames();
+    if (disposed || blankGeneration !== loadGeneration) {
+      return;
+    }
+  }
   // Stage-only mid-chapter PVs (battle_action_config 9999 M4OGAScutin for
   // All-Devouring Sea of Flowers - Combat) run after the story node finishes,
   // matching native where the combat stage starts after the story stage.
@@ -2738,6 +2916,8 @@ async function nextLine(option?: number) {
   scene.value?.cancelMaskFx?.();
   stopPendingCarriedBgm();
   queuedMaskReveal = null;
+  fxDisplayGateActive.value = false;
+  transitionCueActive = false;
   pendingBoxGoneVisuals = [];
   pendingBoxGoneVisualGateDeadline = 0;
   options.value = [];
@@ -2769,7 +2949,20 @@ async function nextLine(option?: number) {
   maybeAutoAdvance();
 }
 
-/** Read ahead to the next rendered PROSE turn without consuming story state. */
+/** A compiled line with rendered prose; staging-only scene directive lines
+ * (background/SE/audio paths and empty paragraphs) are not prose turns. */
+function isProseTurn(line: TextLine): boolean {
+  const tags = line.tags as Tags;
+  return tags.background === undefined && tags.se === undefined
+    && tags.audio === undefined && visibleStoryText(line.text ?? '') !== '';
+}
+
+/**
+ * Read ahead to the next rendered PROSE turn without consuming story state.
+ * The narrator is sanitized exactly like updateLine() prepares the displayed
+ * name, so malformed `</Speaker>` script tags cannot break the same-speaker
+ * continuation match.
+ */
 function peekNextNarrator(): string | null {
   let saved: string | undefined;
   try {
@@ -2780,8 +2973,8 @@ function peekNextNarrator(): string | null {
         return null;
       }
       const line = next as TextLine;
-      if (visibleStoryText(line.text ?? '') !== '') {
-        return toText((line.tags as Tags).narrator ?? '').trim();
+      if (isProseTurn(line)) {
+        return sanitizeNarratorName(toText((line.tags as Tags).narrator ?? '')).trim();
       }
     }
     return null;
@@ -2795,17 +2988,22 @@ function peekNextNarrator(): string | null {
 }
 
 /**
-   * Peek ahead through non-displayed lines (staging/directives/background) to
-   * check whether the next prose turn is preceded by a scene change: a
-   * background swap or a visual mask/clip effect. When a scene change is
-   * pending the dialog must collapse so the transition (white screen, new
-   * background, mask clear) is visible behind a hidden textbox instead of
-   * being hidden under a kept-open box.
-   */
+ * Peek ahead through non-displayed lines (staging/directives/background) to
+ * check whether the next prose turn is preceded by a scene change. The dialog
+ * must collapse only when something actually changes on stage: a different
+ * background path/style, a class change (e.g. night), a mask/visual/slow-in
+ * cue, or a hit-sea-cat clear. Memoir/mod scripts repeat the identical plain
+ * `:background[]` line before many dialogue lines, so re-setting the live
+ * background alone is not a scene change and must keep the box open for the
+ * same speaker.
+ */
 function peekNextLineHasSceneChange(): boolean {
   let saved: string | undefined;
   try {
     saved = story.saveState();
+    let peekBackground = background.value;
+    let peekStyle = style.value;
+    let peekClasses = classes.value.slice();
     for (let guard = 0; guard < 100; guard += 1) {
       const next = story.next();
       if (!next || (next as SelectLine).select) {
@@ -2813,17 +3011,47 @@ function peekNextLineHasSceneChange(): boolean {
       }
       const line = next as TextLine;
       const tags = line.tags as Tags;
-      if (tags.background !== undefined
-        && isUsableAssetPath(toText(line.text ?? ''))) {
+      const classString = (tags as Tags & { classes?: string }).classes ?? '';
+      const cgEffect = (tags as Tags & { cg_effect?: string }).cg_effect ?? '';
+      const avgAnim = (tags as Tags & { avg_anim?: string }).avg_anim ?? '';
+      const cgMaskCue = /(visual:|clip:BlackMask|clip:BlackPoint|eye-open|narrator-mode)/.test(cgEffect);
+      if (tags.background !== undefined) {
+        const nextBackground = toText(line.text ?? '');
+        if (isUsableAssetPath(nextBackground)) {
+          const nextStyle = tags.background.trim();
+          const nextClasses = applyClassUpdates(peekClasses, classString);
+          const extraDirective = Object.keys(tags)
+            .some((key) => key !== 'background' && key !== 'classes');
+          const changed = nextBackground !== peekBackground
+            || nextStyle !== peekStyle
+            || nextClasses.join(' ') !== peekClasses.join(' ')
+            || extraDirective
+            || hitSeaCat.value
+            || activeBackgroundSlowIn !== null;
+          if (changed) {
+            return true;
+          }
+          peekBackground = nextBackground;
+          peekStyle = nextStyle;
+          peekClasses = nextClasses;
+          continue; // eslint-disable-line no-continue
+        }
+        // Malformed/unusable background path: native ignores it, keep peeking.
+        peekClasses = applyClassUpdates(peekClasses, classString);
+        continue; // eslint-disable-line no-continue
+      }
+      if (cgMaskCue) {
         return true;
       }
-      const cgEffect = (tags as Tags & { cg_effect?: string }).cg_effect;
-      if (cgEffect && /(visual:|clip:BlackMask|clip:BlackPoint)/.test(cgEffect)) {
-        return true;
-      }
-      if (visibleStoryText(line.text ?? '') !== '') {
+      if (isProseTurn(line)) {
         return false;
       }
+      // Staging line between turns: mask/box-gone clips queued here still
+      // cover the stage before the next prose turn.
+      if (/(?:^|;)\s*(?:BlackMask[12]|BlackPoint[12]|RunFast)(?:,|;|$)/.test(avgAnim)) {
+        return true;
+      }
+      peekClasses = applyClassUpdates(peekClasses, classString);
     }
     return false;
   } catch {
@@ -2917,7 +3145,8 @@ function requestNextLine(option?: number) {
     return;
   }
   if (videoRuntime.credits) {
-    // Credits auto-advance when the roll ends; input never dismisses them.
+    // Scrolling credits advance on their own when the roll ends; only Skip may
+    // end them early. Space/click must not dismiss them.
     return;
   }
   if (pendingCreditsStart) {
@@ -2942,13 +3171,21 @@ function requestNextLine(option?: number) {
     // Choice selection must not re-show the pre-choice dialogue or wait out
     // its hide animation: drop the outgoing box immediately and let the chosen
     // line/node play its own normal DialogueBoxIn reveal.
+    if (scene.value?.hasActiveMaskFx?.()) scene.value.flushMaskFx?.(fxClips.value);
     clearFxGate();
+    fxDisplayGateActive.value = false;
     pendingFxGateMs = 0;
     pendingBoxGoneVisualGateDeadline = 0;
     if (cgDelayGate.pending) {
       cgDelayGate.skip();
     }
     scene.value?.collapseDialogImmediately?.();
+  }
+  if (fxGateResolve && scene.value?.hasActiveMaskFx?.()) {
+    // Skipping a transition completion gate must land an interrupted mask wipe
+    // on its native terminal pose before releasing the gate; a half-swept
+    // cover would flash the incoming scene under it.
+    scene.value.flushMaskFx?.(fxClips.value);
   }
   if (fxGateResolve) {
     clearFxGate();
@@ -3024,7 +3261,6 @@ function requestFastAdvance() {
     return;
   }
   if (videoRuntime.credits) {
-    // Credits auto-advance when the roll ends; input never dismisses them.
     return;
   }
   if (pendingCreditsStart) {
@@ -3048,6 +3284,7 @@ function requestFastAdvance() {
   scene.value?.flushMaskFx?.(fxClips.value);
   pendingFxGateMs = 0;
   pendingBoxGoneVisualGateDeadline = 0;
+  applyPendingBoxGoneBlank();
   if (fxGateResolve) {
     clearFxGate();
     return;
@@ -3077,6 +3314,54 @@ function clearNodeTransitionTimer() {
   resolve?.();
 }
 
+/**
+ * Play all closing animations for the outgoing node's stage before the
+ * cross-node fade: the dialogue box/narration closes, ordinary portraits run
+ * their DoFadePosition fade/slide, and comm boxes run their native hide.
+ */
+async function playNodeClosingAnimations() {
+  const stageSprites = presentedSprites.value;
+  let spriteCloseMs = 0;
+  if (stageSprites.length > 0) {
+    const { portraits, comm } = resolvedEffects.value;
+    const framedIds = remote.value;
+    if (portraits.enabled
+      && stageSprites.some((sprite) => !framedIds.has(sprite.id))) {
+      spriteCloseMs = Math.max(spriteCloseMs, NATIVE_PORTRAIT_MOVE_MS);
+    }
+    if (comm.enabled
+      && stageSprites.some((sprite) => framedIds.has(sprite.id))) {
+      spriteCloseMs = Math.max(spriteCloseMs, COMM_BOX_SLIDE_MS);
+    }
+    // Drop pending PicDelay holds and let the TransitionGroup play each
+    // portrait's native leave animation cleanly before the veil covers it.
+    clearPortraitDelayTimers();
+    heldPortraitKeys.value = [];
+    presentedSprites.value = [];
+  }
+  let dialogClose = Promise.resolve();
+  if (scene.value?.playNodeClosing) {
+    dialogClose = new Promise<void>((resolve) => {
+      if (!scene.value?.playNodeClosing?.(() => resolve())) {
+        resolve();
+      }
+    });
+  }
+  await nextTick();
+  if (spriteCloseMs > 0) {
+    // Let the TransitionGroup commit its leave classes and start the CSS
+    // fade/hide before timing its native duration, so the veil only begins
+    // after every portrait/comm card has fully cleaned out.
+    await new Promise<void>((resolve) => {
+      window.requestAnimationFrame(() => window.requestAnimationFrame(() => resolve()));
+    });
+    await new Promise<void>((resolve) => {
+      setTimeout(resolve, spriteCloseMs);
+    });
+  }
+  await dialogClose;
+}
+
 /** Fade the old node to black before replacing its scene. */
 async function coverNodeTransition(generation: number) {
   const { masks } = resolvedEffects.value;
@@ -3093,6 +3378,15 @@ async function coverNodeTransition(generation: number) {
       return;
     }
     nodeTransitionActive.value = true;
+    // Let the browser paint the first veiled frame before timing the 170 ms
+    // fade; starting the timer with the class change can resolve one frame
+    // early and swap the scene through a barely opaque veil.
+    await new Promise<void>((resolve) => {
+      window.requestAnimationFrame(() => window.requestAnimationFrame(() => resolve()));
+    });
+    if (disposed || generation !== loadGeneration) {
+      return;
+    }
   }
   await new Promise<void>((resolve) => {
     nodeFadeResolve = resolve;
@@ -3188,6 +3482,7 @@ function resetScene(preserveOldEdSong = false, preservePlayingBgm = false) {
   remote.value = new Set();
   narrator.value = '';
   narratorColor.value = '';
+  speakerSprite.value = '';
   text.value = '';
   ended.value = false;
   options.value = [];
@@ -3233,12 +3528,8 @@ function advanceHoldTick(): boolean {
     return false;
   }
   if (videoRuntime.credits) {
-    // While the roll is scrolling, only Skip may dismiss it. Once it holds on
-    // the thank-you section, one press (like click/Space) dismisses through
-    // the fade; never keep repeating into the dialogue hidden underneath.
-    if (videoRuntime.creditsAtEnd) {
-      scene.value?.advanceFromKey?.();
-    }
+    // Scrolling credits advance automatically at the end; skip input must not
+    // dismiss them or repeat into the dialogue hidden underneath.
     return false;
   }
   if (activeVideo.value || activeEndingMarker.value || activeSlowShock.value
@@ -3300,11 +3591,25 @@ async function updateStory(chunk?: string, restart = false) {
   }
   const switchingNode = !restart && loadedStoryKey.value !== '' && !props.instantNodeChanges;
   if (switchingNode) {
+    // Play the outgoing node's closing animations first: box/narration
+    // disappear, portrait fade-out and comm closing all clean out before the
+    // cross-node fade starts. An already-opaque veil (credits dismissal) keeps
+    // covering the stage, so skip the hidden closeout behind it.
+    if (!nodeTransitionActive.value) {
+      await playNodeClosingAnimations();
+      if (disposed || generation !== loadGeneration) {
+        return;
+      }
+    }
     await coverNodeTransition(generation);
     if (disposed || generation !== loadGeneration) {
       return;
     }
   }
+  // The old box must not survive as an empty/stale frame if the new node's
+  // first turn waits behind a gate or video: keep the dialog pre-reveal until
+  // the incoming line commits its own DialogueBoxIn.
+  scene.value?.prepareDialogForVideo?.();
   // Hide the previous story's end/resume overlays immediately; the parent's
   // loading prop is cleared before the new chunk finishes compiling here.
   preloading.value = true;
@@ -3456,6 +3761,15 @@ defineExpose({
 });
 
 function chooseDisplayedOption(option: number) {
+  const chosen = options.value.find((entry) => entry.key === option);
+  if (chosen) {
+    // Resolve the chosen in-script route before clearing the selector so the
+    // parent can auto-advance to the branch instead of showing branch choices.
+    emit('option-selected', {
+      key: chosen.key,
+      text: stripHtml(chosen.option?.text ?? ''),
+    });
+  }
   options.value = [];
   requestNextLine(option);
 }
@@ -3475,6 +3789,7 @@ function applySnapshot(snapshot: StorySnapshot) {
   classes.value = [...snapshot.classes];
   narrator.value = snapshot.narrator;
   narratorColor.value = snapshot.narratorColor;
+  speakerSprite.value = snapshot.speakerSprite ?? '';
   remote.value = new Set(snapshot.remote);
   if (snapshot.backgroundRect) {
     backgroundRect.value = { ...snapshot.backgroundRect };
@@ -4218,9 +4533,9 @@ function activeReaderMedia(): HTMLAudioElement[] {
   return Array.from(found);
 }
 function pauseAudioForFocusLoss() {
-  if (creditsActive.value) {
-    // Let credits/credits2 music keep playing when the window loses focus;
-    // the mute-when-out-of-focus toggle must not silence the ending song.
+  if (isCreditsMusicPlaying.value) {
+    // Let credits/credits2 music keep playing when the window loses focus,
+    // including when the ending song started during the preceding scene.
     return;
   }
   focusAudioPause.pause(activeReaderMedia());
@@ -4357,6 +4672,7 @@ onUnmounted(() => {
     :classes="classes"
     :narrator-html="narratorHtml"
     :speaker="narrator"
+    :speaker-sprite="speakerSprite"
     :sprites="presentedSprites"
     :held-portraits="heldPortraitKeys"
     :remote="remote"

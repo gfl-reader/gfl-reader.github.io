@@ -12,7 +12,7 @@ function injected(story: string): string[] {
 
 describe('box-gone clip batches follow raw-node pages', () => {
   it('marks only the final compiled paragraph of each raw node that carries a box-gone cue', () => {
-    expect(data.stories['-16-2-1.txt']).toEqual([20, 78, 88, 94, 104, 112, 266]);
+    expect(data.stories['-16-2-1.txt']).toEqual([20, 62, 72, 78, 88, 96, 192]);
     // 1-1-1 raw8 has one empty '+' page plus two visible pages (c32/c34/c36).
     expect(data.stories['1-1-1.txt']).toEqual([36]);
     const one = injected('1-1-1.txt');
@@ -25,12 +25,12 @@ describe('box-gone clip batches follow raw-node pages', () => {
     expect(lines[17]).not.toContain('box-gone-last');
     expect(lines[19]).toContain('box-gone-last');
     // raw13 carries BlackMask2 lineStart + BlackMask1 box-gone over 3 pages.
-    expect(lines[83]).not.toContain('box-gone-last');
-    expect(lines[85]).not.toContain('box-gone-last');
-    expect(lines[87]).toContain('box-gone-last');
+    expect(lines[67]).not.toContain('box-gone-last');
+    expect(lines[69]).not.toContain('box-gone-last');
+    expect(lines[71]).toContain('box-gone-last');
     // raw14's two narration pages: BlackMask1 only after the second page.
-    expect(lines[91]).not.toContain('box-gone-last');
-    expect(lines[93]).toContain('box-gone-last');
+    expect(lines[75]).not.toContain('box-gone-last');
+    expect(lines[77]).toContain('box-gone-last');
   });
 
   it('holds pending batches on internal advances and flushes on the marked final paragraph', () => {
@@ -39,7 +39,7 @@ describe('box-gone clip batches follow raw-node pages', () => {
     expect(teller).toContain('let deferredBoxGoneBlank = false;');
     expect(teller).toContain("if (deferredClip && classUpdates.includes('blank') && !classUpdates.includes('!blank')) {");
     expect(teller).toContain('deferredBoxGoneBlank = true;');
-    expect(teller).toContain('if (!classes.value.includes(\'blank\')) {\n      classes.value = [...classes.value, \'blank\'];');
+    expect(teller).toContain('if (!classes.value.includes(\'blank\')) {\n    classes.value = [...classes.value, \'blank\'];');
     expect(teller).toContain('function flushBoxGoneClipsAtAdvance() {');
     expect(teller).toContain('if (currentLineEndsBoxGoneNode) {\n    flushBoxGoneClips();');
     const advance = teller.slice(teller.indexOf('function requestNextLine'), teller.indexOf('async function getGlobalStory'));

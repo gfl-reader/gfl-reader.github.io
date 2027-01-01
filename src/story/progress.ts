@@ -44,6 +44,8 @@ export interface StorySnapshot {
   classes: string[];
   narrator: string;
   narratorColor: string;
+  /** Raw-bound `:speaker_sprite[...]` id for the current line, when baked. */
+  speakerSprite?: string;
   sprites: SavedSprite[];
   remote: string[];
   text: string;

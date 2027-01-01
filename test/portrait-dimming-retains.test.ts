@@ -24,7 +24,8 @@ describe('portrait focus on speaker-less lines', () => {
     const teller = fs.readFileSync(new URL('../src/components/viewer/StoryTeller.vue', import.meta.url), 'utf8');
     const scene = fs.readFileSync(new URL('../src/components/viewer/StoryScene.vue', import.meta.url), 'utf8');
     expect(teller).toContain("tags.remote.split('|').map(toText).filter((id) => id !== '')");
-    expect(scene).toContain('activeSpeaker?.id ?? retainedSpeakerId.value ?? undefined,');
+    expect(scene).toContain('resolveSpeakerSpriteId(');
+    expect(scene).toContain('props.speakerSprite,');
     const sprite = fs.readFileSync(new URL('../src/components/media/SpriteImage.vue', import.meta.url), 'utf8');
     expect(sprite).not.toContain('.sprite.sprite-leave-active:not(.comm-box) {');
     expect(sprite).toContain('.sprite.sprite-leave-to {');

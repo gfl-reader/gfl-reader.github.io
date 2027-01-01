@@ -13,7 +13,7 @@ function readCn(rel: string) {
 }
 const MANAGED = ['cg_delay', 'avg_anim', 'cg_effect', 'bg_move'] as const;
 function prefixOf(line: string): string {
-  const match = /^(?::(?:cg_delay|avg_anim|cg_effect|bg_move)\[[^\]]*\]\s?)+/.exec(line);
+  const match = /^(?::(?:speaker_sprite|cg_delay|avg_anim|cg_effect|bg_move)\[[^\]]*\]\s?)+/.exec(line);
   return match ? match[0].trim() : '';
 }
 function expectNoDuplicateManagedPrefixes(lines: string[], story: string) {
@@ -79,7 +79,7 @@ describe('CN effect injection mapping', () => {
     // -10-1-1: CN is four lines shorter early on; M4A1 leaves at CN 26.
     const tenSource = readCn('-10-1-1.txt');
     const tenLines = tenSource.split('\n');
-    expect(getCnLineMap('-10-1-1.txt')['30']).toBe(26);
+    expect(getCnLineMap('-10-1-1.txt')['28']).toBe(26);
     expect(tenLines[25]).toContain(':avg_anim[BlackMask1,1,0]');
     expect(tenLines[25]).toContain('M4A1');
     expect(tenLines[29]).not.toContain(':avg_anim[');
@@ -95,7 +95,7 @@ describe('CN effect injection mapping', () => {
     expect(fourteenLines[105]).not.toContain(':avg_anim[');
     expect(getCnLineMap('-14-1-1.txt')['166']).toBe(172);
     expect(fourteenLines[171]).toContain(':avg_anim[BlackMask1,1,0]');
-    expect(fourteenLines[175]).toContain(':avg_anim[BlackPoint2,1,0]');
+    expect(fourteenLines[173]).toContain(':avg_anim[BlackPoint2,1,0]');
   });
 
   it('covers every injected directive family including CGDelay and merged prefixes', () => {

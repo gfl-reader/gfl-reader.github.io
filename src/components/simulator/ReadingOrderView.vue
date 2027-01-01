@@ -5,7 +5,7 @@ import {
 import { PlayCircleFilled } from '@vicons/material';
 
 import type { Chapter, ChapterType } from '../../types/assets';
-import { chapterNodes, navigation } from '../../story/navigation';
+import { chapterNodes, navigation, type StoryEntry } from '../../story/navigation';
 import {
   READING_ORDER_BONUS_SAGA, READING_ORDER_SAGAS, mandatoryReadingKeys, mangaBundleKeys,
   nextUnfinishedReadingEntry, type ResolvedReadingEntry,
@@ -27,18 +27,30 @@ import {
   loadFaceAnchors, modDollForChapter,
 } from '../../story/covers';
 import StoryCard from './StoryCard.vue';
+import OfflineButton from './OfflineButton.vue';
 import TololoLikeButton from './TololoLikeButton.vue';
 import PortraitGlowFilterDefs from '../common/PortraitGlowFilterDefs.vue';
 import {
-  eventMediaForChapter, eventStartLinks, finaleMediaLinks, type EventMediaLink,
+  eventMediaForChapter, eventStartLinks, finaleMediaLinks, youtubeVideoId,
+  type EventMediaLink,
 } from '../../story/eventMedia';
+import { offlineMode } from '../../story/onlineStatus';
+import { showOfflineYoutubeNotice } from '../../story/offlineNotice';
 import { chapterCreditsLinks } from '../../story/storyCredits';
 import type { StorySection } from './chapterLabels';
 import {
-  HOME_SKIN_CARDS, HOME_TABS, homeLibraryChapters,
+  HOME_SKIN_CARDS, HOME_TABS, homeLibraryChapters, type HomeSkinCard,
 } from '../../story/homeCatalog';
 import { exportBackupData, importBackupData } from '../../story/backup';
-import { offlineChapters } from '../../story/offlineState';
+import { slotOfflineProgress, slotOfflineStatus } from '../../story/offlineStatus';
+import {
+  slotRemainingSizeLabel, slotSavedSizeLabel,
+} from '../../story/offlineSizes';
+import {
+  COLLECTION_TABS, arcSlot, arcSlotKey, chapterSlot, chapterSlotKey, collectionEntrySlot,
+  collectionEntrySlotKey, entrySlot, entrySlotKey, skinSlot, skinSlotKey, tabSlot,
+  tabSlotKey, type OfflineSlot,
+} from '../../story/offlineSlots';
 import { stripHtml } from '../../story/storyTextLines';
 
 const props = defineProps<{
@@ -65,9 +77,6 @@ const activeTab = computed({
   get: () => props.activeTab,
   set: (tab: StorySection) => emit('update:activeTab', tab),
 });
-const COLLECTION_TABS: StorySection[] = [
-  'anniversary', 'anniversary3', 'anniversary4', 'anniversary5', 'help',
-];
 const expandedChapter = shallowRef<Chapter>();
 const isCollectionTab = computed(() => COLLECTION_TABS.includes(activeTab.value as StorySection));
 const expandedEntries = computed(() => {
@@ -334,6 +343,18 @@ function finaleButtonLabel(media: EventMediaLink): string {
   return media.kind === 'pv' ? 'Bonus: Finale PV' : media.title;
 }
 
+function isOfflineYoutube(media: EventMediaLink): boolean {
+  return offlineMode.value && youtubeVideoId(media.url) !== undefined;
+}
+
+function openFinaleMedia(media: EventMediaLink) {
+  if (isOfflineYoutube(media)) {
+    showOfflineYoutubeNotice({ title: media.title, label: media.label, url: media.url });
+    return;
+  }
+  emit('open-media', media.key);
+}
+
 function openEntry(entry: ResolvedReadingEntry) {
   openKeys(entry.keys, entry.chapters[0]);
 }
@@ -352,43 +373,109 @@ function chapterBadge(chapter: Chapter) {
     ? 'Last read'
     : undefined;
 }
-function offlineSlot(chapter: Chapter) {
-  return `${activeTab.value}:${chapter.name}`;
+function slotStatus(slotKey: string) {
+  return slotOfflineStatus(slotKey);
+}
+function slotProgress(slotKey: string) {
+  return slotOfflineProgress(slotKey);
+}
+function slotSize(slotKey: string) {
+  if (slotOfflineStatus(slotKey) === 'saved') {
+    return slotSavedSizeLabel(slotKey);
+  }
+  return slotRemainingSizeLabel(slotKey, settings.language);
+}
+async function toggleOfflineSlot(slot: OfflineSlot) {
+  const { preloadSlot, removeSlot } = await import('../../story/offline');
+  if (slotOfflineStatus(slot.key) === 'saved') {
+    removeSlot(slot);
+    return;
+  }
+  preloadSlot(slot);
+}
+function chapterOfflineKey(chapter: Chapter) {
+  return chapterSlotKey(activeTab.value, chapter);
 }
 function offlineStatus(chapter: Chapter) {
-  return offlineChapters[offlineSlot(chapter)]?.status;
+  return slotStatus(chapterOfflineKey(chapter));
 }
 function offlineProgress(chapter: Chapter) {
-  const state = offlineChapters[offlineSlot(chapter)];
-  return state ? `${state.done}/${state.total}` : undefined;
+  return slotProgress(chapterOfflineKey(chapter));
 }
-async function toggleOffline(chapter: Chapter) {
-  const slotKey = offlineSlot(chapter);
-  const { preloadChapter, removeOfflineChapters } = await import('../../story/offline');
-  if (offlineChapters[slotKey]?.status === 'saved') {
-    removeOfflineChapters(slotKey, [chapter], navigation.chapterKeys(chapter));
-    return;
-  }
-  preloadChapter(slotKey, chapter, navigation.chapterKeys(chapter));
+function offlineSize(chapter: Chapter) {
+  return slotSize(chapterOfflineKey(chapter));
 }
-function entryOfflineSlot(entry: ResolvedReadingEntry) {
-  return `reading:${entry.index}`;
+function toggleOffline(chapter: Chapter) {
+  return toggleOfflineSlot(chapterSlot(activeTab.value, chapter));
+}
+function entryOfflineKey(entry: ResolvedReadingEntry) {
+  return entrySlotKey(entry);
 }
 function entryOfflineStatus(entry: ResolvedReadingEntry) {
-  return offlineChapters[entryOfflineSlot(entry)]?.status;
+  return slotStatus(entryOfflineKey(entry));
 }
 function entryOfflineProgress(entry: ResolvedReadingEntry) {
-  const state = offlineChapters[entryOfflineSlot(entry)];
-  return state ? `${state.done}/${state.total}` : undefined;
+  return slotProgress(entryOfflineKey(entry));
 }
-async function toggleEntryOffline(entry: ResolvedReadingEntry) {
-  const slotKey = entryOfflineSlot(entry);
-  const { preloadChapters, removeOfflineChapters } = await import('../../story/offline');
-  if (offlineChapters[slotKey]?.status === 'saved') {
-    removeOfflineChapters(slotKey, entry.chapters, entry.keys);
+function entryOfflineSize(entry: ResolvedReadingEntry) {
+  return slotSize(entryOfflineKey(entry));
+}
+function toggleEntryOffline(entry: ResolvedReadingEntry) {
+  return toggleOfflineSlot(entrySlot(entry));
+}
+function arcOfflineStatus(sagaName: string) {
+  return slotStatus(arcSlotKey(sagaName));
+}
+function arcOfflineProgress(sagaName: string) {
+  return slotProgress(arcSlotKey(sagaName));
+}
+function arcOfflineSize(sagaName: string) {
+  return slotSize(arcSlotKey(sagaName));
+}
+function toggleArcOffline(sagaName: string) {
+  return toggleOfflineSlot(arcSlot(sagaName));
+}
+const activeTabOfflineKey = computed(() => tabSlotKey(activeTab.value));
+const activeTabOfflineStatus = computed(() => slotStatus(activeTabOfflineKey.value));
+const activeTabOfflineProgress = computed(() => slotProgress(activeTabOfflineKey.value));
+const activeTabOfflineSize = computed(() => slotSize(activeTabOfflineKey.value));
+function toggleActiveTabOffline() {
+  return toggleOfflineSlot(tabSlot(activeTab.value));
+}
+function skinOfflineKey(skin: HomeSkinCard) {
+  return skinSlotKey(skin);
+}
+function skinOfflineStatus(skin: HomeSkinCard) {
+  return slotStatus(skinOfflineKey(skin));
+}
+function skinOfflineProgress(skin: HomeSkinCard) {
+  return slotProgress(skinOfflineKey(skin));
+}
+function skinOfflineSize(skin: HomeSkinCard) {
+  return slotSize(skinOfflineKey(skin));
+}
+function toggleSkinOffline(skin: HomeSkinCard) {
+  return toggleOfflineSlot(skinSlot(skin));
+}
+function collectionEntryOfflineKey(entry: StoryEntry) {
+  const chapter = expandedChapter.value;
+  return chapter ? collectionEntrySlotKey(activeTab.value, chapter, entry.key) : '';
+}
+function collectionEntryOfflineStatus(entry: StoryEntry) {
+  return slotStatus(collectionEntryOfflineKey(entry));
+}
+function collectionEntryOfflineProgress(entry: StoryEntry) {
+  return slotProgress(collectionEntryOfflineKey(entry));
+}
+function collectionEntryOfflineSize(entry: StoryEntry) {
+  return slotSize(collectionEntryOfflineKey(entry));
+}
+function toggleCollectionEntryOffline(entry: StoryEntry) {
+  const chapter = expandedChapter.value;
+  if (!chapter) {
     return;
   }
-  preloadChapters(slotKey, entry.chapters, entry.keys);
+  toggleOfflineSlot(collectionEntrySlot(activeTab.value, chapter, entry));
 }
 
 function coverOfChapters(chapters: Chapter[]) {
@@ -616,6 +703,15 @@ function resume() {
       </nav>
 
       <main class="reading-main">
+        <div class="tab-download-bar">
+          <offline-button
+            :status="activeTabOfflineStatus"
+            :progress="activeTabOfflineProgress"
+            :size="activeTabOfflineSize"
+            label="Download all"
+            action-name="Download all stories"
+            @click="toggleActiveTabOffline" />
+        </div>
         <section v-if="!dismissed && !installed && !standalone && (canPrompt || ios)"
           class="install-banner">
           <div class="install-info">
@@ -670,6 +766,13 @@ function resume() {
               <h2>{{ saga.name }}</h2>
             </div>
             <span class="saga-count">{{ saga.entries.length }} entries</span>
+            <offline-button
+              :status="arcOfflineStatus(saga.name)"
+              :progress="arcOfflineProgress(saga.name)"
+              :size="arcOfflineSize(saga.name)"
+              label="Download full arc"
+              action-name="Download full arc"
+              @click="toggleArcOffline(saga.name)" />
           </header>
           <aside v-if="saga.name === 'Sangvis Ferri Arc'" class="manga-notice menu-frame">
             <img class="manga-cover" src="/covers/manga-sangvis-ferri.jpg"
@@ -712,6 +815,7 @@ function resume() {
               :show-offline="entry.chapters.length > 0"
               :offline-status="entryOfflineStatus(entry)"
               :offline-progress="entryOfflineProgress(entry)"
+              :offline-size="entryOfflineSize(entry)"
               @open="openEntry(entry)"
               @open-media="emit('open-media', $event.key)"
               @open-credits="emit('open-media', $event)"
@@ -723,7 +827,10 @@ function resume() {
 
         <section v-if="finaleLinks.length > 0" class="reading-finale">
           <button v-for="media in finaleLinks" :key="media.key" type="button"
-            class="finale-media-button menu-button" @click="emit('open-media', media.key)">
+            class="finale-media-button menu-button"
+            :class="{ 'youtube-offline': isOfflineYoutube(media) }"
+            :aria-disabled="isOfflineYoutube(media) ? 'true' : undefined"
+            @click="openFinaleMedia(media)">
             <play-circle-filled aria-hidden="true" />
             <span>{{ finaleButtonLabel(media) }}</span>
           </button>
@@ -750,6 +857,13 @@ function resume() {
               <h2>{{ bonusSaga.name }}</h2>
             </div>
             <span class="saga-count">{{ bonusSaga.entries.length }} entries</span>
+            <offline-button
+              :status="arcOfflineStatus(bonusSaga.name)"
+              :progress="arcOfflineProgress(bonusSaga.name)"
+              :size="arcOfflineSize(bonusSaga.name)"
+              label="Download full arc"
+              action-name="Download full arc"
+              @click="toggleArcOffline(bonusSaga.name)" />
           </header>
           <div class="timeline">
             <story-card v-for="entry in bonusSaga.entries" :key="entry.index"
@@ -772,6 +886,7 @@ function resume() {
               :show-offline="entry.chapters.length > 0"
               :offline-status="entryOfflineStatus(entry)"
               :offline-progress="entryOfflineProgress(entry)"
+              :offline-size="entryOfflineSize(entry)"
               @open="openEntry(entry)"
               @open-media="emit('open-media', $event.key)"
               @open-credits="emit('open-media', $event)"
@@ -833,9 +948,18 @@ function resume() {
 
     <div v-else class="library-body">
       <header class="library-heading">
-        <span class="library-kicker">Library</span>
-        <h2>{{ activeTabLabel }}</h2>
-        <p v-if="activeTab === 'skin'">{{ skinCards.length }} skins</p>
+        <div class="library-heading-text">
+          <span class="library-kicker">Library</span>
+          <h2>{{ activeTabLabel }}</h2>
+          <p v-if="activeTab === 'skin'">{{ skinCards.length }} skins</p>
+        </div>
+        <offline-button
+          :status="activeTabOfflineStatus"
+          :progress="activeTabOfflineProgress"
+          :size="activeTabOfflineSize"
+          label="Download all"
+          :action-name="`Download all ${activeTabLabel}`"
+          @click="toggleActiveTabOffline" />
       </header>
       <div v-if="activeTab === 'skin'" class="timeline side-timeline library-timeline">
         <story-card v-for="skin in skinCards" :key="skin.key"
@@ -850,7 +974,12 @@ function resume() {
           :read-count="isStoryRead(skin.key) ? 1 : 0"
           :total="1"
           :read="isStoryRead(skin.key)"
+          show-offline
+          :offline-status="skinOfflineStatus(skin)"
+          :offline-progress="skinOfflineProgress(skin)"
+          :offline-size="skinOfflineSize(skin)"
           @open="emit('select', skin.key)"
+          @toggle-offline="toggleSkinOffline(skin)"
           @toggle-read="toggleRead([skin.key])">
         </story-card>
       </div>
@@ -872,7 +1001,12 @@ function resume() {
           :read-count="isStoryRead(entry.key) ? 1 : 0"
           :total="1"
           :read="isStoryRead(entry.key)"
+          show-offline
+          :offline-status="collectionEntryOfflineStatus(entry)"
+          :offline-progress="collectionEntryOfflineProgress(entry)"
+          :offline-size="collectionEntryOfflineSize(entry)"
           @open="emit('select', entry.key)"
+          @toggle-offline="toggleCollectionEntryOffline(entry)"
           @toggle-read="toggleRead([entry.key])">
         </story-card>
       </div>
@@ -895,6 +1029,7 @@ function resume() {
           show-offline
           :offline-status="offlineStatus(chapter)"
           :offline-progress="offlineProgress(chapter)"
+          :offline-size="offlineSize(chapter)"
           @open="openChapter(chapter)"
           @open-media="emit('open-media', $event.key)"
           @open-credits="emit('open-media', $event)"
@@ -1371,11 +1506,21 @@ function resume() {
 .saga-heading {
   display:flex;
   align-items:flex-end;
+  flex-wrap:wrap;
   gap:.9em;
   margin:3em 0 1.2em;
   padding-top:1em;
   border-top:1px solid #ffffff22;
   scroll-margin-top:130px;
+}
+.saga-heading .offline-control {
+  margin-left:auto;
+  align-self:center;
+}
+.tab-download-bar {
+  display:flex;
+  justify-content:flex-end;
+  margin:0 0 .8em;
 }
 .manga-notice {
   --frame-chamfer: 24px;
@@ -1501,6 +1646,11 @@ function resume() {
   width:1.4em;
   height:1.4em;
 }
+.finale-media-button.youtube-offline {
+  filter: grayscale(1);
+  opacity: .45;
+  cursor: not-allowed;
+}
 .finale-media-button:hover, .finale-media-button:focus-visible {
   --button-border: var(--menu-accent);
   --button-fill: #3a2d0e;
@@ -1600,7 +1750,18 @@ function resume() {
   padding:2em clamp(1em,4vw,3em) 5em;
 }
 .library-heading {
+  display:flex;
+  align-items:flex-end;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:.9em;
   margin-bottom:1.2em;
+}
+.library-heading-text {
+  min-width:0;
+}
+.library-heading .offline-control {
+  margin-left:auto;
 }
 .library-kicker {
   color:#6fb3e0;

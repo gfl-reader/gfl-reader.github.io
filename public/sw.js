@@ -10,11 +10,15 @@
  * full file.
  */
 
-const VERSION = 'gfstory-v5';
-const SHELL = `${VERSION}-shell`;
-const RUNTIME = `${VERSION}-runtime`;
-const PINS = `${VERSION}-pins`;
-const META = `${VERSION}-cache-meta`;
+// Runtime downloads and pins deliberately keep a stable cache version so an
+// app-shell update never discards chapters the user explicitly saved offline.
+const DATA_VERSION = 'gfstory-v5';
+const SHELL_VERSION = 'gfstory-v6';
+const SHELL = `${SHELL_VERSION}-shell`;
+const RUNTIME = `${DATA_VERSION}-runtime`;
+const PINS = `${DATA_VERSION}-pins`;
+const META = `${DATA_VERSION}-cache-meta`;
+const OFFLINE_SLOTS = `${DATA_VERSION}-offline-slots`;
 const META_KEY = new URL('/__gfstory_runtime_cache_meta__', self.location.origin).href;
 
 const RUNTIME_BUDGET_MAX = 128 * 1024 * 1024;
@@ -33,6 +37,8 @@ const META_FLUSH_DELAY = 150;
 const SHELL_FILES = [
   './',
   './index.html',
+  './editor.html',
+  './covers.html',
   './manifest.webmanifest',
   './favicon.ico?v=3',
   './icons/favicon-32.png?v=3',
@@ -41,6 +47,12 @@ const SHELL_FILES = [
   './icons/icon-192.png',
   './icons/icon-512.png',
   './icons/apple-touch-icon.png',
+  './covers/good-girl-tololo-titlebar.png',
+  './covers/good-girl-tololo.png',
+  './covers/gfl1-logo.png',
+  './covers/manga-sangvis-ferri.jpg',
+  './covers/gfl2-exilium.jpg',
+  './covers/tololo-like.png',
 ];
 
 const REMOTE_MIRRORS = [
@@ -51,10 +63,38 @@ const REMOTE_MIRRORS = [
   'fonts.gstatic.com',
 ];
 
+async function precacheShell() {
+  const cache = await caches.open(SHELL);
+  await cache.addAll(SHELL_FILES).catch(() => undefined);
+  // Vite's production build emits sw-assets.json listing every hashed JS/CSS
+  // chunk (including lazy reader/editor chunks) so the shell opens offline
+  // before any second navigation has populated the opportunistic cache.
+  try {
+    const base = (self.registration && self.registration.scope)
+      ? self.registration.scope
+      : `${self.location.origin}/`;
+    const manifestUrl = new URL('sw-assets.json', base).href;
+    const response = await fetch(manifestUrl, { cache: 'no-store' });
+    if (response.ok) {
+      const list = await response.json();
+      if (Array.isArray(list)) {
+        const assets = list
+          .filter((name) => typeof name === 'string' && !name.includes('..'))
+          .map((name) => new URL(name, base).href);
+        if (assets.length > 0) {
+          await cache.addAll([...new Set(assets)]).catch(() => undefined);
+        }
+      }
+    }
+  } catch {
+    // Development/non-generated builds simply fall back to runtime caching.
+  }
+}
+
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches.open(SHELL)
-      .then((cache) => cache.addAll(SHELL_FILES).catch(() => undefined))
+    precacheShell()
+      .catch(() => undefined)
       .then(() => self.skipWaiting()),
   );
 });
@@ -64,7 +104,7 @@ self.addEventListener('activate', (event) => {
     caches.keys()
       .then((keys) => Promise.all(
         keys.filter((key) => key.startsWith('gfstory-')
-          && ![SHELL, RUNTIME, PINS, META].includes(key))
+          && ![SHELL, RUNTIME, PINS, META, OFFLINE_SLOTS].includes(key))
           .map((key) => caches.delete(key)),
       ))
       .then(() => self.clients.claim()),
@@ -382,6 +422,11 @@ function snapshotFor(url) {
 
 async function storeManagedSnapshot(url, snapshot, kind) {
   if (!snapshot.ok || snapshot.status !== 200 || snapshot.size <= 0) {
+    return;
+  }
+  // Static hosts answer missing paths with an HTML SPA fallback; never cache
+  // that stub as an image/audio/video asset.
+  if ((snapshot.headers.get('content-type') || '').toLowerCase().includes('text/html')) {
     return;
   }
   if (snapshot.size > MAX_SINGLE_ENTRY) {

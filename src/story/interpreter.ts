@@ -14,6 +14,7 @@ export type Tags = {
   classes?: string,
 
   narrator?: string,
+  speaker_sprite?: string,
   color?: string,
 
   background?: string,

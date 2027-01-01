@@ -131,7 +131,7 @@ describe('global raw <common_effect> inventory and mapping', () => {
     expect(getCommonEffectCues('-72-a-24.txt')
       .filter((cue) => cue.rawLine === 202 && cue.code === '202410_Nele_2')
       .map((cue) => [cue.firstCompiledLine, cue.textLine, cue.occurrence]))
-      .toEqual([[798, 800, 3]]);
+      .toEqual([[796, 798, 3]]);
   });
 
   it('preserves optional wait flags and other payload parameters generically', () => {
@@ -139,7 +139,7 @@ describe('global raw <common_effect> inventory and mapping', () => {
     expect(getCommonEffectCues('memoir/127_1.txt')[0]).toMatchObject({ waitRaw: '0' });
     expect(summary('-48-1-0.txt')[1]).toEqual([67, 262, 262, 'DoomsdayClock01', true, true]);
     expect(getCommonEffectCues('-48-1-0.txt')[1]).toMatchObject({ waitRaw: '1', occurrence: 2 });
-    expect(summary('-58-1-a7.txt')).toEqual([[218, 708, 710, 'NoiseVideo', true, true]]);
+    expect(summary('-58-1-a7.txt')).toEqual([[218, 706, 708, 'NoiseVideo', true, true]]);
     const waitCodes = Object.entries(GLOBAL_COMMON_EFFECT_CODE_STATS)
       .filter(([, stats]) => stats.waitTrue > 0)
       .map(([code]) => code)

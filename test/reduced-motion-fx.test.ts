@@ -159,7 +159,7 @@ describe('"Disable animations" is the master presentation switch', () => {
       'Enable gamepad',
     ]);
     expectOrder(section('Audio'), ['Master', 'BGM', 'SFX', 'Video']);
-    expect(simulator).toContain('<n-drawer-content title="Menu" :native-scrollbar="false">');
+    expect(simulator).toContain('<n-drawer-content title="Menu" closable :native-scrollbar="false">');
     expect(simulator).toContain('.drawer-setting:has(> input[type="range"]) > span:first-child {\n  flex: 0 0 9.5em;');
     expect(simulator).toContain('.drawer-setting input[type="range"] {\n  flex: 1 1 0;\n  width: 0;');
     expect(simulator).toContain('.drawer-setting-value {\n  flex: 0 0 3.4em;');

@@ -187,17 +187,17 @@ Generated from the live curation tables by `.scratch/build-curation-tracker.ts`.
 | bonding::Operation Starchaser | interpreter/catalog fallback (not source-audited) | interpreter lanes fallback (9 edges) |  |
 | bonding::Her Smile | interpreter/catalog fallback (not source-audited) | interpreter lanes fallback (9 edges) |  |
 | anniversary::Dolls | interpreter/catalog fallback (not source-audited) | catalog flow fallback (382 edges) |  |
-| anniversary::Sangvis Ferri | interpreter/catalog fallback (not source-audited) | catalog flow fallback (23 edges) |  |
+| anniversary::Coalition | interpreter/catalog fallback (not source-audited) | catalog flow fallback (23 edges) |  |
 | anniversary::Humans | interpreter/catalog fallback (not source-audited) | catalog flow fallback (9 edges) |  |
 | anniversary5::Dolls | interpreter/catalog fallback (not source-audited) | catalog flow fallback (360 edges) |  |
-| anniversary5::Sangvis Ferri | interpreter/catalog fallback (not source-audited) | catalog flow fallback (18 edges) |  |
+| anniversary5::Coalition | interpreter/catalog fallback (not source-audited) | catalog flow fallback (18 edges) |  |
 | anniversary5::Humans | interpreter/catalog fallback (not source-audited) | catalog flow fallback (9 edges) |  |
 | anniversary4::Dolls | interpreter/catalog fallback (not source-audited) | catalog flow fallback (336 edges) |  |
 | anniversary4::Humans | interpreter/catalog fallback (not source-audited) | catalog flow fallback (9 edges) |  |
 | anniversary3::Dolls | interpreter/catalog fallback (not source-audited) | catalog flow fallback (332 edges) |  |
 | anniversary3::Humans | interpreter/catalog fallback (not source-audited) | catalog flow fallback (9 edges) |  |
 | help::Dolls | interpreter/catalog fallback (not source-audited) | interpreter lanes fallback (367 edges) |  |
-| help::Sangvis Ferri | interpreter/catalog fallback (not source-audited) | interpreter lanes fallback (17 edges) |  |
+| help::Coalition | interpreter/catalog fallback (not source-audited) | interpreter lanes fallback (17 edges) |  |
 | help::Humans | interpreter/catalog fallback (not source-audited) | interpreter lanes fallback (11 edges) |  |
 | skin::Colt Revolver | interpreter/catalog fallback (not source-audited) | catalog flow fallback (1 edges) |  |
 | skin::M1911 | interpreter/catalog fallback (not source-audited) | single node |  |

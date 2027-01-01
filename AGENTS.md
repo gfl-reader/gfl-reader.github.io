@@ -26,6 +26,7 @@ and `public/`; story script assets are mirrored under `public/stories` (EN) and
   verifies the cache is current.
 - `pnpm build-line-counts` regenerates `src/data/story-line-counts.json`, the EN/CN displayed-prose line weights used by the header read percentage. It reads the mirrored `public/stories` and `public/stories-cn` scripts after reader-side hidden-text filters; rerun it when story text changes.
 - `pnpm build-index` generates the git-ignored per-language Pagefind bundles `public/search/en` (from `public/stories`) and `public/search/zh` (from `public/stories-cn`, skipping untranslated files) used by the Full-text Search modal. `pnpm dev` and `pnpm build-only` run it automatically; it skips rebuilding while the catalog and mirrored scripts are unchanged. Do not re-add client-side jieba tokenization for English queries, and keep one language per Pagefind output directory.
+- `pnpm build-offline-sizes` regenerates `src/data/offline-manifest.json` (atomic download-unit asset URL lists + per-asset byte sizes) and `src/data/offline-sizes.json` (per-slot full byte totals) for EN/ZH. It reads the local media mirrors and shared slot definitions; rerun it after catalog, script or asset changes. The generated files are tracked for CI checkouts that omit git-ignored media.
 - `pnpm build-covers` regenerates `src/assets/chapter-images.json` fallback
   covers from story backgrounds. Explicit covers/crops live in
   `src/data/cover-choices.json` and `src/data/cover-crops.json`, keyed by

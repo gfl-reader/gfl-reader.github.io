@@ -206,6 +206,31 @@ export function findStoryVideoDefinition(videoCode: string): StoryVideoDefinitio
 }
 
 /**
+ * Ending films that are hosted on YouTube in the reader and deliberately have
+ * no `/pv/<video>.mp4` mirror (see pv-runtime.test.ts).
+ */
+const HOSTED_EVENT_FILMS: ReadonlySet<string> = new Set([
+  '202412Activity_ED',
+  '202509Activity_ED1',
+]);
+
+/**
+ * Whether a story video directive corresponds to a locally mirrored
+ * `/pv/<video>.mp4`. Test prefabs, native-old-ed timelines and hosted event
+ * EDs resolve to other presentations and must not be requested as movies.
+ */
+export function isLocalStoryVideo(videoCode: string): boolean {
+  const definition = findStoryVideoDefinition(videoCode);
+  if (!definition || definition.kind === 'test') {
+    return false;
+  }
+  if (definition.runtime === 'native-old-ed' || HOSTED_EVENT_FILMS.has(videoCode)) {
+    return false;
+  }
+  return true;
+}
+
+/**
  * Native AVG background ids restored by `AVGVideoPlayer`/`AVGVideoPlayer80`
  * after `OnVideoPlayEnd` (`backgroundController.ChangeBackgroundImage(...,
  * endBG)`). The interpreter's installed background table (`bg`) names id 9

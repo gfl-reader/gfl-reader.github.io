@@ -3,9 +3,8 @@ import {
   computed, nextTick, onMounted, onUnmounted, ref, watch,
 } from 'vue';
 import {
-  CheckCircleFilled, CircleOutlined, CloudDoneOutlined, CloudSyncOutlined,
-  ArticleFilled, ArrowDownwardOutlined, ErrorOutlineOutlined, MusicNoteFilled,
-  PlayCircleFilled,
+  CheckCircleFilled, CircleOutlined,
+  ArticleFilled, MusicNoteFilled, PlayCircleFilled,
 } from '@vicons/material';
 
 import {
@@ -14,7 +13,10 @@ import {
 } from '../../story/covers';
 import { resolveMediaUrl } from '../../story/remote';
 import { resolveCoverGeometry } from '../../story/coverGeometry';
-import type { EventMediaLink } from '../../story/eventMedia';
+import OfflineButton from './OfflineButton.vue';
+import { youtubeVideoId, type EventMediaLink } from '../../story/eventMedia';
+import { offlineMode } from '../../story/onlineStatus';
+import { showOfflineYoutubeNotice } from '../../story/offlineNotice';
 import type { ChapterCreditsLink } from '../../story/storyCredits';
 
 const props = defineProps<{
@@ -39,6 +41,7 @@ const props = defineProps<{
   showOffline?: boolean,
   offlineStatus?: 'saving' | 'saved' | 'error',
   offlineProgress?: string,
+  offlineSize?: string,
   variant?: 'main' | 'side' | 'skin' | 'branch',
   /** Embedded PV / ED nodes for this event, shown as edge buttons. */
   media?: EventMediaLink[],
@@ -54,6 +57,18 @@ const emit = defineEmits<{
   (event: 'open-media', media: EventMediaLink): void,
   (event: 'open-credits', key: string): void,
 }>();
+
+function isOfflineYoutube(item: EventMediaLink): boolean {
+  return offlineMode.value && youtubeVideoId(item.url) !== undefined;
+}
+
+function openMedia(item: EventMediaLink) {
+  if (isOfflineYoutube(item)) {
+    showOfflineYoutubeNotice({ title: item.title, label: item.label, url: item.url });
+    return;
+  }
+  emit('open-media', item);
+}
 
 function mediaLabel(item: EventMediaLink): string {
   if (item.kind === 'song') {
@@ -201,19 +216,6 @@ const dollStyle = computed(() => {
 const artStyle = computed(() => (
   skinArtStyle(props.art, props.artFaceWidth, !props.artOverflow)
 ));
-const offlineTitle = computed(() => {
-  if (props.offlineStatus === 'saving') {
-    return `Saving for offline${props.offlineProgress ? ` – ${props.offlineProgress}` : '…'}`;
-  }
-  if (props.offlineStatus === 'saved') {
-    return 'Downloaded – click to delete offline copy';
-  }
-  if (props.offlineStatus === 'error') {
-    return 'Offline download failed – click to retry';
-  }
-  return 'Save chapter for offline reading';
-});
-
 /** Native chapter ticker: CH. + display number + title flow on one baseline row. */
 const isNightStage = /night/i.test(props.kicker);
 
@@ -270,9 +272,11 @@ const chapterBanner = computed<{
           <div v-if="(media && media.length > 0) || (credits && credits.length > 0)"
             class="card-media-links">
             <button v-for="item in media" :key="item.key" type="button" class="card-media-link"
+              :class="{ 'youtube-offline': isOfflineYoutube(item) }"
               :title="`${item.title} - open in reader`"
               :aria-label="`${item.title} - open in reader`"
-              @click.stop="emit('open-media', item)">
+              :aria-disabled="isOfflineYoutube(item) ? 'true' : undefined"
+              @click.stop="openMedia(item)">
               <span class="card-media-icon" aria-hidden="true">
                 <play-circle-filled v-if="item.kind === 'pv'" />
                 <music-note-filled v-else />
@@ -298,14 +302,9 @@ const chapterBanner = computed<{
           <span :style="{ width: `${percent}%` }"></span>
         </span>
         <span class="card-count">{{ readCount }}/{{ total }}</span>
-        <button v-if="showOffline" class="offline-button" :class="offlineStatus"
-          :title="offlineTitle" :aria-label="offlineTitle"
-          @click.stop="emit('toggle-offline')">
-          <cloud-sync-outlined v-if="offlineStatus === 'saving'" class="offline-spin" />
-          <cloud-done-outlined v-else-if="offlineStatus === 'saved'" />
-          <error-outline-outlined v-else-if="offlineStatus === 'error'" />
-          <arrow-downward-outlined v-else />
-        </button>
+        <offline-button v-if="showOffline" compact
+          :status="offlineStatus" :progress="offlineProgress" :size="offlineSize"
+          @click="emit('toggle-offline')" />
         <button v-if="total > 0" class="mark-button"
           :title="read ? 'Mark as unread' : 'Mark as read'"
           @click.stop="emit('toggle-read')">
@@ -533,6 +532,22 @@ const chapterBanner = computed<{
 }
 .card-media-link:focus-visible {
   outline: none;
+}
+.card-media-link.youtube-offline {
+  filter: grayscale(1);
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.card-media-link.youtube-offline:hover .card-media-icon,
+.card-media-link.youtube-offline:focus-visible .card-media-icon {
+  border-color: #ff7a0d;
+  background: #0b0b0dc4;
+  color: #ff7a0d;
+  box-shadow: none;
+}
+.card-media-link.youtube-offline:hover .card-media-label,
+.card-media-link.youtube-offline:focus-visible .card-media-label {
+  color: #ff7a0d;
 }
 .variant-side .card-media-link,
 .variant-branch .card-media-link {
@@ -766,42 +781,6 @@ const chapterBanner = computed<{
   -webkit-backdrop-filter: blur(3px);
   backdrop-filter: blur(3px);
   cursor: pointer;
-}
-.offline-button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 1.7em;
-  height: 1.7em;
-  padding: 0;
-  border: 1.5px solid #ff7a0d;
-  border-radius: 50%;
-  background: #0b0b0dc4;
-  color: #ff7a0d;
-  -webkit-backdrop-filter: blur(3px);
-  backdrop-filter: blur(3px);
-  cursor: pointer;
-}
-.offline-button svg {
-  width: 1em;
-  height: 1em;
-}
-.offline-button:hover {
-  color: #ffd166;
-  border-color: #ffb066;
-}
-.offline-button.saved {
-  color: #63e2b7;
-  border-color: #63e2b7;
-}
-.offline-button.error {
-  color: #ff6b6b;
-}
-.offline-spin {
-  animation: offline-spin 1s linear infinite;
-}
-@keyframes offline-spin {
-  to { transform: rotate(360deg); }
 }
 .story-card.read .mark-button {
   border-color: #ff7a0d;

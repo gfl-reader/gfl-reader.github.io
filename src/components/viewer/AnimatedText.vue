@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { nextTick, ref, watch } from 'vue';
+import { ref, watch } from 'vue';
 
 const props = defineProps<{
   html: string,
@@ -40,6 +40,30 @@ let instantHtml: string | undefined;
 let active = false;
 let heldForReveal = false;
 let generation = 0;
+
+function popChar(expectedGeneration: number, i: number, n: number) {
+  if (!active || expectedGeneration !== generation) {
+    return;
+  }
+  const texts = currentTexts;
+  if (i >= texts.length) {
+    timer = undefined;
+    active = false;
+    emit('update:animating', false);
+    return;
+  }
+  const [text, s] = texts[i];
+  if (n >= s.length) {
+    popChar(expectedGeneration, i + 1, 0);
+    return;
+  }
+  text.nodeValue = s.substring(0, n + 1);
+  timer = setTimeout(
+    () => requestAnimationFrame(() => popChar(expectedGeneration, i, n + 1)),
+    props.durationMs ?? 42,
+  );
+}
+
 function startAnimation() {
   heldForReveal = false;
   if (timer) {
@@ -82,27 +106,6 @@ function startAnimation() {
   div.innerHTML = props.html;
   const texts = extractAllTexts(div);
   currentTexts = texts;
-  function popChar(i: number, n: number) {
-    if (!active || myGeneration !== generation) {
-      return;
-    }
-    if (i >= texts.length) {
-      timer = undefined;
-      active = false;
-      emit('update:animating', false);
-      return;
-    }
-    const [text, s] = texts[i];
-    if (n >= s.length) {
-      popChar(i + 1, 0);
-      return;
-    }
-    text.nodeValue = s.substring(0, n + 1);
-    timer = setTimeout(
-      () => requestAnimationFrame(() => popChar(i, n + 1)),
-      props.durationMs ?? 42,
-    );
-  }
   div.style.display = '';
   if (props.start === false) {
     // The line is still behind a dialogue/cut-in reveal: hold every text node
@@ -111,8 +114,10 @@ function startAnimation() {
     heldForReveal = true;
     return;
   }
-
-  nextTick(() => requestAnimationFrame(() => popChar(0, 0)));
+  // Reveal the first glyph in the same commit that swaps the line text; the
+  // remaining cadence stays on timer+rAF. Deferring even the first glyph paints
+  // one frame of a fully visible but empty textbox between rapid turns.
+  popChar(myGeneration, 0, 0);
 }
 
 /**
@@ -170,9 +175,14 @@ defineExpose({ showInstant, skip });
 startAnimation();
 watch(() => props.html, startAnimation);
 watch(() => props.start, (start) => {
-  if (start && heldForReveal) {
-    startAnimation();
+  if (!start || !heldForReveal) {
+    return;
   }
+  heldForReveal = false;
+  // Reveal the first glyph synchronously in this pre-flush watcher instead of
+  // restarting the animation next tick, so a fully visible dialogue word never
+  // paints a frame of zero-width text (blank textbox) before typing begins.
+  popChar(generation, 0, 0);
 });
 watch(
   () => props.enabled === false || props.instant === true

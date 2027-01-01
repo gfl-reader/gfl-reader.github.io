@@ -45,6 +45,6 @@ describe('malformed empty-basename asset paths', () => {
     expect(interpreter).toContain('typeof item === \'string\' && isUsableAssetPath(item)');
     expect(nodeAssets).toContain('path !== \'\' && isUsableAssetPath(path)');
     expect(teller).toContain('if (isUsableAssetPath(nextBackground)) {');
-    expect(teller).toContain('if (tags.background !== undefined\n        && isUsableAssetPath(toText(line.text ?? \'\'))) {');
+    expect(teller).toContain("if (tags.background !== undefined) {\n        const nextBackground = toText(line.text ?? '');\n        if (isUsableAssetPath(nextBackground)) {");
   });
 });

@@ -3,6 +3,27 @@
  * Live2D models: Live2DNew/Gun/William_1/{Destroy,Normal}; UI prefab
  * AVGPicPrefabs/BlazarBackscatter_SpecialAVG; background AVGTexture/202509_Inside_a.
  */
+export const SHOOT_PANEL_LIVE2D_RUNTIME = '/vendor/live2dcubismcore.min.js';
+
+/** Every file the two Cubism models load (model3.json references them all). */
+export const SHOOT_PANEL_LIVE2D_FILES: readonly string[] = Object.freeze([
+  '/live2d/gun/model.moc3',
+  '/live2d/gun/model3.json',
+  '/live2d/gun/motions/combo1.motion3.json',
+  '/live2d/gun/motions/combo3.motion3.json',
+  '/live2d/gun/motions/daiji.motion3.json',
+  '/live2d/gun/texture_00.png',
+  '/live2d/william/model.moc3',
+  '/live2d/william/model3.json',
+  '/live2d/william/motions/combo1.motion3.json',
+  '/live2d/william/motions/combo2.motion3.json',
+  '/live2d/william/motions/combo3.motion3.json',
+  '/live2d/william/motions/daiji1.motion3.json',
+  '/live2d/william/motions/daiji2.motion3.json',
+  '/live2d/william/motions/daiji3.motion3.json',
+  '/live2d/william/texture_00.png',
+]);
+
 export const SHOOT_PANEL_ASSETS = Object.freeze({
   background: '/cg-fx/shootpanel/bg_202509_Inside_a.png',
   shootEffect: '/cg-fx/shootpanel/shoot_effect_SpecialAVGImg.png',

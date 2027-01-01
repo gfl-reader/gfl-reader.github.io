@@ -104,7 +104,7 @@ describe('StoryTeller white-in scheduling wiring', () => {
     );
     // Resets clear the deferred cue and the gate as well.
     expect(teller).toMatch(
-      /pendingBoxGoneClips = \[\];\s+pendingBoxGoneVisuals = \[\];\s+pendingBoxGoneVisualGateDeadline = 0;/,
+      /pendingBoxGoneClips = \[\];\s+pendingBoxGoneVisuals = \[\];\s+pendingBoxGoneBlankFlush = false;\s+pendingBoxGoneVisualGateDeadline = 0;/,
     );
     expect(teller).toContain('if (pendingBoxGoneClips.length === 0 && pendingBoxGoneVisuals.length === 0) {');
   });

@@ -12,5 +12,9 @@ if ('serviceWorker' in navigator && import.meta.env.PROD) {
     navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(() => {
       // Offline support is an enhancement; the reader works without it.
     });
+    // Cache every self-hosted and Google font face for offline/PWA use.
+    import('./story/offlineFonts')
+      .then(({ ensureOfflineFonts }) => ensureOfflineFonts())
+      .catch(() => undefined);
   });
 }

@@ -18,7 +18,8 @@ import {
   type ControllerShakeCommand, type ControllerShakeParams, type ControllerShakeTiming,
 } from '../../story/controllerShake';
 import {
-  findSpeakingSprite, focusOverrideForSprites, isDimmedPortrait, portraitTransitionKey,
+  focusOverrideForSprites, isDimmedPortrait, portraitTransitionKeys,
+  portraitTransitionKey, resolveSpeakerSpriteId,
 } from '../../story/spritePresentation';
 import {
   NATIVE_STAGE_HEIGHT, NATIVE_STAGE_WIDTH, nativeSlotX,
@@ -74,8 +75,10 @@ const props = defineProps<{
   cgVisible?: number,
   classes: string[],
   narratorHtml: string,
-  /** Plain current speaker label, used to focus the matching portrait. */
+  /** Plain current speaker label, used as the fallback portrait matcher. */
   speaker?: string,
+  /** Raw-bound `:speaker_sprite[...]` id (`Name/variant`), when baked. */
+  speakerSprite?: string,
   sprites: SpriteImage[],
   /** Portrait keys still showing the previous line's state behind a native PicDelay. */
   heldPortraits?: readonly string[],
@@ -250,6 +253,13 @@ const retainedSpeakerId = ref<string | null>(null);
 const focusOverride = computed(() => focusOverrideForSprites(props.sprites));
 const reminiscenceActive = computed(() => isReminiscenceActive(props.classes));
 const heldPortraitKeys = computed(() => new Set(props.heldPortraits ?? []));
+const portraitKeys = computed(() => portraitTransitionKeys(props.sprites));
+const activeSpeakerId = computed(() => resolveSpeakerSpriteId(
+  props.sprites,
+  props.speaker ?? '',
+  props.speakerSprite,
+  retainedSpeakerId.value,
+));
 /**
  * Last rendered dim/focus state per portrait key. Native PicDelay holds an
  * existing controller's old sprite and old Image.color tint until UpdatePic
@@ -258,9 +268,10 @@ const heldPortraitKeys = computed(() => new Set(props.heldPortraits ?? []));
  */
 const previousPortraitDim = new Map<string, boolean>();
 function isPortraitDimmed(sprite: SpriteImage, index: number): boolean {
-  const key = portraitTransitionKey(sprite, index);
-  if (heldPortraitKeys.value.has(key)) {
-    const held = previousPortraitDim.get(key);
+  const key = portraitKeys.value[index] ?? portraitTransitionKey(sprite, index);
+  const legacyKey = portraitTransitionKey(sprite, index);
+  if (heldPortraitKeys.value.has(key) || heldPortraitKeys.value.has(legacyKey)) {
+    const held = previousPortraitDim.get(key) ?? previousPortraitDim.get(legacyKey);
     if (held !== undefined) {
       return held;
     }
@@ -270,20 +281,15 @@ function isPortraitDimmed(sprite: SpriteImage, index: number): boolean {
   // every other portrait dims to the 40% neutral multiply, including a framed
   // comm portrait when a live stage speaker is the one talking.
   if (props.remote?.size > 0) {
-    const activeSpeaker = findSpeakingSprite(props.sprites, props.speaker ?? '');
     // Speaker-less lines between dialogue keep the last lit portrait lit even
     // while a comm card is on stage.
-    dimmed = isCommDimmedPortrait(
-      sprite.id,
-      activeSpeaker?.id ?? retainedSpeakerId.value ?? undefined,
-      props.remote,
-    );
+    dimmed = isCommDimmedPortrait(sprite.id, activeSpeakerId.value, props.remote);
   } else if (focusOverride.value === 'dim') {
     dimmed = true;
   } else if (focusOverride.value === 'bright') {
     dimmed = false;
   } else {
-    dimmed = isDimmedPortrait(sprite, props.sprites, props.speaker ?? '', retainedSpeakerId.value);
+    dimmed = isDimmedPortrait(sprite, props.sprites, props.speaker ?? '', retainedSpeakerId.value, props.speakerSprite);
   }
   previousPortraitDim.set(key, dimmed);
   return dimmed;
@@ -459,11 +465,15 @@ watch(() => [props.reduceMotion, cameraEnabled.value], () => {
 // Narration and empty-name lines have no speaking portrait. Preserve the last
 // resolved character highlight instead of un-dimming every visible portrait.
 watch(
-  () => [props.speaker ?? '', props.sprites.map((sprite) => sprite.id).join('|')],
+  () => [
+    props.speaker ?? '',
+    props.speakerSprite ?? '',
+    props.sprites.map((sprite) => sprite.id).join('|'),
+  ],
   () => {
-    const active = findSpeakingSprite(props.sprites, props.speaker ?? '');
-    if (active?.id) {
-      retainedSpeakerId.value = active.id;
+    const activeId = resolveSpeakerSpriteId(props.sprites, props.speaker ?? '', props.speakerSprite);
+    if (activeId) {
+      retainedSpeakerId.value = activeId;
     } else if (retainedSpeakerId.value
       && !props.sprites.some((sprite) => sprite.id === retainedSpeakerId.value)) {
       retainedSpeakerId.value = null;
@@ -569,11 +579,18 @@ function startNextFxClip(channel: FxChannel) {
       const frame = samplePrologueClip(clip, now - started, request.speed, NATIVE_ANIMATION_SPEED);
       if (channel === 'mask') {
         if (request.name.includes('BlackPoint')) {
+          // Paint this clip's frame first, then drop the opposite channel:
+          // the previous painted cover holds until this sample overwrites it,
+          // so a family switch never flashes an uncovered frame.
           fxBlackPoint.value = frame.blackPointX === null
             ? null
             : blackPointPanels(frame.blackPointX);
+          fxMaskOpacity.value = 0;
+          fxMaskSettled.value = false;
         } else {
           fxMaskOpacity.value = Math.min(1, Math.max(0, frame.blackMaskAlpha));
+          fxBlackPoint.value = null;
+          fxBlackPointSettled.value = false;
         }
       } else {
         const {
@@ -679,6 +696,11 @@ function cancelMaskFx(): void {
  * next turn; passing the current clip list also covers clips queued in the same
  * tick before Vue has propagated the prop to this child.
  */
+function hasActiveMaskFx(): boolean {
+  return maskFxRunner.active !== null || maskFxRunner.timer !== undefined
+    || maskFxRunner.queue.length > 0;
+}
+
 function flushMaskFx(clips = props.fxClips): void {
   const maskClips = (clips ?? []).filter(({ name }) => MASK_FX_CLIP_NAMES.has(name));
   if (maskClips.length > 0) {
@@ -687,9 +709,17 @@ function flushMaskFx(clips = props.fxClips): void {
       maskClips[maskClips.length - 1].revision,
     );
   }
+  const hadActiveMask = hasActiveMaskFx();
+  const cameraRunFast = cameraFxRunner.active?.name === 'RunFast'
+    || cameraFxRunner.queue.some((clip) => clip.name === 'RunFast');
   clearFxRunner(maskFxRunner);
   maskFxRunner.active = null;
   maskFxRunner.queue = [];
+  if (cameraRunFast && !hadActiveMask) {
+    // RunFast is still driving the shared BlackMask alpha; an older mask clip
+    // in the append-only log must not overwrite its live cover state.
+    return;
+  }
   const last = maskClips[maskClips.length - 1];
   if (!last || !clipControl(last.name).enabled) {
     resetChannelVisuals('mask');
@@ -771,6 +801,15 @@ function cancelEyeOpen(): void {
   eyeOverlay.value = null;
   eyeRevealPending.value = false;
   fxBackgroundStyle.value = {};
+}
+
+/** Finish an active eye-open clip immediately without suppressing new cues. */
+function skipEyeOpen(): boolean {
+  if (eyeOpenRaf === undefined) {
+    return false;
+  }
+  cancelEyeOpen();
+  return true;
 }
 
 watch(() => props.eyeOpenRevision, (revision) => {
@@ -1145,6 +1184,9 @@ function handleHistoryScroll(event: Event) {
 let heldDialogAnimations: Animation[] = [];
 let dialogTimer: ReturnType<typeof setTimeout> | undefined;
 let suppressNextDialogReveal = false;
+/** A reveal was cancelled by an advance: the next hide must collapse without
+ *  painting the box at its rest pose for the 5-frame disappear hold. */
+let interruptRevealForAdvance = false;
 const nodeRevealPending = ref(false);
 const nodeSpriteRevealPending = ref(false);
 /** Inline boss cut-in: hold portraits/textbox until the curtain has lifted. */
@@ -1160,11 +1202,26 @@ let nodeSpriteRevealTimer: ReturnType<typeof setTimeout> | undefined;
  *  normal 233.333 ms leave fade over the incoming background. */
 const transitionLeaveSuppressed = ref(false);
 let transitionLeaveTimer: ReturnType<typeof setTimeout> | undefined;
+/**
+ * Vue TransitionGroup leave nodes hidden by CSS can outlive the suppression
+ * window when rapid taps reset the cleanup nudge before its frame lands; when
+ * the class drops they resurface at full opacity for a frame. Detach suppressed
+ * ordinary leave nodes as soon as the patch has applied their leave classes.
+ */
+function dropSuppressedLeavingPortraits() {
+  // eslint-disable-next-line @typescript-eslint/no-use-before-define
+  backgroundSpace.value?.querySelectorAll('.sprites .sprite-leave-active')
+    .forEach((el) => {
+      el.parentNode?.removeChild(el);
+    });
+}
 function suppressTransitionPortraitLeave() {
   transitionLeaveSuppressed.value = true;
   if (transitionLeaveTimer !== undefined) clearTimeout(transitionLeaveTimer);
+  nextTick(dropSuppressedLeavingPortraits);
   transitionLeaveTimer = setTimeout(() => {
     transitionLeaveTimer = undefined;
+    dropSuppressedLeavingPortraits();
     transitionLeaveSuppressed.value = false;
   }, 400);
 }
@@ -1248,6 +1305,7 @@ function prepareDialogForVideo() {
   nodeRevealPending.value = false;
   eyeRevealPending.value = false;
   suppressNextDialogReveal = false;
+  interruptRevealForAdvance = false;
   dialogPreReveal.value = true;
 }
 
@@ -1331,6 +1389,7 @@ function collapseDialogImmediately() {
   cancelRunningDialog();
   clearHeldDialogAnimations();
   clearDialogWordTimer();
+  interruptRevealForAdvance = false;
   dialogWordVisible.value = false;
   dialogPreReveal.value = true;
 }
@@ -1340,6 +1399,7 @@ function playDialogReveal() {
   clearNodeRevealTimer();
   cancelRunningDialog();
   clearHeldDialogAnimations();
+  interruptRevealForAdvance = false;
   dialogWordVisible.value = false;
   if (cutinRevealPending.value) {
     // Inline boss cut-in still behind its curtain: keep the box hidden until
@@ -1424,6 +1484,13 @@ function playDialogReveal() {
  * their completion synchronous.
  */
 function playDialogHide(onDone: () => void): boolean {
+  if (interruptRevealForAdvance) {
+    // The incoming DialogueBoxIn was cancelled by this advance: drop straight
+    // to the hidden pose so the box never flashes at rest before vanishing.
+    collapseDialogImmediately();
+    onDone();
+    return true;
+  }
   if (runningDialog?.direction === 'out') {
     return false;
   }
@@ -1471,6 +1538,11 @@ const NATIVE_NARRATOR_OUT_OPACITY = [
  * released only after the outgoing narration has faded to alpha 0.
  */
 function playNarratorExit(onDone: () => void): boolean {
+  if (interruptRevealForAdvance) {
+    collapseDialogImmediately();
+    onDone();
+    return true;
+  }
   if (runningDialog) return false;
   if (!dialogMotionEnabled() || !dialogRoot.value) {
     onDone();
@@ -1501,6 +1573,31 @@ function keepDialogOpenForNextLine() {
 }
 
 /**
+ * Node-end closeout: play the native closing transition for a still-open
+ * dialogue box (DialogueBoxDisappear, or NarratorExit for centered narration)
+ * before the cross-node fade covers the scene. Returns false when nothing is
+ * open, or when an outgoing hide is already in progress (wait for it).
+ */
+function playNodeClosing(onDone: () => void): boolean {
+  if (props.history || props.hideText || props.hideDialogue
+    || dialogPreReveal.value || heldDialogAnimations.length > 0) {
+    return false;
+  }
+  if (runningDialog?.direction === 'out') {
+    const animation = runningDialog.animations[0];
+    if (animation) {
+      animation.finished.then(() => onDone(), () => onDone());
+      return true;
+    }
+    return false;
+  }
+  if (props.narratorMode) {
+    return playNarratorExit(onDone);
+  }
+  return playDialogHide(onDone);
+}
+
+/**
  * Space/click/auto advance skips a slow transition. Completing a hide runs
  * its pending line advance immediately; a reveal snaps to rest and lets the
  * same input continue to the next advance.
@@ -1516,6 +1613,12 @@ function skipDialogTransition(): boolean {
   if (state.direction === 'in') {
     cancelAnimations(state.animations);
     dialogWordVisible.value = true;
+    if (!skimReading.value) {
+      interruptRevealForAdvance = true;
+      // Let a click's synchronous playDialogHide consume the flag; clear it
+      // when the same input merely re-opens for a same-speaker continuation.
+      queueMicrotask(() => { interruptRevealForAdvance = false; });
+    }
     return false;
   }
   // Skipping an outgoing transition must complete it at the native hidden
@@ -1608,18 +1711,21 @@ function skipPresentationAnimation() {
   // only camera clips are skipped by the player's advance.
   if (cameraFxRunner.timer !== undefined || cameraFxRunner.raf !== undefined
     || cameraFxRunner.queue.length > 0 || Object.keys(fxBackgroundStyle.value).length > 0) {
+    const finishesRunFast = cameraFxRunner.active?.name === 'RunFast'
+      || cameraFxRunner.queue.some((clip) => clip.name === 'RunFast');
     clearFxRunner(cameraFxRunner);
     cameraFxRunner.active = null;
     cameraFxRunner.queue = [];
     fxBackgroundStyle.value = {};
+    if (finishesRunFast) {
+      // RunFast also drives the shared BlackMask to opaque; skipping its camera
+      // motion must complete that cover instead of freezing a partial alpha.
+      fxMaskOpacity.value = 1;
+      fxMaskSettled.value = false;
+    }
     skipped = true;
   }
-  if (eyeOpenRaf !== undefined) {
-    cancelAnimationFrame(eyeOpenRaf);
-    eyeOpenRaf = undefined;
-    eyeOverlay.value = null;
-    eyeRevealPending.value = false;
-    fxBackgroundStyle.value = {};
+  if (skipEyeOpen()) {
     skipped = true;
   }
   if (controllerShakeTimers.length > 0 || controllerShakeRaf !== undefined
@@ -1727,6 +1833,7 @@ function setSkimReading(active: boolean): void {
     return;
   }
   skimReading.value = active;
+  interruptRevealForAdvance = false;
   if (!active) {
     return;
   }
@@ -1758,6 +1865,9 @@ function advanceFast(): boolean {
   if (unhideUiIfHidden() || props.options.length > 0) {
     return false;
   }
+  // Let a newly triggered eyelid clip start playing, then complete it on the
+  // next fast advance instead of leaving it running over later lines.
+  skipEyeOpen();
   animatedText.value?.skip();
   if (skipDialogTransition()) {
     // Completing a running hide already runs its onDone -> next line.
@@ -1784,9 +1894,11 @@ defineExpose({
   cancelControllerShake,
   cancelMaskFx,
   flushMaskFx,
+  hasActiveMaskFx,
   hasUnresolvedBlackMask,
   unresolvedMaskCounterpart,
   suppressTransitionPortraitLeave,
+  playNodeClosing,
 });
 function emitClick(event: MouseEvent) {
   if (props.history) {
@@ -2273,11 +2385,12 @@ watch(() => props.history, async (history) => {
 // the next interaction. Nudge Vue's leave hook after the native 233.333 ms fade.
 let spriteLeaveTimer: ReturnType<typeof setTimeout> | undefined;
 watch(
-  () => props.sprites.map((sprite, index) => portraitTransitionKey(sprite, index)).join('|'),
+  () => portraitTransitionKeys(props.sprites).join('|'),
   () => {
     if (spriteLeaveTimer !== undefined) clearTimeout(spriteLeaveTimer);
     spriteLeaveTimer = setTimeout(() => {
       spriteLeaveTimer = undefined;
+      if (transitionLeaveSuppressed.value) dropSuppressedLeavingPortraits();
       if (typeof TransitionEvent === 'undefined') return;
       backgroundSpace.value?.querySelectorAll('.sprites .sprite-leave-active').forEach((el) => {
         el.dispatchEvent(new TransitionEvent('transitionend', {
@@ -2396,7 +2509,7 @@ onUnmounted(() => {
           :framed="remote.has(sprite.id)"
           :comm-slot="commBoxSlotForIndex(i, sprites.length)"
           :dimmed="isPortraitDimmed(sprite, i)"
-          :key="portraitTransitionKey(sprite, i)"
+          :key="portraitKeys[i]"
         >
         </sprite-image-view>
       </transition-group>
@@ -2625,6 +2738,12 @@ onUnmounted(() => {
  * portraits must not fade/slide over the incoming background while it plays. */
 .story-background.transition-leave-suppressed .sprites .sprite-leave-active:not(.comm-box),
 .story-background.native-mask-transition .sprites .sprite-leave-active:not(.comm-box) {
+  display: none !important;
+}
+/* A scene-level transition also drops a leaving comm box immediately; its
+ * standalone comm-hide lifecycle applies only to ordinary between-line leaves. */
+.story-background.transition-leave-suppressed .sprites .sprite.comm-box.sprite-leave-active,
+.story-background.native-mask-transition .sprites .sprite.comm-box.sprite-leave-active {
   display: none !important;
 }
 /* Native log playback hides the other playback controls while LOG is open. */
@@ -3538,6 +3657,15 @@ html.force-landscape .story-background .background-image {
   visibility: visible !important;
   animation: none !important;
   transition: none !important;
+}
+/* Exception: an active native transition gate or node swap still owns the
+ * stage; force-hiding the box here keeps a stale/empty textbox from flashing
+ * over the wipe while the player holds fast-advance. */
+.story-background.skim-reading.transition-content-pending .dialog,
+.story-background.skim-reading.dialog-awaiting-reveal .dialog,
+.story-background.skim-reading.dialog-pre-reveal .dialog,
+.story-background.skim-reading.eye-reveal-pending .dialog {
+  visibility: hidden !important;
 }
 
 /* One universal 1920x1080 reference unit drives the textbox at every aspect

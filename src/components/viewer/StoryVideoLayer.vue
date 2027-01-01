@@ -3,7 +3,8 @@ import {
   computed, nextTick, onMounted, onUnmounted, ref, watch,
 } from 'vue';
 
-import { youtubeEmbedUrl } from '../../story/eventMedia';
+import { youtubeEmbedUrl, youtubeVideoId } from '../../story/eventMedia';
+import { offlineMode } from '../../story/onlineStatus';
 import { effectivePvVolume, settings } from '../../story/settings';
 import { STORY_VIDEO_DEFINITIONS, findStoryVideoDefinition } from '../../story/pvCues';
 import { preloadedVideoUrl } from '../../story/assetCache';
@@ -54,7 +55,13 @@ const nativeMuted = computed(() => {
   if (!native.value) return true;
   return !findStoryVideoDefinition(native.value.video)?.embeddedAudio;
 });
+const offlineYoutube = computed(() => Boolean(
+  embedded.value && youtubeVideoId(embedded.value.url) && offlineMode.value,
+));
 const skipVisible = computed(() => {
+  if (offlineYoutube.value) {
+    return false;
+  }
   if (embedded.value || credits.value || endingMarker.value
     || slowShock.value || nativeOldEd.value) {
     return true;
@@ -500,10 +507,12 @@ function onNativeVideoError() {
   }, NATIVE_RETRY_DELAY_MS);
 }
 
-function onOverlayClick() {
-  // Videos, ending films and ending markers are never skipped by clicking
-  // their stage; only the Skip button (or natural completion) closes them.
-  // Credits auto-advance when the roll ends; clicking never dismisses them.
+function onCreditsHold() {
+  if (!credits.value) return;
+  props.runtime.markCreditsAtEnd();
+  // Scrolling credits auto-advance when the roll ends; Skip is the only manual
+  // way to dismiss them early.
+  emit('credits-dismiss');
 }
 
 function onSkipClick() {
@@ -583,8 +592,11 @@ watch(() => embedded.value?.key, () => {
 });
 
 watch([embedUrl, () => embedded.value?.key], ([url, key]) => {
-  deferHotUpdates(!!url && !!key);
+  deferHotUpdates(!!url && !!key && !offlineYoutube.value);
 }, { immediate: true });
+watch(offlineYoutube, () => {
+  deferHotUpdates(!!embedUrl.value && !!embedded.value?.key && !offlineYoutube.value);
+});
 
 function applyNativeVolume() {
   if (videoEl.value) videoEl.value.volume = effectivePvVolume();
@@ -648,14 +660,30 @@ onUnmounted(() => {
   <div v-if="overlayMedia" class="pv-overlay"
     :class="{ 'event-media-overlay': embedded, 'credits-overlay': credits,
       'ending-marker-overlay': endingMarker }"
-    @click.stop="onOverlayClick" @mousedown.stop>
+    @click.stop @mousedown.stop>
     <story-credits-layer v-if="credits" :key="credits.key" :credits="credits.credits"
       :duration-seconds="credits.durationSeconds"
       :song-ends-at="credits.songEndsAt"
-      @hold="runtime.markCreditsAtEnd()"
-      @end="emit('credits-dismiss')" />
+      @hold="onCreditsHold" />
     <template v-else-if="embedded">
-      <div v-if="embedUrl" class="pv-video event-media-embed">
+      <div v-if="offlineYoutube" class="offline-youtube-notice" role="dialog"
+        aria-modal="true" aria-labelledby="offline-youtube-title">
+        <span class="offline-youtube-kicker">Offline mode</span>
+        <h2 id="offline-youtube-title">{{ embedded.title }}</h2>
+        <p v-if="embedded.label" class="offline-youtube-label">{{ embedded.label }}</p>
+        <p class="offline-youtube-message">
+          We're sorry, but YouTube videos are not available in offline mode and
+          this player does not offer an offline copy of this video.
+        </p>
+        <a class="offline-youtube-link" :href="embedded.url" target="_blank"
+          rel="noopener noreferrer">
+          Open on YouTube to watch or save for later
+        </a>
+        <button type="button" class="offline-youtube-continue" @click="finish('skip')">
+          Continue without watching
+        </button>
+      </div>
+      <div v-else-if="embedUrl" class="pv-video event-media-embed">
         <div class="event-media-stage" :style="{ '--event-player-scale': eventPlayerScale }">
           <iframe :key="embedded.key" id="event-media-player" ref="iframeEl" :src="embedUrl"
             :title="embedded.title"
@@ -704,8 +732,8 @@ onUnmounted(() => {
   </div>
   </transition>
 
-  <div :key="`volume:${backgroundUrl}`" v-if="overlayMedia" class="video-volume-widget"
-    @click.stop @mousedown.stop>
+  <div :key="`volume:${backgroundUrl}`" v-if="overlayMedia && !offlineYoutube"
+    class="video-volume-widget" @click.stop @mousedown.stop>
     <span class="video-volume-label">Volume</span>
     <input type="range" min="0" max="100" step="1" aria-label="Volume" title="Volume"
       :value="Math.round(settings.pvVolume * 100)" @input="onVolumeInput"
@@ -1106,7 +1134,16 @@ html.video-cursor-hidden * {
 .pv-overlay-leave-to {
   opacity: 0;
 }
+.pv-overlay-enter-active {
+  transition: opacity 280ms ease;
+}
+.pv-overlay-enter-from {
+  opacity: 0;
+}
 .story-background.motion-disabled .pv-overlay-leave-active {
+  transition: none;
+}
+.story-background.motion-disabled .pv-overlay-enter-active {
   transition: none;
 }
 .pv-video {
@@ -1207,5 +1244,63 @@ html.video-cursor-hidden * {
   color: rgba(236, 240, 248, 0.62);
   font-size: 0.8rem;
   letter-spacing: 0.08em;
+}
+.offline-youtube-notice {
+  position: relative;
+  z-index: 2;
+  width: min(34em, 92vw);
+  margin: auto;
+  padding: 1.1em 1.3em;
+  border: 1px solid #fdb300c0;
+  background: #111d;
+  color: #fff;
+  font-family: var(--font-body);
+  box-shadow: 0 0 12px #000a;
+}
+.offline-youtube-kicker {
+  display: block;
+  color: #f0b53b;
+  font-family: var(--font-ui);
+  font-size: 0.78em;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.offline-youtube-notice h2 {
+  margin: 0.25em 0 0.25em;
+  font-size: 1.1em;
+  font-weight: 500;
+}
+.offline-youtube-label {
+  margin: 0 0 0.5em;
+  color: #fffa;
+  font-size: 0.82em;
+}
+.offline-youtube-message {
+  margin: 0 0 0.85em;
+  color: #dfe3e8;
+  font-size: 0.86em;
+  line-height: 1.55;
+}
+.offline-youtube-link {
+  display: inline-block;
+  margin: 0 0.8em 0.65em 0;
+  color: #ffb066;
+  font-size: 0.86em;
+}
+.offline-youtube-continue {
+  display: inline-block;
+  padding: 0.4em 0.85em;
+  border: 1px solid #c7cbc9;
+  background: #171a1d;
+  color: #cbcecc;
+  font-family: var(--font-ui);
+  font-size: 0.82em;
+  letter-spacing: 0.055em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.offline-youtube-continue:hover {
+  border-color: #f2f4f3;
+  color: #fff;
 }
 </style>

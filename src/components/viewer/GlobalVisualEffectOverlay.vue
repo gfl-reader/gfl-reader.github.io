@@ -237,9 +237,27 @@ watch(
   },
 );
 
-/** Advance/input skip: snap the full-stage flash/mask away immediately. */
+/** Advance/input skip: land the full-stage white mask on its native terminal
+ * pose. WhiteMask1 ends opaque and settled behind the UI (ready for the next
+ * line's white-out); white-out and flashes end transparent. */
 function skipVisualEffect(): boolean {
+  const { command } = props;
   const running = frame !== 0 || visible.value || opacity.value > 0;
+  cancelFrame();
+  frame = 0;
+  startedAt = 0;
+  emittedSwaps = 0;
+  emittedPortraitSwaps = 0;
+  if (!command || commandScale(command) <= 0) {
+    clearVisual();
+    return running;
+  }
+  if (command.kind === 'white-in') {
+    opacity.value = 1;
+    visible.value = true;
+    settled.value = true;
+    return running;
+  }
   clearVisual();
   return running;
 }

@@ -25,7 +25,7 @@ import {
 } from '../src/story/newShake';
 
 function bakedNewShakeDirective(line: string): string | undefined {
-  const prefix = /^(?::(?:cg_delay|avg_anim|cg_effect|bg_move|ctrl_shake|new_shake)\[[^\]]*\]\s?)+/.exec(line);
+  const prefix = /^(?::(?:speaker_sprite|cg_delay|avg_anim|cg_effect|bg_move|ctrl_shake|new_shake)\[[^\]]*\]\s?)+/.exec(line);
   return /:new_shake\[[^\]]*\]/.exec(prefix?.[0] ?? '')?.[0];
 }
 

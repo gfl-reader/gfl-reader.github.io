@@ -184,7 +184,7 @@ export class StoryVideoRuntime {
   /** Native older Credits2 UI/Timeline ending at its blocking story cue. */
   nativeOldEd: NativeOldEdMedia | null = null;
 
-  /** True once the roll has stopped with the thank-you section centered. */
+  /** True once the credits roll reached its natural end. */
   creditsAtEnd = false;
 
   /** Last prefab whose start AudioTriggers were queued; cleared on finish. */
@@ -389,7 +389,7 @@ export class StoryVideoRuntime {
     return request;
   }
 
-  /** The credits scroll reached its held thank-you state. */
+  /** The credits scroll reached its natural end. */
   markCreditsAtEnd(): void {
     if (this.credits !== null) {
       this.creditsAtEnd = true;

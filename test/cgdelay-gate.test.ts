@@ -47,6 +47,9 @@ const requestNextLineSource = tellerSource.slice(
   tellerSource.indexOf('async function getGlobalStory'),
 );
 
+function withoutSpeakerSpritePrefix(line: string): string {
+  return line.replace(/^:speaker_sprite\[[^\]]*\]\s?/, '');
+}
 const storyLines = new Map<string, string[]>();
 const linesOf = (story: string) => {
   let lines = storyLines.get(story);
@@ -234,8 +237,9 @@ describe('native <CGDelay> inventory and mapping', () => {
       });
       byLine.forEach((delays, line) => {
         const prefix = `:cg_delay[${delays.join(';')}] `;
-        expect(lines[line - 1].startsWith(prefix), `${story}:${line}`).toBe(true);
-        expect(lines[line - 1].slice(prefix.length), `${story}:${line}`).not.toContain(':cg_delay[');
+        const cueLine = withoutSpeakerSpritePrefix(lines[line - 1]);
+        expect(cueLine.startsWith(prefix), `${story}:${line}`).toBe(true);
+        expect(cueLine.slice(prefix.length), `${story}:${line}`).not.toContain(':cg_delay[');
       });
     });
   });
@@ -351,13 +355,13 @@ describe('baked :cg_delay directives', () => {
   it('prefixes :cg_delay on mapped compiled lines without changing line count', () => {
     const story = '-76-a-4.txt';
     const lines = linesOf(story);
-    expect(lines[545].startsWith(':cg_delay[0.5] ')).toBe(true);
+    expect(withoutSpeakerSpritePrefix(lines[545]).startsWith(':cg_delay[0.5] ')).toBe(true);
     expect(lines[543]).not.toContain(':cg_delay[');
     const targets = new Set(getCgDelayCues(story).map((cue) => cue.line));
     const annotated = lines.flatMap((line, index) => (line.includes(':cg_delay[') ? [index + 1] : []));
     expect(annotated).toEqual([...targets].sort((a, b) => a - b));
     annotated.forEach((line) => {
-      expect(lines[line - 1]).toMatch(/^:cg_delay\[[0-9.;]+\] :/);
+      expect(lines[line - 1]).toMatch(/^(?::speaker_sprite\[[^\]]*\]\s?)?:cg_delay\[[0-9.;]+\] :/);
       expect(lines[line - 1].match(/:cg_delay\[/g)).toHaveLength(1);
     });
   });
@@ -365,7 +369,7 @@ describe('baked :cg_delay directives', () => {
   it('keeps every same-line CGDelay entry in native append order', () => {
     const story = '-77-a-20.txt';
     const lines = linesOf(story);
-    expect(lines[247].startsWith(':cg_delay[0.3;0.5] ')).toBe(true);
+    expect(withoutSpeakerSpritePrefix(lines[247]).startsWith(':cg_delay[0.3;0.5] ')).toBe(true);
     expect(lines[247].match(/:cg_delay\[/g)).toHaveLength(1);
     expect(getCgDelayCuesAtLine(story, 248).map((cue) => cue.delaySeconds)).toEqual([0.3, 0.5]);
     const gateMs = cgDelayGateMsFromDirective('0.3;0.5');
@@ -468,10 +472,10 @@ describe('StorySimulator baked CGDelay directive wiring', () => {
     expect(offlineSource).not.toContain('annotateStory');
     expect(offlineSource).not.toContain('injectCgDelayTags');
     expect(offlineSource).toContain('const manifest = collectNodeAssetManifest(text);');
-    expect(linesOf('-76-a-4.txt')[545].startsWith(':cg_delay[0.5] ')).toBe(true);
+    expect(withoutSpeakerSpritePrefix(linesOf('-76-a-4.txt')[545]).startsWith(':cg_delay[0.5] ')).toBe(true);
     const cnPath = resolve(process.cwd(), 'public/stories-cn/-24-1-2first.txt');
     const cnLine = readFileSync(cnPath, 'utf8').split('\n')[61];
-    expect(cnLine.startsWith(':cg_delay[0.8] ')).toBe(true);
+    expect(withoutSpeakerSpritePrefix(cnLine).startsWith(':cg_delay[0.8] ')).toBe(true);
   });
 });
 

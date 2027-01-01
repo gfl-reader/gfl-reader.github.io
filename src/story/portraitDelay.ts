@@ -53,7 +53,9 @@
 import { portraitEffectMotionScale } from './portraitEffects';
 
 /** Same owner-key rule as portraitTransitionKey (spritePresentation.ts). */
-import { portraitTransitionKey as portraitDelayKey } from './spritePresentation';
+import {
+  portraitTransitionKey as portraitDelayKey, portraitTransitionKeys,
+} from './spritePresentation';
 
 /** Valid CSS-class-safe `sprite.effects` marker prefix. */
 export const PORTRAIT_DELAY_SECONDS_PREFIX = 'delay-seconds-';
@@ -175,15 +177,17 @@ export function planPortraitDelayUpdate<T extends PortraitDelaySprite>(
   options: PortraitDelayMotionOptions = {},
 ): PortraitDelayPlan<T> {
   const available = new Map<string, number[]>();
+  const shownKeys = portraitTransitionKeys(shownBefore);
   shownBefore.forEach((sprite, index) => {
-    const key = portraitDelayKey(sprite, index);
+    const key = shownKeys[index];
     const list = available.get(key);
     if (list) list.push(index);
     else available.set(key, [index]);
   });
   const pending: PortraitDelayPending<T>[] = [];
+  const incomingKeys = portraitTransitionKeys(incoming);
   const shown = incoming.map((sprite, index) => {
-    const key = portraitDelayKey(sprite, index);
+    const key = incomingKeys[index];
     const candidates = available.get(key);
     let previousIndex: number | undefined;
     if (candidates) {

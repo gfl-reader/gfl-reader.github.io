@@ -33,3 +33,13 @@ export const NATIVE_INPUT_BOX_CUES = CUES;
 export const NATIVE_INPUT_BOX_KEYS = Object.freeze([
   '7', '8', '9', '4', '5', '6', '1', '2', '3', 'del', '0', 'confirm',
 ]);
+
+/** Artwork files loaded by NativeInputBox for any InputBox cue. */
+export const NATIVE_INPUT_BOX_ASSETS: readonly string[] = Object.freeze([
+  '/cg-fx/inputbox/dash.png',
+  '/cg-fx/inputbox/inputkey_bg.png',
+  '/cg-fx/inputbox/inputkey_btn.png',
+  '/cg-fx/inputbox/inputkey_conf.png',
+  '/cg-fx/inputbox/inputkey_del.png',
+  ...Array.from({ length: 10 }, (_, digit) => `/cg-fx/inputbox/inputkey_${digit}.png`),
+]);

@@ -101,7 +101,7 @@ describe('global visual effect cue dataset', () => {
       .toMatchObject([{ kind: 'flicker', compiledLine: 22 }]);
     expect(getGlobalVisualEffectCues('va11/va11_8.txt').filter((cue) => cue.kind === 'white-out')
       .sort((a, b) => a.rawLine - b.rawLine).map((cue) => [cue.rawLine, cue.compiledLine]))
-      .toEqual([[101, 296], [163, 468]]);
+      .toEqual([[101, 296], [163, 466]]);
   });
 
   it('has unique ids, valid compiled lines, and preserves helpful parameters', () => {

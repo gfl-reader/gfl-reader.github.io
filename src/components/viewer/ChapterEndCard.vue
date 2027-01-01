@@ -8,6 +8,9 @@ import {
 } from 'vue';
 
 import { logicalViewportSize } from '../../story/viewport';
+import { youtubeVideoId } from '../../story/eventMedia';
+import { offlineMode } from '../../story/onlineStatus';
+import { showOfflineYoutubeNotice } from '../../story/offlineNotice';
 
 import type { ChapterEndCardProps } from './chapterEnd';
 
@@ -50,6 +53,18 @@ const emit = defineEmits<{
   (event: 'back-to-choice', key: string): void,
   (event: 'stay'): void,
 }>();
+
+function isOfflineYoutube(media: NonNullable<ChapterEndCardProps['eventEndMedia']>[number]) {
+  return offlineMode.value && youtubeVideoId(media.url) !== undefined;
+}
+
+function openEndMedia(media: NonNullable<ChapterEndCardProps['eventEndMedia']>[number]) {
+  if (isOfflineYoutube(media)) {
+    showOfflineYoutubeNotice({ title: media.title, label: media.label, url: media.url });
+    return;
+  }
+  emit('navigate', media.key);
+}
 </script>
 
 <template>
@@ -173,9 +188,11 @@ const emit = defineEmits<{
       <div v-if="(eventEndMedia?.length ?? 0) > 0" class="end-action end-media">
         <button v-for="media in eventEndMedia ?? []" :key="media.key"
           type="button" class="end-media-link"
+          :class="{ 'youtube-offline': isOfflineYoutube(media) }"
           :title="`${media.title} - open in reader`"
           :aria-label="`${media.title} - open in reader`"
-          @click="emit('navigate', media.key)">
+          :aria-disabled="isOfflineYoutube(media) ? 'true' : undefined"
+          @click="openEndMedia(media)">
           <span class="end-media-icon" aria-hidden="true">
             <play-circle-filled v-if="media.kind === 'pv'" />
             <music-note-filled v-else />
@@ -415,6 +432,11 @@ const emit = defineEmits<{
   text-align: left;
   text-decoration: none;
   cursor: pointer;
+}
+.viewer-overlay .end-card .end-media-link.youtube-offline {
+  filter: grayscale(1);
+  opacity: 0.45;
+  cursor: not-allowed;
 }
 .viewer-overlay .end-card .end-media-link:hover {
   background: #fdb3001f;

@@ -77,7 +77,8 @@ describe('chapter-start PV played state', () => {
   it('plays home PV/ED/credits standalone without chapter or progress changes', () => {
     expect(orderView).toContain("(event: 'open-media', key: string): void");
     expect(orderView).toContain('@open-media="emit(\'open-media\', $event.key)"');
-    expect(orderView).toContain('@click="emit(\'open-media\', media.key)"');
+    expect(orderView).toContain('@click="openFinaleMedia(media)"');
+    expect(orderView).toContain("emit('open-media', media.key);");
     expect(simulator).toContain('@open-media="openMediaFromMenu"');
     expect(simulator).toContain('const standaloneMedia = ref(false);');
     const menuStart = simulator.indexOf('function openMediaFromMenu(key: string) {');

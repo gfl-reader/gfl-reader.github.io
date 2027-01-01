@@ -14,6 +14,7 @@ import GamepadControls from './GamepadControls.vue';
 import { parseReaderRoute, storyHash } from '../../story/links';
 import { logicalViewportSize } from '../../story/viewport';
 import ReadingOrderView from './ReadingOrderView.vue';
+import OfflineYoutubeNotice from '../common/OfflineYoutubeNotice.vue';
 import type StoryTellerComponent from '../viewer/StoryTeller.vue';
 import type { ChapterEndCardProps } from '../viewer/chapterEnd';
 import {
@@ -2622,7 +2623,7 @@ async function importBackup(event: Event) {
         :width="Math.min(Math.max(width, logicalViewportSize().width) * 0.8, 400)"
         placement="left" display-directive="show" to="#app"
       >
-        <n-drawer-content title="Menu" :native-scrollbar="false">
+        <n-drawer-content title="Menu" closable :native-scrollbar="false">
           <button class="drawer-home menu-button" @click="goHome()">Home / Reading order</button>
           <div class="drawer-setting drawer-appearance-heading">Reading</div>
           <div class="drawer-setting">
@@ -2877,6 +2878,7 @@ async function importBackup(event: Event) {
           </div>
         </div>
       </div>
+      <offline-youtube-notice />
     </n-modal-provider>
   </n-config-provider>
 </template>

@@ -22,7 +22,7 @@ describe('global native Spark cue injection', () => {
     const markdown = Array.from({ length: 170 }, (_, index) => `line ${index + 1}`).join('\n');
     const injected = injectCgEffectTags(markdown, '-15-4-2end.txt').split('\n');
     expect(injected[5]).toBe(':cg_effect[spark-start,0] line 6');
-    expect(injected[165]).toBe(':cg_effect[spark-stop,0;box-gone-last] line 166');
+    expect(injected[163]).toBe(':cg_effect[spark-stop,0;box-gone-last] line 164');
     // A native-ignored typo is not turned into an invented stop.
     expect(GLOBAL_SPARK_CUES.stories['-24-14-2first.txt']).toEqual([
       {
@@ -60,10 +60,10 @@ describe('global native eye-open cue injection', () => {
     // confidence) and reviewed semantic alignment (6 medium); catalog lines
     // are the compiled dialogue <p> line for each raw 睁眼 node.
     const expected: Record<string, { line: number; rawLine: number; occurrence: number }[]> = {
-      '-15-4-2end.txt': [{ line: 294, rawLine: 78, occurrence: 1 }],
+      '-15-4-2end.txt': [{ line: 290, rawLine: 78, occurrence: 1 }],
       '-24-1-2first.txt': [
         { line: 134, rawLine: 35, occurrence: 1 },
-        { line: 488, rawLine: 100, occurrence: 2 },
+        { line: 486, rawLine: 100, occurrence: 2 },
       ],
       '-57-8-5.txt': [
         { line: 346, rawLine: 103, occurrence: 1 },
@@ -91,7 +91,7 @@ describe('global native eye-open cue injection', () => {
     // The recovered nodes now inject an eye-open directive on their mapped line.
     const md = fs.readFileSync('public/stories/-15-4-2end.txt', 'utf8');
     const injected = injectCgEffectTags(md, '-15-4-2end.txt').split('\n');
-    expect(injected[293]).toContain('eye-open');
+    expect(injected[289]).toContain('eye-open');
   });
 
   it('injects eye-open alone or alongside another native cue on a text line', () => {

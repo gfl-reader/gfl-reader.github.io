@@ -115,7 +115,7 @@ describe('injected story-video directives', () => {
       readFileSync(resolve(storiesDir, '-58-1-a7.txt'), 'utf8'),
       '-58-1-a7.txt',
     ).split('\n');
-    expect(effectPrefix(noise[707])?.filter((entry) => entry.startsWith('video:')))
+    expect(effectPrefix(noise[705])?.filter((entry) => entry.startsWith('video:')))
       .toEqual(['video:NoiseVideo:overlay:1']);
   });
 

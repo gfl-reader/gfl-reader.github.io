@@ -2,7 +2,7 @@ import { assert, test } from 'vitest';
 
 import {
   findSpeakingSprite, focusOverrideForSprites, isDimmedPortrait, normalizeSpeakerName,
-  portraitTransitionKey,
+  portraitTransitionKey, portraitTransitionKeys, resolveSpeakerSpriteId,
 } from '../src/story/spritePresentation';
 
 const sprites = [
@@ -57,6 +57,58 @@ test('expression variants share one portrait transition key', () => {
     portraitTransitionKey({ id: '9A91/0' }, 1),
   );
   assert.equal(portraitTransitionKey({ id: '' }, 2), 'anonymous-2');
+});
+
+test('raw speaker_sprite cues disambiguate same-prefix and base/MOD variants', () => {
+  const ro = [{ id: 'RO635/5' }, { id: 'RO635/6' }];
+  assert.equal(resolveSpeakerSpriteId(ro, 'Upgrade Assistant', 'RO635/6'), 'RO635/6');
+  assert.equal(isDimmedPortrait(ro[0], ro, 'Upgrade Assistant', null, 'RO635/6'), true);
+  assert.equal(isDimmedPortrait(ro[1], ro, 'Upgrade Assistant', null, 'RO635/6'), false);
+
+  const cast = [{ id: 'MG4Mod/0' }, { id: 'NPC_Cheeringteam/0' }];
+  assert.equal(isDimmedPortrait(cast[0], cast, 'Gr MG4', null, 'MG4Mod/0'), false);
+  assert.equal(isDimmedPortrait(cast[1], cast, 'Gr MG4', null, 'MG4Mod/0'), true);
+  assert.equal(
+    isDimmedPortrait(cast[0], cast, "Gr MG4's Personal Beepo", null, 'NPC_Cheeringteam/0'),
+    true,
+  );
+  assert.equal(
+    isDimmedPortrait(cast[1], cast, "Gr MG4's Personal Beepo", null, 'NPC_Cheeringteam/0'),
+    false,
+  );
+});
+
+test('ambiguous heuristic matches return no focus instead of guessing', () => {
+  const ro = [{ id: 'RO635/5' }, { id: 'RO635/6' }];
+  assert.equal(findSpeakingSprite(ro, 'RO635'), undefined);
+  assert.equal(findSpeakingSprite(ro, 'Upgrade Assistant'), undefined);
+
+  const forms = [{ id: 'HK416/0' }, { id: 'HK416Mod/0' }];
+  assert.equal(findSpeakingSprite(forms, '416'), undefined);
+
+  const beepo = [{ id: 'MG4/0' }, { id: 'NPC_Cheeringteam/0' }];
+  assert.equal(findSpeakingSprite(beepo, "Gr MG4's Personal Beepo"), undefined);
+});
+
+test('non-blank unresolved speakers do not reuse the previous portrait', () => {
+  const ro = [{ id: 'RO635/5' }, { id: 'RO635/6' }];
+  assert.equal(isDimmedPortrait(ro[0], ro, 'Upgrade Assistant', 'RO635/5'), false);
+  assert.equal(isDimmedPortrait(ro[1], ro, 'Upgrade Assistant', 'RO635/5'), false);
+  assert.equal(isDimmedPortrait(ro[0], ro, '', 'RO635/5'), false);
+  assert.equal(isDimmedPortrait(ro[1], ro, '', 'RO635/5'), true);
+});
+
+test('duplicate character prefixes get distinct transition keys', () => {
+  assert.deepEqual(
+    portraitTransitionKeys([
+      { id: 'RO635/5' }, { id: 'RO635/6' }, { id: 'AK74U/0' },
+    ]),
+    ['RO635#0', 'RO635#1', 'AK74U'],
+  );
+  assert.deepEqual(
+    portraitTransitionKeys([{ id: 'NPC-Kalin/8' }, { id: 'NPC-Kalin/4' }]),
+    ['NPC-Kalin#0', 'NPC-Kalin#1'],
+  );
 });
 
 test('compiled simultaneous dim/bright markers override speaker focus for the cast', () => {

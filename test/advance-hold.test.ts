@@ -243,7 +243,12 @@ describe('hold-to-advance reader wiring', () => {
     expect(teller).toContain('function advanceHoldTick(): boolean {');
     expect(teller).toContain('if (showingHistory.value || showResumePrompt.value) {\n    return false;\n  }');
     expect(teller).toContain('if (videoRuntime.credits) {');
-    expect(teller).toContain('if (videoRuntime.creditsAtEnd) {\n      scene.value?.advanceFromKey?.();\n    }\n    return false;');
+    expect(teller).toContain(
+      'if (videoRuntime.credits) {\n'
+      + '    // Scrolling credits advance automatically at the end; skip input must not\n'
+      + '    // dismiss them or repeat into the dialogue hidden underneath.\n'
+      + '    return false;\n  }',
+    );
     expect(teller).toContain(
       '// Skimming must not dismiss or skip a movie; stop the hold so it cannot\n'
       + '    // keep repeating into dialogue hidden underneath either.\n    return false;',

@@ -157,6 +157,11 @@ export function poincareDetectiveBgm(missionId: string): string | undefined {
   return bgm ? `/audio/bgm/${bgm}.m4a` : undefined;
 }
 
+/** Every native stage-map BGM referenced by the Poincaré detective stages. */
+export const POINCARE_STAGE_BGM_PATHS: readonly string[] = Array.from(new Set(
+  Object.values(STAGE_BGMS).map((bgm) => `/audio/bgm/${bgm}.m4a`),
+));
+
 export function poincareGameplayStageKey(missionId: string): string {
   return `${POINCARE_GAMEPLAY_KEY_PREFIX}${missionId}`;
 }

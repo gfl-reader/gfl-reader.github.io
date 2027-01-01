@@ -120,12 +120,12 @@ describe('global native AVG animator cue inventory', () => {
     expect(motionRows('快跑')).toEqual([
       ['-36-5-1.txt', 77, 302],
       ['-43-4-1.txt', 67, 302],
-      ['-8-2-2end.txt', 13, 66],
+      ['-8-2-2end.txt', 13, 44],
       ['0-4-1.txt', 11, 68],
       ['8-1-2e.txt', 10, 54],
-      ['memoir/1_2.txt', 22, 68],
+      ['memoir/1_2.txt', 22, 66],
       ['memoir/29_2.txt', 6, 28],
-      ['skin/1507.txt', 62, 196],
+      ['skin/1507.txt', 62, 194],
       ['skin/3.txt', 32, 132],
       ['skin/4507.txt', 78, 258],
       ['skin/4507.txt', 161, 498],
@@ -175,7 +175,7 @@ describe('global native AVG animator cue inventory', () => {
       {
         story: 'memoir/91_1.txt',
         rawLine: 45,
-        firstCompiledLine: 160,
+        firstCompiledLine: 156,
         clip: 'Shake',
         speed: 1,
         delay: 0.8,
@@ -258,7 +258,7 @@ describe('global native mask cue inventory', () => {
       }),
     ]);
     // 黑点1 numeric is delay; 黑点2 numeric is speed.
-    expect(getGlobalAvgCuesAtLine('-19-2-2first.txt', 568)).toEqual([
+    expect(getGlobalAvgCuesAtLine('-19-2-2first.txt', 382)).toEqual([
       expect.objectContaining({
         rawLine: 119,
         tag: '黑点1',
@@ -268,7 +268,7 @@ describe('global native mask cue inventory', () => {
         phase: 'dialogueBoxDisappear',
       }),
     ]);
-    expect(getGlobalAvgCuesAtLine('-19-2-2first.txt', 572)).toEqual([
+    expect(getGlobalAvgCuesAtLine('-19-2-2first.txt', 386)).toEqual([
       expect.objectContaining({
         rawLine: 120,
         tag: '黑点2',
@@ -281,13 +281,13 @@ describe('global native mask cue inventory', () => {
   });
 
   it('emits one native effect for duplicate same-tag openings on one raw line', () => {
-    const cues = getGlobalAvgCuesAtLine('-16-2-1.txt', 80);
+    const cues = getGlobalAvgCuesAtLine('-16-2-1.txt', 64);
     expect(cues.map((cue) => [cue.rawLine, cue.tag, cue.clip, cue.speed, cue.delay])).toEqual([
       [13, '黑屏2', 'BlackMask2', 0.5, 0],
       [13, '黑屏1', 'BlackMask1', 1, 0],
     ]);
     // Malformed `<黑屏1>0.5<黑屏1>` has no closing tag: native treats it as bare.
-    expect(getGlobalAvgCuesAtLine('-24-1-2first.txt', 424)).toEqual([
+    expect(getGlobalAvgCuesAtLine('-24-1-2first.txt', 422)).toEqual([
       expect.objectContaining({
         rawLine: 88, tag: '黑屏1', clip: 'BlackMask1', speed: 1, delay: 0,
       }),
@@ -369,11 +369,11 @@ describe('global AVG cue lookup and reader injection format', () => {
       .map((cue) => [cue.story, cue.firstCompiledLine, cue.delay] as const)
       .sort((a, b) => a[0].localeCompare(b[0]) || a[1] - b[1]);
     expect(delayed).toEqual([
-      ['-19-2-2first.txt', 568, 4],
-      ['-19-3-1.txt', 58, 3],
-      ['-19-3-1.txt', 80, 3],
+      ['-19-2-2first.txt', 382, 4],
+      ['-19-3-1.txt', 40, 3],
+      ['-19-3-1.txt', 56, 3],
     ]);
-    expect(getGlobalAvgCuesAtLine('-19-3-1.txt', 58).map((cue) => [
+    expect(getGlobalAvgCuesAtLine('-19-3-1.txt', 40).map((cue) => [
       cue.clip, cue.speed, cue.delay, cue.phase,
     ])).toEqual([['BlackPoint1', 1, 3, 'dialogueBoxDisappear']]);
     // The injected directive always carried the delay; the old runtime queue

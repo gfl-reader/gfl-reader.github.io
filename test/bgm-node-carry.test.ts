@@ -29,7 +29,8 @@ describe('same soundtrack across consecutive story nodes', () => {
 
   it('drops the carried BGM when the next node starts with dialogue or a choice', () => {
     expect(teller).toContain('stopPendingCarriedBgm();\n      options.value = line.select;');
-    expect(teller).toContain('stopPendingCarriedBgm();\n      updateLine(line.text, tags);');
+    expect(teller).toMatch(/stopPendingCarriedBgm\(\);\s+if \(fxDisplayGateActive\.value\) \{[\s\S]*?\}\s+if \(nativeMaskCueOnTurn \|\| lineQueuedMaskClip \|\| currentLineMaskReveal/);
+    expect(teller).toContain('updateLine(line.text, tags);\n      hasDisplayedDialogue = true;');
     expect(teller).toContain('visualFxCommand.value = null;\n  scene.value?.cancelMaskFx?.();\n  stopPendingCarriedBgm();');
   });
 });

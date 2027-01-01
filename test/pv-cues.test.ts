@@ -357,9 +357,9 @@ describe('native AVG story video cues', () => {
     }]);
     expect(getStoryPvCues('-58-1-a7.txt')).toEqual([]);
     expect(getStoryVideoCues('-58-1-a7.txt')).toEqual([{
-      line: 708,
+      line: 706,
       rawLine: 218,
-      textLine: 710,
+      textLine: 708,
       code: 'NoiseVideo',
       video: 'NoiseVideo',
       kind: 'overlay',

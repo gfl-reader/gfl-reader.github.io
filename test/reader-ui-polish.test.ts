@@ -92,7 +92,15 @@ describe('textbox and reading-order polish', () => {
   it('hides the pre-choice dialogue immediately on option selection', () => {
     const teller = read('src/components/viewer/StoryTeller.vue');
     const scene = read('src/components/viewer/StoryScene.vue');
-    expect(teller).toContain('function chooseDisplayedOption(option: number) {\n  options.value = [];\n  requestNextLine(option);\n}');
+    const choose = teller.slice(
+      teller.indexOf('function chooseDisplayedOption(option: number) {'),
+      teller.indexOf('function applySnapshot(snapshot: StorySnapshot) {'),
+    );
+    expect(choose).toContain("emit('option-selected', {");
+    expect(choose).toContain('text: stripHtml(chosen.option?.text ?? \'\'),');
+    expect(choose.indexOf("emit('option-selected', {"))
+      .toBeLessThan(choose.indexOf('options.value = [];'));
+    expect(choose).toContain('requestNextLine(option);');
     const request = teller.slice(
       teller.indexOf('function requestNextLine('),
       teller.indexOf('function requestFastAdvance()'),

@@ -555,10 +555,10 @@ describe('relocated portrait shake delays in the compiled CN corpus', () => {
   });
 
   test('CN delays follow drifted physical lines and divergent counterparts', () => {
-    // EN -40-1-2end.txt cue line130 moved to CN physical line128 (R93/2).
+    // EN -40-1-2end.txt cue line moves to CN physical line124 (R93/2).
     const shifted = readCnStory('-40-1-2end.txt').split('\n');
-    assert.ok(shifted[127].includes('R93/2/shake=0.1'));
-    assert.ok(!shifted[129].includes('shake='));
+    assert.ok(shifted[123].includes('R93/2/shake=0.1'));
+    assert.ok(!shifted[124].includes('shake='));
     assert.equal(parseSpriteEffects('shake=0.1').names.includes('shake-delay-0.1'), true);
 
     // Mirrored translation differs from generated literals; CN cues are at

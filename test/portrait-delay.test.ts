@@ -258,4 +258,18 @@ describe('spriteTransforms PicDelay integration', () => {
     expect(once).toContain(':sprites[ART556/0/position=0:40,delay=0.5]');
     expect(applyPortraitDelayCues(once, '-43-2-4.txt')).toBe(once);
   });
+
+  it('keeps duplicate character prefixes distinct while planning PicDelay holds', () => {
+    const before = [{ id: 'RO635/5' }, { id: 'RO635/6' }];
+    const incoming = [
+      { id: 'RO635/4', effects: ['delay', portraitDelayMarker(0.5)] },
+      { id: 'RO635/6' },
+    ];
+    const plan = planPortraitDelayUpdate(before, incoming, {
+      animatePortraits: true, animationSpeed: 100,
+    });
+    expect(plan.pending).toHaveLength(1);
+    expect(plan.pending[0].key).toBe('RO635#0');
+    expect(plan.shown.map((item) => item.id)).toEqual(['RO635/5', 'RO635/6']);
+  });
 });
