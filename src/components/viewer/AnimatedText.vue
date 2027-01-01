@@ -166,8 +166,9 @@ function skip(): boolean {
   }
   currentTexts = [];
   emit('update:animating', false);
-  // A click while the line is still hidden behind a reveal must advance past
-  // the reveal, not be swallowed by finishing invisible text.
+  // A held (still-invisible) line returns false so StoryScene knows the same
+  // press must also snap the reveal to rest; StoryScene then consumes that
+  // press instead of advancing past the completed line.
   return !wasHeld;
 }
 defineExpose({ showInstant, skip });

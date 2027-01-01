@@ -481,7 +481,11 @@ watch(
   z-index: 1;
   width: 100%;
   height: 100%;
-  background-image: radial-gradient(#ccc7 0, #0ff3 0.6px);
+  /* SVG dot tile instead of a CSS radial-gradient: Safari leaves a seam line
+   * from tiled gradients inside the rotated fake-landscape stage. Matches the
+   * prior #ccc7 center dot over #0ff3 fill (0.6px on 3px tiles). */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%230ff' fill-opacity='0.2'/%3E%3Ccircle cx='50' cy='50' r='20' fill='%23ccc' fill-opacity='0.4667'/%3E%3C/svg%3E");
+  background-repeat: repeat;
   background-size: 3px 3px;
   overflow: hidden;
 }

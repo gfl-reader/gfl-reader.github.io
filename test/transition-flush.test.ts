@@ -119,4 +119,16 @@ describe('transition flush invariants', () => {
     expect(scene).toContain('if (props.narratorMode) {\n    return playNarratorExit(onDone);\n  }\n  return playDialogHide(onDone);');
     expect(scene).toContain('suppressTransitionPortraitLeave,\n  playNodeClosing,\n});');
   });
+
+  it('a press on a blank held reveal shows the whole line instead of advancing', () => {
+    const nextStart = scene.indexOf('function next() {');
+    const nextEnd = scene.indexOf('\n}', nextStart);
+    const nextSource = scene.slice(nextStart, nextEnd);
+    expect(nextSource).toContain("const revealWasRunning = runningDialog?.direction === 'in';");
+    expect(nextSource.indexOf('skipDialogTransition()'))
+      .toBeLessThan(nextSource.indexOf('animatedText.value?.skip()'));
+    expect(nextSource).toContain('if (revealWasRunning) {\n    return;\n  }');
+    expect(nextSource.lastIndexOf("emit('click');"))
+      .toBeGreaterThan(nextSource.indexOf('if (revealWasRunning) {'));
+  });
 });

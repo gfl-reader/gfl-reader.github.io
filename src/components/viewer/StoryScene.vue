@@ -1819,10 +1819,18 @@ function next() {
   if (unhideUiIfHidden()) {
     return;
   }
+  // A new line held behind its DialogueBoxIn reveal shows a blank textbox
+  // before the word/typewriter starts. The first advance must snap the reveal
+  // to rest and finish the complete line instead of skipping the turn; only a
+  // later press may emit the advance click.
+  const revealWasRunning = runningDialog?.direction === 'in';
+  if (skipDialogTransition()) {
+    return;
+  }
   if (animatedText.value?.skip()) {
     return;
   }
-  if (skipDialogTransition()) {
+  if (revealWasRunning) {
     return;
   }
   emit('click');
@@ -3084,9 +3092,11 @@ html.force-landscape .story-background .background-image {
   border: 0;
   box-shadow: none;
   background-color: rgba(16, 12, 13, 0.702);
-  background-image: radial-gradient(circle,
-    rgba(255, 255, 255, 0.11) 0 calc(0.105 * var(--dialog-vmin)),
-    transparent calc(0.134 * var(--dialog-vmin)));
+  /* SVG dot tile instead of a CSS radial-gradient: Safari leaves a single
+   * seam line from a tiny gradient tile inside the rotated fake-landscape
+   * textbox. Circle r/100 matches the prior 0.105-0.134 vmin dot radius. */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='12.5' fill='%23fff' fill-opacity='0.11'/%3E%3C/svg%3E");
+  background-repeat: repeat;
   background-size: calc(0.872 * var(--dialog-vmin)) calc(0.872 * var(--dialog-vmin));
   background-position: calc(0.25 * var(--dialog-vmin)) calc(0.25 * var(--dialog-vmin));
   /* L-shaped fill: keeps the name tab and lower box, leaves the orange band
@@ -3688,9 +3698,7 @@ html.force-landscape .story-background .background-image {
     height: 100vw;
     width: 100dvh;
     height: 100dvw;
-    /* translateZ(0) keeps Safari from leaving a single-pixel seam line
-     * across the rotated textbox/gradient layers. */
-    transform: rotate(90deg) translateY(-100%) translateZ(0);
+    transform: rotate(90deg) translateY(-100%);
     transform-origin: top left;
     overflow: hidden;
   }
