@@ -1,10 +1,16 @@
+import { ref } from 'vue';
+
 import SIZES from '../data/offline-sizes.json';
 import {
-  isUrlPresentLocally, offlineCacheUrlsRevision, refreshOfflineCacheUrls,
+  canonicalCacheUrl, isUrlPresentLocally, offlineCacheUrlsRevision, refreshOfflineCacheUrls,
 } from './offlineCache';
-import { getOfflineManifest, loadOfflineManifest, offlineManifestVersion } from './offlineManifest';
+import {
+  assetSizeForUrl, getOfflineManifest, loadOfflineManifest, offlineManifestVersion,
+  unitAssetUrls,
+} from './offlineManifest';
 import { atomicUnitsForKey } from './offlineSlots';
 import { offlineChapters, offlineSlotDownloadBytes } from './offlineState';
+import { isProtectedHomeArtworkUrl } from './homeArtworkKeep';
 
 interface OfflineSizeData {
   schemaVersion: number;
@@ -126,6 +132,97 @@ export function slotSavedSizeLabel(
   }
   // Preserve a size for legacy downloads recorded before byte tracking.
   return slotSizeLabel(slotKey, language);
+}
+
+const freedLabels = ref<Record<string, string | undefined>>({});
+const freedComputing = new Map<string, Promise<void>>();
+
+/** Lazily computed freed-space label for a partial `Delete downloaded` button. */
+export function slotFreedSizeLabel(
+  slotKey: string,
+  language: 'en' | 'zh',
+): string | undefined {
+  return freedLabels.value[`${language}:${slotKey}`];
+}
+
+/**
+ * Compute how many cached bytes deleting this slot's saved units would free.
+ * Runs only when the button is hovered; mirrors removeUnits' keep/protected
+ * URL rules so shared assets are not counted as freed.
+ */
+export function warmSlotFreedSize(
+  slotKey: string,
+  language: 'en' | 'zh',
+): Promise<void> {
+  const lookupKey = `${language}:${slotKey}`;
+  const pending = freedComputing.get(lookupKey);
+  if (pending) {
+    return pending;
+  }
+  const task = (async () => {
+    const targetUnits = atomicUnitsForKey(slotKey)
+      .filter((unit) => offlineChapters[unit]?.status === 'saved');
+    if (targetUnits.length === 0) {
+      freedLabels.value = { ...freedLabels.value, [lookupKey]: undefined };
+      return;
+    }
+    freedLabels.value = { ...freedLabels.value, [lookupKey]: undefined };
+    const manifest = await loadOfflineManifest();
+    await refreshOfflineCacheUrls();
+    let label: string | undefined;
+    if (manifest) {
+      const targetSet = new Set(targetUnits);
+      const keepUrls = new Set<string>();
+      let unknownKeep = false;
+      Object.entries(offlineChapters).forEach(([unit, state]) => {
+        if (targetSet.has(unit) || (state.status !== 'saved' && state.status !== 'saving')) {
+          return;
+        }
+        const urls = unitAssetUrls(unit, language) ?? state.urls;
+        if (!urls) {
+          unknownKeep = true;
+          return;
+        }
+        urls.forEach((url) => keepUrls.add(canonicalCacheUrl(url)));
+      });
+      let bytes = 0;
+      if (!unknownKeep) {
+        const seen = new Set<string>();
+        targetUnits.forEach((unit) => {
+          const urls = unitAssetUrls(unit, language) ?? offlineChapters[unit]?.urls;
+          urls?.forEach((url) => {
+            const canonical = canonicalCacheUrl(url);
+            if (seen.has(canonical)) {
+              return;
+            }
+            seen.add(canonical);
+            if (keepUrls.has(canonical) || isProtectedHomeArtworkUrl(url)
+              || !isUrlPresentLocally(url)) {
+              return;
+            }
+            bytes += assetSizeForUrl(url) ?? 0;
+          });
+        });
+      }
+      label = formatDownloadSize(bytes);
+    } else {
+      const recorded = offlineSlotDownloadBytes[slotKey];
+      if (typeof recorded === 'number') {
+        label = formatDownloadSize(recorded);
+      } else {
+        const total = targetUnits.reduce(
+          (sum, unit) => sum + (offlineChapters[unit]?.bytes ?? 0),
+          0,
+        );
+        label = formatDownloadSize(total);
+      }
+    }
+    freedLabels.value = { ...freedLabels.value, [lookupKey]: label };
+  })().finally(() => {
+    freedComputing.delete(lookupKey);
+  });
+  freedComputing.set(lookupKey, task);
+  return task;
 }
 
 let warmed: Promise<void> | undefined;

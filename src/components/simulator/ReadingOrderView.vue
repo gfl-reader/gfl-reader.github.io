@@ -28,6 +28,7 @@ import {
 } from '../../story/covers';
 import StoryCard from './StoryCard.vue';
 import OfflineButton from './OfflineButton.vue';
+import DeleteDownloadedButton from './DeleteDownloadedButton.vue';
 import TololoLikeButton from './TololoLikeButton.vue';
 import PortraitGlowFilterDefs from '../common/PortraitGlowFilterDefs.vue';
 import {
@@ -776,10 +777,8 @@ function resume() {
 
       <main class="reading-main">
         <div class="tab-download-bar">
-          <button v-if="activeTabShowsDeleteDownloaded" type="button"
-            class="menu-button delete-downloaded-button" @click="deleteActiveTabDownloaded">
-            Delete downloaded
-          </button>
+          <delete-downloaded-button v-if="activeTabShowsDeleteDownloaded"
+            :slot-key="activeTabOfflineKey" @click="deleteActiveTabDownloaded" />
           <offline-button
             :status="activeTabOfflineStatus"
             :progress="activeTabOfflineProgress"
@@ -844,11 +843,8 @@ function resume() {
             </div>
             <span class="saga-count">{{ saga.entries.length }} entries</span>
             <div class="arc-download-actions">
-              <button v-if="arcShowsDeleteDownloaded(saga.name)" type="button"
-                class="menu-button delete-downloaded-button"
-                @click="deleteArcDownloaded(saga.name)">
-                Delete downloaded
-              </button>
+              <delete-downloaded-button v-if="arcShowsDeleteDownloaded(saga.name)"
+                :slot-key="arcSlotKey(saga.name)" @click="deleteArcDownloaded(saga.name)" />
               <offline-button
                 :status="arcOfflineStatus(saga.name)"
                 :progress="arcOfflineProgress(saga.name)"
@@ -943,11 +939,9 @@ function resume() {
             </div>
             <span class="saga-count">{{ bonusSaga.entries.length }} entries</span>
             <div class="arc-download-actions">
-              <button v-if="arcShowsDeleteDownloaded(bonusSaga.name)" type="button"
-                class="menu-button delete-downloaded-button"
-                @click="deleteArcDownloaded(bonusSaga.name)">
-                Delete downloaded
-              </button>
+              <delete-downloaded-button v-if="arcShowsDeleteDownloaded(bonusSaga.name)"
+                :slot-key="arcSlotKey(bonusSaga.name)"
+                @click="deleteArcDownloaded(bonusSaga.name)" />
               <offline-button
                 :status="arcOfflineStatus(bonusSaga.name)"
                 :progress="arcOfflineProgress(bonusSaga.name)"
@@ -1047,10 +1041,8 @@ function resume() {
           <p v-if="activeTab === 'skin'">{{ skinCards.length }} skins</p>
         </div>
         <div class="library-download-actions">
-          <button v-if="activeTabShowsDeleteDownloaded" type="button"
-            class="menu-button delete-downloaded-button" @click="deleteActiveTabDownloaded">
-            Delete downloaded
-          </button>
+          <delete-downloaded-button v-if="activeTabShowsDeleteDownloaded"
+            :slot-key="activeTabOfflineKey" @click="deleteActiveTabDownloaded" />
           <offline-button
             :status="activeTabOfflineStatus"
             :progress="activeTabOfflineProgress"
@@ -1634,16 +1626,6 @@ function resume() {
   justify-content:flex-end;
   gap:.5em;
   margin:0 0 .8em;
-}
-.delete-downloaded-button {
-  --button-border:#ff9b9b;
-  color:#ff9b9b;
-  font-size:.76em;
-}
-.delete-downloaded-button:hover,
-.delete-downloaded-button:focus-visible {
-  --button-border:#ffb3b3;
-  color:#ffb3b3;
 }
 .manga-notice {
   --frame-chamfer: 24px;
