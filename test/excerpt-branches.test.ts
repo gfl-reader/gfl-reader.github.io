@@ -167,4 +167,15 @@ describe('excerpts remain in the original LINEAR catalog flow', () => {
       assert.ok(back.clearFromTarget.includes(key), `${key} cleared when rewinding`);
     });
   });
+
+  test('runtime applies the sequential timeline checkpoint to POV chapters', () => {
+    const simulator = fs.readFileSync('src/components/simulator/StorySimulator.vue', 'utf8');
+    const start = simulator.indexOf('function applySequentialReadingCheckpoint');
+    const block = simulator.slice(start, simulator.indexOf('\n}', start));
+    assert.ok(start >= 0, 'checkpoint helper exists');
+    assert.ok(block.includes('isIndependentCollectionChapter(target.chapter)'));
+    assert.equal(block.includes('canOpenStorylineConnections'), false, 'POV chapters use the timeline cursor');
+    assert.ok(block.includes('sequentialCheckpointPlan(ordered, target.key)'));
+    assert.ok(block.includes('setStoriesRead(plan.clearFromTarget, false)'));
+  });
 });

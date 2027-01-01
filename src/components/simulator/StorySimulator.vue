@@ -540,9 +540,10 @@ function prepareStoryKey(key: string): string {
 }
 
 /**
- * A linear chapter (including nested sequential trees) has one reading cursor.
- * Going forward checks in everything before the target. Going back clears the
- * target and everything after it. Resuming a saved node never calls this.
+ * A chapter timeline has one reading cursor, including POV and branched
+ * chapters: explicitly choosing a node checks in everything before it and
+ * clears that node plus every forward timeline node. Independent collection
+ * tabs stay independent. Resuming a saved node never calls this.
  */
 const INDEPENDENT_COLLECTION_TYPES = [
   'anniversary', 'anniversary3', 'anniversary4', 'anniversary5', 'help',
@@ -556,8 +557,7 @@ function isIndependentCollectionChapter(chapter: Chapter): boolean {
 
 function applySequentialReadingCheckpoint(targetKey: string) {
   const target = navigation.getEntry(targetKey);
-  if (!target || navigation.canOpenStorylineConnections(target.chapter)
-    || isIndependentCollectionChapter(target.chapter)) {
+  if (!target || isIndependentCollectionChapter(target.chapter)) {
     return;
   }
   const ordered = navigation.flowOrderForChapter(target.chapter).map((entry) => entry.key);
