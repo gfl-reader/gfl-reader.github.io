@@ -393,9 +393,10 @@ function layout(chapter: string) {
       || !navigation.getEntry(node.id));
     if (isMediaNode) {
       connectorNodeIds.add(node.id);
-      const creditsRead = media?.kind === 'credits'
-        && Boolean(media.cueStoryKey)
-        && readStatus(media.cueStoryKey) === 'read';
+      let creditsRead = false;
+      if (media?.kind === 'credits' && media.cueStoryKey) {
+        creditsRead = readStatus(media.cueStoryKey) === 'read';
+      }
       if (isMediaPlayed(node.id) || creditsRead) {
         progressedNodeIds.add(node.id);
       }
