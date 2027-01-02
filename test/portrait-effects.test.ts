@@ -312,12 +312,12 @@ describe('recovered Shake delays in the compiled EN corpus', () => {
     assert.equal(data.counts.rawBareOrZeroOpeningTags, 859);
     assert.equal(data.counts.rawInvalidOpeningTags, 1);
     assert.equal(data.counts.rawPositiveStories, 226);
-    assert.equal(data.counts.compiledTokens, 1800);
-    assert.equal(data.counts.compiledLines, 1796);
-    assert.equal(data.counts.compiledFiles, 638);
-    assert.equal(data.counts.compiledCharacterIds, 328);
+    assert.equal(data.counts.compiledTokens, 1816);
+    assert.equal(data.counts.compiledLines, 1812);
+    assert.equal(data.counts.compiledFiles, 644);
+    assert.equal(data.counts.compiledCharacterIds, 329);
     assert.equal(data.counts.delayedTokens, 634);
-    assert.equal(data.counts.immediateTokens, 1166);
+    assert.equal(data.counts.immediateTokens, 1182);
     assert.equal(data.counts.delayedLines, 634);
     assert.equal(data.counts.delayedStories, 227);
     assert.equal(

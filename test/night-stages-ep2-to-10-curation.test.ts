@@ -78,8 +78,8 @@ describe('EP. 2-10 Night Stage explicit linear curation', () => {
       }
       expect(used.filter((file) => !/n\.txt$/.test(file))).toEqual(extras);
     });
-    // EP9's CN/raw-only point stays outside the EN-backed catalog and mirrors.
-    expect(fs.existsSync('public/stories/9-2-4n-point12571.txt')).toBe(false);
+    // EP9's raw-only point stays outside the EN-backed catalog in both mirrors.
+    expect(fs.existsSync('public/stories/9-2-4n-point12571.txt')).toBe(true);
     expect(fs.existsSync('public/stories-cn/9-2-4n-point12571.txt')).toBe(true);
     const ep9 = SPECS.find((spec) => spec.number === 9)!;
     expect(ep9.files.flat()).not.toContain('9-2-4n-point12571.txt');

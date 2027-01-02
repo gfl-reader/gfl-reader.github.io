@@ -113,8 +113,9 @@ import type { BranchChoice, NextSuggestion } from './chapterEnd';
 import {
   clearSavedPosition, flushProgress, getStoryCheckpoint, getStoryProgress, loadProgress,
   progress, recordStoryState, setLastStory, setStoriesRead,
-  type StoryProgress, type StorySnapshot,
+  type SavedHistoryLine, type StoryProgress, type StorySnapshot,
 } from '../../story/progress';
+import type { FullTextSearchTarget } from '../../story/fullTextSearch';
 import { isStartingLineReadingRecord } from '../../story/readingCheckpoint';
 
 /** Native AVGController.NarratorEnter DOFade duration before content init. */
@@ -182,6 +183,8 @@ const props = withDefaults(defineProps<{
   resumeAtChoice?: boolean,
   /** Reopen the branch split at its saved end state (branch chooser). */
   resumeAtBranchEnd?: boolean,
+  /** Exact raw story line to open at from a full-text search hit. */
+  searchTarget?: FullTextSearchTarget,
   /** False for previews such as playing a credits roll from the stage map. */
   trackProgress?: boolean,
 }>(), {
@@ -204,6 +207,7 @@ const emit = defineEmits<{
   (event: 'story-loaded'): void,
   (event: 'option-selected', choice: { key: number; text: string }): void,
   (event: 'back-to-choice', key: string): void,
+  (event: 'search-target-consumed'): void,
 }>();
 
 const story = new StoryInterpreter();
@@ -223,6 +227,13 @@ interface CarriedBgm {
   element: HTMLAudioElement;
 }
 let pendingCarriedBgm: CarriedBgm | null = null;
+/** Cross-node audio crossfade timings (start with the node fade-out/reveal). */
+const NODE_BGM_FADE_OUT_MS = 400;
+const NODE_BGM_FADE_IN_MS = 500;
+/** Outgoing node BGM whose cross-node fade-out is still in flight. */
+let nodeTransitionBgm: HTMLAudioElement | null = null;
+/** The new node's first BGM cue fades in with the cross-node transition. */
+let nodeBgmFadeIn = false;
 /** Fallback gameplay BGM for scripts extracted from battle maps without a BGM cue. */
 let gameplayFallbackBgm = '';
 /**
@@ -283,12 +294,19 @@ interface ActiveAudioFade {
   interval: ReturnType<typeof setInterval>;
   startedAt: number;
   durationMs: number;
+  /** Bus-volume multiplier at start/end of the fade. */
+  from: number;
+  to: number;
+  pauseAtEnd: boolean;
 }
 const activeAudioFades = new Map<HTMLAudioElement, ActiveAudioFade>();
 function applyAudioFadeLevel(fade: ActiveAudioFade): number {
-  const fadeProgress = Math.min(1, (performance.now() - fade.startedAt) / fade.durationMs);
+  const fadeProgress = fade.durationMs > 0
+    ? Math.min(1, Math.max(0, (performance.now() - fade.startedAt) / fade.durationMs))
+    : 1;
+  const factor = fade.from + (fade.to - fade.from) * fadeProgress;
   const target = fade.audio;
-  target.volume = Math.max(0, effectiveAudioBusVolume(fade.bus) * (1 - fadeProgress));
+  target.volume = Math.max(0, effectiveAudioBusVolume(fade.bus) * factor);
   return fadeProgress;
 }
 function syncActiveAudioFades() {
@@ -326,6 +344,9 @@ function fadeAudioOut(audio: HTMLAudioElement, ms: number, bus: AudioBus) {
     bus,
     startedAt: performance.now(),
     durationMs: ms,
+    from: 1,
+    to: 0,
+    pauseAtEnd: true,
     interval: 0 as unknown as ReturnType<typeof setInterval>,
   };
   fade.interval = setInterval(() => {
@@ -337,10 +358,65 @@ function fadeAudioOut(audio: HTMLAudioElement, ms: number, bus: AudioBus) {
     if (fadeProgress >= 1) {
       clearInterval(fade.interval);
       activeAudioFades.delete(audio);
-      try { audio.pause(); } catch (_) { /* detached media */ }
+      if (fade.pauseAtEnd) {
+        try { audio.pause(); } catch (_) { /* detached media */ }
+      }
     }
   }, 30);
   activeAudioFades.set(audio, fade);
+}
+/** Fade an element in from its current/from level to the active bus volume. */
+function fadeAudioIn(
+  audio: HTMLAudioElement,
+  ms: number,
+  bus: AudioBus,
+  fromFraction = 0,
+) {
+  cancelAudioFade(audio);
+  const target = audio;
+  const from = Math.min(1, Math.max(0, fromFraction));
+  if (!(ms > 0)) {
+    target.volume = effectiveAudioBusVolume(bus);
+    return;
+  }
+  target.volume = Math.max(0, effectiveAudioBusVolume(bus) * from);
+  const fade: ActiveAudioFade = {
+    audio,
+    bus,
+    startedAt: performance.now(),
+    durationMs: ms,
+    from,
+    to: 1,
+    pauseAtEnd: false,
+    interval: 0 as unknown as ReturnType<typeof setInterval>,
+  };
+  fade.interval = setInterval(() => {
+    if (activeAudioFades.get(audio) !== fade) {
+      clearInterval(fade.interval);
+      return;
+    }
+    const fadeProgress = applyAudioFadeLevel(fade);
+    if (fadeProgress >= 1) {
+      clearInterval(fade.interval);
+      activeAudioFades.delete(audio);
+    }
+  }, 30);
+  activeAudioFades.set(audio, fade);
+}
+/**
+ * Cross-node audio transition: start fading the still-playing outgoing BGM
+ * out while the node fade/closeout runs. Ownership stays with backgroundMusic
+ * so resetScene can still carry the same track seamlessly.
+ */
+function startNodeBgmFadeOut() {
+  const audio = backgroundMusic;
+  if (!audio || audio.paused || audio.ended || lastBGM === '') {
+    return;
+  }
+  nodeTransitionBgm = audio;
+  // eslint-disable-next-line @typescript-eslint/no-use-before-define
+  const bus: AudioBus = backgroundUsesVideoVolume() ? 'video' : 'bgm';
+  fadeAudioOut(audio, NODE_BGM_FADE_OUT_MS, bus);
 }
 function fadeOutCurrentAudio(ms: number) {
   clearPostStoryCutinTimers();
@@ -359,6 +435,8 @@ function fadeOutCurrentAudio(ms: number) {
   oldEdSongElement = null;
   playingEffects.clear();
   pendingCarriedBgm = null;
+  nodeTransitionBgm = null;
+  nodeBgmFadeIn = false;
   lastBGM = '';
   startTime = 0;
   lastAudioPlay = null;
@@ -390,6 +468,8 @@ function stopAllAudio() {
   oldEdSongElement = null;
   stopEffectAudio();
   pendingCarriedBgm = null;
+  nodeTransitionBgm = null;
+  nodeBgmFadeIn = false;
   lastBGM = '';
   startTime = 0;
   lastAudioPlay = null;
@@ -442,6 +522,7 @@ const viewerKey = ref('@viewer');
 const storyKey = computed(() => props.storyKey ?? viewerKey.value);
 const storyLanguage = computed(() => props.storyLanguage ?? settings.language);
 const loadedStoryKey = ref('');
+let initialStoryState = '';
 const storyLoaded = ref(false);
 const canPersist = ref(false);
 const resumeRecord = ref<StoryProgress>();
@@ -639,32 +720,63 @@ function stopPendingCarriedBgm() {
   if (!carried) {
     return;
   }
+  const wasTransitionBgm = nodeTransitionBgm === carried.element;
+  if (wasTransitionBgm) {
+    nodeTransitionBgm = null;
+  }
   if (backgroundMusic === carried.element) {
-    backgroundMusic.pause();
+    // A node-transition fade-out owns the element until its fade completes;
+    // detach without cutting it off so the outgoing music can crossfade.
+    if (!activeAudioFades.has(carried.element)) {
+      try { carried.element.pause(); } catch (_) { /* detached media */ }
+    }
     backgroundMusic = null;
     lastBGM = '';
     lastAudioPlay = null;
-  } else {
+  } else if (!activeAudioFades.has(carried.element)) {
     try {
       carried.element.pause();
     } catch (_) { /* detached media */ }
   }
 }
 
-/** Keep the outgoing BGM only when the next node's first cue is the same track. */
+/**
+ * Keep the outgoing BGM when the next node's first cue is the same track.
+ * During a node transition the outgoing fade-out is reversed into a fade-in
+ * from the current level without restarting the track.
+ */
 function resumeCarriedBgm(audio: string): boolean {
   const carried = pendingCarriedBgm;
   if (!carried) {
     return false;
   }
+  const nodeFade = nodeTransitionBgm === carried.element;
   const sameTrack = audio !== ''
     && canonicalAudioUrl(audio) === carried.key
     && backgroundMusic === carried.element
-    && !carried.element.paused
-    && !carried.element.ended;
+    && !carried.element.ended
+    && (!carried.element.paused || nodeFade);
   if (sameTrack) {
     pendingCarriedBgm = null;
     lastBGM = audio;
+    // eslint-disable-next-line @typescript-eslint/no-use-before-define
+    const bus: AudioBus = backgroundUsesVideoVolume() ? 'video' : 'bgm';
+    const busVolume = effectiveAudioBusVolume(bus);
+    const currentFraction = busVolume > 0 ? carried.element.volume / busVolume : 0;
+    if (carried.element.paused) {
+      try { carried.element.play(); } catch (_) { /* detached media */ }
+    }
+    cancelAudioFade(carried.element);
+    if (nodeFade || nodeBgmFadeIn) {
+      fadeAudioIn(
+        carried.element,
+        NODE_BGM_FADE_IN_MS,
+        bus,
+        Math.min(1, Math.max(0, currentFraction)),
+      );
+    }
+    nodeTransitionBgm = null;
+    nodeBgmFadeIn = false;
     return true;
   }
   stopPendingCarriedBgm();
@@ -715,8 +827,10 @@ function updateAudio(audio: string): Promise<boolean> {
     return Promise.resolve(false);
   }
   const unpausing = control === '/audio/bgm/bgm_unpause.m4a';
+  const fadeInNodeBgm = nodeBgmFadeIn && !unpausing;
   if (!unpausing) {
     lastBGM = usableAudio;
+    nodeTransitionBgm = null;
     if (backgroundMusic !== null) {
       if (backgroundMusic === oldEdSongElement) oldEdSongElement = null;
       backgroundMusic.pause();
@@ -726,6 +840,9 @@ function updateAudio(audio: string): Promise<boolean> {
       lastAudioPlay = null;
       return Promise.resolve(false);
     }
+  }
+  if (nodeBgmFadeIn) {
+    nodeBgmFadeIn = false;
   }
   // Reuse the preloaded element: the file is already buffered, so music
   // starts without the mobile stutter caused by loading it on demand.
@@ -760,13 +877,19 @@ function updateAudio(audio: string): Promise<boolean> {
   }
   cancelAudioFade(backgroundMusic);
   backgroundMusic.loop = true;
-  backgroundMusic.volume = currentBackgroundVolume();
+  const audioBus: AudioBus = backgroundUsesVideoVolume() ? 'video' : 'bgm';
+  backgroundMusic.volume = fadeInNodeBgm ? 0 : currentBackgroundVolume();
   const target = backgroundMusic;
   let playing: Promise<void>;
   try {
     playing = backgroundMusic.play();
   } catch (_) {
+    if (fadeInNodeBgm) cancelAudioFade(target);
     return Promise.resolve(false);
+  }
+  if (fadeInNodeBgm) {
+    // The next node's opening music fades in during the cross-node transition.
+    fadeAudioIn(target, NODE_BGM_FADE_IN_MS, audioBus, 0);
   }
   if (!playing || typeof playing.then !== 'function') {
     return Promise.resolve(true);
@@ -780,6 +903,7 @@ function updateAudio(audio: string): Promise<boolean> {
     return !disposed;
   }, () => {
     if (oldEdSongElement === target) oldEdSongElement = null;
+    cancelAudioFade(target);
     return false;
   }).catch(() => false);
   lastAudioPlay = { src: usableAudio, promise: started };
@@ -872,32 +996,39 @@ function playAudio(
   }
 }
 
+/**
+ * Resolve a compiled `:sprites[...]` tag into stage images. Some mirrored
+ * scripts repeat the exact same sprite token on one line (e.g. 10-3-1n.txt:
+ * "98k/0/|98k/0/|STG44Mod/0/..."). The native stage is keyed by sprite id,
+ * so repeated tokens are one sprite, not two overlays.
+ */
+function spritesFromTag(spritesTag: string): SpriteImage[] {
+  const spriteTokens = [...new Set(spritesTag.split('|').map(toText))];
+  return spriteTokens
+    .map((s) => {
+      const { name, variant: n, effectsRaw: effects } = parseCompiledSpriteToken(s);
+      const image = s === '' ? null : story.getImage(`${name}/${n}`);
+      if (!effects || effects === '') {
+        return image;
+      }
+      const parsed = parseSpriteEffects(effects);
+      return {
+        ...image,
+        effects: parsed.names,
+        ...(parsed.scale !== undefined ? { scale: parsed.scale } : {}),
+        ...(parsed.position !== undefined ? { layoutPosition: parsed.position } : {}),
+      };
+    })
+    .filter((s) => s) as SpriteImage[];
+}
+
 function updateLine(line: string, tags: Tags) {
   narrator.value = sanitizeNarratorName(toText(tags.narrator ?? ''));
   speakerSprite.value = toText(tags.speaker_sprite ?? '');
   const color = (tags.color ?? '').replace('\\', '');
   narratorColor.value = color;
   if (tags.sprites !== undefined) {
-    // Some mirrored scripts repeat the exact same sprite token on one line
-    // (e.g. 10-3-1n.txt: "98k/0/|98k/0/|STG44Mod/0/..."). The native stage is
-    // keyed by sprite id, so repeated tokens are one sprite, not two overlays.
-    const spriteTokens = [...new Set(tags.sprites.split('|').map(toText))];
-    const nextSprites = spriteTokens
-      .map((s) => {
-        const { name, variant: n, effectsRaw: effects } = parseCompiledSpriteToken(s);
-        const image = s === '' ? null : story.getImage(`${name}/${n}`);
-        if (!effects || effects === '') {
-          return image;
-        }
-        const parsed = parseSpriteEffects(effects);
-        return {
-          ...image,
-          effects: parsed.names,
-          ...(parsed.scale !== undefined ? { scale: parsed.scale } : {}),
-          ...(parsed.position !== undefined ? { layoutPosition: parsed.position } : {}),
-        };
-      })
-      .filter((s) => s) as SpriteImage[];
+    const nextSprites = spritesFromTag(tags.sprites);
     sprites.value = nextSprites;
     presentSpriteUpdate(nextSprites);
   }
@@ -2494,6 +2625,7 @@ async function nextLine(option?: number) {
       shootPanelExiting.value = false;
       navigationPending.value = false;
       suppressCompiledClassFade.value = false;
+      nodeBgmFadeIn = false;
       stopPendingCarriedBgm();
       options.value = line.select;
       // Persist the exact interpreter state while the choice is on screen so
@@ -2773,6 +2905,7 @@ async function nextLine(option?: number) {
       navigationPending.value = false;
       narratorMode.value = currentLineNarratorMode;
       nativeInputBox.value = getNativeInputBoxCue(loadedStoryKey.value, line.text);
+      nodeBgmFadeIn = false;
       stopPendingCarriedBgm();
       if (fxDisplayGateActive.value) {
         // Release a box-gone blankout hold when the incoming line is ready.
@@ -2912,11 +3045,19 @@ async function nextLine(option?: number) {
       }
     }
   }
-  visualFxCommand.value = null;
-  scene.value?.cancelMaskFx?.();
+  // A raw node that ends on a scripted box-gone color cover (BlackMask1/
+  // BlackPoint1/white-in + blank hold) must keep that opaque cover across the
+  // cross-node transition. Clearing it here would drop the scripted fade and
+  // briefly flash the old portrait before the node veil fades out again.
+  const preserveEndCover = fxDisplayGateActive.value;
+  if (!preserveEndCover) {
+    visualFxCommand.value = null;
+    scene.value?.cancelMaskFx?.();
+    fxDisplayGateActive.value = false;
+  }
+  nodeBgmFadeIn = false;
   stopPendingCarriedBgm();
-  queuedMaskReveal = null;
-  fxDisplayGateActive.value = false;
+  queuedMaskReveal = preserveEndCover ? queuedMaskReveal : null;
   transitionCueActive = false;
   pendingBoxGoneVisuals = [];
   pendingBoxGoneVisualGateDeadline = 0;
@@ -3470,6 +3611,288 @@ async function dismissCreditsWithFade() {
   }
 }
 
+/** Whether a compiled line is a displayed prose turn. */
+function isJumpProseTurn(line: TextLine): boolean {
+  const tags = line.tags as Tags;
+  return tags.background === undefined && tags.se === undefined && tags.audio === undefined
+    && visibleStoryText(cleanStoryText(line.text ?? '')) !== '';
+}
+
+function normalizedJumpText(rawText: string): string {
+  return visibleStoryText(cleanStoryText(rawText)).replace(/\s+/g, ' ').trim();
+}
+
+function jumpLineMatchesTarget(line: TextLine, target: FullTextSearchTarget): boolean {
+  return isJumpProseTurn(line)
+    && normalizedJumpText(line.text) === normalizedJumpText(target.text);
+}
+
+/** Apply one silently skipped line's persistent stage state and log entry. */
+function applyJumpReplayLine(line: TextLine): string | undefined {
+  const tags = line.tags as Tags;
+  if (tags.classes) {
+    updateClasses(tags.classes);
+  }
+  if (tags.background !== undefined) {
+    const nextBackground = toText(line.text);
+    if (isUsableAssetPath(nextBackground)) {
+      background.value = nextBackground;
+      style.value = tags.background.trim();
+    }
+    return undefined;
+  }
+  if (tags.se !== undefined) {
+    return undefined;
+  }
+  if (tags.audio !== undefined) {
+    return toText(line.text);
+  }
+  if (visibleStoryText(line.text) === '') {
+    return undefined;
+  }
+  narrator.value = sanitizeNarratorName(toText(tags.narrator ?? ''));
+  speakerSprite.value = toText(tags.speaker_sprite ?? '');
+  narratorColor.value = (tags.color ?? '').replace('\\', '');
+  if (tags.sprites !== undefined) {
+    sprites.value = spritesFromTag(tags.sprites);
+  }
+  if (tags.remote !== undefined) {
+    remote.value = new Set(tags.remote.split('|').map(toText).filter((id) => id !== ''));
+  }
+  history.push({
+    narrator: narrator.value,
+    narratorColor: narratorColor.value,
+    line: cleanStoryText(line.text),
+  });
+  return undefined;
+}
+
+/**
+ * Advance the interpreter from the node's initial state to just before the
+ * searched raw script line, applying prior stage state and backfilling the
+ * Log with every prose turn that precedes it. The caller then displays the
+ * target line through the normal nextLine() pipeline.
+ */
+function replayStoryToTarget(target: FullTextSearchTarget): boolean {
+  let scannedBgm = '';
+  let firstYield = true;
+  const finish = () => {
+    resetSpritePresentation(sprites.value);
+    if (scannedBgm !== '') {
+      updateAudio(scannedBgm);
+    }
+  };
+  for (let guard = 0; guard < 20000; guard += 1) {
+    const beforeLine = story.currentSourceLine();
+    if (!firstYield && beforeLine === target.line) {
+      finish();
+      return true;
+    }
+    if (!firstYield && beforeLine !== undefined && beforeLine > target.line) {
+      break;
+    }
+    if (firstYield) {
+      const saved = story.saveState();
+      const first = story.next();
+      if (!first) {
+        break;
+      }
+      if ((first as SelectLine).select) {
+        break;
+      }
+      const textLine = first as TextLine;
+      if (target.ordinal === 1 && jumpLineMatchesTarget(textLine, target)) {
+        story.loadState(saved);
+        finish();
+        return true;
+      }
+      firstYield = false;
+      const bgm = applyJumpReplayLine(textLine);
+      if (bgm !== undefined) {
+        scannedBgm = bgm;
+      }
+    } else if (beforeLine === undefined) {
+      const saved = story.saveState();
+      const next = story.next();
+      if (!next) {
+        break;
+      }
+      if ((next as SelectLine).select) {
+        break;
+      }
+      if (jumpLineMatchesTarget(next as TextLine, target)) {
+        story.loadState(saved);
+        finish();
+        return true;
+      }
+      const bgm = applyJumpReplayLine(next as TextLine);
+      if (bgm !== undefined) {
+        scannedBgm = bgm;
+      }
+    } else {
+      const next = story.next();
+      if (!next || (next as SelectLine).select) {
+        break;
+      }
+      const bgm = applyJumpReplayLine(next as TextLine);
+      if (bgm !== undefined) {
+        scannedBgm = bgm;
+      }
+    }
+  }
+  return false;
+}
+
+function historySuffixScore(scanned: HistoryLine[], saved: readonly SavedHistoryLine[]): number {
+  let score = 0;
+  const max = Math.min(scanned.length, saved.length);
+  while (score < max) {
+    const a = scanned[scanned.length - 1 - score];
+    const b = saved[saved.length - 1 - score];
+    if (a.line !== b.line || a.narrator !== b.narrator) {
+      break;
+    }
+    score += 1;
+  }
+  return score;
+}
+
+/**
+ * Rebuild the complete Log from the node's start through a saved resume line.
+ * Older saves can have missing or truncated history; replaying a fresh
+ * interpreter state recovers every prose turn before the saved snapshot.
+ */
+function collectBackfilledHistory(record: StoryProgress): HistoryLine[] | undefined {
+  const { snapshot } = record;
+  if (!snapshot || initialStoryState === '') {
+    return undefined;
+  }
+  let saved: string | undefined;
+  try {
+    saved = story.saveState();
+    story.loadState(initialStoryState);
+    const targetLine = cleanStoryText(snapshot.text ?? '');
+    const targetNarrator = sanitizeNarratorName(toText(snapshot.narrator ?? ''));
+    const savedHistory = record.history ?? [];
+    let scanNarrator = '';
+    let scanNarratorColor = '';
+    let backgroundPath = '';
+    let backgroundStyle = '';
+    let backgroundClasses: string[] = [];
+    let remoteKey = '';
+    const scanned: HistoryLine[] = [];
+    let best: { index: number; score: number; stateScore: number } | undefined;
+    for (let guard = 0; guard < 20000; guard += 1) {
+      const next = story.next();
+      if (!next || (next as SelectLine).select) {
+        break;
+      }
+      const textLine = next as TextLine;
+      const tags = textLine.tags as Tags;
+      if (tags.classes) {
+        backgroundClasses = applyClassUpdates(backgroundClasses, tags.classes);
+      }
+      if (tags.remote !== undefined) {
+        remoteKey = [...new Set(tags.remote.split('|').map(toText).filter(Boolean))]
+          .sort().join('|');
+      }
+      if (tags.background !== undefined) {
+        const nextBackground = toText(textLine.text);
+        if (isUsableAssetPath(nextBackground)) {
+          backgroundPath = nextBackground;
+          backgroundStyle = tags.background.trim();
+        }
+        // eslint-disable-next-line no-continue
+        continue;
+      }
+      if (tags.se !== undefined || tags.audio !== undefined) {
+        // eslint-disable-next-line no-continue
+        continue;
+      }
+      const cleaned = cleanStoryText(textLine.text);
+      if (visibleStoryText(cleaned) === '') {
+        // eslint-disable-next-line no-continue
+        continue;
+      }
+      scanNarrator = sanitizeNarratorName(toText(tags.narrator ?? ''));
+      scanNarratorColor = (tags.color ?? '').replace('\\', '');
+      scanned.push({ narrator: scanNarrator, narratorColor: scanNarratorColor, line: cleaned });
+      if (cleaned !== targetLine || scanNarrator !== targetNarrator) {
+        // eslint-disable-next-line no-continue
+        continue;
+      }
+      let stateScore = 0;
+      if ((snapshot.background ?? '') === backgroundPath) stateScore += 1;
+      if ((snapshot.style ?? '') === backgroundStyle) stateScore += 1;
+      if ((snapshot.classes ?? []).join(' ') === backgroundClasses.join(' ')) stateScore += 1;
+      if ((snapshot.remote ?? []).slice().sort().join('|') === remoteKey) stateScore += 1;
+      const historyScore = historySuffixScore(scanned, savedHistory);
+      const candidate = { index: scanned.length, score: historyScore, stateScore };
+      if (!best
+        || candidate.score > best.score
+        || (candidate.score === best.score && candidate.stateScore > best.stateScore)) {
+        best = candidate;
+      }
+      if (savedHistory.length > 0 && historyScore === savedHistory.length) {
+        break;
+      }
+    }
+    if (!best) {
+      return undefined;
+    }
+    return scanned.slice(0, best.index);
+  } catch {
+    return undefined;
+  } finally {
+    if (saved !== undefined) {
+      try {
+        story.loadState(saved);
+      } catch { /* ignore */ }
+    }
+  }
+}
+
+/** Same-node search jump without reloading the compiled story. */
+function jumpToSearchTarget(target: FullTextSearchTarget) {
+  if (disposed || !storyLoaded.value || initialStoryState === '') {
+    return;
+  }
+  loadGeneration += 1;
+  if (progressTimer) {
+    clearTimeout(progressTimer);
+    progressTimer = undefined;
+  }
+  ended.value = false;
+  showResumePrompt.value = false;
+  resumeRecord.value = undefined;
+  endPanelDismissed.value = false;
+  try {
+    story.loadState(initialStoryState);
+  } catch {
+    return;
+  }
+  // eslint-disable-next-line @typescript-eslint/no-use-before-define
+  resetScene();
+  resetBackgroundMove();
+  resetCgEffects();
+  history.splice(0, history.length);
+  const jumped = replayStoryToTarget(target);
+  if (!jumped) {
+    try {
+      story.loadState(initialStoryState);
+    } catch { /* ignore */ }
+    // eslint-disable-next-line @typescript-eslint/no-use-before-define
+    resetScene();
+    history.splice(0, history.length);
+  }
+  canPersist.value = persistenceEnabled.value;
+  if (props.storyKey && props.trackProgress !== false) {
+    setLastStory(loadedStoryKey.value);
+  }
+  nextLine();
+  saveProgressNow();
+}
+
 function resetScene(preserveOldEdSong = false, preservePlayingBgm = false) {
   gameplayFallbackBgm = '';
   cancelBackgroundSlowIn();
@@ -3493,7 +3916,8 @@ function resetScene(preserveOldEdSong = false, preservePlayingBgm = false) {
     // song clock) running; stop only one-shot SFX from the previous node.
     stopEffectAudio();
   } else if (preservePlayingBgm && backgroundMusic !== null && lastBGM !== ''
-    && !backgroundMusic.paused && !backgroundMusic.ended) {
+    && !backgroundMusic.ended
+    && (!backgroundMusic.paused || nodeTransitionBgm === backgroundMusic)) {
     // The next node may open on the same soundtrack; keep the current element
     // running until its first audio cue or first dialogue confirms/replaces it.
     postStoryCutinTimers.forEach(clearTimeout);
@@ -3591,17 +4015,24 @@ async function updateStory(chunk?: string, restart = false) {
   }
   const switchingNode = !restart && loadedStoryKey.value !== '' && !props.instantNodeChanges;
   if (switchingNode) {
-    // Play the outgoing node's closing animations first: box/narration
-    // disappear, portrait fade-out and comm closing all clean out before the
-    // cross-node fade starts. An already-opaque veil (credits dismissal) keeps
-    // covering the stage, so skip the hidden closeout behind it.
-    if (!nodeTransitionActive.value) {
-      await playNodeClosingAnimations();
-      if (disposed || generation !== loadGeneration) {
-        return;
-      }
+    // The outgoing BGM starts fading out together with the cross-node visual
+    // transition; the incoming node's first BGM cue then fades in.
+    if (!preserveOldEdSong) {
+      startNodeBgmFadeOut();
     }
+    // Start the cross-node fade together with the outgoing node's closing
+    // animations (box/narration disappear, portrait fade-out and comm closing)
+    // so everything collapses while the veil fades over it. An already-opaque
+    // veil (credits dismissal) keeps covering the stage, so skip the hidden
+    // closeout behind it. Swap only once both the veil and closeout finish.
+    const closing = nodeTransitionActive.value
+      ? Promise.resolve()
+      : playNodeClosingAnimations();
     await coverNodeTransition(generation);
+    if (disposed || generation !== loadGeneration) {
+      return;
+    }
+    await closing;
     if (disposed || generation !== loadGeneration) {
       return;
     }
@@ -3649,6 +4080,8 @@ async function updateStory(chunk?: string, restart = false) {
   resetScene(preserveOldEdSong, switchingNode || props.continuousBgm);
   resetBackgroundMove();
   resetCgEffects();
+  // The incoming node's first music cue fades in with the node transition.
+  nodeBgmFadeIn = switchingNode && !preserveOldEdSong;
   // Native goParticleSpark lives on AVGController across story files: when the
   // incoming node re-declares <火花> before any <关闭火花>, keep the existing
   // emitter running rather than resetting and respawning it.
@@ -3662,6 +4095,7 @@ async function updateStory(chunk?: string, restart = false) {
   } catch {
     if (!disposed && generation === loadGeneration) {
       resetCgEffects();
+      nodeBgmFadeIn = false;
       clearNodeTransitionTimer();
       nodeTransitionActive.value = false;
       preloading.value = false;
@@ -3673,6 +4107,7 @@ async function updateStory(chunk?: string, restart = false) {
     return;
   }
   loadedStoryKey.value = storyKey.value;
+  initialStoryState = story.saveState();
   gameplayFallbackBgm = props.fallbackBgm ?? getGameplayBgmFallback(storyKey.value) ?? '';
   if (gameplayFallbackBgm !== '' && !preserveOldEdSong
     && (backgroundMusic === null || pendingCarriedBgm !== null)) {
@@ -3683,6 +4118,39 @@ async function updateStory(chunk?: string, restart = false) {
   }
   storyLoaded.value = true;
   preloading.value = false;
+  const searchTarget = restart ? undefined : props.searchTarget;
+  if (searchTarget) {
+    const jumped = replayStoryToTarget(searchTarget);
+    if (jumped) {
+      canPersist.value = persistenceEnabled.value;
+      if (props.storyKey && props.trackProgress !== false) {
+        setLastStory(loadedStoryKey.value);
+      }
+      nextLine();
+      saveProgressNow();
+      emit('search-target-consumed');
+      emit('resume-checked');
+      emit('story-loaded');
+      if (switchingNode) {
+        await nextTick();
+        await new Promise<void>((resolve) => {
+          window.requestAnimationFrame(() => window.requestAnimationFrame(() => resolve()));
+        });
+        if (!disposed && generation === loadGeneration) {
+          nodeTransitionActive.value = false;
+        }
+      }
+      return;
+    }
+    try {
+      story.loadState(initialStoryState);
+    } catch { /* ignore */ }
+    resetScene();
+    resetBackgroundMove();
+    resetCgEffects();
+    history.splice(0, history.length);
+    emit('search-target-consumed');
+  }
   nextLine();
 
   const record = restart ? undefined : getStoryProgress(loadedStoryKey.value);
@@ -3757,7 +4225,7 @@ async function restartStory() {
   await updateStory(props.chunk, true);
 }
 defineExpose({
-  restartStory, playCredits, playNativeOldEd, playSlowShockCredits,
+  restartStory, playCredits, playNativeOldEd, playSlowShockCredits, jumpToSearchTarget,
 });
 
 function chooseDisplayedOption(option: number) {
@@ -3916,7 +4384,8 @@ function resumeStory() {
     startOver();
     return;
   }
-  history.splice(0, history.length, ...(record.history ?? []));
+  const backfilled = collectBackfilledHistory(record);
+  history.splice(0, history.length, ...(backfilled ?? record.history ?? []));
   resetBackgroundMove();
   resetCgEffects();
   applySnapshot(record.snapshot);

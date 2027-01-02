@@ -155,6 +155,20 @@ export class StoryInterpreter {
     return line;
   }
 
+  /** Source line about to be yielded by the next `next()` call, when known. */
+  currentSourceLine(): number | undefined {
+    if (!this.story.isLoaded()) {
+      return undefined;
+    }
+    try {
+      const info = this.story.currentDebugInfo();
+      const match = /^(\d+)(?::|$)/.exec(info?.source ?? '');
+      return match ? Number(match[1]) : undefined;
+    } catch {
+      return undefined;
+    }
+  }
+
   /** Serializes the interpreter position so it can be restored later. */
   saveState(): string {
     return this.story.save();

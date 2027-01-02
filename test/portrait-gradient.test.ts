@@ -93,13 +93,13 @@ describe('native portrait gradient cue inventory', () => {
         });
       });
     });
-    assert.equal(tokenCount, 124);
+    assert.equal(tokenCount, 125);
     assert.equal(tokenCount, gradientData.counts.compiledTokens);
-    assert.equal(gradientData.counts.compiledLines, 124);
-    assert.equal(gradientData.counts.stories, 74);
+    assert.equal(gradientData.counts.compiledLines, 125);
+    assert.equal(gradientData.counts.stories, 75);
     assert.equal(gradientData.counts.rawAttachedOccurrences, 99);
-    assert.equal(gradientData.counts.mappedRawOccurrences, 98);
-    assert.equal(gradientData.counts.mappedCompiledTokens, 124);
+    assert.equal(gradientData.counts.mappedRawOccurrences, 99);
+    assert.equal(gradientData.counts.mappedCompiledTokens, 125);
     assert.equal(gradientData.counts.rawEffectSegmentIgnored, 3);
     assert.equal(gradientData.schemaVersion, 1);
 
@@ -124,7 +124,7 @@ describe('native portrait gradient cue inventory', () => {
     assert.deepEqual(distribution, {
       'show:1': 15,
       'show:1.5': 5,
-      'show:2': 83,
+      'show:2': 84,
       'show:2.5': 1,
       'show:3': 13,
       'hide:1': 1,

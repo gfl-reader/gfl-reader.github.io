@@ -31,6 +31,21 @@ describe('same soundtrack across consecutive story nodes', () => {
     expect(teller).toContain('stopPendingCarriedBgm();\n      options.value = line.select;');
     expect(teller).toMatch(/stopPendingCarriedBgm\(\);\s+if \(fxDisplayGateActive\.value\) \{[\s\S]*?\}\s+if \(nativeMaskCueOnTurn \|\| lineQueuedMaskClip \|\| currentLineMaskReveal/);
     expect(teller).toContain('updateLine(line.text, tags);\n      hasDisplayedDialogue = true;');
-    expect(teller).toContain('visualFxCommand.value = null;\n  scene.value?.cancelMaskFx?.();\n  stopPendingCarriedBgm();');
+    expect(teller).toContain('const preserveEndCover = fxDisplayGateActive.value;\n  if (!preserveEndCover) {\n    visualFxCommand.value = null;\n    scene.value?.cancelMaskFx?.();\n    fxDisplayGateActive.value = false;\n  }\n  nodeBgmFadeIn = false;\n  stopPendingCarriedBgm();');
+  });
+
+  it('crossfades node BGM across a node transition', () => {
+    expect(teller).toContain('const NODE_BGM_FADE_OUT_MS = 400;');
+    expect(teller).toContain('const NODE_BGM_FADE_IN_MS = 500;');
+    expect(teller).toContain('function startNodeBgmFadeOut() {');
+    expect(teller).toContain('fadeAudioOut(audio, NODE_BGM_FADE_OUT_MS, bus);');
+    expect(teller).toContain('fadeAudioIn(target, NODE_BGM_FADE_IN_MS, audioBus, 0);');
+    expect(teller).toContain('nodeBgmFadeIn = switchingNode && !preserveOldEdSong;');
+    expect(teller).toContain('if (!activeAudioFades.has(carried.element)) {');
+    expect(teller).toContain('if (nodeFade || nodeBgmFadeIn) {');
+    const fadeOutCall = teller.indexOf('startNodeBgmFadeOut();');
+    const coverCall = teller.indexOf('await coverNodeTransition(generation);');
+    expect(fadeOutCall).toBeGreaterThan(-1);
+    expect(coverCall).toBeGreaterThan(fadeOutCall);
   });
 });

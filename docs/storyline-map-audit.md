@@ -672,7 +672,7 @@ extras listing does not override that direct interpreter evidence.
 - `src/story/readingOrder.ts` now groups the main story into five arcs:
   Sangvis Ferri (Prologue → 0–5 → 5.5 → 6 → Night 4 → 7 → 7.5 → 7.75 →
   8 → 9 → 8.5 → 10 → 10.5 → ST AR-15 → M4A1), KCCO (10.75 → UMP45 →
-  M4 SOPMOD II → 11 → UMP9 → HK416 → 11.5 → 11.75 → 12 → 12.5 → M950A →
+  M4 SOPMOD II → 11 → 11.5 → UMP9 → HK416 → 11.75 → 12 → 12.5 → M950A →
   M500), Berlin (13 → RO635 → 13.25 → G11 → 13.5 → 13.75 → AN-94 → AK-15 →
   13.8), Avernus (13.9 → 13.95 → Maze Guess → 14) and Frankfurt
   (Lost in Thoughts → 15.1 → 15.2 → 15.3 → AK-12 → 15.4 → 15.5 → 15.6 →

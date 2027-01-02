@@ -253,7 +253,15 @@ const retainedSpeakerId = ref<string | null>(null);
 const focusOverride = computed(() => focusOverrideForSprites(props.sprites));
 const reminiscenceActive = computed(() => isReminiscenceActive(props.classes));
 const heldPortraitKeys = computed(() => new Set(props.heldPortraits ?? []));
-const portraitKeys = computed(() => portraitTransitionKeys(props.sprites));
+const portraitKeys = computed(() => {
+  const baseKeys = portraitTransitionKeys(props.sprites);
+  return baseKeys.map((key, index) => {
+    const sprite = props.sprites[index];
+    // A comm box and an on-stage portrait of the same character are distinct
+    // keyed elements so Vue's TransitionGroup runs their exit/entry fades.
+    return sprite?.id && props.remote?.has(sprite.id) ? `${key}:comm` : key;
+  });
+});
 const activeSpeakerId = computed(() => resolveSpeakerSpriteId(
   props.sprites,
   props.speaker ?? '',
@@ -2390,27 +2398,35 @@ watch(() => props.history, async (history) => {
 });
 // Safari sometimes drops the CSS transitionend for leaving portraits (notably
 // when a comm box replaces a dialogue portrait), leaving them painted until
-// the next interaction. Nudge Vue's leave hook after the native 233.333 ms fade.
-let spriteLeaveTimer: ReturnType<typeof setTimeout> | undefined;
-watch(
-  () => portraitTransitionKeys(props.sprites).join('|'),
-  () => {
-    if (spriteLeaveTimer !== undefined) clearTimeout(spriteLeaveTimer);
-    spriteLeaveTimer = setTimeout(() => {
-      spriteLeaveTimer = undefined;
-      if (transitionLeaveSuppressed.value) dropSuppressedLeavingPortraits();
-      if (typeof TransitionEvent === 'undefined') return;
-      backgroundSpace.value?.querySelectorAll('.sprites .sprite-leave-active').forEach((el) => {
+// the next interaction. Nudge only stuck leaving elements after their native
+// 233.333 ms fade; each element gets its own timer so rapid line changes never
+// postpone cleanup and running exit animations are never cut short.
+const spriteLeaveCleanupTimers = new Map<Element, ReturnType<typeof setTimeout>>();
+const SPRITE_LEAVE_CLEANUP_MS = 300;
+function scheduleSpriteLeaveCleanup() {
+  nextTick(() => {
+    if (transitionLeaveSuppressed.value) dropSuppressedLeavingPortraits();
+    const leaving = backgroundSpace.value
+      ?.querySelectorAll('.sprites .sprite-leave-active') ?? [];
+    leaving.forEach((el) => {
+      if (spriteLeaveCleanupTimers.has(el)) return;
+      const timer = setTimeout(() => {
+        spriteLeaveCleanupTimers.delete(el);
+        if (!el.isConnected || !el.classList.contains('sprite-leave-active')) return;
+        if (typeof TransitionEvent === 'undefined') return;
         el.dispatchEvent(new TransitionEvent('transitionend', {
           bubbles: true,
           propertyName: 'opacity',
         }));
-      });
-    }, 400);
-  },
-);
+      }, SPRITE_LEAVE_CLEANUP_MS);
+      spriteLeaveCleanupTimers.set(el, timer);
+    });
+  });
+}
+watch(() => portraitKeys.value.join('|'), scheduleSpriteLeaveCleanup);
 onUnmounted(() => {
-  if (spriteLeaveTimer !== undefined) clearTimeout(spriteLeaveTimer);
+  spriteLeaveCleanupTimers.forEach((timer) => clearTimeout(timer));
+  spriteLeaveCleanupTimers.clear();
   if (transitionLeaveTimer !== undefined) clearTimeout(transitionLeaveTimer);
 });
 </script>
@@ -2429,6 +2445,7 @@ onUnmounted(() => {
       'native-mask-transition': suppressCompiledFade,
       'transition-leave-suppressed': transitionLeaveSuppressed,
       'skim-reading': skimReading,
+      'options-open': options.length > 0 && !history,
       'motion-disabled': reduceMotion }]"
     :style="{ '--backdrop-nudge': backdropNudge }"
     @click.capture="releaseToolbarFocus"
@@ -2727,8 +2744,11 @@ onUnmounted(() => {
 .story-background.eye-reveal-pending .options {
   visibility: hidden;
 }
-.story-background.is-node-switching .sprites .sprite,
-.story-background.is-node-switching .sprites .sprite * {
+/* Entering/incoming sprites do not tween behind the veil, but outgoing
+ * sprites keep their closing leave animations so they collapse while the
+ * node fade plays. */
+.story-background.is-node-switching .sprites .sprite:not(.sprite-leave-active),
+.story-background.is-node-switching .sprites .sprite:not(.sprite-leave-active) * {
   animation: none !important;
   transition: none !important;
 }
@@ -2741,6 +2761,22 @@ onUnmounted(() => {
 .story-background.transition-content-pending .sprites,
 .story-background.transition-content-pending .dialog {
   visibility: hidden !important;
+}
+/* A branch choice owns the stage while its menu is open. Hide every scene
+ * layer behind the options so portraits/background that already faded out
+ * during the node closeout cannot become visible again behind the choice. */
+.story-background.options-open {
+  background: black;
+}
+.story-background.options-open .background-image,
+.story-background.options-open .narrator-background-dim,
+.story-background.options-open .sprites,
+.story-background.options-open .prologue-black-mask,
+.story-background.options-open .prologue-black-point,
+.story-background.options-open .prologue-eye-overlay,
+.story-background.options-open .story > :not(.options) {
+  visibility: hidden !important;
+  opacity: 0 !important;
 }
 /* A native mask transition replaces the scene as a unit; outgoing ordinary
  * portraits must not fade/slide over the incoming background while it plays. */

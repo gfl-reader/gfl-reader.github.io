@@ -25,9 +25,9 @@ describe('Lost in Thoughts ending-branch curation', () => {
       expect(story.files).toHaveLength(1);
       expect(fs.existsSync(`public/stories/${story.files[0]}`)).toBe(true);
     });
-    // Raw -61-ext-* are one-line Blending tutorial/pickup notices and are not
-    // part of the local EN/CN narrative mirrors.
-    expect(fs.readdirSync('public/stories').filter((file) => /^-61-ext/.test(file))).toEqual([]);
+    // Raw -61-ext-* are one-line Blending tutorial/pickup notices restored in
+    // the EN/CN mirrors; they are not narrative nodes in the catalog.
+    expect(fs.readdirSync('public/stories').filter((file) => /^-61-ext/.test(file))).toHaveLength(13);
     expect(chapter.stories.flatMap((story) => story.files).some((file) => (
       String(file).includes('-ext-')
     ))).toBe(false);

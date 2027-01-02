@@ -19,7 +19,7 @@ const EMERGENCY: [string, string[]][] = [
   ['Morning Conference III', ['12-3-1e.txt', '12-3-2e.txt']],
   ['Morning Conference IV', ['12-4-1e.txt', '12-4-2e.txt']],
 ];
-/** CN/raw-only in-node gameplay tips; EN lacks all five. */
+/** Raw-only in-node gameplay tips restored in both mirrors but outside the catalog. */
 const CN_ONLY_POINTS = [
   '12-1-1e-point90271.txt', '12-1-1e-point90278.txt',
   '12-1-4-point90005.txt', '12-1-4-point90009.txt',
@@ -46,18 +46,18 @@ describe('EP. 12 Gasp Normal and Emergency reading tree', () => {
     expect(TITLES).toHaveLength(10);
   });
 
-  test('five CN/raw-only point tips stay untouched on disk but absent from the EN-backed catalog', () => {
+  test('five raw-only point tips stay in both restored mirrors but absent from the EN-backed catalog', () => {
     const used = chapter.stories.flatMap((story) => story.files as string[]);
     CN_ONLY_POINTS.forEach((file) => {
       expect(file).toMatch(/point\d+\.txt$/);
-      expect(fs.existsSync(`public/stories/${file}`), `EN should lack ${file}`).toBe(false);
+      expect(fs.existsSync(`public/stories/${file}`), `EN ${file}`).toBe(true);
       expect(fs.existsSync(`public/stories-cn/${file}`), `CN should keep ${file}`).toBe(true);
       expect(used).not.toContain(file);
       expect(chapter.stories.some((story) => (story.files as string[]).includes(file))).toBe(false);
     });
     const en = fs.readdirSync('public/stories').filter((file) => /^12-/.test(file)).sort();
-    expect(en).toEqual([...CORE_FILES].sort());
-    expect(en).toHaveLength(20);
+    expect(en).toEqual([...CORE_FILES, ...CN_ONLY_POINTS].sort());
+    expect(en).toHaveLength(25);
     const cn = fs.readdirSync('public/stories-cn').filter((file) => /^12-/.test(file)).sort();
     expect(cn).toEqual([...CORE_FILES, ...CN_ONLY_POINTS].sort());
     expect(cn).toHaveLength(25);

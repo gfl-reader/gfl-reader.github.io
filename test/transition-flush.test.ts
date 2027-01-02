@@ -100,24 +100,33 @@ describe('transition flush invariants', () => {
     expect(scene).toContain('.story-background.skim-reading.dialog-awaiting-reveal .dialog,');
   });
 
-  it('node swaps play the outgoing closing animations before the cross-node fade', () => {
+  it('node swaps start the cross-node fade while the outgoing closing animations play', () => {
     expect(teller).toContain('async function playNodeClosingAnimations() {');
-    expect(teller).toContain('if (!nodeTransitionActive.value) {\n      await playNodeClosingAnimations();');
-    const closeCall = teller.indexOf('await playNodeClosingAnimations();');
+    expect(teller).toContain('const closing = nodeTransitionActive.value\n      ? Promise.resolve()\n      : playNodeClosingAnimations();');
+    const closingStart = teller.indexOf('const closing = nodeTransitionActive.value');
     const veilCall = teller.indexOf('await coverNodeTransition(generation);');
-    expect(closeCall).toBeGreaterThan(-1);
-    expect(veilCall).toBeGreaterThan(closeCall);
-    // Portraits and comm cards leave via TransitionGroup, waiting only for the
-    // enabled native fade/hide durations.
+    const closingFinish = teller.indexOf('await closing;');
+    expect(closingStart).toBeGreaterThan(-1);
+    expect(veilCall).toBeGreaterThan(closingStart);
+    expect(closingFinish).toBeGreaterThan(veilCall);
+    // Portraits and comm cards leave via TransitionGroup while the veil fades,
+    // waiting only for the enabled native fade/hide durations.
     expect(teller).toContain('spriteCloseMs = Math.max(spriteCloseMs, NATIVE_PORTRAIT_MOVE_MS);');
     expect(teller).toContain('spriteCloseMs = Math.max(spriteCloseMs, COMM_BOX_SLIDE_MS);');
     expect(teller).toContain('clearPortraitDelayTimers();\n    heldPortraitKeys.value = [];\n    presentedSprites.value = [];');
+    // Leaving nodes keep their closing transitions while the node veil is active.
+    expect(scene).toContain('.story-background.is-node-switching .sprites .sprite:not(.sprite-leave-active),');
     // The scene collapses a still-open box (or fades centered narration) and
     // skips a box that is already pre-reveal/held at its collapsed pose.
     expect(scene).toContain('function playNodeClosing(onDone: () => void): boolean {');
     expect(scene).toContain('if (props.history || props.hideText || props.hideDialogue\n    || dialogPreReveal.value || heldDialogAnimations.length > 0) {\n    return false;\n  }');
     expect(scene).toContain('if (props.narratorMode) {\n    return playNarratorExit(onDone);\n  }\n  return playDialogHide(onDone);');
     expect(scene).toContain('suppressTransitionPortraitLeave,\n  playNodeClosing,\n});');
+  });
+
+  it('keeps a scripted box-gone end cover held instead of flashing the old scene', () => {
+    expect(teller).toContain('const preserveEndCover = fxDisplayGateActive.value;');
+    expect(teller).toContain('if (!preserveEndCover) {\n    visualFxCommand.value = null;\n    scene.value?.cancelMaskFx?.();\n    fxDisplayGateActive.value = false;\n  }');
   });
 
   it('a press on a blank held reveal shows the whole line instead of advancing', () => {

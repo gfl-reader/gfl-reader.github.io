@@ -123,6 +123,24 @@ test('node-switch reveal holds new sprites in their enter pose until the veil li
   assert.include(scene, 'nodeSpriteRevealPending.value = false;');
 });
 
+test('comm-frame switches animate and Safari leave cleanup never kills exits', () => {
+  const sprite = fs.readFileSync(
+    new URL('../src/components/media/SpriteImage.vue', import.meta.url),
+    'utf8',
+  );
+  const scene = fs.readFileSync(
+    new URL('../src/components/viewer/StoryScene.vue', import.meta.url),
+    'utf8',
+  );
+  assert.notInclude(sprite, ':has(.comm-box)');
+  assert.include(sprite, '.sprite.sprite-enter-from {');
+  // eslint-disable-next-line no-template-curly-in-string
+  assert.include(scene, '? `${key}:comm` : key;');
+  assert.include(scene, 'const spriteLeaveCleanupTimers = new Map<Element, ReturnType<typeof setTimeout>>();');
+  assert.include(scene, 'const SPRITE_LEAVE_CLEANUP_MS = 300;');
+  assert.include(scene, 'if (spriteLeaveCleanupTimers.has(el)) return;');
+});
+
 test('advance skip finishes only running CSS transitions and never snaps a new slot move', () => {
   const sprite = fs.readFileSync(
     new URL('../src/components/media/SpriteImage.vue', import.meta.url),
@@ -140,4 +158,15 @@ test('advance skip finishes only running CSS transitions and never snaps a new s
   );
   assert.include(skip, 'if (!props.framed && finishPortraitCssTransitions()) skipped = true;');
   assert.notInclude(skip, 'beginCssSkipMotion');
+});
+
+test('branch choice menu hides scene layers behind the options only', () => {
+  const scene = fs.readFileSync(
+    new URL('../src/components/viewer/StoryScene.vue', import.meta.url),
+    'utf8',
+  );
+  assert.include(scene, "'options-open': options.length > 0 && !history,");
+  assert.include(scene, '.story-background.options-open .sprites,');
+  assert.include(scene, '.story-background.options-open .story > :not(.options) {');
+  assert.include(scene, 'visibility: hidden !important;\n  opacity: 0 !important;');
 });

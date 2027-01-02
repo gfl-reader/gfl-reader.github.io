@@ -169,7 +169,7 @@ describe('reading order', () => {
     ]);
     assert.deepEqual(titlesInSaga(resolved, 'KCCO Arc'), [
       'Continuum Turbulence', 'UMP45 MOD', 'M4 SOPMOD II MOD', 'Chapter 11',
-      'UMP9 MOD', 'HK416 MOD', 'Isomer', 'Shattered Connexion', 'Chapter 12',
+      'Isomer', 'UMP9 MOD', 'HK416 MOD', 'Shattered Connexion', 'Chapter 12',
       'Polarized Light', 'M950A MOD', 'M500 MOD',
     ]);
     assert.deepEqual(titlesInSaga(resolved, 'Berlin Arc'), [

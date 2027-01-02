@@ -21,7 +21,7 @@ const EMERGENCY: [string, string[]][] = [
   ['Hawk and Hound III', ['9-3-1e.txt', '9-3-2e.txt']],
   ['Hawk and Hound IV', ['9-4-1e.txt', '9-4-2e.txt']],
 ];
-/** Midnight remains in its own chapter; EN currently lacks Night II's CN/raw point. */
+/** Midnight stays in its own chapter; the raw-only Night II point remains outside the catalog. */
 const NIGHT: [string, string[]][] = [
   ['The Way Back is Paved with Light I', ['9-1-1n.txt', '9-1-2n.txt']],
   ['The Way Back is Paved with Light II', ['9-2-1n.txt', '9-2-2n.txt']],
@@ -53,17 +53,18 @@ describe('EP. 9 Lost Normal and Emergency reading tree', () => {
     expect(used.filter((file) => file.endsWith('e.txt'))).toEqual(
       EMERGENCY.flatMap(([, files]) => files),
     );
-    // EN has 28 root scripts: parent20 plus Night's eight bundled parts.
+    // EN has 29 root scripts: parent20, Night's eight bundled parts, and the
+    // restored raw-only Night II point script.
     const nightFiles = night.stories.flatMap((story) => story.files as string[]);
     const en = fs.readdirSync('public/stories').filter((file) => /^9-/.test(file)).sort();
-    expect(en).toEqual([...used, ...nightFiles].sort());
-    expect(en).toHaveLength(28);
-    // CN additionally mirrors the raw-only Night II point script. It is not
-    // an EN script, not a parent node, and not part of any current catalog bundle.
+    expect(en).toEqual([...used, ...nightFiles, CN_ONLY_NIGHT_PART].sort());
+    expect(en).toHaveLength(29);
+    // Both mirrors keep the restored raw-only Night II point script. It is
+    // not a parent node and not part of any current catalog bundle.
     const cn = fs.readdirSync('public/stories-cn').filter((file) => /^9-/.test(file)).sort();
     expect(cn).toEqual([...used, ...nightFiles, CN_ONLY_NIGHT_PART].sort());
     expect(cn).toHaveLength(29);
-    expect(fs.existsSync(`public/stories/${CN_ONLY_NIGHT_PART}`)).toBe(false);
+    expect(fs.existsSync(`public/stories/${CN_ONLY_NIGHT_PART}`)).toBe(true);
     expect(fs.existsSync(`public/stories-cn/${CN_ONLY_NIGHT_PART}`)).toBe(true);
     expect([...used, ...nightFiles]).not.toContain(CN_ONLY_NIGHT_PART);
   });

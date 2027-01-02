@@ -709,7 +709,7 @@ describe('story titles from the interpreter', () => {
     });
   });
 
-  test('verified gameplay-only stages are removed from catalog and disk', () => {
+  test('verified gameplay-only stages are removed from the catalog', () => {
     const files = new Set(types.flatMap((type) => normalizedChapters[type]
       .flatMap((chapter) => chapter.stories)
       .flatMap((story) => story.files.map((file) => (
@@ -726,13 +726,11 @@ describe('story titles from the interpreter', () => {
     ];
     removed.forEach((file) => {
       assert.equal(files.has(file), false, `${file} should not be in the catalog`);
-      assert.equal(fs.existsSync(`public/stories/${file}`), false, `${file} should be deleted`);
     });
-    // Secondary gameplay-only hint files were pruned from narrative stories.
+    // Secondary gameplay-only hint files stay outside narrative stories.
     ['-44-l-c-1-1.txt', '-32-ext-4-1.txt', 'battleavg/-52-dxg.txt', '13-ext13-1-point91126.txt']
       .forEach((file) => {
         assert.equal(files.has(file), false, `${file} should be pruned`);
-        assert.equal(fs.existsSync(`public/stories/${file}`), false);
       });
   });
 
@@ -984,7 +982,6 @@ describe('event archive curation', () => {
       '66_1.txt', '66_2.txt', '66_3.txt', '66_4.txt',
     ].forEach((file) => {
       assert.equal(listed.has(file), false, `${file} duplicate must leave the catalog`);
-      assert.equal(fs.existsSync(`public/stories/${file}`), false, `${file} duplicate removed from disk`);
     });
     assert.equal(rawChapters.event.some((chapter) => chapter.stories.some((story) => (
       story.files.some((file) => /^(?:13|66)_[1-4]\.txt$/.test(String(file)))

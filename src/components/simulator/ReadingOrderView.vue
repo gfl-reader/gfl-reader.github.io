@@ -27,6 +27,8 @@ import {
   loadFaceAnchors, modDollForChapter,
 } from '../../story/covers';
 import StoryCard from './StoryCard.vue';
+import StorySearch from './StorySearch.vue';
+import type { FullTextSearchSelection } from '../../story/fullTextSearch';
 import OfflineButton from './OfflineButton.vue';
 import DeleteDownloadedButton from './DeleteDownloadedButton.vue';
 import TololoLikeButton from './TololoLikeButton.vue';
@@ -72,6 +74,7 @@ const {
 // eslint-disable-next-line no-spaced-func
 const emit = defineEmits<{
   (event: 'select', key: string): void,
+  (event: 'search-select', selection: FullTextSearchSelection): void,
   /** Dedicated PV/ED button: play the media without continuing into the chapter. */
   (event: 'open-media', key: string): void,
   (event: 'resume', key: string): void,
@@ -83,6 +86,11 @@ const emit = defineEmits<{
 }>();
 
 const TABS = HOME_TABS;
+const homeSearch = ref('');
+
+function openSearchResult(selection: FullTextSearchSelection) {
+  emit('search-select', selection);
+}
 
 const activeTab = computed({
   get: () => props.activeTab,
@@ -820,12 +828,17 @@ function resume() {
           </div>
         </div>
       </div>
-      <nav class="topbar-tabs">
-        <button v-for="tab in TABS" :key="tab.key" class="tab"
-          :class="{ active: activeTab === tab.key }" @click="activeTab = tab.key">
-          {{ tab.label }}
-        </button>
-      </nav>
+      <div class="topbar-bar">
+        <nav class="topbar-tabs">
+          <button v-for="tab in TABS" :key="tab.key" class="tab"
+            :class="{ active: activeTab === tab.key }" @click="activeTab = tab.key">
+            {{ tab.label }}
+          </button>
+        </nav>
+        <div class="topbar-search">
+          <story-search v-model="homeSearch" compact @select="openSearchResult" />
+        </div>
+      </div>
     </header>
 
     <div v-if="activeTab === 'reading'" class="reading-body">
@@ -1363,12 +1376,27 @@ function resume() {
   padding:0 10px;
   font-size:.8em;
 }
+.topbar-bar {
+  display:flex;
+  align-items:flex-end;
+  gap:1em;
+  margin-top:.6em;
+  border-bottom:1px solid #ffffff18;
+}
 .topbar-tabs {
+  flex:1 1 auto;
+  min-width:0;
   display:flex;
   align-items:center;
   gap:.55em;
-  margin-top:.6em;
-  border-bottom:1px solid #ffffff18;
+}
+.topbar-search {
+  flex:0 1 19em;
+  min-width:12em;
+  margin-bottom:.15em;
+}
+.topbar-search :deep(.story-search) {
+  width:100%;
 }
 .tab {
   position:relative;
@@ -2081,12 +2109,24 @@ body::-webkit-scrollbar {
     justify-self:end;
     margin-left:0;
   }
+  .topbar-bar {
+    flex-direction:column-reverse;
+    align-items:stretch;
+    gap:0;
+    margin-top:.45em;
+  }
   .topbar-tabs {
     margin-top:.45em;
     flex-wrap:wrap;
     gap:.3em .55em;
     overflow-x:clip;
     scrollbar-width:none;
+  }
+  .topbar-search {
+    flex:none;
+    width:100%;
+    min-width:0;
+    margin-bottom:0;
   }
   .topbar-tabs::-webkit-scrollbar {
     display:none;

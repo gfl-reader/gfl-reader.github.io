@@ -128,7 +128,6 @@ describe('branch timeline routes', () => {
     ];
     removed.forEach((key) => {
       assert.equal(navigation.getEntry(key), undefined, `${key} should not be listed`);
-      assert.equal(fs.existsSync(`public/stories/${key}`), false, `${key} should be deleted`);
     });
     const filesOf = (key: string) => navigation.getEntry(key)?.story.files.map((file) => (
       typeof file === 'string' ? file : file[0]

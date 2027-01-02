@@ -110,6 +110,9 @@ import {
   REMOTE_CHINESE_STORY_ORIGIN, REMOTE_MEDIA_ORIGIN, USE_REMOTE_MEDIA,
 } from '../../story/remote';
 import type { StorySection } from './chapterLabels';
+import {
+  resolveFullTextSearchTarget, type FullTextSearchSelection,
+} from '../../story/fullTextSearch';
 
 // The home screen does not need the reader/compiler/chart implementation.
 // Async component and dynamic-import chunks keep those megabytes out of the
@@ -152,6 +155,13 @@ interface MediaJump {
 
 const chunk = ref('');
 const teller = ref<InstanceType<typeof StoryTellerComponent>>();
+let currentStoryMarkdown = '';
+interface PendingSearchJump {
+  key: string;
+  selection: FullTextSearchSelection;
+}
+let pendingSearchJump: PendingSearchJump | null = null;
+const searchJumpTarget = ref<{ line: number; text: string; ordinal: number }>();
 const loading = ref(false);
 const showHome = ref(true);
 const loadedLanguage = ref<'en' | 'zh'>(settings.language);
@@ -360,6 +370,12 @@ async function switchStory() {
       && !dualRandomnessShouldInjectCredits(key, isStoryRead)
       ? withoutUnreadyCredits(markdown)
       : markdown;
+    currentStoryMarkdown = readableMarkdown;
+    const pendingJump = pendingSearchJump?.key === key ? pendingSearchJump : null;
+    pendingSearchJump = null;
+    searchJumpTarget.value = pendingJump
+      ? resolveFullTextSearchTarget(readableMarkdown, pendingJump.selection)
+      : undefined;
     chunk.value = await compileMarkdown(readableMarkdown);
     loading.value = false;
   } catch (e) {
@@ -741,6 +757,20 @@ function openStoryKeyDirect(key: string) {
   autoResumeNext.value = false;
   resumePromptAllowed.value = true;
   openStory(key, false, resume);
+}
+
+function openSearchResult(selection: FullTextSearchSelection) {
+  if (selection.key === value.value && !eventMediaByKey(selection.key)
+    && teller.value && currentStoryMarkdown !== '') {
+    const target = resolveFullTextSearchTarget(currentStoryMarkdown, selection);
+    if (target) {
+      teller.value.jumpToSearchTarget(target);
+      return;
+    }
+  }
+  pendingSearchJump = { key: selection.key, selection };
+  // eslint-disable-next-line @typescript-eslint/no-use-before-define
+  openStoryFromMenu(selection.key);
 }
 
 function openStoryFromMenu(key: string) {
@@ -2883,14 +2913,16 @@ async function importBackup(event: Event) {
           </div>
           <p v-if="backupMessage" class="drawer-message">{{ backupMessage }}</p>
           <story-list :value="value"
-            :section="homeTab" @update:value="openStoryFromMenu" />
+            :section="homeTab" @update:value="openStoryFromMenu"
+            @search-select="openSearchResult" />
         </n-drawer-content>
       </n-drawer>
       <reading-order-view v-if="showHome"
         v-model:active-tab="homeTab"
         :auto-position-last-read="initialHomeOpen"
         @initial-positioned="initialHomeOpen = false"
-        @select="openStoryFromMenu" @open-media="openMediaFromMenu"
+        @select="openStoryFromMenu" @search-select="openSearchResult"
+        @open-media="openMediaFromMenu"
         @resume="resumeStoryFromHome"
         @open-menu="showMenu = true" @open-map="openMapForEp">
       </reading-order-view>
@@ -2931,6 +2963,8 @@ async function importBackup(event: Event) {
         :resume-at-branch-end="resumeAtBranchEnd"
         :instant-node-changes="instantStorySwap"
         :inactive="showGameplayMap"
+        :search-target="searchJumpTarget"
+        @search-target-consumed="searchJumpTarget = undefined"
         @story-loaded="onStoryLoaded"
         @option-selected="handleOptionSelected"
         @back-to-choice="openAtChoice"

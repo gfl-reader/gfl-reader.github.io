@@ -5,6 +5,7 @@ import { rotatedScreenToLogicalPoint } from '../src/story/viewport';
 const read = (path: string) => fs.readFileSync(path, 'utf8');
 const simulator = read('src/components/simulator/StorySimulator.vue');
 const list = read('src/components/simulator/StoryList.vue');
+const search = read('src/components/simulator/StorySearch.vue');
 const likes = read('src/story/tololoLikes.ts');
 
 describe('fake-landscape simulator popups', () => {
@@ -35,17 +36,17 @@ describe('fake-landscape simulator popups', () => {
   });
 
   test('full-text search modal sizes from logical viewport vars only', () => {
-    expect(list).toContain(
-      'max-width: calc(var(--viewport-width, 100vw) * 0.9\n'
+    expect(search).toContain(
+      'max-width:calc(var(--viewport-width, 100vw) * 0.9\n'
       + '        - var(--stage-safe-left, 0px) - var(--stage-safe-right, 0px));',
     );
-    expect(list).toContain(
-      'max-height: calc(var(--viewport-height, 100vh) * 0.9\n'
+    expect(search).toContain(
+      'max-height:calc(var(--viewport-height, 100vh) * 0.9\n'
       + '        - var(--stage-safe-top, 0px) - var(--stage-safe-bottom, 0px));',
     );
-    expect(list).not.toContain('min(90vw');
-    expect(list).not.toContain('min(90vh');
-    expect(list).toContain('to="#app"');
+    expect(search).not.toContain('min(90vw');
+    expect(search).not.toContain('min(90vh');
+    expect(search).toContain('to="#app"');
   });
 });
 

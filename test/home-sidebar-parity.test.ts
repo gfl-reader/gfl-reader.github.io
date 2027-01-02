@@ -119,4 +119,11 @@ describe('sidebar mirrors the home tabs', () => {
     const allMenu = homeMenu('all');
     expect(allMenu.map((group) => group.label)).toEqual(HOME_TABS.map((tab) => tab.label));
   });
+
+  test('sidebar and home titlebar share the search bar', () => {
+    expect(storyList).toContain("import StorySearch from './StorySearch.vue';");
+    expect(storyList).toContain('<story-search v-model="filter" @select="selectSearchResult" />');
+    expect(orderView).toContain("import StorySearch from './StorySearch.vue';");
+    expect(orderView).toContain('<story-search v-model="homeSearch" compact @select="openSearchResult" />');
+  });
 });

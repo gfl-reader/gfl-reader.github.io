@@ -20,7 +20,7 @@ const EMERGENCY: [string, string[]][] = [
   ['Immemorial III', ['13-3-1e.txt', '13-3-2e.txt']],
   ['Immemorial IV', ['13-4-1e.txt', '13-4-2e.txt']],
 ];
-/** Six CN/raw-only gameplay tips, assigned to existing titles by Elmo. */
+/** Six raw-only gameplay tips restored in both mirrors, assigned to existing titles by Elmo. */
 const CN_ONLY_EXTS = [
   '13-ext13-1-point91126.txt', // Stay in Position
   '13-ext13-1e-point91358.txt', // Immemorial I
@@ -55,18 +55,18 @@ describe('EP. 13 The Oblivione Normal and Emergency reading tree', () => {
     });
   });
 
-  test('six CN/raw ext tips stay untouched on disk and outside the EN-backed catalog', () => {
+  test('six raw ext tips stay in both restored mirrors and outside the EN-backed catalog', () => {
     const used = chapter.stories.flatMap((story) => story.files as string[]);
     CN_ONLY_EXTS.forEach((file) => {
       expect(file).toMatch(/^13-ext13-.*point\d+\.txt$/);
-      expect(fs.existsSync(`public/stories/${file}`), `EN should lack ${file}`).toBe(false);
+      expect(fs.existsSync(`public/stories/${file}`), `EN ${file}`).toBe(true);
       expect(fs.existsSync(`public/stories-cn/${file}`), `CN should keep ${file}`).toBe(true);
       expect(used).not.toContain(file);
       expect(chapter.stories.some((story) => (story.files as string[]).includes(file))).toBe(false);
     });
     const en = fs.readdirSync('public/stories').filter((file) => /^13-/.test(file)).sort();
-    expect(en).toEqual([...CORE_FILES].sort());
-    expect(en).toHaveLength(20);
+    expect(en).toEqual([...CORE_FILES, ...CN_ONLY_EXTS].sort());
+    expect(en).toHaveLength(26);
     const cn = fs.readdirSync('public/stories-cn').filter((file) => /^13-/.test(file)).sort();
     expect(cn).toEqual([...CORE_FILES, ...CN_ONLY_EXTS].sort());
     expect(cn).toHaveLength(26);
