@@ -44,10 +44,14 @@ export interface StorySnapshot {
   classes: string[];
   narrator: string;
   narratorColor: string;
+  /** 1-based raw story script line shown at this snapshot, when known. */
+  sourceLine?: number;
   /** Raw-bound `:speaker_sprite[...]` id for the current line, when baked. */
   speakerSprite?: string;
   sprites: SavedSprite[];
   remote: string[];
+  /** Effective comm-framed portrait keys (preserves per-slot framing). */
+  framedKeys?: string[];
   text: string;
   options: SelectLine['select'];
   ended: boolean;
@@ -77,6 +81,7 @@ export interface SavedHistoryLine {
   narrator: string;
   narratorColor?: string;
   line: string;
+  sourceLine?: number;
 }
 
 /** Exact interpreter state captured while a choice was on screen. */

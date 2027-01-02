@@ -71,23 +71,26 @@ export function mandatoryReadingKeys(
 }
 
 /**
- * First mandatory reading-order entry with unread content. Selection starts at
- * the beginning of the reading order rather than at the last-read chapter, so
- * unfinished earlier chapters are not skipped. Pass the chapter being offered
- * as Resume to exclude it from the Next chapter action.
+ * Where the Next chapter action points: the latest mandatory reading-order
+ * entry that has been started but not finished, rather than the next unstarted
+ * chapter. If every started chapter is complete, falls back to the first
+ * mandatory entry with unread content.
  */
 export function nextUnfinishedReadingEntry<
   T extends Pick<ResolvedReadingEntry, 'keys' | 'optional' | 'bonus'>,
 >(
   entries: readonly T[],
   isRead: (key: string) => boolean,
-  exclude?: T,
 ): T | undefined {
-  return entries.find((entry) => (
-    entry !== exclude
-    && !readingEntryIsOptional(entry)
-    && entry.keys.some((key) => !isRead(key))
-  ));
+  const mandatory = entries.filter((entry) => !readingEntryIsOptional(entry));
+  for (let i = mandatory.length - 1; i >= 0; i -= 1) {
+    const entry = mandatory[i];
+    if (entry.keys.some((key) => isRead(key))
+      && entry.keys.some((key) => !isRead(key))) {
+      return entry;
+    }
+  }
+  return mandatory.find((entry) => entry.keys.some((key) => !isRead(key)));
 }
 
 function main(title: string, chapter: number, note?: string): OrderEntry {

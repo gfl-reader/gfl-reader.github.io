@@ -95,6 +95,142 @@ export function portraitTransitionKeys(
   });
 }
 
+/** Strip the comm-box marker and duplicate-occurrence suffix from a key. */
+export function portraitTransitionOwner(key: string): string {
+  const base = key.endsWith(':comm') ? key.slice(0, -':comm'.length) : key;
+  return base.replace(/#\d+$/, '');
+}
+
+/**
+ * Portrait owners whose ordinary on-stage portrait was removed in this commit
+ * and replaced by their comm box. Native CommunicationBoxEffect opens the
+ * remote card in place of the stage portrait, so the old ordinary node must be
+ * dropped at commit rather than run the normal leave fade. Vue waits two frames
+ * before starting leave/enter tweens; during that hold the old portrait would
+ * stay fully opaque over the incoming comm scene.
+ */
+export function commReplacedPortraitOwners(
+  previousKeys: readonly string[],
+  nextKeys: readonly string[],
+): string[] {
+  const nextSet = new Set(nextKeys);
+  const remoteOwners = new Set(
+    nextKeys
+      .filter((key) => key.endsWith(':comm'))
+      .map(portraitTransitionOwner),
+  );
+  const owners = new Set<string>();
+  previousKeys.forEach((key) => {
+    if (key.endsWith(':comm') || nextSet.has(key)) return;
+    const owner = portraitTransitionOwner(key);
+    if (remoteOwners.has(owner)) {
+      owners.add(owner);
+    }
+  });
+  return [...owners];
+}
+
+/**
+ * Symmetric comm exit/frame handoff: owners whose comm box is leaving while a
+ * new ordinary portrait of the same character replaces it on stage. The new
+ * stage portrait is the same native controller continuing, so it must appear
+ * at rest instead of replaying the portrait enter fade/slide under the comm
+ * hide animation.
+ */
+export function portraitReplacedCommOwners(
+  previousKeys: readonly string[],
+  nextKeys: readonly string[],
+): string[] {
+  const previousSet = new Set(previousKeys);
+  const nextSet = new Set(nextKeys);
+  const nextOrdinary = nextKeys
+    .filter((key) => !key.endsWith(':comm'))
+    .map((key) => ({ key, owner: portraitTransitionOwner(key) }));
+  const owners = new Set<string>();
+  previousKeys.forEach((key) => {
+    if (!key.endsWith(':comm') || nextSet.has(key)) return;
+    const owner = portraitTransitionOwner(key);
+    if (!nextOrdinary.some((entry) => entry.owner === owner && !previousSet.has(entry.key))) {
+      return;
+    }
+    owners.add(owner);
+  });
+  return [...owners];
+}
+
+export interface CommFramedSprite {
+  id?: string;
+  effects?: readonly string[];
+}
+
+/** Explicit per-sprite comm tokens in the compiled script. */
+const EXPLICIT_COMM_EFFECTS: ReadonlySet<string> = new Set(['通讯框', '新通讯框']);
+
+/**
+ * Resolve the per-slot comm framing state for one line.
+ *
+ * The transpiler records `:remote[...]` per character and keeps it sticky for
+ * the controller's lifetime, so a raw sticky continuation can omit the
+ * `通讯框` token. That must survive when the same slot continues (including an
+ * expression swap), but must not leak to a different simultaneous variant of
+ * the same character or to a re-entered controller. Keys keep slot identity
+ * for duplicate owners and stay owner-stable for ordinary expression swaps.
+ */
+export function resolveFramedPortraitKeys(
+  previousSprites: readonly CommFramedSprite[],
+  previousFramedKeys: ReadonlySet<string>,
+  nextSprites: readonly CommFramedSprite[],
+  remote: ReadonlySet<string>,
+): Set<string> {
+  const previousKeys = portraitTransitionKeys(previousSprites);
+  const nextKeys = portraitTransitionKeys(nextSprites);
+  const previousByKey = new Map<string, number>();
+  previousKeys.forEach((key, index) => previousByKey.set(key, index));
+  const previousById = new Map<string, number>();
+  previousSprites.forEach((sprite, index) => {
+    if (sprite.id) previousById.set(sprite.id, index);
+  });
+  const framed = new Set<string>();
+  nextSprites.forEach((sprite, index) => {
+    const key = nextKeys[index];
+    const { id } = sprite;
+    if (!id) return;
+    const explicit = (sprite.effects ?? [])
+      .some((effect) => EXPLICIT_COMM_EFFECTS.has(effect));
+    if (explicit) {
+      framed.add(key);
+      return;
+    }
+    if (!remote.has(id)) return;
+    const previousKeyIndex = previousByKey.get(key);
+    if (previousKeyIndex !== undefined) {
+      if (previousFramedKeys.has(key)) framed.add(key);
+      return;
+    }
+    // Duplicate-owner cast count changed (e.g. A#0/A#1 -> A): preserve a
+    // continuing framed sprite by exact id only, never by character alone.
+    const previousIdIndex = previousById.get(id);
+    if (previousIdIndex !== undefined
+      && previousFramedKeys.has(previousKeys[previousIdIndex])) {
+      framed.add(key);
+    }
+  });
+  return framed;
+}
+
+/** Map a per-slot framed key set back to the effective framed sprite ids. */
+export function framedSpriteIds(
+  sprites: readonly CommFramedSprite[],
+  framedKeys: ReadonlySet<string>,
+): Set<string> {
+  const keys = portraitTransitionKeys(sprites);
+  const ids = new Set<string>();
+  sprites.forEach((sprite, index) => {
+    if (sprite.id && framedKeys.has(keys[index])) ids.add(sprite.id);
+  });
+  return ids;
+}
+
 /**
  * Decide which displayed portrait owns the current line. Story speakers use
  * display labels ("416", "Taunt Fairy", "AK-74U") while image ids use asset

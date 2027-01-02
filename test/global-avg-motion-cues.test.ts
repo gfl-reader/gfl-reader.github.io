@@ -410,8 +410,8 @@ describe('global AVG cue lookup and reader injection format', () => {
       teller.indexOf('async function nextLine'),
       teller.indexOf('function advanceAfterDialogHide'),
     );
-    expect(nextLine).toContain('let l = story.next(option);');
-    expect(nextLine).not.toContain('let l = story.next(option);\n  pendingFxGateMs = 0;');
+    expect(nextLine).toContain('let l = readNext(option);');
+    expect(nextLine).not.toContain('let l = readNext(option);\n  pendingFxGateMs = 0;');
   });
 
   it('flushes staging-only box-gone clips and keeps node batches only through internal paragraphs', () => {

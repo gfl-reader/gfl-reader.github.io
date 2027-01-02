@@ -53,7 +53,7 @@ describe('native HitSeaCat (打海猫2) cue', () => {
     const standard = resolveCoverGeometry({ ...base, boxWidth: 1280, boxHeight: 720 });
     const narrow = resolveCoverGeometry({ ...base, boxWidth: 1280, boxHeight: 1000 });
     expect(standard.zoom).toBe(1);
-    expect(narrow.zoom).toBeCloseTo(1.386473, 6);
+    expect(narrow.zoom).toBeCloseTo(1.388889, 6);
     const scene = fs.readFileSync(new URL('../src/components/viewer/StoryScene.vue', import.meta.url), 'utf8');
     expect(scene).toMatch(/class="hit-sea-cat"[\s\S]{0,180}backgroundImageStyle/);
   });

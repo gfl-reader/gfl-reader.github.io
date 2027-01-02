@@ -610,34 +610,30 @@ describe('night stage and optional reading entries', () => {
     assert.ok(!bonusKeys.includes(afterMain!.key));
   });
 
-  test('next unfinished chapter scans from the start and excludes the resume chapter', () => {
+  test('next unfinished chapter prefers the latest started-but-unfinished entry', () => {
     const entries: {
       title: string; keys: string[]; optional?: boolean; bonus?: boolean;
     }[] = [
       { title: 'Finished', keys: ['finished.txt'], optional: false },
       { title: 'Optional night', keys: ['night.txt'], optional: true },
       { title: 'Unfinished early', keys: ['early-1.txt', 'early-2.txt'], optional: false },
-      { title: 'Unfinished later', keys: ['later.txt'], optional: false },
+      { title: 'Unfinished later', keys: ['later-1.txt', 'later-2.txt'], optional: false },
+      { title: 'Unstarted next', keys: ['next.txt'], optional: false },
       { title: 'Bonus', keys: ['bonus.txt'], bonus: true },
     ];
     const read = new Set(['finished.txt', 'early-2.txt']);
     const isRead = (key: string) => read.has(key);
-    // Even with a later chapter as the last read position, an earlier
-    // unfinished chapter is the next chapter.
+    // A started chapter wins over later unstarted chapters.
     assert.equal(nextUnfinishedReadingEntry(entries, isRead)?.title, 'Unfinished early');
-    assert.equal(
-      nextUnfinishedReadingEntry(entries, isRead, entries[3])?.title,
-      'Unfinished early',
-    );
-    // If the unfinished chapter is already offered as Resume, Next chapter
-    // moves on to the following unfinished mandatory chapter.
-    assert.equal(
-      nextUnfinishedReadingEntry(entries, isRead, entries[2])?.title,
-      'Unfinished later',
-    );
-    // Optional and bonus entries never become the automatic next chapter.
+    // With two started unfinished chapters, the latest in reading order wins.
+    read.add('later-1.txt');
+    assert.equal(nextUnfinishedReadingEntry(entries, isRead)?.title, 'Unfinished later');
+    // Once every started chapter is complete, continue with the unstarted one.
     read.add('early-1.txt');
-    read.add('later.txt');
+    read.add('later-2.txt');
+    assert.equal(nextUnfinishedReadingEntry(entries, isRead)?.title, 'Unstarted next');
+    // Optional and bonus entries never become the automatic next chapter.
+    read.add('next.txt');
     assert.equal(nextUnfinishedReadingEntry(entries, isRead), undefined);
   });
 });

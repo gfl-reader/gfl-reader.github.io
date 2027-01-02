@@ -15,7 +15,7 @@ describe('opening staging-only BlackMask1 must not leave an opaque mask', () => 
     const teller = fs.readFileSync(new URL('../src/components/viewer/StoryTeller.vue', import.meta.url), 'utf8');
     expect(teller).toContain('let hasDisplayedDialogue = false;');
     expect(teller).toContain('if (!hasDisplayedDialogue) {\n        pendingBoxGoneClips = [];\n        pendingBoxGoneVisuals = [];\n        deferredBoxGoneBlank = false;\n      }\n      flushBoxGoneClips();');
-    expect(teller).toMatch(/updateLine\(line\.text, tags\);\n\s+hasDisplayedDialogue = true;/);
+    expect(teller).toMatch(/updateLine\(line\.text, tags, sourceLine\);[\s\S]{0,200}?hasDisplayedDialogue = true;/);
     // Reset for every story load.
     expect(teller).toMatch(/pendingBoxGoneClips = \[\];\s+pendingBoxGoneVisuals = \[\];\s+pendingBoxGoneBlankFlush = false;\s+pendingBoxGoneVisualGateDeadline = 0;\s+currentLineEndsBoxGoneNode = false;\s+deferredBoxGoneBlank = false;\s+hasDisplayedDialogue = false;/);
   });

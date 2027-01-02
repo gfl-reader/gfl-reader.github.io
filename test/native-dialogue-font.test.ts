@@ -176,4 +176,16 @@ describe('AVG dialogue font', () => {
     expect(scene).toContain('bottom: calc(1.5px * var(--toolbar-scale));');
     expect(read('../src/assets/ui-theme.css')).toContain('size-adjust: 101%;');
   });
+
+  it('applies proportional punctuation widths to English story text only', () => {
+    const scene = read('../src/components/viewer/StoryScene.vue');
+    const teller = read('../src/components/viewer/StoryTeller.vue');
+    expect(scene).toContain("language?: 'en' | 'zh',");
+    expect(scene).toContain(':lang="language"');
+    expect(teller).toContain(':language="storyLanguage"');
+    const ruleStart = scene.indexOf('.story-background[lang="en"] {');
+    expect(ruleStart).toBeGreaterThan(0);
+    expect(scene.slice(ruleStart, ruleStart + 160))
+      .toContain('font-feature-settings: "pwid" 1;');
+  });
 });

@@ -68,13 +68,11 @@ describe('reader interaction regressions', () => {
   });
 
   it('offers Resume and Next chapter together with an unfinished-aware target', () => {
-    // Next chapter is selected from the whole reading order, never from the
-    // last-read chapter's position; an unfinished Resume chapter is excluded.
+    // Next chapter points at the latest started-but-unfinished mandatory
+    // chapter in reading order instead of the next unstarted chapter.
+    expect(orderView).not.toContain('const skip = resumeTarget.value');
     expect(orderView).toContain(
-      'const skip = resumeTarget.value ? resumeReadingEntry.value : undefined;',
-    );
-    expect(orderView).toContain(
-      'nextUnfinishedReadingEntry(entries, isStoryRead, skip)',
+      'nextUnfinishedReadingEntry(entries, isStoryRead)',
     );
     expect(orderView).toContain(
       'const entries = offlineMode.value\n'
@@ -211,15 +209,15 @@ describe('reader interaction regressions', () => {
   });
 
   it('clears the previous compiled story before remounting the reader', () => {
-    expect(simulator).toContain('function clearCompiledStory() {\n  chunk.value = \'\';\n}');
+    expect(simulator).toContain('function clearCompiledStory() {\n  chunk.value = \'\';\n  currentStoryMarkdown.value = \'\';\n}');
     expect((simulator.match(/clearCompiledStory\(\);/g) ?? []).length).toBe(3);
     expect(simulator).toContain('showHome.value = true;\n    showMenu.value = false;\n    homeTab.value = \'reading\';\n    clearCompiledStory();');
     expect(simulator).toContain('pendingReset.value = [];\n    clearCompiledStory();');
   });
 
   it('opens the eyes on the background before revealing dialogue and portrait', () => {
-    expect(teller).toContain("import { EYE_OPEN_DURATION_MS } from '../../story/eyeOpenEffect';");
-    expect(teller).toContain('EYE_OPEN_DURATION_MS, motionControls.value, \'masks\'');
+    expect(teller).toContain("import { EYE_OPEN_EYELID_OPEN_MS } from '../../story/eyeOpenEffect';");
+    expect(teller).toContain('EYE_OPEN_EYELID_OPEN_MS, motionControls.value, \'masks\'');
     expect(teller).toContain('pendingFxDisplayGateMs = Math.max(');
     // The deferred turn uses the ordinary sprite enter animation and normal
     // dialogue reveal; no eye-specific hiding or custom slide.

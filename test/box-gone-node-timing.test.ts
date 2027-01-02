@@ -45,6 +45,10 @@ describe('box-gone clip batches follow raw-node pages', () => {
     const advance = teller.slice(teller.indexOf('function requestNextLine'), teller.indexOf('async function getGlobalStory'));
     expect(advance.match(/flushBoxGoneClipsAtAdvance\(\);/g)?.length).toBe(6);
     expect(advance).not.toContain('flushBoxGoneClips();');
+    // A batch merely pending across internal pages must still allow a
+    // same-speaker keep-open; only the marked final paragraph blocks it.
+    expect(advance).toContain('const boxGoneClipsFireThisAdvance = currentLineEndsBoxGoneNode\n    && pendingBoxGoneClips.length > 0;');
+    expect(advance).toContain('if (!boxGoneClipsFireThisAdvance && pendingBoxGoneVisuals.length === 0) {');
     // A new raw line's avg_anim boundary flushes any still-pending batch.
     const apply = teller.slice(teller.indexOf('function applyAvgAnimTag'), teller.indexOf('function flushBoxGoneClips'));
     expect(apply).toContain('flushBoxGoneClips();');

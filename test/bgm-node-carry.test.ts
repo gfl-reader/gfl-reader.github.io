@@ -30,8 +30,8 @@ describe('same soundtrack across consecutive story nodes', () => {
   it('drops the carried BGM when the next node starts with dialogue or a choice', () => {
     expect(teller).toContain('stopPendingCarriedBgm();\n      options.value = line.select;');
     expect(teller).toMatch(/stopPendingCarriedBgm\(\);\s+if \(fxDisplayGateActive\.value\) \{[\s\S]*?\}\s+if \(nativeMaskCueOnTurn \|\| lineQueuedMaskClip \|\| currentLineMaskReveal/);
-    expect(teller).toContain('updateLine(line.text, tags);\n      hasDisplayedDialogue = true;');
-    expect(teller).toContain('const preserveEndCover = fxDisplayGateActive.value;\n  if (!preserveEndCover) {\n    visualFxCommand.value = null;\n    scene.value?.cancelMaskFx?.();\n    fxDisplayGateActive.value = false;\n  }\n  nodeBgmFadeIn = false;\n  stopPendingCarriedBgm();');
+    expect(teller).toContain('updateLine(line.text, tags, sourceLine);\n      // eslint-disable-next-line @typescript-eslint/no-use-before-define\n      captureDebugLineState(sourceLine);\n      hasDisplayedDialogue = true;');
+    expect(teller).toMatch(/const preserveEndCover = fxDisplayGateActive\.value\s+\|\| activeMaskCover !== null[\s\S]*?nodeBgmFadeIn = false;\n {2}stopPendingCarriedBgm\(\);/);
   });
 
   it('crossfades node BGM across a node transition', () => {

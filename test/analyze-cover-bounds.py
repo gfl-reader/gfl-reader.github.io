@@ -17,8 +17,9 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-import numpy as np
 from PIL import Image
+
+from artwork_bounds import measure_artwork_bounds
 
 ROOT = Path(__file__).resolve().parent.parent
 OUTPUT = ROOT / "src/data/cover-safe-bounds.json"
@@ -52,21 +53,6 @@ def cover_urls() -> set[str]:
     return urls
 
 
-def content_bounds(path: Path) -> tuple[int, int, int, int] | None:
-    image = Image.open(path).convert("RGBA")
-    width, height = image.size
-    pixels = np.asarray(image)
-    rgb = pixels[:, :, :3]
-    alpha = pixels[:, :, 3]
-    # Solid black padding is fully opaque; transparent padding is also blank.
-    visible = (alpha > 16) & (rgb.max(axis=2) > 4)
-    rows = np.where(visible.mean(axis=1) > 0.0002)[0]
-    cols = np.where(visible.mean(axis=0) > 0.0002)[0]
-    if len(rows) == 0 or len(cols) == 0:
-        return None
-    return int(cols[0]), int(rows[0]), int(cols[-1]) + 1, int(rows[-1]) + 1
-
-
 def main() -> None:
     result: dict[str, dict[str, float]] = {}
     for url in sorted(cover_urls()):
@@ -75,15 +61,18 @@ def main() -> None:
         path = ROOT / "public" / url.lstrip("/")
         if not path.exists():
             continue
-        image = Image.open(path)
-        width, height = image.size
         if url in SAFE_INTERIOR:
+            image = Image.open(path)
+            width, height = image.size
             left, top, right, bottom = SAFE_INTERIOR[url]
         else:
-            bounds = content_bounds(path)
-            if bounds is None:
+            try:
+                measured = measure_artwork_bounds(path)
+            except (OSError, ValueError):
                 continue
-            left, top, right, bottom = bounds
+            if measured is None:
+                continue
+            width, height, left, top, right, bottom = measured
         if left == 0 and top == 0 and right == width and bottom == height:
             continue
         result[url] = {

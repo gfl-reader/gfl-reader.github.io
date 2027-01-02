@@ -140,9 +140,10 @@ const bracketMotionReduced = computed(() => prefersReducedMotion()
   || !commBracketEffect.value.enabled);
 
 const rootStyle = computed<Record<string, string>>(() => {
-  const control = commEffect.value;
-  // 0 while disabled; otherwise native 100% timing.
-  const durationScale = control.enabled ? 1 : 0;
+  // 0 while motion is disabled or the OS prefers reduced motion; otherwise
+  // native 100% timing. This also matches the reduced-motion media query
+  // that disables the child comm keyframes.
+  const durationScale = motionReduced.value ? 0 : 1;
   return {
     '--cu': `${props.unit}px`,
     '--comm-raw': String(COMM_BOX_SLOT_X[slot.value]),
@@ -881,6 +882,33 @@ onUnmounted(() => {
     gl.deleteProgram(state.program);
   }
 });
+
+/**
+ * Advance skip for comm CSS lifecycle only (root opacity transition, card
+ * show/hide keyframes and focus transitions). The WebGL scan/glitch loop is
+ * intentionally left running like native ShowMessageEffect.
+ */
+function skipCommCssMotion(): boolean {
+  const root = rootRef.value;
+  if (!root) return false;
+  const elements = [root, ...root.querySelectorAll<HTMLElement>('.comm-card')];
+  let skipped = false;
+  elements.forEach((element) => {
+    if (typeof element.getAnimations !== 'function') return;
+    const running = element.getAnimations()
+      .filter((animation) => animation.playState === 'running');
+    running.forEach((animation) => {
+      try {
+        animation.finish();
+      } catch (_) {
+        // Already finished/cancelled by a concurrent update.
+      }
+    });
+    if (running.length > 0) skipped = true;
+  });
+  return skipped;
+}
+defineExpose({ skipCommCssMotion });
 </script>
 
 <template>

@@ -75,7 +75,7 @@ describe('white mask native phase', () => {
 describe('StoryTeller white-in scheduling wiring', () => {
   it('defers box-gone white-in directives instead of assigning them at line start', () => {
     expect(teller).toMatch(
-      /if \(visualEffectPhase\(command\.kind\) === 'dialogueBoxDisappear'\) \{\s+pendingBoxGoneVisuals\.push\(command\);\s+\} else \{\s+scene\.value\?\.cancelMaskFx\?\.\(\);\s+visualFxCommand\.value = command;\s+currentLineMaskReveal = true;\s+pendingBoxGoneVisualGateDeadline = 0;\s+\}/,
+      /if \(visualEffectPhase\(command\.kind\) === 'dialogueBoxDisappear'\) \{\s+\/\/ Like box-gone mask clips, white-in waits for dialogueBoxDisappear\s+\/\/ and only becomes an active transition when flushBoxGoneClips runs\.\s+deferredBoxGoneCoverOnLine = true;\s+pendingBoxGoneVisuals\.push\(command\);\s+\} else \{\s+nativeMaskCueOnTurn = true;\s+transitionCueActive = true;\s+scene\.value\?\.cancelMaskFx\?\.\(\);\s+visualFxCommand\.value = command;\s+currentLineMaskReveal = true;\s+pendingBoxGoneVisualGateDeadline = 0;\s+\}/,
     );
   });
 
@@ -92,7 +92,7 @@ describe('StoryTeller white-in scheduling wiring', () => {
     );
     const gateStart = nextLineSource.indexOf('if (pendingBoxGoneVisualGateDeadline > 0) {');
     const awaitGate = nextLineSource.indexOf('await waitFxGate(remainingMs);', gateStart);
-    const storyNext = nextLineSource.indexOf('let l = story.next(option);', gateStart);
+    const storyNext = nextLineSource.indexOf('let l = readNext(option);', gateStart);
     expect(gateStart).toBeGreaterThan(-1);
     expect(awaitGate).toBeGreaterThan(gateStart);
     expect(storyNext).toBeGreaterThan(awaitGate);
@@ -106,6 +106,6 @@ describe('StoryTeller white-in scheduling wiring', () => {
     expect(teller).toMatch(
       /pendingBoxGoneClips = \[\];\s+pendingBoxGoneVisuals = \[\];\s+pendingBoxGoneBlankFlush = false;\s+pendingBoxGoneVisualGateDeadline = 0;/,
     );
-    expect(teller).toContain('if (pendingBoxGoneClips.length === 0 && pendingBoxGoneVisuals.length === 0) {');
+    expect(teller).toContain('if (!boxGoneClipsFireThisAdvance && pendingBoxGoneVisuals.length === 0) {');
   });
 });

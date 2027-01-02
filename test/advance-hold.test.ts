@@ -314,7 +314,7 @@ describe('hold-to-advance reader wiring', () => {
     expect(scene).not.toContain('cgDirtyRef');
     expect(teller).not.toContain('skipPan');
     expect(scene).toContain('defineExpose({');
-    expect(scene).toContain(':ref="(el) => registerSpriteMotionView(i, el)"');
+    expect(scene).toContain(':ref="(el) => registerSpriteMotionView(portraitKeys[i], el)"');
   });
 
   it('keeps animations enabled while holding; each tick skips only the active motion and advances', () => {

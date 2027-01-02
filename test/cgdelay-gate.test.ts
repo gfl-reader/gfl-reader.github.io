@@ -423,11 +423,11 @@ describe('StoryTeller native CGDelay runtime wiring', () => {
       /suppressCompiledClassFade\.value = nextCompiledFadeSuppression\([\s\S]*?\);\s*if \(pendingFxDisplayGateMs > 0\) \{/,
     );
     expect(nextLineSource).toMatch(
-      /currentCgDelayGateMs = lineCgDelayGateMs;\s*shootPanelExiting\.value = false;\s*navigationPending\.value = false;[\s\S]*?updateLine\(line\.text, tags\);/,
+      /currentCgDelayGateMs = lineCgDelayGateMs;\s*shootPanelExiting\.value = false;\s*navigationPending\.value = false;[\s\S]*?updateLine\(line\.text, tags, sourceLine\);/,
     );
     // A raw node's last compiled chunk can be staging-only; await it in-loop.
     expect(nextLineSource).toMatch(
-      /if \(lineCgDelayGateMs > 0\) \{[\s\S]*?const outcome = await cgDelayGate\.wait\(gateMs\);\s*if \(outcome === 'cancelled' \|\| disposed \|\| gateGeneration !== loadGeneration\) \{\s*return;\s*\}\s*\}\s*l = story\.next\(\);/,
+      /if \(lineCgDelayGateMs > 0\) \{[\s\S]*?const outcome = await cgDelayGate\.wait\(gateMs\);\s*if \(outcome === 'cancelled' \|\| disposed \|\| gateGeneration !== loadGeneration\) \{\s*return;\s*\}\s*\}\s*l = readNext\(\);/,
     );
     expect(nextLineSource).not.toContain('cgDelayGate.wait(gateMs).then');
   });

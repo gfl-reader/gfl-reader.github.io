@@ -11,7 +11,7 @@ describe('post-PV textbox reveal delay', () => {
       'if (!waitedCredits && !waitedSlowShock && !waitedOldEd\n        && resolvedEffects.value.textbox.enabled) {',
     );
     const gate = teller.indexOf('await waitFxGate(remainingMs);');
-    const reveal = teller.indexOf('updateLine(line.text, tags);');
+    const reveal = teller.indexOf('updateLine(line.text, tags, sourceLine);');
     expect(gate).toBeGreaterThan(-1);
     expect(reveal).toBeGreaterThan(gate);
   });

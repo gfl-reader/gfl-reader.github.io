@@ -194,7 +194,7 @@ function focusGamepad(element: HTMLElement, options: { reveal?: boolean } = {}) 
   }
   element.classList.add(FOCUS_CLASS);
   element.focus({ preventScroll: true });
-  if (options.reveal !== false) {
+  if (options.reveal !== false && !element.closest('.story-chart')) {
     element.scrollIntoView({ block: 'nearest', inline: 'nearest' });
   }
 }
@@ -208,6 +208,17 @@ function isFocusableCandidate(element: HTMLElement): boolean {
   }
   if (element.closest('[inert], [aria-hidden="true"]')) {
     return false;
+  }
+  // B/Escape already closes dialogs; decorative Vue Flow lane labels are not
+  // selectable stage nodes and disabled menu entries would swallow A presses.
+  if (element.matches('.n-base-close, .vue-flow__node-lane-label')) {
+    return false;
+  }
+  if (element.matches('[role="menuitem"]')) {
+    const content = element.querySelector<HTMLElement>(':scope > .n-menu-item-content');
+    if (content?.classList.contains('n-menu-item-content--disabled')) {
+      return false;
+    }
   }
   if (element.matches('input')) {
     const input = element as HTMLInputElement;
@@ -340,6 +351,14 @@ function adjustFocusedValue(scope: ParentNode, direction: GamepadDirection): boo
   return false;
 }
 
+/** Naive menu options keep their click handler on the inner content div. */
+function activationTarget(element: HTMLElement): HTMLElement {
+  if (element.matches('[role="menuitem"]')) {
+    return element.querySelector<HTMLElement>(':scope > .n-menu-item-content') ?? element;
+  }
+  return element;
+}
+
 function activateFocusedOrInitial(scope: ParentNode, initialTarget?: HTMLElement | null) {
   const candidates = focusablesIn(scope);
   if (candidates.length === 0) {
@@ -347,7 +366,7 @@ function activateFocusedOrInitial(scope: ParentNode, initialTarget?: HTMLElement
   }
   const active = currentFocus(candidates);
   if (active) {
-    active.click();
+    activationTarget(active).click();
     return;
   }
   const fallback = initialTarget && candidates.includes(initialTarget)
@@ -430,6 +449,16 @@ function syncGamepadAdvanceHold(held: boolean) {
   }
 }
 
+function currentChartNodeTarget(chart: HTMLElement): HTMLElement | null {
+  const current = chart.querySelector<HTMLElement>('.story-node.current');
+  const currentNode = current?.closest<HTMLElement>('.vue-flow__node');
+  if (currentNode) {
+    return currentNode;
+  }
+  return Array.from(chart.querySelectorAll<HTMLElement>('.vue-flow__node-story'))
+    .find((node) => isVisible(node)) ?? null;
+}
+
 function closeNaiveOverlay(overlay: HTMLElement): boolean {
   const close = visibleIn<HTMLElement>(overlay, '.n-base-close, [aria-label="Close"]')[0];
   if (close) {
@@ -452,6 +481,14 @@ function initialViewerOverlayTarget(overlay: HTMLElement): HTMLElement | null {
     return overlay.querySelector<HTMLElement>('.end-card .btn-primary')
       ?? findByText<HTMLButtonElement>(overlay, 'button', ['Stay here']);
   }
+  if (overlay.classList.contains('story-search-overlay')) {
+    return overlay.querySelector<HTMLElement>('.story-search-result')
+      ?? overlay.querySelector<HTMLElement>('.story-search-close');
+  }
+  const chart = overlay.querySelector<HTMLElement>('.story-chart');
+  if (chart) {
+    return currentChartNodeTarget(chart);
+  }
   return null;
 }
 
@@ -460,6 +497,11 @@ function handleOverlayAction(overlay: HTMLElement, action: GamepadAction) {
     if (overlay.classList.contains('n-drawer-container')
       || overlay.classList.contains('n-modal-container')) {
       closeNaiveOverlay(overlay);
+      return;
+    }
+    const searchClose = overlay.querySelector<HTMLElement>('.story-search-close');
+    if (searchClose) {
+      searchClose.click();
       return;
     }
     // End cards can always be dismissed safely; the resume prompt requires an
@@ -476,8 +518,12 @@ function handleOverlayAction(overlay: HTMLElement, action: GamepadAction) {
     if (adjustFocusedValue(overlay, action)) {
       return;
     }
-    const linearVertical = overlay.classList.contains('n-drawer-container')
-      || overlay.classList.contains('n-modal-container');
+    const chartOverlay = overlay.querySelector('.story-chart') !== null;
+    const linearVertical = !chartOverlay && (
+      overlay.classList.contains('n-drawer-container')
+      || overlay.classList.contains('n-modal-container')
+      || overlay.classList.contains('story-search-overlay')
+    );
     const initial = initialViewerOverlayTarget(overlay);
     moveFocus(overlay, action, initial, linearVertical);
   }
@@ -698,6 +744,18 @@ function handleAction(action: GamepadAction) {
     return;
   }
 
+  const searchOverlay = visibleIn<HTMLElement>(document, '.story-search-overlay')[0];
+  if (searchOverlay) {
+    handleOverlayAction(searchOverlay, action);
+    return;
+  }
+
+  const globalViewerOverlay = visibleIn<HTMLElement>(document, '.viewer-overlay').pop();
+  if (globalViewerOverlay) {
+    handleOverlayAction(globalViewerOverlay, action);
+    return;
+  }
+
   const home = visibleIn<HTMLElement>(document, '.reading-home')[0];
   if (home) {
     handleHomeAction(home, action);
@@ -717,12 +775,6 @@ function handleAction(action: GamepadAction) {
       const skipButton = visibleIn<HTMLButtonElement>(background, 'button.video-skip')[0];
       skipButton?.click();
     }
-    return;
-  }
-
-  const viewerOverlay = visibleIn<HTMLElement>(background, '.viewer-overlay').pop();
-  if (viewerOverlay) {
-    handleOverlayAction(viewerOverlay, action);
     return;
   }
 

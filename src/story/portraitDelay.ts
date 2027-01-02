@@ -220,3 +220,20 @@ export function planPortraitDelayUpdate<T extends PortraitDelaySprite>(
   });
   return { shown, pending };
 }
+
+/**
+ * Keep held PicDelay portraits on their old comm framing while every other
+ * slot takes the incoming line's framing state.
+ */
+export function reconcilePresentedFramedKeys(
+  targetFramedKeys: ReadonlySet<string>,
+  previousPresentedFramedKeys: ReadonlySet<string>,
+  pendingKeys: Iterable<string>,
+): Set<string> {
+  const next = new Set(targetFramedKeys);
+  Array.from(pendingKeys).forEach((key) => {
+    if (previousPresentedFramedKeys.has(key)) next.add(key);
+    else next.delete(key);
+  });
+  return next;
+}

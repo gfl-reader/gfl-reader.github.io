@@ -1,8 +1,9 @@
 import { assert, test } from 'vitest';
 
 import {
-  findSpeakingSprite, focusOverrideForSprites, isDimmedPortrait, normalizeSpeakerName,
-  portraitTransitionKey, portraitTransitionKeys, resolveSpeakerSpriteId,
+  findSpeakingSprite, focusOverrideForSprites, framedSpriteIds, isDimmedPortrait,
+  normalizeSpeakerName, portraitReplacedCommOwners, portraitTransitionKey,
+  portraitTransitionKeys, resolveFramedPortraitKeys, resolveSpeakerSpriteId,
 } from '../src/story/spritePresentation';
 
 const sprites = [
@@ -108,6 +109,53 @@ test('duplicate character prefixes get distinct transition keys', () => {
   assert.deepEqual(
     portraitTransitionKeys([{ id: 'NPC-Kalin/8' }, { id: 'NPC-Kalin/4' }]),
     ['NPC-Kalin#0', 'NPC-Kalin#1'],
+  );
+});
+
+test('comm→stage replacement owners are detected symmetrically', () => {
+  assert.deepEqual(portraitReplacedCommOwners(['AR15Mod:comm'], ['AR15Mod']), ['AR15Mod']);
+  assert.deepEqual(
+    portraitReplacedCommOwners(['NPC-AngeStreet:comm', 'AR15Mod:comm'], ['AR15Mod', 'NPC-AngeStreet:comm']),
+    ['AR15Mod'],
+  );
+  assert.deepEqual(
+    portraitReplacedCommOwners(['NPC-Scalper:comm'], ['ColtWalker:comm', 'NPC-Scalper']),
+    ['NPC-Scalper'],
+  );
+  assert.deepEqual(portraitReplacedCommOwners(['AR15Mod'], ['AR15Mod:comm']), []);
+  assert.deepEqual(portraitReplacedCommOwners(['AR15Mod:comm#0'], ['AR15Mod']), []);
+});
+
+test('framed keys stay sticky per slot but do not leak across variants or re-entry', () => {
+  // Sticky continuation without the token keeps framing; an expression swap
+  // on the same owner slot also keeps it.
+  const previous = [{ id: 'NPC-Helian/0' }];
+  const continuation = resolveFramedPortraitKeys(previous, new Set(['NPC-Helian']), [{ id: 'NPC-Helian/0' }], new Set(['NPC-Helian/0']));
+  assert.deepEqual([...continuation], ['NPC-Helian']);
+  const swap = resolveFramedPortraitKeys(previous, new Set(['NPC-Helian']), [{ id: 'NPC-Helian/1' }], new Set(['NPC-Helian/1']));
+  assert.deepEqual([...swap], ['NPC-Helian']);
+  // A character re-entering with stale remote state but no explicit token is
+  // no longer framed.
+  const reentry = resolveFramedPortraitKeys([{ id: 'Other/0' }], new Set(), [{ id: 'NPC-Helian/0' }], new Set(['NPC-Helian/0']));
+  assert.deepEqual([...reentry], []);
+  // Simultaneous same-owner variants: only the slot with the explicit token
+  // is framed, even though the transpiler marks the whole character remote.
+  const mixed = resolveFramedPortraitKeys(
+    [{ id: 'Other/0' }],
+    new Set(),
+    [
+      { id: 'NPC_baolan/0', effects: [] },
+      { id: 'NPC_baolan/4', effects: ['通讯框'] },
+    ],
+    new Set(['NPC_baolan/0', 'NPC_baolan/4']),
+  );
+  assert.deepEqual([...mixed], ['NPC_baolan#1']);
+  assert.deepEqual(
+    [...framedSpriteIds([
+      { id: 'NPC_baolan/0' },
+      { id: 'NPC_baolan/4' },
+    ], mixed)],
+    ['NPC_baolan/4'],
   );
 });
 

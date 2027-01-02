@@ -142,6 +142,8 @@ export const EYE_OPEN_ALPHA_FADE_START = data.curves.overlayAlpha[1]?.time
   ?? EYE_OPEN_DURATION_SECONDS;
 export const EYE_OPEN_ALPHA_FADE_END = data.curves.overlayAlpha[2]?.time
   ?? EYE_OPEN_DURATION_SECONDS;
+/** Clip time when the eyelid overlay finishes fading to transparent. */
+export const EYE_OPEN_EYELID_OPEN_MS = EYE_OPEN_ALPHA_FADE_END * 1000;
 
 export const EYE_OPEN_OVERLAY_ALPHA_CURVE = data.curves.overlayAlpha;
 export const EYE_OPEN_SPRITE_INDEX_CURVE = data.frames.spriteIndexCurve;

@@ -13,7 +13,9 @@ describe('full-stage overlay stuck guards', () => {
     expect(teller).toContain('function clearActiveMaskOverlay() {');
     expect(teller).toContain('if (backgroundChanged && !currentLineMaskReveal) {');
     expect(teller).toContain('if (currentLineEyeOpen && !currentLineMaskReveal) {');
-    expect(teller).toContain('const preserveEndCover = fxDisplayGateActive.value;\n  if (!preserveEndCover) {\n    visualFxCommand.value = null;\n    scene.value?.cancelMaskFx?.();\n    fxDisplayGateActive.value = false;\n  }');
+    expect(teller).toContain('const unresolvedEndCover = scene.value?.unresolvedMaskCounterpart?.();');
+    expect(teller).toContain('const preserveEndCover = fxDisplayGateActive.value\n    || activeMaskCover !== null');
+    expect(teller).toContain('if (preserveEndCover) {\n    fxDisplayGateActive.value = true;\n    maskCoverBehindContent.value = false;');
     // Line-start reveals (BlackMask2/BlackPoint2/white-out) suppress the clear.
     expect(teller).toContain("if (clip === 'BlackMask2' || clip === 'BlackPoint2') {");
     expect(teller).toContain('pendingBoxGoneVisualGateDeadline = 0;');

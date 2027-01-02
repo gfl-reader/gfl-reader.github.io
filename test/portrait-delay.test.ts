@@ -5,7 +5,7 @@ import cnDelayData from '../src/data/cn-portrait-delay-cues.json';
 import delayData from '../src/data/portrait-delay-cues.json';
 import {
   planPortraitDelayUpdate, parsePortraitDelay, portraitDelayMarker,
-  portraitDelayWallDurationMs,
+  portraitDelayWallDurationMs, reconcilePresentedFramedKeys,
 } from '../src/story/portraitDelay';
 import {
   applyPortraitDelayCues, applyPortraitDelayCuesCn, applySpriteScaleOverrides,
@@ -271,5 +271,21 @@ describe('spriteTransforms PicDelay integration', () => {
     expect(plan.pending).toHaveLength(1);
     expect(plan.pending[0].key).toBe('RO635#0');
     expect(plan.shown.map((item) => item.id)).toEqual(['RO635/5', 'RO635/6']);
+  });
+
+  it('holds framing state on PicDelay-pending slots only', () => {
+    const reconciled = reconcilePresentedFramedKeys(
+      new Set(['A', 'B']),
+      new Set(['A']),
+      ['A'],
+    );
+    expect([...reconciled].sort()).toEqual(['A', 'B']);
+    const heldOff = reconcilePresentedFramedKeys(
+      new Set(['B']),
+      new Set(['A']),
+      ['A'],
+    );
+    // The held slot keeps its old framing until PicDelay commits.
+    expect([...heldOff].sort()).toEqual(['A', 'B']);
   });
 });

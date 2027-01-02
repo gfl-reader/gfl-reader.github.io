@@ -26,6 +26,7 @@ import { unfinishedReadingTarget } from '../../story/readingCheckpoint';
 import {
   homeLibraryChapters, homeMenu,
 } from '../../story/homeCatalog';
+import { readingEntryIsSideBranch } from '../../story/display';
 
 type StoryMenuOption = MenuOption & TreeSelectOption & {
   /** Story file keys whose progress is shown next to this entry. */
@@ -184,26 +185,73 @@ const expandedKeys = computed(() => {
   return expandedOverride.value ?? autoExpandedKeys.value;
 });
 
-function progressMarker(keys?: string[]) {
-  if (!keys || keys.length === 0) {
-    return null;
+const menuTheme = {
+  color: 'transparent',
+  borderRadius: '0',
+  groupTextColor: 'var(--menu-accent, #fdb300)',
+  itemColorHover: 'var(--menu-fill-hover, #272c31)',
+  itemColorActive: 'var(--menu-fill-active, #33270c)',
+  itemColorActiveHover: '#3a2d0e',
+  itemTextColor: '#cbcecc',
+  itemTextColorHover: '#f2f4f3',
+  itemTextColorActive: 'var(--menu-accent, #fdb300)',
+  itemTextColorActiveHover: 'var(--menu-accent, #fdb300)',
+  itemTextColorChildActive: 'var(--menu-accent, #fdb300)',
+  itemTextColorChildActiveHover: 'var(--menu-accent, #fdb300)',
+  itemIconColor: '#cbcecc',
+  itemIconColorHover: '#f2f4f3',
+  itemIconColorActive: 'var(--menu-accent, #fdb300)',
+  itemIconColorActiveHover: 'var(--menu-accent, #fdb300)',
+  itemIconColorChildActive: 'var(--menu-accent, #fdb300)',
+  itemIconColorChildActiveHover: 'var(--menu-accent, #fdb300)',
+  arrowColor: '#8a8f8d',
+  arrowColorHover: '#f2f4f3',
+  arrowColorActive: 'var(--menu-accent, #fdb300)',
+  arrowColorActiveHover: 'var(--menu-accent, #fdb300)',
+  arrowColorChildActive: 'var(--menu-accent, #fdb300)',
+  arrowColorChildActiveHover: 'var(--menu-accent, #fdb300)',
+};
+
+function menuItemIsSide(option: StoryMenuOption): boolean {
+  const key = String(option.key);
+  if (key.startsWith('reading|')) {
+    const entry = navigation.readingOrder[Number(key.split('|')[1])];
+    return entry ? readingEntryIsSideBranch(entry) : false;
   }
-  const stats = statsFor(keys);
-  if (stats.total === 0 || (stats.read === 0 && stats.reading === 0)) {
-    return null;
+  if (key.startsWith('reading-saga|') || key === 'reading-order-group') {
+    return false;
   }
-  return h('span', {
-    class: ['progress-dot', stats.read === stats.total ? 'done' : 'partial'],
-    title: `${stats.read}/${stats.total} read`,
-  });
+  if (key.startsWith('home-section|')) {
+    return key !== 'home-section|main';
+  }
+  if (key.startsWith('home-chapter|')) {
+    const [, section] = key.split('|');
+    return section !== 'main';
+  }
+  const entry = navigation.getEntry(key);
+  return entry ? entry.chapterType !== 'main' : false;
+}
+
+function menuNodeProps(option: StoryMenuOption) {
+  const key = String(option.key);
+  if (option.type === 'group') {
+    if (key === 'reading-order-group') {
+      return { class: 'sidebar-group-reading' };
+    }
+    if (key.startsWith('home-section|') && key !== 'home-section|main') {
+      return { class: 'sidebar-group-side' };
+    }
+    return {};
+  }
+  return menuItemIsSide(option) ? { class: 'sidebar-item-side' } : {};
 }
 
 function renderLabel(option: StoryMenuOption) {
-  const label = h('span', { className: 'story-heading' }, { default: () => option.label });
-  return h('span', { className: 'story-label' }, [
-    progressMarker(option.progressKeys),
-    label,
-  ]);
+  const isSaga = Boolean(option.children?.length);
+  const label = h('span', {
+    className: ['story-heading', { 'story-heading-saga': isSaga }],
+  }, { default: () => option.label });
+  return h('span', { className: 'story-label' }, [label]);
 }
 
 function offlineSelectionBlocked(v: string): boolean {
@@ -286,63 +334,157 @@ function selectItem(v: string) {
   <div class="sidebar-search">
     <story-search v-model="filter" @select="selectSearchResult" />
   </div>
-  <n-menu ref="menu" :options="data" :value="selectedKey" @update-value="selectItem"
-    :accordion="filter === '' || expandedKeys === undefined"
-    :expanded-keys="expandedKeys" :root-indent="24"
-    @update:expanded-keys="updateExpandedKeys"
-    :indent="12" :render-label="(v) => renderLabel(v as StoryMenuOption)">
-  </n-menu>
+  <div class="sidebar-menu">
+    <n-menu ref="menu" :options="data" :value="selectedKey" @update-value="selectItem"
+      :theme-overrides="menuTheme"
+      :accordion="filter === '' || expandedKeys === undefined"
+      :expanded-keys="expandedKeys" :root-indent="24"
+      @update:expanded-keys="updateExpandedKeys"
+      :node-props="(v) => menuNodeProps(v as StoryMenuOption)"
+      :indent="12" :render-label="(v) => renderLabel(v as StoryMenuOption)">
+    </n-menu>
+  </div>
 </template>
 
 <style scoped>
 .sidebar-search {
-  margin-bottom:.45em;
+  margin-bottom:.6em;
 }
 
 :deep(.n-menu) {
-  --n-item-text-color: #cbcecc;
-  --n-item-text-color-hover: #f2f4f3;
-  --n-item-text-color-active: #fdb300;
-  --n-item-text-color-active-hover: #fdb300;
-  --n-item-icon-color: #cbcecc;
-  --n-item-icon-color-hover: #f2f4f3;
-  --n-item-icon-color-active: #fdb300;
-  --n-item-color-hover: #272c31;
-  --n-item-color-active: #33270c;
-  --n-item-color-active-hover: #3a2d0e;
-  --n-item-height: 28px;
-  --n-item-font-size: 0.82em;
-  --n-arrow-color: #8a8f8d;
-  --n-arrow-color-hover: #f2f4f3;
-  --n-arrow-color-active: #fdb300;
+  background: transparent;
+  padding-bottom: 0;
+  font-family: var(--font-body);
 }
 
 :deep(.n-menu-item-group-title) {
-  padding-top: 0.9em;
-  padding-bottom: 0.25em;
-  color: #fdb300 !important;
+  display: flex;
+  align-items: center;
+  gap: .5em;
+  height: auto;
+  margin: 0 0 .2em;
+  padding: .7em 0 .45em;
+  color: var(--menu-accent, #fdb300) !important;
   font-family: var(--font-ui);
   font-stretch: condensed;
   font-size: 0.74em;
-  font-weight: 600;
-  letter-spacing: 0.12em;
+  font-weight: 700;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
 }
 
+:deep(.n-menu-item-group-title.sidebar-group-side) {
+  color: #6fb3e0 !important;
+}
+
+:deep(.n-menu-item-group-title.sidebar-group-side::after) {
+  background: linear-gradient(90deg, #6fb3e033, transparent);
+}
+
+:deep(.sidebar-group-reading::before) {
+  content: '\25C6';
+  flex: none;
+  font-size: 0.78em;
+  opacity: 0.85;
+}
+
+:deep(.n-menu-item-group-title::after) {
+  content: '';
+  flex: 1 1 auto;
+  height: 1px;
+  margin-left: 0.2em;
+  background: linear-gradient(90deg, #ffffff26, transparent);
+}
+
 :deep(.n-menu-item-content) {
-  border-left: 2px solid transparent;
+  --sidebar-accent: var(--menu-accent, #fdb300);
+  --sidebar-glow: #fdb30044;
+  --sidebar-rail-idle: transparent;
+  --sidebar-rail-hover: var(--menu-accent, #fdb300);
+  --sidebar-hover-fill: #fdb3001f;
+  --sidebar-active-fill: var(--menu-fill-active, #33270c);
+  --sidebar-active-hover-fill: #3a2d0e;
+  border-left: 2px solid var(--sidebar-rail-idle);
   border-radius: 0;
+  padding-right: 12px;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+:deep(.sidebar-item-side .n-menu-item-content) {
+  --sidebar-accent: #6fb3e0;
+  --sidebar-glow: #6fb3e044;
+  --sidebar-rail-idle: #6fb3e066;
+  --sidebar-rail-hover: #6fb3e0;
+  --sidebar-hover-fill: #6fb3e021;
+  --sidebar-active-fill: #6fb3e033;
+  --sidebar-active-hover-fill: #6fb3e042;
 }
 
 :deep(.n-menu-item-content::before) {
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: 0;
   border-radius: 0;
+  clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 0 100%);
+  transition: background-color 0.15s ease;
 }
 
-:deep(.n-menu-item-content:hover) {
-  border-left-color: #c7cbc9;
+:deep(.n-menu-item-content:not(.n-menu-item-content--disabled):hover) {
+  border-left-color: var(--sidebar-rail-hover);
 }
 
-:deep(.n-menu-item-content--selected) {
-  border-left-color: #fdb300;
+:deep(.sidebar-item-side .n-menu-item-content-header) {
+  color: #6fb3e0 !important;
+}
+
+:deep(.n-menu-item-content--selected),
+:deep(.n-menu-item-content--child-active) {
+  border-left-color: var(--sidebar-accent);
+}
+
+:deep(.n-menu-item-content--selected .n-menu-item-content-header),
+:deep(.n-menu-item-content--child-active .n-menu-item-content-header) {
+  color: var(--sidebar-accent);
+  text-shadow: 0 0 6px var(--sidebar-glow);
+}
+
+:deep(.n-menu-item-content:not(.n-menu-item-content--disabled):hover::before) {
+  background-color: var(--sidebar-hover-fill);
+}
+
+:deep(.n-menu-item-content.n-menu-item-content--selected::before) {
+  background-color: var(--sidebar-active-fill);
+}
+
+:deep(.n-menu-item-content.n-menu-item-content--selected:hover::before) {
+  background-color: var(--sidebar-active-hover-fill);
+}
+
+:deep(.story-label) {
+  display: flex;
+  align-items: center;
+  gap: .5em;
+  min-width: 0;
+}
+
+:deep(.story-heading) {
+  min-width: 0;
+  margin-right: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: var(--font-body);
+  font-weight: 500;
+  letter-spacing: 0.01em;
+}
+
+:deep(.story-heading-saga) {
+  font-family: var(--font-ui);
+  font-stretch: condensed;
+  font-size: 0.86em;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
 }
 </style>

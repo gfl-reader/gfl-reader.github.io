@@ -201,6 +201,8 @@ test('comm card slides between slots and suppresses scanlines when unfocused', (
   assert.include(rootRule, 'var(--comm-fade-ease);');
   assert.include(component, '.sprite.comm-box.sprite-leave-active {\n  transition: none;\n}');
   assert.include(component, '.sprite.comm-box.sprite-leave-to {\n  opacity: 1;\n}');
+  assert.include(component, 'const durationScale = motionReduced.value ? 0 : 1;');
+  assert.include(component, 'defineExpose({ skipCommCssMotion });');
   // Comm lifecycle/focus has its own variables instead of riding portrait motion.
   assert.include(component, "'--comm-move-duration':");
   assert.include(component, "'--comm-focus-duration':");

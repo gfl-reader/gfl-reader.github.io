@@ -7,7 +7,7 @@ import {
   type MenuInst,
 } from 'naive-ui';
 import {
-  computed, defineAsyncComponent, nextTick, onMounted, ref, shallowRef, watch,
+  computed, defineAsyncComponent, nextTick, onMounted, onUnmounted, ref, shallowRef, watch,
 } from 'vue';
 
 import GamepadControls from './GamepadControls.vue';
@@ -106,13 +106,17 @@ import {
 } from '../../story/settings';
 import { ANIMATION_EFFECTS, type AnimationEffectId } from '../../story/animationControls';
 import { gamepadStatus } from '../../story/gamepadStatus';
+import { READER_KEYBOARD_BINDS } from '../../story/keyboardBinds';
 import {
   REMOTE_CHINESE_STORY_ORIGIN, REMOTE_MEDIA_ORIGIN, USE_REMOTE_MEDIA,
 } from '../../story/remote';
 import type { StorySection } from './chapterLabels';
 import {
-  resolveFullTextSearchTarget, type FullTextSearchSelection,
+  resolveFullTextSearchTarget, type FullTextSearchSelection, type FullTextSearchTarget,
 } from '../../story/fullTextSearch';
+import {
+  resolveLastVisibleLineTarget, resolveSourceLineTarget,
+} from '../../story/lineNavigation';
 
 // The home screen does not need the reader/compiler/chart implementation.
 // Async component and dynamic-import chunks keep those megabytes out of the
@@ -155,13 +159,21 @@ interface MediaJump {
 
 const chunk = ref('');
 const teller = ref<InstanceType<typeof StoryTellerComponent>>();
-let currentStoryMarkdown = '';
+const currentStoryMarkdown = ref('');
 interface PendingSearchJump {
   key: string;
   selection: FullTextSearchSelection;
 }
 let pendingSearchJump: PendingSearchJump | null = null;
-const searchJumpTarget = ref<{ line: number; text: string; ordinal: number }>();
+interface PendingDebugLineJump {
+  key: string;
+  line: number | 'last';
+}
+let pendingDebugLineJump: PendingDebugLineJump | null = null;
+const searchJumpTarget = ref<FullTextSearchTarget>();
+const debugMode = ref(false);
+const currentLineNumber = ref<number | undefined>();
+const shareMessage = ref('');
 const loading = ref(false);
 const showHome = ref(true);
 const loadedLanguage = ref<'en' | 'zh'>(settings.language);
@@ -290,6 +302,7 @@ const pendingReset = ref<string[]>([]);
  */
 function clearCompiledStory() {
   chunk.value = '';
+  currentStoryMarkdown.value = '';
 }
 const autoResumeNext = ref(false);
 const resumeAtChoice = ref(false);
@@ -370,12 +383,20 @@ async function switchStory() {
       && !dualRandomnessShouldInjectCredits(key, isStoryRead)
       ? withoutUnreadyCredits(markdown)
       : markdown;
-    currentStoryMarkdown = readableMarkdown;
+    currentStoryMarkdown.value = readableMarkdown;
     const pendingJump = pendingSearchJump?.key === key ? pendingSearchJump : null;
     pendingSearchJump = null;
+    const pendingDebug = pendingDebugLineJump?.key === key ? pendingDebugLineJump : null;
+    pendingDebugLineJump = null;
+    let debugTarget: FullTextSearchTarget | undefined;
+    if (pendingDebug) {
+      debugTarget = pendingDebug.line === 'last'
+        ? resolveLastVisibleLineTarget(readableMarkdown)
+        : resolveSourceLineTarget(readableMarkdown, pendingDebug.line);
+    }
     searchJumpTarget.value = pendingJump
       ? resolveFullTextSearchTarget(readableMarkdown, pendingJump.selection)
-      : undefined;
+      : debugTarget;
     chunk.value = await compileMarkdown(readableMarkdown);
     loading.value = false;
   } catch (e) {
@@ -384,7 +405,55 @@ async function switchStory() {
 }
 
 const showMenu = ref(false);
+watch(showMenu, (open) => {
+  if (!open) {
+    shareMessage.value = '';
+  }
+});
 const homeTab = ref<StorySection>('reading');
+const canCopyCurrentLine = computed(() => (
+  !showHome.value && value.value !== '' && !eventMediaByKey(value.value)
+  && currentLineNumber.value !== undefined
+));
+const debugPreviousPartKey = computed(() => {
+  const key = value.value;
+  if (!key || eventMediaByKey(key)) {
+    return '';
+  }
+  const parts = navigation.storyPartEntries(key);
+  const index = parts.findIndex((part) => part.key === key);
+  return index > 0 ? parts[index - 1].key : '';
+});
+const canDebugPreviousPart = computed(() => debugPreviousPartKey.value !== '');
+function onLineChange(line: number | undefined) {
+  currentLineNumber.value = line;
+}
+async function copyCurrentLineLink() {
+  const line = currentLineNumber.value;
+  const key = value.value;
+  if (!canCopyCurrentLine.value || line === undefined || key === '') {
+    return;
+  }
+  const url = new URL(window.location.href);
+  url.search = '';
+  url.hash = storyHash(key, { line });
+  try {
+    await navigator.clipboard.writeText(url.href);
+    shareMessage.value = '';
+  } catch {
+    shareMessage.value = 'Could not copy link.';
+  }
+}
+function openDebugPreviousPart() {
+  const key = debugPreviousPartKey.value;
+  if (!key) {
+    return;
+  }
+  pendingDebugLineJump = { key, line: 'last' };
+  // Debug navigation must not clear reading checkpoints or roll back progress.
+  // eslint-disable-next-line @typescript-eslint/no-use-before-define
+  openStory(key, false, true, false);
+}
 /** One-shot last-read auto-scroll: only when the app opens directly on the homepage. */
 const initialHomeOpen = ref(
   parseReaderRoute(window.location.search, window.location.hash).name === 'home',
@@ -520,9 +589,13 @@ async function selectStageFromMap(key: string) {
   // eslint-disable-next-line @typescript-eslint/no-use-before-define
   openStoryKeyDirect(key);
 }
-watch(() => value.value, (file) => {
+watch(() => value.value, (file, previous) => {
   if (file === '') {
     return;
+  }
+  if (file !== previous) {
+    currentLineNumber.value = undefined;
+    shareMessage.value = '';
   }
   if (eventMediaByKey(file)) {
     showMenu.value = false;
@@ -682,11 +755,10 @@ function applySequentialReadingCheckpoint(targetKey: string) {
 
 function syncUrl(key: string | null, replace = false) {
   const url = new URL(window.location.href);
+  url.search = debugMode.value ? '?debug' : '';
   if (key === null) {
-    url.search = '';
     url.hash = '';
   } else {
-    url.search = '';
     url.hash = storyHash(key);
   }
   if (url.href === window.location.href) {
@@ -761,8 +833,8 @@ function openStoryKeyDirect(key: string) {
 
 function openSearchResult(selection: FullTextSearchSelection) {
   if (selection.key === value.value && !eventMediaByKey(selection.key)
-    && teller.value && currentStoryMarkdown !== '') {
-    const target = resolveFullTextSearchTarget(currentStoryMarkdown, selection);
+    && teller.value && currentStoryMarkdown.value !== '') {
+    const target = resolveFullTextSearchTarget(currentStoryMarkdown.value, selection);
     if (target) {
       teller.value.jumpToSearchTarget(target);
       return;
@@ -2640,10 +2712,18 @@ const chapterTimeline = computed(() => {
 
 function updateFromLocation() {
   const route = parseReaderRoute(window.location.search, window.location.hash);
+  debugMode.value = route.debug;
   mediaEndMenuContext.value = undefined;
   if (route.name === 'story') {
     if (value.value === route.key && !showHome.value) {
+      if (route.line !== undefined && !eventMediaByKey(route.key)) {
+        teller.value?.jumpToSourceLine(route.line);
+        syncUrl(route.key, true);
+      }
       return;
+    }
+    if (route.line !== undefined && !eventMediaByKey(route.key)) {
+      pendingDebugLineJump = { key: route.key, line: route.line };
     }
     resumePromptAllowed.value = true;
     autoResumeNext.value = false;
@@ -2662,6 +2742,8 @@ function updateFromLocation() {
     }
     syncUrl(route.key, true);
   } else {
+    pendingDebugLineJump = null;
+    currentLineNumber.value = undefined;
     showHome.value = true;
     showMenu.value = false;
     homeTab.value = 'reading';
@@ -2681,6 +2763,25 @@ function syncForcedLandscape(locked: boolean) {
 }
 watch(() => settings.landscapeLock, syncForcedLandscape);
 
+function handleReaderEscape(event: KeyboardEvent) {
+  if (event.key !== 'Escape' || event.defaultPrevented) {
+    return;
+  }
+  if (showStageMap.value) {
+    showStageMap.value = false;
+    event.preventDefault();
+    return;
+  }
+  if (showMenu.value) {
+    // Full-text search has its own Escape close while nested in the drawer.
+    if (document.querySelector('.story-search-overlay')) {
+      return;
+    }
+    showMenu.value = false;
+    event.preventDefault();
+  }
+}
+
 // StorySimulator should never get unmounted, so not registering unmount hooks to remove listeners.
 onMounted(() => {
   loadProgress();
@@ -2697,6 +2798,11 @@ onMounted(() => {
   window.addEventListener('resize', () => {
     width.value = window.innerWidth;
   });
+  document.addEventListener('keydown', handleReaderEscape);
+});
+
+onUnmounted(() => {
+  document.removeEventListener('keydown', handleReaderEscape);
 });
 
 let preserveProgressOnHome = false;
@@ -2776,6 +2882,9 @@ async function importBackup(event: Event) {
       >
         <n-drawer-content title="Menu" closable :native-scrollbar="false">
           <button class="drawer-home menu-button" @click="goHome()">Home / Reading order</button>
+          <button class="drawer-copy-link menu-button" :disabled="!canCopyCurrentLine"
+            @click="copyCurrentLineLink">Copy link to current line</button>
+          <p v-if="shareMessage" class="drawer-message">{{ shareMessage }}</p>
           <div class="drawer-setting drawer-appearance-heading">Reading</div>
           <div class="drawer-setting">
             <span>Text size</span>
@@ -2834,6 +2943,10 @@ async function importBackup(event: Event) {
             Connected: {{ gamepadStatus.name }}
             <template v-if="gamepadStatus.compatibilityLayout"> (compatibility layout)</template>
           </p>
+          <label class="drawer-setting drawer-toggle-setting">
+            <input type="checkbox" v-model="settings.disableKeyboardBinds" />
+            <span>Disable keyboard binds</span>
+          </label>
           <div class="drawer-setting drawer-appearance-heading">Audio</div>
           <div class="drawer-setting">
             <span>Master</span>
@@ -2912,6 +3025,17 @@ async function importBackup(event: Event) {
               accept="application/json,.json" @change="importBackup" />
           </div>
           <p v-if="backupMessage" class="drawer-message">{{ backupMessage }}</p>
+          <div class="drawer-setting drawer-appearance-heading">Keyboard</div>
+          <div class="drawer-bind-list">
+            <div v-for="bind in READER_KEYBOARD_BINDS" :key="bind.action"
+              class="drawer-bind-row">
+              <span class="drawer-bind-keys">
+                <kbd v-for="key in bind.keys" :key="key" class="drawer-bind-key">{{ key }}</kbd>
+              </span>
+              <span class="drawer-bind-label">{{ bind.label }}</span>
+            </div>
+          </div>
+          <div class="drawer-menu-separator" aria-hidden="true"></div>
           <story-list :value="value"
             :section="homeTab" @update:value="openStoryFromMenu"
             @search-select="openSearchResult" />
@@ -2964,7 +3088,12 @@ async function importBackup(event: Event) {
         :instant-node-changes="instantStorySwap"
         :inactive="showGameplayMap"
         :search-target="searchJumpTarget"
+        :story-markdown="currentStoryMarkdown"
+        :debug="debugMode"
+        :can-debug-previous-part="canDebugPreviousPart"
         @search-target-consumed="searchJumpTarget = undefined"
+        @line-change="onLineChange"
+        @debug-previous-part="openDebugPreviousPart"
         @story-loaded="onStoryLoaded"
         @option-selected="handleOptionSelected"
         @back-to-choice="openAtChoice"
@@ -3127,6 +3256,18 @@ async function importBackup(event: Event) {
   font-size: 0.9em;
   letter-spacing: -0.12em;
   line-height: 1;
+}
+
+.drawer-copy-link {
+  justify-content: center;
+  width: 100%;
+  margin-bottom: 0.8em;
+  padding: 0 14px;
+  font-size: 0.9em;
+}
+.drawer-copy-link:disabled {
+  opacity: 0.45;
+  cursor: default;
 }
 
 .menu-button.drawer-home:hover {
@@ -3295,6 +3436,52 @@ async function importBackup(event: Event) {
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: #fdb300;
+}
+
+.drawer-bind-list {
+  display: grid;
+  gap: 0.35em;
+  margin: 0 0 1em;
+  font-size: 0.78em;
+  color: #cbcecc;
+}
+
+.drawer-menu-separator {
+  height: 1px;
+  margin: 0 0 0.9em;
+  background: #ffffff22;
+}
+
+.drawer-bind-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.6em;
+}
+
+.drawer-bind-keys {
+  display: inline-flex;
+  flex: 0 0 auto;
+  gap: 0.22em;
+}
+
+.drawer-bind-key {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.7em;
+  padding: 0.1em 0.38em;
+  border: 1px solid var(--menu-border);
+  border-radius: 2px;
+  background: var(--menu-fill);
+  color: #f2f4f3;
+  font-family: var(--font-body);
+  font-size: 0.86em;
+  line-height: 1.2;
+}
+
+.drawer-bind-label {
+  text-align: right;
 }
 
 .drawer-font-setting > span:first-child {

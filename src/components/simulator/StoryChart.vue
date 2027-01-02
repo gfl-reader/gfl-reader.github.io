@@ -707,6 +707,30 @@ function adaptRotatedEvent(event: Event) {
   target.dispatchEvent(synthetic);
 }
 
+/** Keep the focused stage node inside the visible chart area. */
+function revealFocusedChartNode(event: FocusEvent) {
+  const { target } = event;
+  const root = chartRoot.value;
+  if (!(target instanceof HTMLElement) || !root) {
+    return;
+  }
+  const node = target.closest<HTMLElement>('.vue-flow__node-story');
+  if (!node || !root.contains(node)) {
+    return;
+  }
+  const container = root.getBoundingClientRect();
+  const rect = node.getBoundingClientRect();
+  const margin = 24;
+  if (rect.left >= container.left + margin && rect.right <= container.right - margin
+    && rect.top >= container.top + margin && rect.bottom <= container.bottom - margin) {
+    return;
+  }
+  panBy({
+    x: (container.left + container.width / 2) - (rect.left + rect.width / 2),
+    y: (container.top + container.height / 2) - (rect.top + rect.height / 2),
+  });
+}
+
 onMounted(() => {
   updateChart(props.epName);
   GESTURE_TYPES.forEach((type) => {
@@ -725,7 +749,8 @@ watch(() => props.epName, (newEpName) => {
 });
 </script>
 <template>
-  <div ref="chartRoot" class="story-chart" :class="{ editable }">
+  <div ref="chartRoot" class="story-chart" :class="{ editable }"
+    @focusin="revealFocusedChartNode">
     <div v-if="emptyMessage" class="story-chart-empty">{{ emptyMessage }}</div>
     <vue-flow v-else :nodes="nodes" :edges="edges"
       :connection-mode="ConnectionMode.Strict"

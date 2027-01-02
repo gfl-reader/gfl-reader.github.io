@@ -87,6 +87,8 @@ export interface ViewerSettings {
   animationEffects: AnimationEffectSettings;
   /** Poll standard-mapping gamepads for reader navigation. */
   enableGamepad: boolean;
+  /** Ignore optional reader button shortcut keys (Space/Enter still advance). */
+  disableKeyboardBinds: boolean;
   /** Pause active audio while the reader window/tab is out of focus. */
   pauseAudioOnBlur: boolean;
 }
@@ -117,6 +119,7 @@ export const DEFAULT_SETTINGS: Readonly<ViewerSettings> = Object.freeze({
   reduceMotion: false,
   animationEffects: Object.freeze({}),
   enableGamepad: true,
+  disableKeyboardBinds: false,
   pauseAudioOnBlur: true,
 });
 
@@ -219,6 +222,8 @@ export function normalizeSettings(raw: unknown): ViewerSettings {
     animationEffects: normalizeAnimationEffects(value.animationEffects),
     enableGamepad: typeof value.enableGamepad === 'boolean'
       ? value.enableGamepad : DEFAULT_SETTINGS.enableGamepad,
+    disableKeyboardBinds: typeof value.disableKeyboardBinds === 'boolean'
+      ? value.disableKeyboardBinds : DEFAULT_SETTINGS.disableKeyboardBinds,
     pauseAudioOnBlur: typeof value.pauseAudioOnBlur === 'boolean'
       ? value.pauseAudioOnBlur : DEFAULT_SETTINGS.pauseAudioOnBlur,
   };

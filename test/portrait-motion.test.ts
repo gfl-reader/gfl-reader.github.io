@@ -135,7 +135,7 @@ test('comm-frame switches animate and Safari leave cleanup never kills exits', (
   assert.notInclude(sprite, ':has(.comm-box)');
   assert.include(sprite, '.sprite.sprite-enter-from {');
   // eslint-disable-next-line no-template-curly-in-string
-  assert.include(scene, '? `${key}:comm` : key;');
+  assert.include(scene, '? `${key}:comm` : key');
   assert.include(scene, 'const spriteLeaveCleanupTimers = new Map<Element, ReturnType<typeof setTimeout>>();');
   assert.include(scene, 'const SPRITE_LEAVE_CLEANUP_MS = 300;');
   assert.include(scene, 'if (spriteLeaveCleanupTimers.has(el)) return;');
@@ -156,7 +156,7 @@ test('advance skip finishes only running CSS transitions and never snaps a new s
     sprite.indexOf('function skipPortraitMotion(): boolean {'),
     sprite.indexOf('defineExpose({ skipPortraitMotion });'),
   );
-  assert.include(skip, 'if (!props.framed && finishPortraitCssTransitions()) skipped = true;');
+  assert.include(skip, 'if (props.framed) {\n    if (commArt.value?.skipCommCssMotion?.()) skipped = true;\n  } else if (finishPortraitCssTransitions()) {');
   assert.notInclude(skip, 'beginCssSkipMotion');
 });
 

@@ -137,7 +137,7 @@ describe('"Disable animations" is the master presentation switch', () => {
       /<div class="drawer-setting drawer-appearance-heading">([^<]+)<\/div>/g,
     )].map((match) => match[1].replace(/&amp;/g, '&').trim());
     expect(headings).toEqual([
-      'Reading', 'Audio', 'Display', 'Motion & effects', 'Language & data',
+      'Reading', 'Audio', 'Display', 'Motion & effects', 'Language & data', 'Keyboard',
     ]);
     expect(headings).not.toContain('Input');
 
@@ -156,7 +156,7 @@ describe('"Disable animations" is the master presentation switch', () => {
 
     expectOrder(section('Reading'), [
       'Text size', 'Line spacing', 'Reading font', 'Text speed', 'Auto delay',
-      'Enable gamepad',
+      'Enable gamepad', 'Disable keyboard binds',
     ]);
     expectOrder(section('Audio'), ['Master', 'BGM', 'SFX', 'Video']);
     expect(simulator).toContain('<n-drawer-content title="Menu" closable :native-scrollbar="false">');
@@ -241,7 +241,7 @@ describe('"Disable animations" is the master presentation switch', () => {
       'bgmVolumePercent', 'sfxVolumePercent', 'pvVolumePercent',
       'zoomBackgrounds', 'zoomCgs', 'cgVisible', 'reduceMotion',
       'ANIMATION_EFFECTS', 'effectEnabled', 'onEffectToggleChange',
-      'enableGamepad', 'language', 'resetAppearance',
+      'enableGamepad', 'disableKeyboardBinds', 'language', 'resetAppearance',
     ].forEach((key) => {
       expect(simulator).toContain(key);
     });

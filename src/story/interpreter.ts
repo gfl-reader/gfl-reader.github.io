@@ -39,6 +39,8 @@ export type HistoryLine = {
   narrator: string,
   narratorColor?: string,
   line: string,
+  /** 1-based raw story script line when known. */
+  sourceLine?: number,
 };
 
 export class StoryInterpreter {

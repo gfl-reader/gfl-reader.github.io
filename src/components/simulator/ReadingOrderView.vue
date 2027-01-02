@@ -226,19 +226,13 @@ const resumeTarget = computed(() => {
     .map((item) => item.key);
   return unfinishedReadingTarget(flowKeys, progress.stories);
 });
-const resumeReadingEntry = computed(() => (
-  resumeEntry.value
-    ? navigation.readingEntryForChapter(resumeEntry.value.chapter)
-    : undefined
-));
 const nextUnfinishedChapter = computed(() => {
-  // The chapter offered as Resume is already represented by that button;
-  // Next chapter targets the next unfinished mandatory chapter in reading order.
-  const skip = resumeTarget.value ? resumeReadingEntry.value : undefined;
+  // Target the latest started-but-unfinished mandatory chapter in reading
+  // order, not the next unstarted chapter.
   const entries = offlineMode.value
     ? navigation.readingOrder.filter((item) => readingEntrySavedOffline(item))
     : navigation.readingOrder;
-  const entry = nextUnfinishedReadingEntry(entries, isStoryRead, skip);
+  const entry = nextUnfinishedReadingEntry(entries, isStoryRead);
   if (!entry) {
     return undefined;
   }

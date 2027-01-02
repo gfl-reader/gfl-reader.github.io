@@ -186,7 +186,7 @@ describe('resolved controls propagate to the reader', () => {
     expect(commBox).toContain('const commEffect = computed(() => resolveAnimationControls(settings).effects.comm);');
     expect(commBox).toContain('const motionReduced = computed(() => prefersReducedMotion()\n  || !commEffect.value.enabled);');
     expect(commBox).toContain("resolveAnimationControls(settings).effects['comm-brackets']");
-    expect(commBox).toContain('const durationScale = control.enabled ? 1 : 0;');
+    expect(commBox).toContain('const durationScale = motionReduced.value ? 0 : 1;');
     expect(commBox).toContain("'--comm-move-duration':");
     expect(commBox).toContain("'--comm-height-duration':");
     expect(commBox).toContain("'--comm-focus-duration':");
@@ -284,7 +284,7 @@ describe('resolved controls propagate to the reader', () => {
   });
 
   it('masks own eye-open, BlackMask/BlackPoint clips, node veil and white-mask overlay at native timing', () => {
-    expect(teller).toContain("effectiveEffectDurationMs(EYE_OPEN_DURATION_MS, motionControls.value, 'masks');");
+    expect(teller).toContain("effectiveEffectDurationMs(EYE_OPEN_EYELID_OPEN_MS, motionControls.value, 'masks');");
     expect(teller).toContain('animationSpeed: NATIVE_ANIMATION_SPEED,\n      enabled: masks.enabled,');
     expect(scene).toContain('if (!masksEnabled.value) {\n    eyeRevealPending.value = false;\n    return;\n  }');
     // Eye-open still plays during skim and finishes on the next fast advance.

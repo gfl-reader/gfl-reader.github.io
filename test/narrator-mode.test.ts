@@ -84,7 +84,7 @@ describe('native <narrator> textboxless centered mode', () => {
     expect(teller).toContain('if (narratorLeadMs > 0) {\n        pendingFxDisplayGateMs = Math.max(pendingFxDisplayGateMs, narratorLeadMs);\n      }');
     const gate = teller.indexOf('pendingFxDisplayGateMs = Math.max(pendingFxDisplayGateMs, narratorLeadMs);');
     expect(teller.indexOf('if (pendingFxDisplayGateMs > 0) {', gate)).toBeGreaterThan(gate);
-    expect(teller.indexOf('updateLine(line.text, tags);', gate)).toBeGreaterThan(gate);
+    expect(teller.indexOf('updateLine(line.text, tags, sourceLine);', gate)).toBeGreaterThan(gate);
     expect(scene).toContain('@keyframes native-narrator-fade-in {');
     expect(scene).toContain('@keyframes native-narrator-fade-in {');
     const frames = scene.slice(scene.indexOf('@keyframes native-narrator-fade-in {'), scene.indexOf('@keyframes native-narrator-fade-in {') + 430);

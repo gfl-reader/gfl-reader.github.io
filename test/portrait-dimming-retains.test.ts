@@ -23,7 +23,8 @@ describe('portrait focus on speaker-less lines', () => {
   it('filters empty remote ids and passes the retained speaker in the comm branch', () => {
     const teller = fs.readFileSync(new URL('../src/components/viewer/StoryTeller.vue', import.meta.url), 'utf8');
     const scene = fs.readFileSync(new URL('../src/components/viewer/StoryScene.vue', import.meta.url), 'utf8');
-    expect(teller).toContain("tags.remote.split('|').map(toText).filter((id) => id !== '')");
+    expect(teller).toContain('function remoteFromTag(remoteTag: string): Set<string> {\n  return new Set(remoteTag.split(\'|\').map(toText).filter((id) => id !== \'\'));\n}');
+    expect(teller).toContain('tags.remote !== undefined ? remoteFromTag(tags.remote) : undefined,');
     expect(scene).toContain('resolveSpeakerSpriteId(');
     expect(scene).toContain('props.speakerSprite,');
     const sprite = fs.readFileSync(new URL('../src/components/media/SpriteImage.vue', import.meta.url), 'utf8');

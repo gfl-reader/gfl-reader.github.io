@@ -170,6 +170,24 @@ describe('responsive cover geometry', () => {
     assert.equal(widescreen.geometry.zoom, 1, '16:9 already hides the padding without extra zoom');
   });
 
+  test('story and cover bounds agree for shared background artwork', () => {
+    const sewer = '/images/background/bg-sewer.png';
+    const safe = backgroundBounds['bg-sewer.png'];
+    assert.ok(safe, 'bg-sewer has measured bounds');
+    assert.deepEqual(bounds[sewer], safe);
+    const geometry = resolveCoverGeometry({
+      url: sewer,
+      crop: { x: 50, y: 50, zoom: 1 },
+      boxWidth: 2000,
+      boxHeight: 1120,
+      imageWidth: 1024,
+      imageHeight: 1024,
+    });
+    const region = visibleRegion(geometry, 2000, 1120, 1024, 1024);
+    assert.ok(region.top >= safe.top - 1e-6, 'tunnel top border stays hidden');
+    assert.ok(region.bottom <= safe.bottom + 1e-6, 'tunnel bottom border stays hidden');
+  });
+
   test('CG zoom is continuously clamped relative to the cover-fill baseline', () => {
     assert.equal(isCgArtwork('/covers/storycg5-fixed.png'), true);
     assert.equal(isCgArtwork('/images/background/cg8-3.1.png'), true);
@@ -213,7 +231,7 @@ describe('responsive cover geometry', () => {
     const noExtra = resolveCoverGeometry({ ...paddedCg, maxAutoZoom: 1 });
     assert.equal(noExtra.zoom, 1, '100% stays at cover fill');
     assert.equal(noExtra.x, 50);
-    assert.equal(noExtra.y, 50);
+    assert.ok(Math.abs(noExtra.y - 50) < 1, 'centred within measured artwork bounds');
     const defaultCg = resolveCoverGeometry({ ...paddedCg, maxAutoZoom: 1.25 });
     assert.ok(defaultCg.zoom > 1.1);
     const safeCg = safeBoundsForUrl(paddedCg.url);

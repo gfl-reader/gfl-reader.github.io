@@ -26,13 +26,20 @@ const props = defineProps<{
   center: number,
   container: HTMLDivElement,
   framed?: boolean,
+  /** Same-character comm→stage handoff: appear at rest while the comm hides. */
+  handoffFromComm?: boolean,
   dimmed?: boolean,
   commSlot?: CommBoxSlot,
+  portraitKey?: string,
 }>();
 const url = computed(() => `url(${props.sprite.image.src})`);
 const commUnit = ref(0);
 const resolvedCommSlot = computed<CommBoxSlot>(() => props.commSlot ?? 'M');
 const frameEl = ref<HTMLDivElement>();
+interface CommArtHandle {
+  skipCommCssMotion?: () => boolean;
+}
+const commArt = ref<CommArtHandle | null>(null);
 /** Resolved per-effect portrait enable/speed (master + legacy fallback applied). */
 const portraitControl = computed(() => resolveAnimationControls(settings).effects.portraits);
 
@@ -245,9 +252,13 @@ function skipPortraitMotion(): boolean {
   let skipped = false;
   if (finishGradientAnimation()) skipped = true;
   if (finishShakeAnimation()) skipped = true;
-  // Comm appearance has its own native entrance glitch and quick CSS
-  // lifecycle; advancing must never fast-forward or cancel it.
-  if (!props.framed && finishPortraitCssTransitions()) skipped = true;
+  // Finish the comm CSS lifecycle like portraits while leaving the WebGL
+  // scan/glitch loop intact.
+  if (props.framed) {
+    if (commArt.value?.skipCommCssMotion?.()) skipped = true;
+  } else if (finishPortraitCssTransitions()) {
+    skipped = true;
+  }
   return skipped;
 }
 defineExpose({ skipPortraitMotion });
@@ -375,11 +386,13 @@ watch(
 </script>
 
 <template>
-  <CommBoxArt v-if="framed" :sprite="sprite" :unit="commUnit"
+  <CommBoxArt v-if="framed" ref="commArt" :sprite="sprite" :unit="commUnit"
     :comm-slot="resolvedCommSlot" :dimmed="dimmed"
   />
   <div v-else class="sprite"
+    :data-portrait-key="portraitKey"
     :class="[sprite.effects ?? [], {
+      'comm-handoff-enter': handoffFromComm,
       'speaker-dimmed': dimmed && !gradientEffect,
       'portrait-gradient-active': !!gradientEffect,
     }]"
@@ -525,6 +538,16 @@ watch(
 .sprite.sprite-enter-from {
   opacity: 0;
   transform: translateX(calc(var(--sprite-center-x, 0px) - 50% + var(--sprite-enter-x)));
+}
+/* A stage portrait taking over from its own comm box is the same native
+ * controller continuing: it appears at rest while the old comm card runs its
+ * hide animation, instead of replaying a second portrait enter over it. */
+.sprite.comm-handoff-enter.sprite-enter-from {
+  opacity: 1;
+  transform: translateX(calc(var(--sprite-center-x, 0px) - 50%));
+}
+.sprite.comm-handoff-enter.sprite-enter-active {
+  transition: none;
 }
 /* New portraits committed behind an opaque node-switch veil are held in their
  * native enter pose until the veil has finished lifting. Removing the class

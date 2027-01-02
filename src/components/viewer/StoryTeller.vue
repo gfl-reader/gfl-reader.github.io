@@ -40,6 +40,7 @@ import {
   isAdvanceHoldKeyDown, isAdvanceKey, isStoryAdvanceContext,
 } from '../../story/advanceHold';
 import { gamepadStatus } from '../../story/gamepadStatus';
+import { readerKeyboardAction } from '../../story/keyboardBinds';
 import {
   audioFileStem, canonicalAudioUrl, FocusAudioPause, getPreloadedAudio,
   isLoopingSeAudio, normalizeAudioPath, seAudioControl,
@@ -72,13 +73,15 @@ import {
   UI_REFERENCE_VMIN, usesLandscapeLockControl,
 } from '../../story/viewport';
 import {
-  planPortraitDelayUpdate, type PortraitDelayPending,
+  planPortraitDelayUpdate, reconcilePresentedFramedKeys, type PortraitDelayPending,
 } from '../../story/portraitDelay';
-import { portraitTransitionKeys } from '../../story/spritePresentation';
+import {
+  framedSpriteIds, portraitTransitionKeys, resolveFramedPortraitKeys,
+} from '../../story/spritePresentation';
 import { nativeClipWallDuration, type NativeClipName } from '../../story/prologueEffects';
 import { storyHasActiveSparkStart } from '../../story/cgEffects';
 import { sanitizeNarratorName, stripHtml, visibleStoryText } from '../../story/storyTextLines';
-import { EYE_OPEN_DURATION_MS } from '../../story/eyeOpenEffect';
+import { EYE_OPEN_EYELID_OPEN_MS } from '../../story/eyeOpenEffect';
 import {
   STORY_VIDEO_DEFINITIONS, getStageCutinSoundEvents, getStoryVideoCues,
   storyVideoEndBackground,
@@ -116,6 +119,10 @@ import {
   type SavedHistoryLine, type StoryProgress, type StorySnapshot,
 } from '../../story/progress';
 import type { FullTextSearchTarget } from '../../story/fullTextSearch';
+import {
+  resolveNextTransitionOrBackgroundTarget, resolvePreviousVisibleLineTarget,
+  resolveSourceLineTarget,
+} from '../../story/lineNavigation';
 import { isStartingLineReadingRecord } from '../../story/readingCheckpoint';
 
 /** Native AVGController.NarratorEnter DOFade duration before content init. */
@@ -185,6 +192,12 @@ const props = withDefaults(defineProps<{
   resumeAtBranchEnd?: boolean,
   /** Exact raw story line to open at from a full-text search hit. */
   searchTarget?: FullTextSearchTarget,
+  /** Raw markdown of the currently loaded script for debug line navigation. */
+  storyMarkdown?: string,
+  /** Hidden debug controls enabled by the URL `debug` flag. */
+  debug?: boolean,
+  /** Whether the current story node has an earlier .txt part. */
+  canDebugPreviousPart?: boolean,
   /** False for previews such as playing a credits roll from the stage map. */
   trackProgress?: boolean,
 }>(), {
@@ -194,6 +207,9 @@ const props = withDefaults(defineProps<{
   preserveHistory: false,
   continuousBgm: false,
   inactive: false,
+  storyMarkdown: '',
+  debug: false,
+  canDebugPreviousPart: false,
 });
 
 // eslint-disable-next-line no-spaced-func
@@ -208,6 +224,8 @@ const emit = defineEmits<{
   (event: 'option-selected', choice: { key: number; text: string }): void,
   (event: 'back-to-choice', key: string): void,
   (event: 'search-target-consumed'): void,
+  (event: 'line-change', line: number | undefined): void,
+  (event: 'debug-previous-part'): void,
 }>();
 
 const story = new StoryInterpreter();
@@ -498,6 +516,14 @@ const pendingPortraitDelays = new Map<string, {
 }>();
 let portraitDelayGeneration = 0;
 const remote = ref<Set<string>>(new Set<string>());
+/** Effective comm-framed portrait keys for the target `sprites` cast. */
+const framedPortraitKeys = ref<Set<string>>(new Set<string>());
+/** Effective comm-framed keys for `presentedSprites` (honours PicDelay holds). */
+const presentedFramedPortraitKeys = ref<Set<string>>(new Set<string>());
+/** Displayed comm ids derived from the presented keys (focus/dimming input). */
+const presentedRemote = computed(() => (
+  framedSpriteIds(presentedSprites.value, presentedFramedPortraitKeys.value)
+));
 const text = ref('');
 /** Bumped only when a real visible dialogue line starts a new presentation. */
 const lineRevision = ref(0);
@@ -509,6 +535,17 @@ const nodeTransitionActive = ref(false);
 const navigationPending = ref(false);
 const options = ref<SelectLine['select']>([]);
 const history: HistoryLine[] = [];
+/** 1-based raw script line currently displayed (for sharing/debug). */
+const currentLineNumber = ref<number | undefined>();
+watch(currentLineNumber, (line) => emit('line-change', line));
+interface DebugLineState {
+  save: string;
+  snapshot: StorySnapshot;
+  historyLength: number;
+  sourceLine?: number;
+}
+const debugStates: DebugLineState[] = [];
+const debugMessage = ref('');
 
 function hashString(value: string) {
   let hash = 5381;
@@ -608,6 +645,10 @@ function commitPortraitDelay(entry: PortraitDelayPending<SpriteImage>) {
   }
   next[index] = entry.to;
   presentedSprites.value = next;
+  const nextFramed = new Set(presentedFramedPortraitKeys.value);
+  if (framedPortraitKeys.value.has(entry.key)) nextFramed.add(entry.key);
+  else nextFramed.delete(entry.key);
+  presentedFramedPortraitKeys.value = nextFramed;
   heldPortraitKeys.value = heldPortraitKeys.value.filter((key) => key !== entry.key);
 }
 
@@ -630,7 +671,10 @@ function schedulePortraitDelay(entry: PortraitDelayPending<SpriteImage>) {
  * every sprite-list change, so any prior holds are dropped/re-planned from
  * the currently presented stage and can never leave a portrait stuck.
  */
-function presentSpriteUpdate(incoming: SpriteImage[]) {
+function presentSpriteUpdate(
+  incoming: SpriteImage[],
+  incomingFramedKeys: ReadonlySet<string> = framedPortraitKeys.value,
+) {
   clearPortraitDelayTimers();
   const { portraits } = resolvedEffects.value;
   const plan = planPortraitDelayUpdate(presentedSprites.value, incoming, {
@@ -639,8 +683,22 @@ function presentSpriteUpdate(incoming: SpriteImage[]) {
     animationSpeed: portraits.enabled ? NATIVE_ANIMATION_SPEED : 0,
   });
   presentedSprites.value = plan.shown;
+  presentedFramedPortraitKeys.value = reconcilePresentedFramedKeys(
+    incomingFramedKeys,
+    presentedFramedPortraitKeys.value,
+    plan.pending.map((entry) => entry.key),
+  );
   heldPortraitKeys.value = plan.pending.map((entry) => entry.key);
   plan.pending.forEach(schedulePortraitDelay);
+}
+
+/** Apply a comm-only line update while preserving any PicDelay-held slots. */
+function syncPresentedFramedKeys(nextFramedKeys = framedPortraitKeys.value) {
+  presentedFramedPortraitKeys.value = reconcilePresentedFramedKeys(
+    nextFramedKeys,
+    presentedFramedPortraitKeys.value,
+    pendingPortraitDelays.keys(),
+  );
 }
 
 /** Reduced motion / disabled portrait animation skips the hold immediately. */
@@ -658,6 +716,7 @@ function flushPendingPortraitDelays() {
 function resetSpritePresentation(next: SpriteImage[]) {
   clearPortraitDelayTimers();
   presentedSprites.value = next;
+  presentedFramedPortraitKeys.value = new Set(framedPortraitKeys.value);
 }
 
 const showingHistory = ref<HistoryLine[]>();
@@ -1022,25 +1081,67 @@ function spritesFromTag(spritesTag: string): SpriteImage[] {
     .filter((s) => s) as SpriteImage[];
 }
 
-function updateLine(line: string, tags: Tags) {
+/** Parse one compiled `:remote[...]` value into its raw id set. */
+function remoteFromTag(remoteTag: string): Set<string> {
+  return new Set(remoteTag.split('|').map(toText).filter((id) => id !== ''));
+}
+
+/**
+ * Commit one line's sprites plus its sticky comm framing. Effective framing is
+ * resolved per portrait slot before publication so a variant of a character
+ * cannot inherit another simultaneous variant's comm box, and so a re-entered
+ * controller does not inherit stale `:remote` state. The display update keeps
+ * PicDelay-held slots on their previous framing until the delay commits.
+ */
+function applyTargetStage(
+  nextSprites: SpriteImage[] | undefined,
+  rawRemote: Set<string> | undefined,
+  present: boolean,
+): Set<string> {
+  const previousSprites = sprites.value;
+  const previousFramed = framedPortraitKeys.value;
+  const effectiveSprites = nextSprites ?? previousSprites;
+  const remoteInput = rawRemote ?? remote.value;
+  const nextFramed = resolveFramedPortraitKeys(
+    previousSprites,
+    previousFramed,
+    effectiveSprites,
+    remoteInput,
+  );
+  if (nextSprites !== undefined) {
+    sprites.value = nextSprites;
+  }
+  framedPortraitKeys.value = nextFramed;
+  remote.value = framedSpriteIds(effectiveSprites, nextFramed);
+  if (present) {
+    if (nextSprites !== undefined) {
+      presentSpriteUpdate(nextSprites, nextFramed);
+    } else {
+      syncPresentedFramedKeys(nextFramed);
+    }
+  }
+  return nextFramed;
+}
+
+function updateLine(line: string, tags: Tags, sourceLine?: number) {
   narrator.value = sanitizeNarratorName(toText(tags.narrator ?? ''));
   speakerSprite.value = toText(tags.speaker_sprite ?? '');
   const color = (tags.color ?? '').replace('\\', '');
   narratorColor.value = color;
-  if (tags.sprites !== undefined) {
-    const nextSprites = spritesFromTag(tags.sprites);
-    sprites.value = nextSprites;
-    presentSpriteUpdate(nextSprites);
-  }
-  if (tags.remote !== undefined) {
-    remote.value = new Set(tags.remote.split('|').map(toText).filter((id) => id !== ''));
-  }
+  applyTargetStage(
+    tags.sprites !== undefined ? spritesFromTag(tags.sprites) : undefined,
+    tags.remote !== undefined ? remoteFromTag(tags.remote) : undefined,
+    true,
+  );
   const cleaned = cleanStoryText(line);
   text.value = cleaned;
+  currentLineNumber.value = sourceLine;
+  debugMessage.value = '';
   history.push({
     narrator: narrator.value,
     narratorColor: color,
     line: cleaned,
+    ...(sourceLine !== undefined ? { sourceLine } : {}),
   });
   lineRevision.value += 1;
 }
@@ -1183,6 +1284,14 @@ let pendingFxGateMs = 0;
 let pendingFxDisplayGateMs = 0;
 /** Native line-start transition (BlackPoint2/eye/narrator lead) still revealing. */
 const fxDisplayGateActive = ref(false);
+/**
+ * Settled BlackMask/BlackPoint covers drop behind dialogue/portraits only after
+ * a real line/choice/panel commit. During cover gates and deferred blank holds
+ * the cover stays in the foreground so old sprites cannot reappear above it.
+ */
+const maskCoverBehindContent = ref(true);
+/** A chosen branch keeps sprites/dialog hidden until its next line commits. */
+const pendingStageCommit = ref(false);
 /** Native ~1 s beat after an inline movie before the next textbox may spawn. */
 let postVideoRevealDeadline = 0;
 let nativeMaskCueOnTurn = false;
@@ -1193,6 +1302,9 @@ let nativeMaskCueOnTurn = false;
  * line also suppresses outgoing portrait leave fades.
  */
 let transitionCueActive = false;
+/** Current line only queued a deferred box-gone cover (CSS fade/fallback guard,
+ *  not an active transition until flushBoxGoneClips actually starts it). */
+let deferredBoxGoneCoverOnLine = false;
 /** Set by the `narrator-mode` directive on the compiled narration line. */
 let currentLineNarratorMode = false;
 /** Unscaled <CGDelay> (type 31) hold for the outgoing displayed line. */
@@ -1215,6 +1327,9 @@ function queueFxClip(name: string, speed: number, delaySeconds = 0) {
     return;
   }
   fxRevision += 1;
+  if (name === 'BlackMask1' || name === 'BlackPoint1' || name === 'RunFast') {
+    maskCoverBehindContent.value = false;
+  }
   if (/^(?:BlackMask1|BlackMask2|BlackPoint1|BlackPoint2)$/.test(name)) {
     lineQueuedMaskClip = true;
     transitionCueActive = true;
@@ -1300,22 +1415,25 @@ function applyAvgAnimTag(raw: string) {
     if (!valid) {
       return;
     }
-    if (/^(BlackMask1|BlackMask2|BlackPoint1|BlackPoint2)$/.test(clip)) {
-      nativeMaskCueOnTurn = true;
-      transitionCueActive = true;
-    }
-    if (clip === 'BlackMask2' || clip === 'BlackPoint2') {
-      // Line-start reveal; stop a background swap from cancelling it below.
-      currentLineMaskReveal = true;
-    }
-    // Native listEffect1 at box-gone; all other global cue clips are lineStart.
+    // Native listEffect1 at box-gone; do not mark the transition active until
+    // flushBoxGoneClips fires the cover on the next advance. Line-start clips
+    // are active immediately and queueFxClip sets the shared transition flags.
     if (['RunFast', 'BlackPoint1', 'BlackMask1'].includes(clip)) {
+      deferredBoxGoneCoverOnLine = true;
       pendingBoxGoneClips.push({
         name: clip,
         speed: Number(speed) || 1,
         delaySeconds: Math.max(0, Number(delay) || 0),
       });
     } else {
+      if (/^(BlackMask1|BlackMask2|BlackPoint1|BlackPoint2)$/.test(clip)) {
+        nativeMaskCueOnTurn = true;
+        transitionCueActive = true;
+      }
+      if (clip === 'BlackMask2' || clip === 'BlackPoint2') {
+        // Line-start reveal; stop a background swap from cancelling it below.
+        currentLineMaskReveal = true;
+      }
       queueFxClip(clip, Number(speed) || 1, Number(delay) || 0);
     }
   });
@@ -1324,6 +1442,9 @@ function applyAvgAnimTag(raw: string) {
 function flushBoxGoneClips() {
   const clips = pendingBoxGoneClips;
   pendingBoxGoneClips = [];
+  if (clips.length > 0 || pendingBoxGoneVisuals.length > 0) {
+    deferredBoxGoneCoverOnLine = false;
+  }
   if (deferredBoxGoneBlank && clips.some(({ name }) => (
     name === 'BlackPoint1' || name === 'BlackMask1' || name === 'RunFast'
   ))) {
@@ -1523,6 +1644,8 @@ function makeSnapshot(): StorySnapshot {
     classes: [...classes.value],
     narrator: narrator.value,
     narratorColor: narratorColor.value,
+    ...(currentLineNumber.value !== undefined
+      ? { sourceLine: currentLineNumber.value } : {}),
     ...(speakerSprite.value !== '' ? { speakerSprite: speakerSprite.value } : {}),
     sprites: sprites.value.map((s) => ({
       key: s.id,
@@ -1531,6 +1654,7 @@ function makeSnapshot(): StorySnapshot {
       ...(s.layoutPosition ? { layoutPosition: s.layoutPosition } : {}),
     })),
     remote: [...remote.value],
+    framedKeys: [...framedPortraitKeys.value],
     text: text.value,
     options: options.value,
     ended: ended.value,
@@ -1597,7 +1721,15 @@ function onFlashPortraitSwap(tokens: readonly string[]) {
     const image = story.getImage(`${match[1]}/${match[2]}`);
     if (image) nextSprites.push(image);
   });
+  const nextFramed = resolveFramedPortraitKeys(
+    sprites.value,
+    framedPortraitKeys.value,
+    nextSprites,
+    remote.value,
+  );
   sprites.value = nextSprites;
+  framedPortraitKeys.value = nextFramed;
+  remote.value = framedSpriteIds(nextSprites, nextFramed);
   resetSpritePresentation(nextSprites);
 }
 
@@ -2012,9 +2144,12 @@ function resetCgEffects() {
   pendingFxGateMs = 0;
   pendingFxDisplayGateMs = 0;
   fxDisplayGateActive.value = false;
+  pendingStageCommit.value = false;
+  maskCoverBehindContent.value = true;
   suppressCompiledClassFade.value = false;
   nativeMaskCueOnTurn = false;
   transitionCueActive = false;
+  deferredBoxGoneCoverOnLine = false;
   currentLineMaskReveal = false;
   lineQueuedMaskClip = false;
   currentLineEyeOpen = false;
@@ -2239,7 +2374,7 @@ function applyCgEffectTag(raw: string) {
       transitionCueActive = true;
       currentLineEyeOpen = true;
       eyeOpenRevision.value += 1;
-      const eyeMs = effectiveEffectDurationMs(EYE_OPEN_DURATION_MS, motionControls.value, 'masks');
+      const eyeMs = effectiveEffectDurationMs(EYE_OPEN_EYELID_OPEN_MS, motionControls.value, 'masks');
       if (eyeMs > 0) {
         // Hold the tagged dialogue turn (portrait + textbox) until the eyelids
         // finish opening; advancing skips the clip and shows that turn.
@@ -2257,14 +2392,17 @@ function applyCgEffectTag(raw: string) {
       }
       queueFxClip(name, Number(speed) || 1);
     } else if (kind.startsWith('visual:')) {
-      nativeMaskCueOnTurn = true;
-      transitionCueActive = true;
       visualFxSeq += 1;
       const command = parseVisualDirective(entry, visualFxSeq);
       if (command) {
         if (visualEffectPhase(command.kind) === 'dialogueBoxDisappear') {
+          // Like box-gone mask clips, white-in waits for dialogueBoxDisappear
+          // and only becomes an active transition when flushBoxGoneClips runs.
+          deferredBoxGoneCoverOnLine = true;
           pendingBoxGoneVisuals.push(command);
         } else {
+          nativeMaskCueOnTurn = true;
+          transitionCueActive = true;
           scene.value?.cancelMaskFx?.();
           visualFxCommand.value = command;
           currentLineMaskReveal = true;
@@ -2592,6 +2730,7 @@ async function nextLine(option?: number) {
   currentLineMaskReveal = false;
   lineQueuedMaskClip = false;
   currentLineEyeOpen = false;
+  deferredBoxGoneCoverOnLine = false;
   // Do not wipe a still-running full-stage white mask on advance: the overlay
   // is driven by visualFxCommand and the matching white-out clears it. Clearing
   // here wipes an opaque white-in mask before its white-out runs.
@@ -2617,7 +2756,12 @@ async function nextLine(option?: number) {
       return;
     }
   }
-  let l = story.next(option);
+  let sourceLine: number | undefined;
+  const readNext = (optionKey?: number) => {
+    sourceLine = story.currentSourceLine();
+    return story.next(optionKey);
+  };
+  let l = readNext(option);
   let inlineCutinRevealPending = false;
   while (l) {
     if ((l as SelectLine).select) {
@@ -2636,8 +2780,17 @@ async function nextLine(option?: number) {
       pendingBoxGoneVisualGateDeadline = 0;
       visualFxCommand.value = null;
       applyPendingBoxGoneBlank();
+      pendingBoxGoneClips = [];
+      pendingBoxGoneVisuals = [];
+      pendingBoxGoneBlankFlush = false;
+      pendingBoxGoneVisualGateDeadline = 0;
+      pendingFxGateMs = 0;
+      pendingFxDisplayGateMs = 0;
       fxDisplayGateActive.value = false;
+      pendingStageCommit.value = false;
+      maskCoverBehindContent.value = true;
       transitionCueActive = false;
+      deferredBoxGoneCoverOnLine = false;
       return;
     }
     options.value = [];
@@ -2653,25 +2806,10 @@ async function nextLine(option?: number) {
     // and started after the primary :audio[] update below.
     pendingDroppedBgmPaths = [];
     currentLineEndsBoxGoneNode = false;
-    if (cgEffectTag) {
-      applyCgEffectTag(cgEffectTag);
-    }
-    if (nativeShootPanel.value) {
-      // Native ShootingRange panel halts the line flow until CompleteDestory.
-      stopPendingCarriedBgm();
-      navigationPending.value = false;
-      return;
-    }
-    if (pendingCreditsStart) {
-      const creditsStartGeneration = loadGeneration;
-      // The credits overlay must not appear (or advance) until the song has
-      // actually started playing.
-      // eslint-disable-next-line no-await-in-loop
-      await pendingCreditsStart;
-      if (disposed || creditsStartGeneration !== loadGeneration) {
-        return;
-      }
-    }
+    // Finish the outgoing cover gate and defer its blank/stage clear before
+    // reading any line-start reveal cues below. Otherwise a BlackMask2/
+    // BlackPoint2/eye/visual directive on this line can start or cancel the
+    // mask runner while the outgoing cover gate is still waiting.
     if (pendingFxGateMs > 0) {
       const gateMs = pendingFxGateMs;
       pendingFxGateMs = 0;
@@ -2694,6 +2832,25 @@ async function nextLine(option?: number) {
       // eslint-disable-next-line no-await-in-loop
       await waitTransitionPaintFrames();
       if (disposed || blankGeneration !== loadGeneration) {
+        return;
+      }
+    }
+    if (cgEffectTag) {
+      applyCgEffectTag(cgEffectTag);
+    }
+    if (nativeShootPanel.value) {
+      // Native ShootingRange panel halts the line flow until CompleteDestory.
+      stopPendingCarriedBgm();
+      navigationPending.value = false;
+      return;
+    }
+    if (pendingCreditsStart) {
+      const creditsStartGeneration = loadGeneration;
+      // The credits overlay must not appear (or advance) until the song has
+      // actually started playing.
+      // eslint-disable-next-line no-await-in-loop
+      await pendingCreditsStart;
+      if (disposed || creditsStartGeneration !== loadGeneration) {
         return;
       }
     }
@@ -2788,7 +2945,7 @@ async function nextLine(option?: number) {
         // only repeats the ending line). After the roll ends or is skipped,
         // consume the chunk and continue: if it was the last chunk the node
         // finishes and rolls straight into the next node.
-        l = story.next();
+        l = readNext();
         continue; // eslint-disable-line no-continue
       }
     }
@@ -2850,14 +3007,14 @@ async function nextLine(option?: number) {
       // leave the stage opaque under the next dialogue turn; finish it with
       // its native counterpart reveal instead of popping abruptly.
       if (!nativeMaskCueOnTurn && !currentLineMaskReveal && !lineQueuedMaskClip
-        && !transitionCueActive) {
+        && !transitionCueActive && !deferredBoxGoneCoverOnLine) {
         resolveStuckCoverFallback();
       }
       suppressCompiledClassFade.value = nextCompiledFadeSuppression(
         suppressCompiledClassFade.value,
         classes.value.includes('fade-in'),
         nativeMaskCueOnTurn || lineQueuedMaskClip || transitionCueActive
-          || currentLineMaskReveal,
+          || currentLineMaskReveal || deferredBoxGoneCoverOnLine,
       );
       if (pendingFxDisplayGateMs > 0) {
         const gateMs = pendingFxDisplayGateMs;
@@ -2867,18 +3024,11 @@ async function nextLine(option?: number) {
         // portraits and textbox must not linger over the new background while
         // BlackPoint2 (or another line-start native reveal) is still playing.
         fxDisplayGateActive.value = true;
-        try {
-          // eslint-disable-next-line no-await-in-loop
-          await waitFxGate(gateMs);
-        } finally {
-          if (gateGeneration === loadGeneration) {
-            // The gate's visibility:hidden drops in the same tick that
-            // updateLine commits the incoming portraits; suppress the outgoing
-            // portraits' leave fade so they cannot flash after the wipe.
-            scene.value?.suppressTransitionPortraitLeave?.();
-            fxDisplayGateActive.value = false;
-          }
-        }
+        // Keep the stage hidden through every pre-commit await (including the
+        // post-video beat below); the single release block right before
+        // updateLine commits the incoming sprites and drops outgoing leaves.
+        // eslint-disable-next-line no-await-in-loop
+        await waitFxGate(gateMs);
         if (disposed || gateGeneration !== loadGeneration) {
           return;
         }
@@ -2914,12 +3064,17 @@ async function nextLine(option?: number) {
       }
       if (nativeMaskCueOnTurn || lineQueuedMaskClip || currentLineMaskReveal
         || currentLineEyeOpen || transitionCueActive) {
-        // The whole transition turn (including a box-gone clip flushed on the
-        // previous advance) owns its scene reveal: outgoing ordinary portraits
-        // must drop immediately instead of fading over the incoming scene.
+        // Active reveals/gates and box-gone covers flushed on a previous
+        // advance own the incoming scene: outgoing portraits must drop
+        // instead of fading over it. Deferred covers queued on this line
+        // have not started yet, so they leave their exit tweens visible.
         scene.value?.suppressTransitionPortraitLeave?.();
       }
-      updateLine(line.text, tags);
+      pendingStageCommit.value = false;
+      maskCoverBehindContent.value = true;
+      updateLine(line.text, tags, sourceLine);
+      // eslint-disable-next-line @typescript-eslint/no-use-before-define
+      captureDebugLineState(sourceLine);
       hasDisplayedDialogue = true;
       transitionCueActive = false;
       if (inlineCutinRevealPending) {
@@ -2973,7 +3128,7 @@ async function nextLine(option?: number) {
         return;
       }
     }
-    l = story.next();
+    l = readNext();
   }
   // A box-gone fade-to-black (BlackMask1/BlackPoint1) queued on the final
   // paragraph of this node gates the node transition like native
@@ -3049,16 +3204,27 @@ async function nextLine(option?: number) {
   // BlackPoint1/white-in + blank hold) must keep that opaque cover across the
   // cross-node transition. Clearing it here would drop the scripted fade and
   // briefly flash the old portrait before the node veil fades out again.
-  const preserveEndCover = fxDisplayGateActive.value;
-  if (!preserveEndCover) {
+  const unresolvedEndCover = scene.value?.unresolvedMaskCounterpart?.();
+  const preserveEndCover = fxDisplayGateActive.value
+    || activeMaskCover !== null
+    || unresolvedEndCover === 'running'
+    || unresolvedEndCover === 'BlackMask2'
+    || unresolvedEndCover === 'BlackPoint2';
+  if (preserveEndCover) {
+    fxDisplayGateActive.value = true;
+    maskCoverBehindContent.value = false;
+  } else {
     visualFxCommand.value = null;
     scene.value?.cancelMaskFx?.();
     fxDisplayGateActive.value = false;
+    maskCoverBehindContent.value = true;
   }
+  pendingStageCommit.value = false;
   nodeBgmFadeIn = false;
   stopPendingCarriedBgm();
   queuedMaskReveal = preserveEndCover ? queuedMaskReveal : null;
   transitionCueActive = false;
+  deferredBoxGoneCoverOnLine = false;
   pendingBoxGoneVisuals = [];
   pendingBoxGoneVisualGateDeadline = 0;
   options.value = [];
@@ -3312,6 +3478,7 @@ function requestNextLine(option?: number) {
     // Choice selection must not re-show the pre-choice dialogue or wait out
     // its hide animation: drop the outgoing box immediately and let the chosen
     // line/node play its own normal DialogueBoxIn reveal.
+    pendingStageCommit.value = true;
     if (scene.value?.hasActiveMaskFx?.()) scene.value.flushMaskFx?.(fxClips.value);
     clearFxGate();
     fxDisplayGateActive.value = false;
@@ -3358,7 +3525,13 @@ function requestNextLine(option?: number) {
     });
     if (advanced) return;
   }
-  if (pendingBoxGoneClips.length === 0 && pendingBoxGoneVisuals.length === 0) {
+  // A box-gone batch collected across raw-node pages only fires on the marked
+  // final paragraph (box-gone-last). Mid-node pages keep the batch pending
+  // without flushing anything, so they must not block a same-speaker keep-open;
+  // pending box-gone visuals (white-in) always collapse the box instead.
+  const boxGoneClipsFireThisAdvance = currentLineEndsBoxGoneNode
+    && pendingBoxGoneClips.length > 0;
+  if (!boxGoneClipsFireThisAdvance && pendingBoxGoneVisuals.length === 0) {
     // A pending scene change (background swap or visual/mask effect) means the
     // dialog must collapse so the transition is visible behind a hidden box,
     // instead of being smothered by a kept-open same-speaker continuation.
@@ -3465,7 +3638,7 @@ async function playNodeClosingAnimations() {
   let spriteCloseMs = 0;
   if (stageSprites.length > 0) {
     const { portraits, comm } = resolvedEffects.value;
-    const framedIds = remote.value;
+    const framedIds = framedSpriteIds(stageSprites, presentedFramedPortraitKeys.value);
     if (portraits.enabled
       && stageSprites.some((sprite) => !framedIds.has(sprite.id))) {
       spriteCloseMs = Math.max(spriteCloseMs, NATIVE_PORTRAIT_MOVE_MS);
@@ -3479,6 +3652,7 @@ async function playNodeClosingAnimations() {
     clearPortraitDelayTimers();
     heldPortraitKeys.value = [];
     presentedSprites.value = [];
+    presentedFramedPortraitKeys.value = new Set();
   }
   let dialogClose = Promise.resolve();
   if (scene.value?.playNodeClosing) {
@@ -3628,7 +3802,7 @@ function jumpLineMatchesTarget(line: TextLine, target: FullTextSearchTarget): bo
 }
 
 /** Apply one silently skipped line's persistent stage state and log entry. */
-function applyJumpReplayLine(line: TextLine): string | undefined {
+function applyJumpReplayLine(line: TextLine, sourceLine?: number): string | undefined {
   const tags = line.tags as Tags;
   if (tags.classes) {
     updateClasses(tags.classes);
@@ -3653,16 +3827,16 @@ function applyJumpReplayLine(line: TextLine): string | undefined {
   narrator.value = sanitizeNarratorName(toText(tags.narrator ?? ''));
   speakerSprite.value = toText(tags.speaker_sprite ?? '');
   narratorColor.value = (tags.color ?? '').replace('\\', '');
-  if (tags.sprites !== undefined) {
-    sprites.value = spritesFromTag(tags.sprites);
-  }
-  if (tags.remote !== undefined) {
-    remote.value = new Set(tags.remote.split('|').map(toText).filter((id) => id !== ''));
-  }
+  applyTargetStage(
+    tags.sprites !== undefined ? spritesFromTag(tags.sprites) : undefined,
+    tags.remote !== undefined ? remoteFromTag(tags.remote) : undefined,
+    false,
+  );
   history.push({
     narrator: narrator.value,
     narratorColor: narratorColor.value,
     line: cleanStoryText(line.text),
+    ...(sourceLine !== undefined ? { sourceLine } : {}),
   });
   return undefined;
 }
@@ -3707,7 +3881,7 @@ function replayStoryToTarget(target: FullTextSearchTarget): boolean {
         return true;
       }
       firstYield = false;
-      const bgm = applyJumpReplayLine(textLine);
+      const bgm = applyJumpReplayLine(textLine, beforeLine);
       if (bgm !== undefined) {
         scannedBgm = bgm;
       }
@@ -3725,7 +3899,7 @@ function replayStoryToTarget(target: FullTextSearchTarget): boolean {
         finish();
         return true;
       }
-      const bgm = applyJumpReplayLine(next as TextLine);
+      const bgm = applyJumpReplayLine(next as TextLine, beforeLine);
       if (bgm !== undefined) {
         scannedBgm = bgm;
       }
@@ -3734,7 +3908,7 @@ function replayStoryToTarget(target: FullTextSearchTarget): boolean {
       if (!next || (next as SelectLine).select) {
         break;
       }
-      const bgm = applyJumpReplayLine(next as TextLine);
+      const bgm = applyJumpReplayLine(next as TextLine, beforeLine);
       if (bgm !== undefined) {
         scannedBgm = bgm;
       }
@@ -3783,6 +3957,7 @@ function collectBackfilledHistory(record: StoryProgress): HistoryLine[] | undefi
     const scanned: HistoryLine[] = [];
     let best: { index: number; score: number; stateScore: number } | undefined;
     for (let guard = 0; guard < 20000; guard += 1) {
+      const sourceLine = story.currentSourceLine();
       const next = story.next();
       if (!next || (next as SelectLine).select) {
         break;
@@ -3816,7 +3991,12 @@ function collectBackfilledHistory(record: StoryProgress): HistoryLine[] | undefi
       }
       scanNarrator = sanitizeNarratorName(toText(tags.narrator ?? ''));
       scanNarratorColor = (tags.color ?? '').replace('\\', '');
-      scanned.push({ narrator: scanNarrator, narratorColor: scanNarratorColor, line: cleaned });
+      scanned.push({
+        narrator: scanNarrator,
+        narratorColor: scanNarratorColor,
+        line: cleaned,
+        ...(sourceLine !== undefined ? { sourceLine } : {}),
+      });
       if (cleaned !== targetLine || scanNarrator !== targetNarrator) {
         // eslint-disable-next-line no-continue
         continue;
@@ -3852,10 +4032,10 @@ function collectBackfilledHistory(record: StoryProgress): HistoryLine[] | undefi
   }
 }
 
-/** Same-node search jump without reloading the compiled story. */
-function jumpToSearchTarget(target: FullTextSearchTarget) {
+/** Same-node search/debug jump without reloading the compiled story. */
+function jumpToSearchTarget(target: FullTextSearchTarget): boolean {
   if (disposed || !storyLoaded.value || initialStoryState === '') {
-    return;
+    return false;
   }
   loadGeneration += 1;
   if (progressTimer) {
@@ -3866,10 +4046,11 @@ function jumpToSearchTarget(target: FullTextSearchTarget) {
   showResumePrompt.value = false;
   resumeRecord.value = undefined;
   endPanelDismissed.value = false;
+  debugStates.length = 0;
   try {
     story.loadState(initialStoryState);
   } catch {
-    return;
+    return false;
   }
   // eslint-disable-next-line @typescript-eslint/no-use-before-define
   resetScene();
@@ -3889,8 +4070,144 @@ function jumpToSearchTarget(target: FullTextSearchTarget) {
   if (props.storyKey && props.trackProgress !== false) {
     setLastStory(loadedStoryKey.value);
   }
+  pendingStageCommit.value = true;
   nextLine();
   saveProgressNow();
+  return jumped;
+}
+
+/** Record the displayed line's interpreter state while debug mode is active. */
+function captureDebugLineState(sourceLine?: number) {
+  if (!props.debug) {
+    return;
+  }
+  try {
+    debugStates.push({
+      save: story.saveState(),
+      snapshot: makeSnapshot(),
+      historyLength: history.length,
+      sourceLine: sourceLine ?? currentLineNumber.value,
+    });
+  } catch { /* keep reading if a debug snapshot cannot be captured */ }
+}
+
+/** Restore one recorded line snapshot without reloading the compiled story. */
+function restoreDebugLineState(state: DebugLineState): boolean {
+  if (disposed || !storyLoaded.value) {
+    return false;
+  }
+  loadGeneration += 1;
+  if (progressTimer) {
+    clearTimeout(progressTimer);
+    progressTimer = undefined;
+  }
+  cancelAuto();
+  // eslint-disable-next-line @typescript-eslint/no-use-before-define
+  advanceHold.stop();
+  showingHistory.value = undefined;
+  try {
+    story.loadState(state.save);
+  } catch {
+    return false;
+  }
+  history.splice(state.historyLength);
+  resetBackgroundMove();
+  resetCgEffects();
+  // eslint-disable-next-line @typescript-eslint/no-use-before-define
+  applySnapshot(state.snapshot);
+  currentLineNumber.value = state.sourceLine ?? state.snapshot.sourceLine;
+  showResumePrompt.value = false;
+  resumeRecord.value = undefined;
+  endPanelDismissed.value = false;
+  navigationPending.value = false;
+  canPersist.value = persistenceEnabled.value;
+  if (props.storyKey && props.trackProgress !== false) {
+    setLastStory(loadedStoryKey.value);
+  }
+  saveProgressNow();
+  return true;
+}
+
+function debugJumpToSourceLine(line: number): boolean {
+  if (!props.storyMarkdown) {
+    return false;
+  }
+  const target = resolveSourceLineTarget(props.storyMarkdown, line);
+  return target ? jumpToSearchTarget(target) : false;
+}
+
+function debugGoBack() {
+  if (!props.debug) {
+    return;
+  }
+  showingHistory.value = undefined;
+  if (debugStates.length >= 2) {
+    debugStates.pop();
+    const target = debugStates[debugStates.length - 1];
+    if (restoreDebugLineState(target)) {
+      debugMessage.value = `Line ${target.sourceLine ?? currentLineNumber.value ?? '?'}`;
+      return;
+    }
+  }
+  const current = currentLineNumber.value;
+  const target = current !== undefined
+    ? resolvePreviousVisibleLineTarget(props.storyMarkdown, current)
+    : undefined;
+  if (target && jumpToSearchTarget(target)) {
+    debugMessage.value = `Line ${target.line}`;
+    return;
+  }
+  debugMessage.value = 'Already at the first line.';
+}
+
+function debugSkipToNextChange() {
+  if (!props.debug) {
+    return;
+  }
+  const current = currentLineNumber.value;
+  const target = current !== undefined
+    ? resolveNextTransitionOrBackgroundTarget(props.storyMarkdown, current)
+    : undefined;
+  if (!target) {
+    debugMessage.value = 'No later transition/background change.';
+    return;
+  }
+  showingHistory.value = undefined;
+  if (jumpToSearchTarget(target)) {
+    debugMessage.value = `Line ${target.line}`;
+  } else {
+    debugMessage.value = 'Could not jump to that line.';
+  }
+}
+
+function debugJumpToHistoryLine(sourceLine: number) {
+  if (!props.debug) {
+    return;
+  }
+  showingHistory.value = undefined;
+  let index = -1;
+  for (let i = debugStates.length - 1; i >= 0; i -= 1) {
+    if (debugStates[i].sourceLine === sourceLine) {
+      index = i;
+      break;
+    }
+  }
+  if (index >= 0) {
+    if (index < debugStates.length - 1) {
+      debugStates.splice(index + 1);
+      if (!restoreDebugLineState(debugStates[index])) {
+        debugMessage.value = `Could not jump to line ${sourceLine}.`;
+        return;
+      }
+    }
+    debugMessage.value = `Line ${sourceLine}`;
+    return;
+  }
+  if (debugJumpToSourceLine(sourceLine)) {
+    debugMessage.value = `Line ${sourceLine}`;
+  } else {
+    debugMessage.value = `Could not jump to line ${sourceLine}.`;
+  }
 }
 
 function resetScene(preserveOldEdSong = false, preservePlayingBgm = false) {
@@ -3901,8 +4218,9 @@ function resetScene(preserveOldEdSong = false, preservePlayingBgm = false) {
   style.value = 'cover';
   classes.value = [];
   sprites.value = [];
-  resetSpritePresentation([]);
+  framedPortraitKeys.value = new Set();
   remote.value = new Set();
+  resetSpritePresentation([]);
   narrator.value = '';
   narratorColor.value = '';
   speakerSprite.value = '';
@@ -4118,6 +4436,9 @@ async function updateStory(chunk?: string, restart = false) {
   }
   storyLoaded.value = true;
   preloading.value = false;
+  currentLineNumber.value = undefined;
+  debugStates.length = 0;
+  debugMessage.value = '';
   const searchTarget = restart ? undefined : props.searchTarget;
   if (searchTarget) {
     const jumped = replayStoryToTarget(searchTarget);
@@ -4126,6 +4447,7 @@ async function updateStory(chunk?: string, restart = false) {
       if (props.storyKey && props.trackProgress !== false) {
         setLastStory(loadedStoryKey.value);
       }
+      pendingStageCommit.value = true;
       nextLine();
       saveProgressNow();
       emit('search-target-consumed');
@@ -4225,7 +4547,12 @@ async function restartStory() {
   await updateStory(props.chunk, true);
 }
 defineExpose({
-  restartStory, playCredits, playNativeOldEd, playSlowShockCredits, jumpToSearchTarget,
+  restartStory,
+  playCredits,
+  playNativeOldEd,
+  playSlowShockCredits,
+  jumpToSearchTarget,
+  jumpToSourceLine: debugJumpToSourceLine,
 });
 
 function chooseDisplayedOption(option: number) {
@@ -4257,8 +4584,8 @@ function applySnapshot(snapshot: StorySnapshot) {
   classes.value = [...snapshot.classes];
   narrator.value = snapshot.narrator;
   narratorColor.value = snapshot.narratorColor;
+  currentLineNumber.value = snapshot.sourceLine ?? currentLineNumber.value;
   speakerSprite.value = snapshot.speakerSprite ?? '';
-  remote.value = new Set(snapshot.remote);
   if (snapshot.backgroundRect) {
     backgroundRect.value = { ...snapshot.backgroundRect };
     backgroundController.value = {
@@ -4282,7 +4609,16 @@ function applySnapshot(snapshot: StorySnapshot) {
       ...(saved.layoutPosition ? { layoutPosition: saved.layoutPosition } : {}),
     }];
   });
+  const restoredRemoteIds = new Set(snapshot.remote);
+  const restoredKeys = portraitTransitionKeys(restoredSprites);
+  const restoredFramedKeys = snapshot.framedKeys
+    ? new Set(snapshot.framedKeys)
+    : new Set(restoredSprites.flatMap((sprite, index) => (
+      sprite.id && restoredRemoteIds.has(sprite.id) ? [restoredKeys[index]] : []
+    )));
   sprites.value = restoredSprites;
+  framedPortraitKeys.value = restoredFramedKeys;
+  remote.value = framedSpriteIds(restoredSprites, restoredFramedKeys);
   resetSpritePresentation(restoredSprites);
   options.value = snapshot.options ?? [];
   ended.value = snapshot.ended;
@@ -4384,11 +4720,26 @@ function resumeStory() {
     startOver();
     return;
   }
+  // Invalidate any first-line nextLine() that suspended on a gate before the
+  // resume prompt was answered; clearFxGate() alone would let it resume and
+  // commit over the restored snapshot.
+  loadGeneration += 1;
   const backfilled = collectBackfilledHistory(record);
   history.splice(0, history.length, ...(backfilled ?? record.history ?? []));
   resetBackgroundMove();
   resetCgEffects();
   applySnapshot(record.snapshot);
+  currentLineNumber.value = record.snapshot.sourceLine
+    ?? history[history.length - 1]?.sourceLine;
+  debugStates.length = 0;
+  if (props.debug) {
+    debugStates.push({
+      save: story.saveState(),
+      snapshot: makeSnapshot(),
+      historyLength: history.length,
+      sourceLine: currentLineNumber.value,
+    });
+  }
   showResumePrompt.value = false;
   resumeRecord.value = undefined;
   canPersist.value = persistenceEnabled.value;
@@ -4966,6 +5317,142 @@ watch(() => settings.landscapeLock, (locked) => {
   applyLandscapeLock(locked).catch(() => undefined);
 }, { immediate: true, flush: 'sync' });
 
+/** True while a Naive drawer/modal or the full-text search dialog is open. */
+function hasBlockingReaderOverlay(): boolean {
+  return Array.from(document.querySelectorAll<HTMLElement>(
+    '.n-modal-container, .n-drawer-container, .story-search-overlay',
+  )).some((overlay) => {
+    const overlayStyle = window.getComputedStyle(overlay);
+    if (overlayStyle.display === 'none' || overlayStyle.visibility === 'hidden') return false;
+    const rect = overlay.getBoundingClientRect();
+    if (rect.width === 0 || rect.height === 0) return false;
+    const inner = overlay.querySelector<HTMLElement>('.n-modal, .n-drawer, .story-search-dialog');
+    if (!inner) return false;
+    const innerStyle = window.getComputedStyle(inner);
+    if (innerStyle.display === 'none' || innerStyle.visibility === 'hidden') return false;
+    if (/-leave-(active|to)\b/.test(inner.className)) return false;
+    return true;
+  });
+}
+
+function handleReaderShortcutKeyDown(event: KeyboardEvent) {
+  if (props.inactive || event.defaultPrevented) {
+    return;
+  }
+  if (event.key === 'Escape') {
+    if (hasBlockingReaderOverlay()) {
+      return;
+    }
+    const videoSkip = document.querySelector<HTMLButtonElement>(
+      '.timeline-widget button.video-skip',
+    );
+    if (videoSkip && !videoSkip.disabled) {
+      videoSkip.click();
+      event.preventDefault();
+      return;
+    }
+    if (showingHistory.value) {
+      showHistory();
+      event.preventDefault();
+      return;
+    }
+    if (timelineOpen.value) {
+      timelineOpen.value = false;
+      event.preventDefault();
+      return;
+    }
+    if (ended.value && !endPanelDismissed.value) {
+      endPanelDismissed.value = true;
+      event.preventDefault();
+    }
+    return;
+  }
+  if (settings.disableKeyboardBinds) {
+    return;
+  }
+  if (event.altKey || event.ctrlKey || event.metaKey || event.repeat) {
+    return;
+  }
+  if (!storyAdvanceKeyContext(event)) {
+    return;
+  }
+  const action = readerKeyboardAction(event.key);
+  if (!action || hasBlockingReaderOverlay()) {
+    return;
+  }
+  if (showingHistory.value) {
+    if (action === 'log') {
+      showHistory();
+      event.preventDefault();
+    }
+    return;
+  }
+  if (showResumePrompt.value || nativeInputBox.value || nativeShootPanel.value
+    || bossCutinBlocking || activeVideo.value || activeEndingMarker.value
+    || activeSlowShock.value || activeNativeOldEd.value
+    || videoRuntime.active !== null || videoRuntime.credits !== null
+    || videoRuntime.waiting) {
+    return;
+  }
+  if (action === 'hide') {
+    hideText.value = !hideText.value;
+    event.preventDefault();
+    return;
+  }
+  if (hideText.value || (ended.value && !endPanelDismissed.value)) {
+    return;
+  }
+  if (action === 'choice') {
+    const entry = options.value[Number(event.key) - 1];
+    if (entry) {
+      chooseDisplayedOption(entry.key);
+      event.preventDefault();
+    }
+    return;
+  }
+  if (action === 'auto') {
+    if (!(ended.value && !auto.value)) {
+      auto.value = !auto.value;
+      event.preventDefault();
+    }
+    return;
+  }
+  if (action === 'log') {
+    showHistory();
+    event.preventDefault();
+    return;
+  }
+  if (action === 'timeline') {
+    if (timelineEntries.value.length > 1) {
+      timelineOpen.value = !timelineOpen.value;
+      event.preventDefault();
+    }
+    return;
+  }
+  if (action === 'menu') {
+    if (props.menuButton) {
+      emit('menu');
+      event.preventDefault();
+    }
+    return;
+  }
+  if (action === 'stages') {
+    if (props.navigationEnabled && props.canOpenMap) {
+      openTimelineStages();
+      event.preventDefault();
+    }
+    return;
+  }
+  if (action === 'display') {
+    event.preventDefault();
+    if (landscapeControl.value) {
+      toggleLandscape();
+    } else {
+      toggleFullscreen();
+    }
+  }
+}
+
 const currentTitle = computed(() => props.storyTitle ?? loadedStoryKey.value);
 
 function navigateTo(key: string) {
@@ -5069,6 +5556,7 @@ onMounted(() => {
   document.addEventListener('webkitfullscreenchange', refreshFullscreen);
   document.addEventListener('keydown', handleAdvanceKeyDown);
   document.addEventListener('keyup', handleAdvanceKeyUp);
+  document.addEventListener('keydown', handleReaderShortcutKeyDown);
   document.addEventListener(ADVANCE_HOLD_START_EVENT, handleGamepadAdvanceHoldStart);
   document.addEventListener(ADVANCE_HOLD_END_EVENT, handleGamepadAdvanceHoldEnd);
 });
@@ -5102,6 +5590,7 @@ onUnmounted(() => {
   document.removeEventListener('webkitfullscreenchange', refreshFullscreen);
   document.removeEventListener('keydown', handleAdvanceKeyDown);
   document.removeEventListener('keyup', handleAdvanceKeyUp);
+  document.removeEventListener('keydown', handleReaderShortcutKeyDown);
   document.removeEventListener(ADVANCE_HOLD_START_EVENT, handleGamepadAdvanceHoldStart);
   document.removeEventListener(ADVANCE_HOLD_END_EVENT, handleGamepadAdvanceHoldEnd);
   stopAllAudio();
@@ -5116,9 +5605,11 @@ onUnmounted(() => {
 <template>
   <story-scene
     :class="{ 'shoot-panel-active': !!nativeShootPanel || shootPanelExiting,
-      'transition-content-pending': fxDisplayGateActive }"
+      'transition-content-pending': fxDisplayGateActive || pendingStageCommit,
+      'mask-cover-behind-content': maskCoverBehindContent }"
     ref="scene"
     :story-key="loadedStoryKey"
+    :language="storyLanguage"
     :background-rect="backgroundRect"
     :cg-scratch="cgScratch"
     :cg-frame="cgFrame"
@@ -5144,7 +5635,8 @@ onUnmounted(() => {
     :speaker-sprite="speakerSprite"
     :sprites="presentedSprites"
     :held-portraits="heldPortraitKeys"
-    :remote="remote"
+    :remote="presentedRemote"
+    :framed-keys="presentedFramedPortraitKeys"
     :text-html="text"
     :pop-char-animation-interval="popCharAnimationInterval"
     :typewriter-enabled="typewriterEnabled"
@@ -5159,6 +5651,7 @@ onUnmounted(() => {
     @click="() => { auto = false; requestNextLine(); }"
     @fast-advance="requestFastAdvance"
     @close-history="showHistory"
+    @jump-history="debugJumpToHistoryLine"
     @choose="(v) => chooseDisplayedOption(v)"
     @unhide="hideText = false"
     @animation-finished="scheduleAuto"
@@ -5167,6 +5660,7 @@ onUnmounted(() => {
     :hide-text="hideText"
     :hide-dialogue="hideDialogueBox"
     :narrator-mode="narratorMode"
+    :debug="debug"
     resizable
     :text-height="textHeight"
     :text-width="settings.textWidth"
@@ -5251,6 +5745,17 @@ onUnmounted(() => {
         @native-fallback="onNativeFxFallback" />
     </template>
     <template #overlay>
+      <div v-if="debug" class="reader-debug-bar"
+        @click.stop @mousedown.stop>
+        <span class="reader-debug-line">Line {{ currentLineNumber ?? '?' }}</span>
+        <button type="button" @click="debugGoBack">Back 1 line</button>
+        <button type="button" :disabled="!canDebugPreviousPart"
+          @click="emit('debug-previous-part')">Previous .txt</button>
+        <button type="button"
+          title="Skip to the line before the next transition or background change"
+          @click="debugSkipToNextChange">Skip to before next change</button>
+        <span v-if="debugMessage" class="reader-debug-message">{{ debugMessage }}</span>
+      </div>
       <NativeShootPanel v-if="nativeShootPanel" :cue="nativeShootPanel"
         :reduce-motion="settings.reduceMotion"
         :enable-gamepad="settings.enableGamepad"
@@ -5861,5 +6366,48 @@ input[type=range]::-ms-fill-lower {
 input[type=range]::-ms-fill-upper {
   border: 0.2px solid white;
   border-radius: 2.6px;
+}
+
+/* Hidden debug bar: only rendered when the URL carries the debug flag. */
+.reader-debug-bar {
+  position: fixed;
+  top: calc(10px + env(safe-area-inset-top, 0px));
+  left: 50%;
+  z-index: 40;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  max-width: calc(100vw - 24px);
+  padding: 6px 9px;
+  border: 1px solid #fdb300;
+  background: rgba(13, 15, 18, 0.92);
+  color: #f2f4f3;
+  font-family: monospace;
+  font-size: 12px;
+  line-height: 1.2;
+  transform: translateX(-50%);
+}
+.reader-debug-bar button {
+  padding: 3px 8px;
+  border: 1px solid #f0b53b;
+  background: #33270c;
+  color: #fdb300;
+  font: inherit;
+  cursor: pointer;
+}
+.reader-debug-bar button:hover:not(:disabled) {
+  background: #42320f;
+}
+.reader-debug-bar button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.reader-debug-line {
+  color: #fdb300;
+  font-variant-numeric: tabular-nums;
+}
+.reader-debug-message {
+  color: #cbcecc;
 }
 </style>

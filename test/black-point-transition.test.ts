@@ -78,8 +78,10 @@ describe('BlackPoint cover/reveal continuity', () => {
     );
     expect(scene).toContain('.story-background.transition-content-pending .sprites,');
     expect(scene).toContain('.story-background.transition-content-pending .dialog {');
-    expect(scene).toContain(
-      '.story-background.native-mask-transition .sprites .sprite-leave-active:not(.comm-box) {',
+    // CSS fade suppression must not hide ordinary leave nodes during a later
+    // mid-dialogue portrait change; only the dedicated transition class does.
+    expect(scene).not.toContain(
+      '.story-background.native-mask-transition .sprites .sprite-leave-active',
     );
   });
 
@@ -88,13 +90,15 @@ describe('BlackPoint cover/reveal continuity', () => {
       teller.indexOf('if (pendingFxDisplayGateMs > 0) {'),
       teller.indexOf('if (postVideoRevealDeadline > 0) {'),
     );
-    expect(gate).toContain('scene.value?.suppressTransitionPortraitLeave?.();');
+    expect(gate).toContain('fxDisplayGateActive.value = true;');
+    expect(gate).not.toContain('fxDisplayGateActive.value = false;');
+    expect(teller).toContain('if (fxDisplayGateActive.value) {\n        // Release a box-gone blankout hold when the incoming line is ready.\n        scene.value?.suppressTransitionPortraitLeave?.();\n        fxDisplayGateActive.value = false;');
     expect(scene).toContain('const transitionLeaveSuppressed = ref(false);');
     expect(scene).toContain('function suppressTransitionPortraitLeave() {');
     expect(scene).toContain('suppressTransitionPortraitLeave,');
     expect(scene).toContain("'transition-leave-suppressed': transitionLeaveSuppressed,");
     expect(scene).toContain(
-      '.story-background.transition-leave-suppressed .sprites .sprite-leave-active:not(.comm-box),',
+      '.sprites .sprite-leave-active.sprite-leave-guarded:not(.comm-box) {',
     );
   });
 });

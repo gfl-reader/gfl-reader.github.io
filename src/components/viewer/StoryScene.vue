@@ -18,8 +18,9 @@ import {
   type ControllerShakeCommand, type ControllerShakeParams, type ControllerShakeTiming,
 } from '../../story/controllerShake';
 import {
-  focusOverrideForSprites, isDimmedPortrait, portraitTransitionKeys,
-  portraitTransitionKey, resolveSpeakerSpriteId,
+  commReplacedPortraitOwners, focusOverrideForSprites, isDimmedPortrait,
+  portraitReplacedCommOwners, portraitTransitionKeys, portraitTransitionKey,
+  portraitTransitionOwner, resolveSpeakerSpriteId,
 } from '../../story/spritePresentation';
 import {
   NATIVE_STAGE_HEIGHT, NATIVE_STAGE_WIDTH, nativeSlotX,
@@ -61,6 +62,8 @@ const boxLayerSvgUrl = `url("${
 
 const props = defineProps<{
   storyKey?: string,
+  /** Story language for proportional Latin punctuation in English dialogue. */
+  language?: 'en' | 'zh',
   /** Native `<bg_move>` RectTransform state; null keeps normal cover framing. */
   backgroundRect?: BackgroundRectState | null,
   backgroundUrl: string,
@@ -84,6 +87,8 @@ const props = defineProps<{
   heldPortraits?: readonly string[],
   options: SelectLine['select'],
   remote: Set<string>,
+  /** Effective per-slot comm keys; absent callers fall back to `remote` ids. */
+  framedKeys?: ReadonlySet<string>,
   textHtml: string,
   textHeight?: string,
   textWidth?: number | null,
@@ -100,6 +105,8 @@ const props = defineProps<{
   resizable?: boolean,
 
   history?: HistoryLine[];
+  /** Hidden debug mode: show per-line jump buttons in the Log overlay. */
+  debug?: boolean;
   /** Monotonic revision bumped whenever a new visible story line appears. */
   lineRevision?: number,
   /** Play the native DialogueBoxIn / Disappear transitions. */
@@ -253,15 +260,34 @@ const retainedSpeakerId = ref<string | null>(null);
 const focusOverride = computed(() => focusOverrideForSprites(props.sprites));
 const reminiscenceActive = computed(() => isReminiscenceActive(props.classes));
 const heldPortraitKeys = computed(() => new Set(props.heldPortraits ?? []));
-const portraitKeys = computed(() => {
-  const baseKeys = portraitTransitionKeys(props.sprites);
-  return baseKeys.map((key, index) => {
-    const sprite = props.sprites[index];
-    // A comm box and an on-stage portrait of the same character are distinct
-    // keyed elements so Vue's TransitionGroup runs their exit/entry fades.
-    return sprite?.id && props.remote?.has(sprite.id) ? `${key}:comm` : key;
-  });
+const basePortraitKeys = computed(() => portraitTransitionKeys(props.sprites));
+const effectiveFramedKeys = computed<ReadonlySet<string>>(() => {
+  if (props.framedKeys) return props.framedKeys;
+  const keys = basePortraitKeys.value;
+  return new Set(props.sprites.flatMap((sprite, index) => (
+    sprite?.id && props.remote?.has(sprite.id) ? [keys[index]] : []
+  )));
 });
+// A comm box and an on-stage portrait of the same character are distinct
+// keyed elements so Vue's TransitionGroup runs their exit/entry fades.
+const portraitKeys = computed(() => basePortraitKeys.value.map((key) => (
+  effectiveFramedKeys.value.has(key) ? `${key}:comm` : key
+)));
+function isSpriteFramed(index: number): boolean {
+  const key = basePortraitKeys.value[index];
+  return key !== undefined && effectiveFramedKeys.value.has(key);
+}
+/**
+ * Owners whose comm box leaves while the same character's ordinary portrait
+ * replaces it. The new portrait is the same native controller continuing, so
+ * it appears at rest while the old comm card runs its hide animation.
+ */
+const commHandoffOwners = ref<Set<string>>(new Set());
+function isCommToStageHandoff(index: number): boolean {
+  const key = basePortraitKeys.value[index];
+  if (key === undefined || effectiveFramedKeys.value.has(key)) return false;
+  return commHandoffOwners.value.has(portraitTransitionOwner(key));
+}
 const activeSpeakerId = computed(() => resolveSpeakerSpriteId(
   props.sprites,
   props.speaker ?? '',
@@ -572,6 +598,13 @@ function startNextFxClip(channel: FxChannel) {
   const begin = () => {
     runner.timer = undefined;
     const started = performance.now();
+    // A cover that starts while the opposite mask layer (or an earlier
+    // BlackPoint cover) is still mounted must not clear it first; otherwise a
+    // back-to-back cover briefly exposes the background between clips.
+    const preservePointCoverOnBlackMask = channel === 'mask'
+      && request.name === 'BlackMask1' && fxBlackPoint.value !== null;
+    const preservePointCoverOnPoint1 = channel === 'mask'
+      && request.name === 'BlackPoint1' && fxBlackPoint.value !== null;
     if (channel === 'mask') {
       if (request.name.includes('BlackPoint')) {
         // A newly entering BlackPoint clip owns the foreground wipe again.
@@ -590,15 +623,29 @@ function startNextFxClip(channel: FxChannel) {
           // Paint this clip's frame first, then drop the opposite channel:
           // the previous painted cover holds until this sample overwrites it,
           // so a family switch never flashes an uncovered frame.
-          fxBlackPoint.value = frame.blackPointX === null
-            ? null
-            : blackPointPanels(frame.blackPointX);
-          fxMaskOpacity.value = 0;
-          fxMaskSettled.value = false;
+          if (!preservePointCoverOnPoint1) {
+            fxBlackPoint.value = frame.blackPointX === null
+              ? null
+              : blackPointPanels(frame.blackPointX);
+          }
+          if (request.name === 'BlackPoint2') {
+            // The reveal panels start covering the frame, so the old mask can
+            // clear underneath them.
+            fxMaskOpacity.value = 0;
+            fxMaskSettled.value = false;
+          }
         } else {
-          fxMaskOpacity.value = Math.min(1, Math.max(0, frame.blackMaskAlpha));
-          fxBlackPoint.value = null;
-          fxBlackPointSettled.value = false;
+          const sampledAlpha = Math.min(1, Math.max(0, frame.blackMaskAlpha));
+          // A cover clip may be queued while an earlier cover is still opaque
+          // (or settled). Never let its tween restart alpha from 0 and uncover
+          // the background before refilling.
+          fxMaskOpacity.value = request.name === 'BlackMask1'
+            ? Math.max(fxMaskOpacity.value, sampledAlpha)
+            : sampledAlpha;
+          if (!preservePointCoverOnBlackMask) {
+            fxBlackPoint.value = null;
+            fxBlackPointSettled.value = false;
+          }
         }
       } else {
         const {
@@ -625,8 +672,15 @@ function startNextFxClip(channel: FxChannel) {
           } else if (request.name === 'BlackPoint1') {
             // Cover reached: keep the panels as the black backdrop behind the
             // script's [blank] dialogue/portraits until the scripted reveal.
+            // Land the settled full cover explicitly even when a preserved
+            // earlier panel layer skipped this clip's visual frames.
+            fxBlackPoint.value = blackPointPanels(-1920);
             fxBlackPointSettled.value = true;
           } else if (request.name === 'BlackMask1') {
+            if (preservePointCoverOnBlackMask) {
+              fxBlackPoint.value = null;
+              fxBlackPointSettled.value = false;
+            }
             fxMaskSettled.value = true;
           } else if (request.name === 'BlackMask2') {
             fxMaskSettled.value = false;
@@ -836,8 +890,8 @@ watch(() => props.eyeOpenRevision, (revision) => {
   }
   eyeRevealPending.value = true;
   const started = performance.now();
-  const step = (now: number) => {
-    const sampled = sampleEyeOpenAtMs(now - started, {
+  const applySample = (elapsedMs: number) => {
+    const sampled = sampleEyeOpenAtMs(elapsedMs, {
       enabled: masksEnabled.value,
       animationSpeed: NATIVE_ANIMATION_SPEED,
       reduceMotion: props.reduceMotion,
@@ -856,7 +910,18 @@ watch(() => props.eyeOpenRevision, (revision) => {
       ),
       filter: `brightness(${state.backgroundColor[0]})`,
     };
-    if (sampled.done) {
+    return sampled.done;
+  };
+  // Commit the first opaque eyelid frame synchronously, in the same render
+  // flush that clears the old black mask; otherwise a cleared mask can paint
+  // one uncovered background frame before the first rAF sample arrives.
+  if (applySample(0)) {
+    eyeOverlay.value = null;
+    fxBackgroundStyle.value = {};
+    return;
+  }
+  const step = (now: number) => {
+    if (applySample(now - started)) {
       eyeOpenRaf = undefined;
       eyeOverlay.value = null;
       fxBackgroundStyle.value = {};
@@ -932,9 +997,15 @@ interface PortraitMotionHandle {
   skipPortraitMotion?: () => boolean;
 }
 /** Live portrait/comm component handles for advance-skip of JS/CSS motion. */
-const spriteMotionViews: (PortraitMotionHandle | null)[] = [];
-function registerSpriteMotionView(index: number, view: unknown): void {
-  spriteMotionViews[index] = (view as PortraitMotionHandle | null) ?? null;
+const spriteMotionViews = new Map<string, PortraitMotionHandle>();
+function registerSpriteMotionView(key: string | undefined, view: unknown): void {
+  if (key === undefined) return;
+  const handle = view as PortraitMotionHandle | null;
+  if (handle) {
+    spriteMotionViews.set(key, handle);
+  } else {
+    spriteMotionViews.delete(key);
+  }
 }
 function skipPortraitMotions(): boolean {
   let skipped = false;
@@ -1133,6 +1204,7 @@ const emit = defineEmits<{
   (event: 'click'): void,
   (event: 'fast-advance'): void,
   (event: 'close-history'): void,
+  (event: 'jump-history', sourceLine: number): void,
   (event: 'choose', option: number): void,
   (event: 'animation-finished'): void,
   (event: 'unhide'): void,
@@ -1189,6 +1261,11 @@ function handleHistoryScroll(event: Event) {
   if (!box || !props.history) return;
   if (box.scrollTop <= 4) loadEarlierHistory();
 }
+function jumpToHistoryLine(sourceLine?: number) {
+  if (sourceLine !== undefined) {
+    emit('jump-history', sourceLine);
+  }
+}
 let heldDialogAnimations: Animation[] = [];
 let dialogTimer: ReturnType<typeof setTimeout> | undefined;
 let suppressNextDialogReveal = false;
@@ -1209,30 +1286,129 @@ let nodeSpriteRevealTimer: ReturnType<typeof setTimeout> | undefined;
 /** Outgoing portraits after a line-start transition reveal must not play the
  *  normal 233.333 ms leave fade over the incoming background. */
 const transitionLeaveSuppressed = ref(false);
-let transitionLeaveTimer: ReturnType<typeof setTimeout> | undefined;
+/**
+ * Keep transition leave nodes hidden across the first rendered frames too.
+ * Vue's TransitionGroup leave hook can land after the suppression microtasks on
+ * a delayed render; a late node would otherwise become visible as soon as the
+ * patch-tick class drops. The frame guard is dropped only after two animation
+ * frames of leave cleanup have run with the class still applied.
+ */
+const transitionLeaveFrameGuard = ref(false);
+let transitionLeaveRaf: number | undefined;
+/** Invalidate pending suppression callbacks when a newer transition or unmount wins. */
+let transitionLeaveGeneration = 0;
+const SUPPRESSED_PORTRAIT_CLASS = 'sprite-leave-guarded';
+/**
+ * Mark the cast that is on stage when a transition suppresses leaves. Only
+ * marked nodes are hidden/detached by the guard, so an ordinary leave started
+ * on a later line can never be killed by a lingering transition guard.
+ */
+function markSuppressedLeavingPortraits() {
+  // eslint-disable-next-line @typescript-eslint/no-use-before-define
+  backgroundSpace.value?.querySelectorAll('.sprites .sprite')
+    .forEach((el) => {
+      el.classList.add(SUPPRESSED_PORTRAIT_CLASS);
+    });
+}
+function clearSuppressedLeavingMarks() {
+  // eslint-disable-next-line @typescript-eslint/no-use-before-define
+  backgroundSpace.value?.querySelectorAll(`.${SUPPRESSED_PORTRAIT_CLASS}`)
+    .forEach((el) => {
+      el.classList.remove(SUPPRESSED_PORTRAIT_CLASS);
+    });
+}
 /**
  * Vue TransitionGroup leave nodes hidden by CSS can outlive the suppression
- * window when rapid taps reset the cleanup nudge before its frame lands; when
- * the class drops they resurface at full opacity for a frame. Detach suppressed
- * ordinary leave nodes as soon as the patch has applied their leave classes.
+ * tick; detach marked leaving nodes after the patch so they cannot resurface at
+ * full opacity. Clear the class on the next tick too, so ordinary leaves on
+ * later lines keep their native fade/slide instead of being suppressed for a
+ * fixed window.
  */
 function dropSuppressedLeavingPortraits() {
+  const selector = `.sprites .sprite.${SUPPRESSED_PORTRAIT_CLASS}.sprite-leave-active`;
   // eslint-disable-next-line @typescript-eslint/no-use-before-define
-  backgroundSpace.value?.querySelectorAll('.sprites .sprite-leave-active')
+  backgroundSpace.value?.querySelectorAll(selector)
     .forEach((el) => {
       el.parentNode?.removeChild(el);
     });
 }
 function suppressTransitionPortraitLeave() {
+  transitionLeaveGeneration += 1;
+  const generation = transitionLeaveGeneration;
+  markSuppressedLeavingPortraits();
   transitionLeaveSuppressed.value = true;
-  if (transitionLeaveTimer !== undefined) clearTimeout(transitionLeaveTimer);
-  nextTick(dropSuppressedLeavingPortraits);
-  transitionLeaveTimer = setTimeout(() => {
-    transitionLeaveTimer = undefined;
+  transitionLeaveFrameGuard.value = true;
+  if (transitionLeaveRaf !== undefined) {
+    window.cancelAnimationFrame(transitionLeaveRaf);
+    transitionLeaveRaf = undefined;
+  }
+  // One tick waits for the incoming reactive patch; the second runs after the
+  // render flush so every suppressed leave node is present and can be dropped.
+  nextTick(() => {
+    nextTick(() => {
+      if (generation !== transitionLeaveGeneration) {
+        return;
+      }
+      dropSuppressedLeavingPortraits();
+      transitionLeaveSuppressed.value = false;
+    });
+  });
+  // Vue leave hooks on a delayed render can create their DOM node after the
+  // tick cleanup above. Keep the CSS guard for two rendered frames and detach
+  // any marked leave node that arrived in that window before it can paint.
+  let guardFrames = 2;
+  const guard = () => {
+    transitionLeaveRaf = undefined;
+    if (generation !== transitionLeaveGeneration) {
+      return;
+    }
     dropSuppressedLeavingPortraits();
-    transitionLeaveSuppressed.value = false;
-  }, 400);
+    if (guardFrames > 0) {
+      guardFrames -= 1;
+      transitionLeaveRaf = window.requestAnimationFrame(guard);
+      return;
+    }
+    clearSuppressedLeavingMarks();
+    transitionLeaveFrameGuard.value = false;
+  };
+  if (typeof window !== 'undefined' && typeof window.requestAnimationFrame === 'function') {
+    transitionLeaveRaf = window.requestAnimationFrame(guard);
+  } else {
+    dropSuppressedLeavingPortraits();
+    clearSuppressedLeavingMarks();
+    transitionLeaveFrameGuard.value = false;
+  }
 }
+/**
+ * Detach an outgoing ordinary portrait when the same character's comm box takes
+ * over the stage on this line. Vue's leave tween starts only after two frames;
+ * leaving the node attached keeps the old portrait fully opaque while the comm
+ * card is still at its enter-from pose. Drop only matching owners so ordinary
+ * portrait swaps and unrelated comm boxes keep their normal fades.
+ */
+function dropLeavingPortraitsReplacedByComm(owners: readonly string[]) {
+  if (owners.length === 0) return;
+  const replaced = new Set(owners);
+  // eslint-disable-next-line @typescript-eslint/no-use-before-define
+  backgroundSpace.value
+    ?.querySelectorAll('.sprites .sprite-leave-active:not(.comm-box)')
+    .forEach((el) => {
+      const key = el.getAttribute('data-portrait-key');
+      if (key && replaced.has(portraitTransitionOwner(key))) {
+        el.parentNode?.removeChild(el);
+      }
+    });
+}
+watch(portraitKeys, (current, previous) => {
+  commHandoffOwners.value = new Set(
+    portraitReplacedCommOwners(previous ?? [], current),
+  );
+}, { flush: 'sync' });
+watch(portraitKeys, (current, previous) => {
+  dropLeavingPortraitsReplacedByComm(
+    commReplacedPortraitOwners(previous ?? [], current),
+  );
+}, { flush: 'post' });
 
 function clearDialogWordTimer() {
   if (dialogWordTimer !== undefined) {
@@ -2427,7 +2603,12 @@ watch(() => portraitKeys.value.join('|'), scheduleSpriteLeaveCleanup);
 onUnmounted(() => {
   spriteLeaveCleanupTimers.forEach((timer) => clearTimeout(timer));
   spriteLeaveCleanupTimers.clear();
-  if (transitionLeaveTimer !== undefined) clearTimeout(transitionLeaveTimer);
+  if (transitionLeaveRaf !== undefined) {
+    window.cancelAnimationFrame(transitionLeaveRaf);
+    transitionLeaveRaf = undefined;
+  }
+  transitionLeaveFrameGuard.value = false;
+  transitionLeaveGeneration += 1;
 });
 </script>
 
@@ -2444,10 +2625,12 @@ onUnmounted(() => {
       'eye-reveal-pending': eyeRevealPending,
       'native-mask-transition': suppressCompiledFade,
       'transition-leave-suppressed': transitionLeaveSuppressed,
+      'transition-leave-frame-guard': transitionLeaveFrameGuard,
       'skim-reading': skimReading,
       'options-open': options.length > 0 && !history,
       'motion-disabled': reduceMotion }]"
     :style="{ '--backdrop-nudge': backdropNudge }"
+    :lang="language"
     @click.capture="releaseToolbarFocus"
     @click="handleRootClick">
     <portrait-glow-filter-defs />
@@ -2527,13 +2710,15 @@ onUnmounted(() => {
       <transition-group name="sprite" tag="div" class="sprites" v-if="backgroundSpace">
         <sprite-image-view
           v-for="sprite, i in sprites"
-          :ref="(el) => registerSpriteMotionView(i, el)"
+          :ref="(el) => registerSpriteMotionView(portraitKeys[i], el)"
           :sprite="sprite"
           :center="computeCenter(i)"
           :container="backgroundSpace!"
-          :framed="remote.has(sprite.id)"
+          :framed="isSpriteFramed(i)"
+          :handoff-from-comm="isCommToStageHandoff(i)"
           :comm-slot="commBoxSlotForIndex(i, sprites.length)"
           :dimmed="isPortraitDimmed(sprite, i)"
+          :portrait-key="portraitKeys[i]"
           :key="portraitKeys[i]"
         >
         </sprite-image-view>
@@ -2612,6 +2797,12 @@ onUnmounted(() => {
                 :key="entry.index" class="history-row">
                 <div class="history-name" v-html="entry.line.narrator"></div>
                 <div class="history-body" v-html="entry.line.line"></div>
+                <button v-if="debug && entry.line.sourceLine !== undefined"
+                  type="button" class="history-jump"
+                  :title="`Jump to raw script line ${entry.line.sourceLine}`"
+                  @click.stop="jumpToHistoryLine(entry.line.sourceLine)">
+                  Go to line {{ entry.line.sourceLine }}
+                </button>
               </div>
             </div>
           </div>
@@ -2741,7 +2932,8 @@ onUnmounted(() => {
   visibility: hidden;
 }
 .story-background.eye-reveal-pending .dialog,
-.story-background.eye-reveal-pending .options {
+.story-background.eye-reveal-pending .options,
+.story-background.eye-reveal-pending .sprites {
   visibility: hidden;
 }
 /* Entering/incoming sprites do not tween behind the veil, but outgoing
@@ -2778,16 +2970,24 @@ onUnmounted(() => {
   visibility: hidden !important;
   opacity: 0 !important;
 }
-/* A native mask transition replaces the scene as a unit; outgoing ordinary
+/* An active scene reveal/gate replaces the scene as a unit; outgoing ordinary
  * portraits must not fade/slide over the incoming background while it plays. */
-.story-background.transition-leave-suppressed .sprites .sprite-leave-active:not(.comm-box),
-.story-background.native-mask-transition .sprites .sprite-leave-active:not(.comm-box) {
+.story-background.transition-leave-suppressed
+  .sprites .sprite-leave-active.sprite-leave-guarded:not(.comm-box) {
   display: none !important;
 }
 /* A scene-level transition also drops a leaving comm box immediately; its
  * standalone comm-hide lifecycle applies only to ordinary between-line leaves. */
-.story-background.transition-leave-suppressed .sprites .sprite.comm-box.sprite-leave-active,
-.story-background.native-mask-transition .sprites .sprite.comm-box.sprite-leave-active {
+.story-background.transition-leave-suppressed
+  .sprites .sprite.comm-box.sprite-leave-active.sprite-leave-guarded {
+  display: none !important;
+}
+/* First-frames guard for marked leave nodes that Vue creates after the tick
+ * cleanup (delayed patch/TransitionGroup leave hook). */
+.story-background.transition-leave-frame-guard
+  .sprites .sprite-leave-active.sprite-leave-guarded:not(.comm-box),
+.story-background.transition-leave-frame-guard
+  .sprites .sprite.comm-box.sprite-leave-active.sprite-leave-guarded {
   display: none !important;
 }
 /* Native log playback hides the other playback controls while LOG is open. */
@@ -2988,6 +3188,14 @@ html.force-landscape .story-background .background-image {
   height: 100%;
   overflow: hidden;
   z-index: 2;
+}
+
+/* The native Noto CJK faces give curly quotes (U+2018-U+201D) fullwidth 1em
+ * advances, which look like a blank space after English apostrophes. The
+ * shipped pwid feature maps them to proportional Latin quote glyphs; apply it
+ * only to English story text so Chinese fullwidth punctuation stays intact. */
+.story-background[lang="en"] {
+  font-feature-settings: "pwid" 1;
 }
 
 /* Keep the sprite drop shadow off the translucent dialogue frame: a filtered
@@ -3462,6 +3670,22 @@ html.force-landscape .story-background .background-image {
   color: #fff;
   overflow-wrap: anywhere;
 }
+.history-jump {
+  flex: 0 0 auto;
+  align-self: flex-start;
+  margin-left: 1%;
+  padding: 0.1em 0.55em;
+  border: 1px solid #f0b53b;
+  background: rgba(51, 39, 12, 0.88);
+  color: #fdb300;
+  font: inherit;
+  font-size: calc(2.4 * var(--dialog-vmin) * var(--reader-text-scale, 1));
+  line-height: 1.25;
+  cursor: pointer;
+}
+.history-jump:hover {
+  background: rgba(66, 50, 15, 0.95);
+}
 
 .loaded-circle svg {
   display: block;
@@ -3556,8 +3780,8 @@ html.force-landscape .story-background .background-image {
  * Native scripts keep [blank] dialogue between BlackPoint1 and BlackPoint2
  * (and between BlackMask/white pairs); the full-screen cover must not hide
  * that dialogue or the portraits for the whole interval. */
-.prologue-black-mask.mask-cover-settled,
-.prologue-black-point.black-point-settled {
+.story-background.mask-cover-behind-content .prologue-black-mask.mask-cover-settled,
+.story-background.mask-cover-behind-content .prologue-black-point.black-point-settled {
   z-index: 1;
 }
 .story-background .loading-spinner {
